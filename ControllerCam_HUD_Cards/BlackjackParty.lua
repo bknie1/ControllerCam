@@ -14,7 +14,7 @@
 -- shuffled from all of them (BP.Shoe). The host's HUD knows the shoe as a dealer does; when the shoe is used up and
 -- the next one sealed, the old one's numbers are shown (T.Reveal), and every HUD checks each card it saw dealt from
 -- it against the shoe they make. Every card is dealt face up but the house's second, so each HUD keeps its own
--- count from what it saw, and the coach works here too.
+-- count from what it saw (a table gives no advice: the coach speaks only in a lesson, alone).
 -- Each HUD shows the table from its own seat: the view of the host's state becomes the shapes Blackjack.lua's
 -- window reads (B.hand, B.Mine()), with your cards in your row and the other players at the edges; your hand
 -- alone, as it was, comes back when you leave. Chips at a party's table are the table's, not kept, and earn no
@@ -436,6 +436,7 @@ function BP.Active() return BP.saved ~= nil end
 -- Sitting down: your hand alone is put aside
 function BP.Enter()
     if BP.saved then return end
+    if B.EndLesson then B.EndLesson() end                       -- (a lesson gives way: it is the real hand that is put aside)
     BP.saved = { hand = B.hand }
     B.hand, BP.view, BP.hands = nil, nil, {}
     BP.m = { chips = B.STACK, bank = 0, seats = {}, most = B.STACK, hands = 0, won = 0, matches = 0, matchesWon = 0 }
@@ -625,7 +626,6 @@ function BP.Choices()
     local busy = h and h.phase ~= "done" and not h.watching
     if not busy then
         out.x = { L["Leave the table"], function() return T.Leave() end }
-        out.y = { B.Coach() and L["Hide the tally"] or L["Show the tally"], function() return B.ToggleCoach() end }
     end
     return out
 end

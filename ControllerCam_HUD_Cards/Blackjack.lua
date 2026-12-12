@@ -2,12 +2,18 @@
 -- Steamwheedle Cartel deals, and the house is always the dealer. On your HUD alone: no party, no table to open.
 -- The cards come from a shoe of B.DECKS poker decks (Cards.lua: four factions), dealt hand after hand and shuffled
 -- again when fewer than B.CUT are left, before a deal. So what has been dealt tells what is left: card counting
--- works here, and the coach teaches it (the user counts, 2026-12-11: "it would be fun if the game kind of taught
+-- works here, and a lesson teaches it (the user counts, 2026-12-11: "it would be fun if the game kind of taught
 -- you"). The count is Hi-Lo: a 2 to 6 dealt counts +1, a 7 to 9 0, a ten, a face or an Ace -1; the house's hidden
 -- card counts once it is shown. Per deck left (the true count), a high count means tens and Aces are left: more
 -- blackjacks (paid 3 to 2) and better doubles, a time to bet more; a low one, a time to bet small. The coach
--- (switch: blackjackCoach; Y between hands) shows the count, what it means, and on your turn what this house's book
--- says: B.BOOK, worked out for this house's rule (it draws until it beats you), not the casino book.
+-- shows the count, what it means, and on your turn what this house's book says: B.BOOK, worked out for this
+-- house's rule (it draws until it beats you), not the casino book. It speaks only in a lesson, never in a real
+-- match (the user, 2026-12-12: "The Blackjack game can't tell people how to play, what to play. Remove that
+-- unless they're playing a tutorial game on purpose.").
+-- A lesson (Y between hands, solo only) is a match of its own on a table of its own: B.lesson holds its match,
+-- shoe and hand, and what the real table had is put aside in B.lesson.kept, to come back as it was when the lesson
+-- ends (Y again, closing the window, sitting at a party's table). It keeps nothing: no chips, hands, debt or
+-- achievements, nothing on the Games page or in MyPlace, nothing saved.
 --
 -- A match: the house sits down with a bank (B.BANK for each seat at the table) and you with B.STACK chips. Now and
 -- then one or two of the poker table's NPC players (PokerBot.lua: the same names) take a seat beside you, with a
@@ -109,12 +115,6 @@ B.BOOK.charge = {
              [8] = "PPPPPPPP--", [9] = "PPPPP--P--", [11] = "PPPPPP----" },
 }
 
-ns.RegisterSetting({
-    key = "blackjackCoach", kind = "boolean", default = true, command = "bjcoach", section = "Card games",
-    label = "Goblin's Twenty-Two: the tally and the old hands",
-    tip = "at the Goblin's Twenty-Two table, the tally (what has been dealt from the sack tells what is left) with what it means for your toss-in, and what the old hands say on your turn",
-})
-
 local function R(a, b) return (B.random or T.random or math.random)(a, b) end
 
 ---------------------------------------------------------------------------
@@ -155,7 +155,7 @@ end
 
 -- A new match: fresh stacks, who sits down, the house's bank
 function B.NewMatch(keepChips)
-    local m = ns.db.blackjack
+    local m = B.lesson and B.lesson.m or ns.db.blackjack
     local before = tonumber(m.chips)
     m.chips = keepChips and before and before >= B.MIN and before or B.STACK
     -- (the house's chips: what it adds to yours for this match is owed; what you carried away over a stack pays)
@@ -165,6 +165,7 @@ function B.NewMatch(keepChips)
         sum = sum + odds
         if roll <= sum then n = i - 1 break end
     end
+    if B.lesson then n = 0 end                                -- (a lesson is you and the goblin)
     local names = Names()
     m.seats = {}
     for _ = 1, n do
@@ -180,6 +181,7 @@ end
 
 function B.Mine()
     if B.party and B.party.m then return B.party.m end                -- (at a party's table: its match, BlackjackParty.lua)
+    if B.lesson then return B.lesson.m end                            -- (in a lesson: its own, never kept)
     local db = ns.db
     if type(db.blackjack) ~= "table" then db.blackjack = {} end
     local m = db.blackjack
@@ -197,11 +199,15 @@ end
 local function Now() return time and time() or 0 end
 
 -- What you owe the house now (MyPlace.lua: P.HouseDebt)
-function B.Debt() return ns.MyPlace.HouseDebt(B.Mine(), Now()) end
+function B.Debt()
+    if B.lesson then return 0 end                                      -- (a lesson owes nothing)
+    return ns.MyPlace.HouseDebt(B.Mine(), Now())
+end
 
 -- Back at the table: what your faction paid off while you stayed away is written down. B.relief: how much, to
 -- be said once (the window does, until the next deal)
 function B.Relief()
+    if B.lesson then return 0 end
     local m = B.Mine()
     if B.hand and B.hand.phase ~= "done" then return 0 end
     local paid = ns.MyPlace.HouseDebt(m, m.playedAt) - ns.MyPlace.HouseDebt(m, Now())
@@ -276,6 +282,7 @@ end
 -- The most you may bet: B.MOST, or B.HIGH with High Roller
 function B.Most()
     if B.party and B.party.Active() then return B.MOST end            -- (a party's table: the table's limit)
+    if B.lesson then return B.MOST end
     return B.Earned("high") and B.HIGH or B.MOST
 end
 
@@ -405,9 +412,30 @@ function B.Book()
     return pick == "S" and "s" or "h"
 end
 
-function B.Coach() return ns.db and ns.db.blackjackCoach ~= false end
-function B.ToggleCoach()
-    if ns.db then ns.db.blackjackCoach = not B.Coach() end
+-- A lesson: the coach's words, on a match that is not kept. The real table is put aside as it is (its hand
+-- over or not yet dealt, its shoe, its bet) and comes back as it was.
+function B.InLesson() return B.lesson ~= nil end
+
+function B.StartLesson()
+    if B.lesson or (B.party and B.party.Active()) then return false end
+    local h = B.hand
+    if h and h.phase ~= "done" then return false end
+    B.lesson = { m = { hands = 0, won = 0, matches = 0, matchesWon = 0, feats = {} },
+                 kept = { hand = B.hand, shoe = B.shoe, shuffled = B.shuffled, bet = B.bet, relief = B.relief } }
+    B.hand, B.shoe, B.shuffled, B.bet, B.relief = nil, nil, false, nil, nil
+    B.NewMatch(false)
+    B.lesson.m.most = B.lesson.m.chips
+    B.token = B.token + 1
+    Changed()
+    return true
+end
+
+function B.EndLesson()
+    local l = B.lesson
+    if not l then return false end
+    B.lesson = nil
+    B.hand, B.shoe, B.shuffled, B.bet, B.relief = l.kept.hand, l.kept.shoe, l.kept.shuffled, l.kept.bet, l.kept.relief
+    B.token = B.token + 1                                     -- (nothing of the lesson's goes on)
     Changed()
     return true
 end
@@ -511,7 +539,7 @@ local function Settle(h)
         if m.over == "won" then m.matchesWon = m.matchesWon + 1 end
         h.over = m.over
     end
-    Earn(m, h)
+    if not B.lesson then Earn(m, h) end                       -- (a lesson earns nothing)
     h.phase, h.shown = "done", true
     B.token = B.token + 1
     Changed()
@@ -785,8 +813,12 @@ function B.Choices()
         out.a = { L["Deal: toss-in %d"]:format(B.Bet()), function() return B.Deal() end }
     end
     if not (h and h.phase ~= "done") then
-        out.y = { B.Coach() and L["Hide the tally"] or L["Show the tally"], function() return B.ToggleCoach() end }
-        out.x = B.party and B.party.Offer()                             -- (your party: a table to open, or to sit at)
+        if B.lesson then
+            out.y = { L["Leave the lesson"], function() return B.EndLesson() end }
+        else
+            out.y = { L["Take a lesson"], function() return B.StartLesson() end }
+            out.x = B.party and B.party.Offer()                         -- (your party: a table to open, or to sit at)
+        end
     end
     return out
 end
@@ -840,10 +872,11 @@ function B.MatchSaid()
     return nil
 end
 
--- The coach's words: the count and what it means (between hands), what the book says (on your turn); nil when off
+-- The coach's words: the count and what it means (between hands), what the book says (on your turn); nil
+-- outside a lesson: a real match is never told how to play
 local BOOK_SAID = { h = L["hit"], s = L["stand"], d = L["double"], p = L["split"] }
 function B.CoachSaid()
-    if not B.Coach() then return nil end
+    if not B.lesson then return nil end
     local h = B.hand
     local lines = {}
     if B.shuffled and h and h.phase ~= "done" then lines[#lines + 1] = L["A fresh sack: the tally starts again at 0."] end
@@ -876,6 +909,7 @@ function B.SeatSaid(s)
 end
 
 function B.Describe()
+    if B.lesson then return "blackjack: in a lesson (nothing kept)" end
     local m = type(ns.db and ns.db.blackjack) == "table" and B.Mine()
         or { chips = B.STACK, most = B.STACK, hands = 0, won = 0, bank = 0, seats = {}, matches = 0, matchesWon = 0 }
     local h = B.hand

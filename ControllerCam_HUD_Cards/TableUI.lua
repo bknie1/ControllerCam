@@ -439,6 +439,7 @@ function U.Keys(W, name, keys, frame)
         W.keys:Set(false)
         for _, k in pairs(W.act) do k:Set(false) end
         U.Settle(frame)
+        if W.Hidden then W.Hidden() end                  -- (a game's own word when its window closes, however it closed)
     end))
 end
 

@@ -200,7 +200,7 @@ end
 local LORE = {
     duel = L["A opens it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
     poker = L["A opens it. Play against NPC players, or open a table for your party."],
-    blackjack = L["A opens it. The goblin always deals, and plays to beat you. Its coach teaches you to keep the tally."],
+    blackjack = L["A opens it. The goblin always deals, and plays to beat you. A lesson teaches you to keep the tally."],
     dice = L["A opens it. Play against goblins, or open a table for your party."],
     flight = L["The flight game starts on a flight. Your guildmates' best runs come in as they fly."],
     fish = L["Your best catch of each kind goes to your guild, and theirs come to you. The Fish page has the rest."],

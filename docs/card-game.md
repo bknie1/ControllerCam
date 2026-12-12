@@ -211,8 +211,8 @@ practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
 ## The table games' names and words (2026-12-12)
 
 The three table games must not read as gambling, so they have parody names and one set of parody words, in all ten
-languages. Only the text players read changed: the code, the saved keys (`ns.db.poker`, `ns.db.blackjack`,
-`blackjackCoach`), the file names and the party protocol's game keys stay as they were.
+languages. Only the text players read changed: the code, the saved keys (`ns.db.poker`, `ns.db.blackjack`),
+the file names and the party protocol's game keys stay as they were.
 
 | Game | Name | Command (the old one works quietly) |
 | --- | --- | --- |
@@ -263,11 +263,19 @@ party").
     stands on 17 against your 19. A tie stands (a push).
   - **A shoe of four decks**, shuffled again when fewer than 52 cards are left, so what has been dealt tells you
     what is left.
-  - **The coach** (setting `blackjackCoach`, on; Y between hands shows or hides it). It shows the Hi-Lo count
-    (2 to 6: +1, 7 to 9: 0, ten to Ace: -1; the house's hidden card is counted once shown), the count per deck left,
-    and what that means for your bet. On your turn it reads this house's book (`B.BOOK`). Because this house draws
-    until it beats you, the casino chart doesn't fit it, so the book was worked out for this rule: stand on 13 to 16
-    against a 2 to 6, double 11 against all but an Ace, double soft 18 against a 3 to 6.
+  - **The coach, in a lesson only** (2026-12-12, the user: "The Blackjack game can't tell people how to play,
+    what to play. Remove that unless they're playing a tutorial game on purpose."). A real match, alone or at a
+    party's table, gives no advice: no tally, no word on the toss-in, no "old hands say", no switch or command for
+    it (the old `blackjackCoach` setting and `bjcoach` command are gone; a saved value is dropped). Y between hands
+    takes a **lesson** (alone only): a match of its own against the goblin on a table of its own (a fresh sack, 1,000
+    tokens, no NPC players), the title says "a lesson" and the line beside it "Practice only: nothing here is
+    kept". The coach speaks there: the Hi-Lo count (2 to 6: +1, 7 to 9: 0, ten to Ace: -1; the house's hidden card
+    is counted once shown), the count per deck left, what that means for your toss-in, and on your turn this
+    house's book (`B.BOOK`). Because this house draws until it beats you, the casino chart doesn't fit it, so the
+    book was worked out for this rule: stand on 13 to 16 against a 2 to 6, double 11 against all but an Ace, double
+    soft 18 against a 3 to 6. A lesson keeps nothing: no tokens, hands, debt, matches or achievements, nothing on
+    the Games page or in MyPlace. The real table is put aside as it was (its hand, shoe and bet) and comes back
+    exactly when you leave (Y again), close the window, or sit at a party's table.
   - **Achievements** (`B.FEATS`, kept in `ns.db.blackjack.feats`, listed on the Field Guide's Games page): Lucky
     Hand (hold 2,000 chips, the user's first), Broke the House, Five-Card Hand, Counted Right (win a bet of 200 or
     more at a count of +2 or better per deck), Last at the Table (win a match with NPC players sitting) and High
@@ -283,7 +291,7 @@ party").
     seconds after the first bet (the rest sit that hand out). Players play in seat order, 30 seconds each, then
     stand. The shoe is sealed by every seat's number (Table.lua's T.Seal) and checked by every HUD when it is used
     up and the next is sealed. Every card but the house's hidden one is face up, so each HUD counts what it saw
-    and the coach works here too. Chips at a party's table are the table's: not kept, and they earn no
+    (a table gives no advice, though). Chips at a party's table are the table's: not kept, and they earn no
     achievements. The host starts a new match when one ends.
   - A pair splits (RB), alone at the table: two hands side by side, each with its own bet and a second card at
     once; a double after it; split Aces get one card each; a 21 on a split hand is not a blackjack; one split a
