@@ -1578,6 +1578,11 @@ Lancio di roccia
 Bruto trogg
 Invocaterra trogg
 Assalto di Volta di Pietra
+Rete
+Maledizione del tunnel
+Corrente curativa
+Pugnalata sinistra
+Bomba incendiaria
 Giudicato: %d di attacco
 Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
 Giudicato: cura %d
@@ -1698,6 +1703,7 @@ I tuoi trogg danno %d parata in più
 Ottieni %d scoperta all'inizio del tuo turno
 I tuoi attacchi fanno %d in più questo turno per ogni gnoll giocato prima
 Trasforma tutta la tua parata in attacco
+La loro prossima carta costa %d in più
 Se hai una scoperta, spendila: tira ogni dado due volte e tieni il migliore
 I tuoi attacchi di costo 0-1 fanno %d in più
 I tuoi colpi ti curano di %d
@@ -1813,6 +1819,7 @@ Ignora %d
 Salvato a 1, una volta
 In Furtività
 Combo %d
+La prossima carta costa %d in più
 Trappole %d
 Avvelenato: %d per %d turni
 Mazzo da pescare %d, scarti %d

@@ -435,6 +435,21 @@ D.CARDS = {
                      icon = ICONS .. "Spell_Nature_Earthquake" },
     stonevault   = { cost = 3, block = 4, kinMatchBlock = 3, hold = true, exhaust = true, tribe = "trogg",
                      icon = ICONS .. "Ability_Warrior_ShieldWall" },
+    -- Borrowed skills: another class's effect, smaller and once, learned by a band or a creature set
+    -- (docs/tinderbox/mercenaries.md). Never a Seal, combo points, a pet, a form, a totem or Stealth. tax: their
+    -- next card costs that much more
+    gnollshout   = { cost = 0, mark = 1, tribe = "gnoll", spell = 6673, name = "Battle Shout",
+                     icon = ICONS .. "Ability_Warrior_BattleShout" },
+    troggwall    = { cost = 1, block = 6, exhaust = true, tribe = "trogg", spell = 871, name = "Shield Wall",
+                     icon = ICONS .. "Ability_Warrior_ShieldWall" },
+    net          = { cost = 0, chill = 3, tribe = "kobold", icon = ICONS .. "Ability_Ensnare" },
+    tunnelcurse  = { cost = 0, tax = 1, tribe = "kobold", icon = ICONS .. "Spell_Shadow_Curse" },
+    tiderenew    = { cost = 1, banner = true, lasts = 3, heal = 2, tribe = "murloc", spell = 139, name = "Renew",
+                     icon = ICONS .. "Spell_Holy_Renew" },
+    tidestream   = { cost = 1, mend = 3, banner = true, lasts = 3, heal = 1, tribe = "murloc",
+                     icon = ICONS .. "INV_Spear_04" },
+    shank        = { cost = 1, attack = 4, pack = 2, icon = ICONS .. "Spell_Shadow_RitualOfSacrifice" },
+    firebomb     = { cost = 1, attack = 3, venom = 1, turns = 2, tribe = "goblin", icon = ICONS .. "INV_Misc_Bomb_05" },
 }
 -- A class's two cards in the deck you start with (with four Strikes and four Guards: attack, block, ability)
 D.CLASS = {
@@ -453,9 +468,10 @@ D.SETS = {
     { key = "elemental", tid = 4, cards = { "spark", "waterspirit", "storm" } },
     { key = "giant", tid = 5, cards = { "stomp", "bulk", "colossus" } },
     { key = "scourge", tid = 6, cards = { "ghoul", "plague", "souldrain" } },
-    { key = "bandit", tid = 7, cards = { "blade", "pickpocket", "warbanner" } },
-    { key = "murloc", tid = 7, murloc = true, cards = { "tidehunter", "oracle", "warleader" } },
-    { key = "goblin", tid = 9, cards = { "rocket", "shredder", "sapper" } },
+    { key = "bandit", tid = 7, cards = { "blade", "pickpocket", "warbanner", "shank" }, ranks = { 1, 2, 3, 2 } },
+    { key = "murloc", tid = 7, murloc = true, cards = { "tidehunter", "oracle", "warleader", "tiderenew", "tidestream" },
+      ranks = { 1, 2, 3, 2, 2 } },
+    { key = "goblin", tid = 9, cards = { "rocket", "shredder", "sapper", "firebomb" }, ranks = { 1, 2, 3, 2 } },
     -- the Goblin suit's commerce: for now earned as the goblin set is, by defeating mechanical foes (ranks: 1 at
     -- D.COMMON defeats, 2 at D.UNCOMMON, 3 at D.RARE or an elite); docs/tinderbox/mercenaries.md gives each its own
     -- source later (the goblin towns' standing, the Exchange)
@@ -478,12 +494,12 @@ D.MARKET_CARDS = D.CREATURE   -- (what a Black Market can sell: every card broug
 -- Field Guide counts them (need: defeats for each card in turn); its kind is told by name (D.KIN_WORDS)
 D.BAND_MOST = 6
 D.BANDS = {
-    { key = "kobold", cards = { "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle" },
-      need = { 3, 3, 5, 10, 15, 25 } },
-    { key = "gnoll", cards = { "runt", "gnollbrute", "rally", "packleader", "mauler", "hoggercharge" },
-      need = { 3, 3, 5, 10, 15, 25 } },
-    { key = "trogg", cards = { "splinter", "troggdigger", "throwrock", "troggbrute", "earthcaller", "stonevault" },
-      need = { 3, 3, 5, 10, 15, 25 } },
+    { key = "kobold", cards = { "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle", "net",
+      "tunnelcurse" }, need = { 3, 3, 5, 10, 15, 25, 10, 10 } },
+    { key = "gnoll", cards = { "runt", "gnollbrute", "rally", "packleader", "mauler", "hoggercharge", "gnollshout" },
+      need = { 3, 3, 5, 10, 15, 25, 10 } },
+    { key = "trogg", cards = { "splinter", "troggdigger", "throwrock", "troggbrute", "earthcaller", "stonevault",
+      "troggwall" }, need = { 3, 3, 5, 10, 15, 25, 10 } },
 }
 D.BAND_OF, D.BAND_CARDS = {}, {}
 for _, band in ipairs(D.BANDS) do
@@ -583,30 +599,40 @@ function D.Role(key)
     return "ability"
 end
 
--- The codes of a class's cards (a deck travels as one character a card): Strike, Guard, then the road
+-- The cards a deck can hold: Strike, Guard, the class's road, then every band's cards. A deck travels as one
+-- character a card: its class cards first, then "_" and its band cards, each counted in its own list (62 at most)
 local CODE = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-function D.Codes(class)
+local function ClassCodes(class)
     local list = { "strike", "guard" }
     for _, key in ipairs(D.ROAD[class or ""] or D.CLASS[class or ""] or {}) do list[#list + 1] = key end
-    for _, key in ipairs(D.BAND_CARDS) do list[#list + 1] = key end      -- (then the bands': 62 codes in all)
+    return list
+end
+function D.Codes(class)
+    local list = ClassCodes(class)
+    for _, key in ipairs(D.BAND_CARDS) do list[#list + 1] = key end
     return list
 end
 
 function D.CoreCode(class, core)
-    local codes, out = D.Codes(class), {}
+    local codes, out, band = ClassCodes(class), {}, {}
     for _, key in ipairs(core or {}) do
-        for i, k in ipairs(codes) do
-            if k == key then out[#out + 1] = CODE:sub(i, i); break end
+        local list, into = codes, out
+        if D.BAND_OF[key] then list, into = D.BAND_CARDS, band end
+        for i, k in ipairs(list) do
+            if k == key then into[#into + 1] = CODE:sub(i, i); break end
         end
     end
-    return table.concat(out)
+    return table.concat(out) .. (#band > 0 and ("_" .. table.concat(band)) or "")
 end
 
 function D.DecodeCore(class, text)
-    local codes, out = D.Codes(class), {}
-    for ch in (text or ""):gmatch("%w") do
-        local i = CODE:find(ch, 1, true)
-        if i and codes[i] then out[#out + 1] = codes[i] end
+    local codes, out = ClassCodes(class), {}
+    local mine, band = (text or ""):match("^([^_]*)_?(.*)$")
+    for _, part in ipairs({ { mine or "", codes }, { band or "", D.BAND_CARDS } }) do
+        for ch in part[1]:gmatch("%w") do
+            local i = CODE:find(ch, 1, true)
+            if i and part[2][i] then out[#out + 1] = part[2][i] end
+        end
     end
     return out
 end
@@ -674,6 +700,8 @@ local NAMES = {
     packleader = "Gnoll Packleader", rally = "Rally the Pack", mauler = "Gnoll Mauler", hoggercharge = "Hogger's Charge",
     splinter = "Stonesplinter Trogg", troggdigger = "Trogg Tunneler", throwrock = "Throw Rock", troggbrute = "Trogg Brute",
     earthcaller = "Trogg Earthcaller", stonevault = "Stonevault Rush",
+    net = "Net", tunnelcurse = "Curse of the Tunnel", tidestream = "Healing Stream", shank = "Sinister Shank",
+    firebomb = "Firebomb",
 }
 D.NAMES = NAMES
 -- (the names through L, so each is translated: the list in one place)
@@ -688,7 +716,8 @@ local SAID = {
     L["Kobold Tunneler"], L["Kobold Miner"], L["Kobold Geomancer"], L["Candle Trade"], L["Kobold Prospector"],
     L["You No Take Candle!"], L["Gnoll Runt"], L["Gnoll Brute"], L["Gnoll Packleader"], L["Rally the Pack"],
     L["Gnoll Mauler"], L["Hogger's Charge"], L["Stonesplinter Trogg"], L["Trogg Tunneler"], L["Throw Rock"],
-    L["Trogg Brute"], L["Trogg Earthcaller"], L["Stonevault Rush"],
+    L["Trogg Brute"], L["Trogg Earthcaller"], L["Stonevault Rush"], L["Net"], L["Curse of the Tunnel"],
+    L["Healing Stream"], L["Sinister Shank"], L["Firebomb"],
 }
 local SAID_OF = {}
 do
@@ -698,7 +727,7 @@ do
         "petboar", "petcat", "mrglcoin", "caravan", "charter", "boom", "crash", "bribe", "blackmarket", "plunder",
         "bruiser", "payday", "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle", "runt",
         "gnollbrute", "packleader", "rally", "mauler", "hoggercharge", "splinter", "troggdigger", "throwrock",
-        "troggbrute", "earthcaller", "stonevault" }
+        "troggbrute", "earthcaller", "stonevault", "net", "tunnelcurse", "tidestream", "shank", "firebomb" }
     for i, key in ipairs(order) do SAID_OF[key] = SAID[i] end
 end
 
@@ -890,6 +919,7 @@ function D.Text(key, now)
     if c.findsEach then Add(L["Gain %d find at your turn's start"]:format(c.findsEach)) end
     if c.orders then Add(L["Your attacks this turn do %d more for each Gnoll played before it"]:format(c.orders)) end
     if c.hurl then Add(L["Turn all your block into attack"]) end
+    if c.tax then Add(L["Their next card costs %d more"]:format(c.tax)) end
     if c.findRoll then Add(L["If you hold a find, spend it: roll each die twice and keep the best"]) end
     if c.cheap then Add(L["Your 0-1 cost attacks do %d more"]:format(c.cheap)) end
     if c.lightMend then Add(L["Your hits mend you %d"]:format(c.lightMend)) end

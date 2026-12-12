@@ -30,7 +30,7 @@ PRICE = {
     "dodge": 2.5, "counter": 2.5, "immune": 8.0, "saves": 6.0, "spikes": 1.0, "fury": 0.9, "surge": 2.5,
     "energy": 3.0, "hurt": -0.8, "cp": 1.5, "stealth": 1.5, "sure": 1.5, "mark": 2.0, "rapid": 3.0,
     "focus": 3.5, "redeem": 3.0, "raise": 2.0, "cleanse": 1.5, "free": 1.5, "strip": 3.0, "steal": 6.0,
-    "dullTurn": 1.0, "pierceTurn": 0.8, "petUp": 2.0, "both": 3.0, "hold": 2.0,
+    "dullTurn": 1.0, "pierceTurn": 0.8, "petUp": 2.0, "both": 3.0, "hold": 2.0, "tax": 2.5,
 }
 # Lasting effects: their price for one turn in play
 PER_TURN = {
@@ -97,6 +97,8 @@ def value(c):
         v += HELD_BLOCK * 0.8
     if c["findRoll"]:
         v += 1.5
+    if c["pack"] and c["tribe"] is None and c["cost"] <= 1:   # (a borrowed skill's "after an attack card": likely)
+        v += c["pack"] * 0.6
     if c["coinDie"]:
         v += COIN["die"]
     if c["plunder"]:
@@ -152,6 +154,8 @@ def main():
             groups.append(("Goblin trade (coin)", list(s.cards.values())))
     for b in D.BANDS.values():
         groups.append(("Band: %s" % b.key.title(), list(b.cards.values())))
+    groups.append(("Borrowed skills", ["gnollshout", "troggwall", "net", "tunnelcurse", "tiderenew", "tidestream",
+                                       "shank", "firebomb"]))
     flagged = []
     for title, keys in groups:
         lines += ["## %s" % title, "", "| card | cost | points | budget | share | |", "|---|---|---|---|---|---|"]

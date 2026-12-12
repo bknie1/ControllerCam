@@ -34,7 +34,7 @@ local L = ns.L
 local T = ns.Table
 local D = ns.Duel
 
-D.GAME, D.VERSION = "duel", 5        -- (3: each player's own deck travels with the match; 4: coin; 5: bands)
+D.GAME, D.VERSION = "duel", 6        -- (3: each player's own deck travels with the match; 4: coin; 5: bands; 6: borrowed skills)
 D.SEATS = 2
 D.HEALTH = 40           -- each Stronghold
 D.ENERGY = 3            -- each turn
@@ -252,6 +252,13 @@ D.Totems = Totems
 -- What a card costs now (Rapid Fire: attack cards free)
 local function Cost(s, c)
     if s.focus > 0 then return 0 end
+    if (s.tax or 0) > 0 then                                 -- (a curse: their next card costs more)
+        local t = s.tax
+        s.tax = 0
+        local n = Cost(s, c) + t
+        s.tax = t
+        return n
+    end
     if s.rapid > 0 and ((c.attack or 0) > 0 or c.roll or c.multi or c.command) then return 0 end
     if c.holy then return c.cost + Count(s, "holyTax") end
     if c.totem then return math.max(0, c.cost - Count(s, "totemCheap")) end
@@ -586,6 +593,7 @@ local function Apply(f, who, key)
         out.plundered = took
     end
     if c.ruin then out.ruined = -Put(o, "coin", -c.ruin) end
+    if c.tax then o.tax = (o.tax or 0) + c.tax end
     if c.pack and s.attacks > 0 then attack = attack + c.pack end
     if c.kin and c.tribe then attack = attack + c.kin * (s.tribes[c.tribe] or 0) end
     if c.kinMatch and c.tribe then attack = attack + c.kinMatch * (s.kinMatch[c.tribe] or 0) end   -- (this match)
@@ -788,6 +796,7 @@ local function Play(f, who, place)
     if cost < c.cost then                                    -- (a free card used: Inner Focus first, then Rapid Fire)
         if s.focus > 0 then s.focus = s.focus - 1 else s.rapid = s.rapid - 1 end
     end
+    s.tax = 0                                                -- (a curse on its next card: paid now)
     if short == "hire" then                                  -- (short of energy: paid in coin)
         Put(s, "coin", -c.hire)
     else

@@ -173,6 +173,12 @@ and never from the combat log (closed on this client).
    - The Gadgetzan Auction (both players bid coin) and the murlocs' tide totems are left for later: each needs a new
      kind of turn or field card.
 
+4. **Borrowed skills** (stage 4). As the table above: Battle Shout (gnolls), Shield Wall (troggs), Net and Curse of
+   the Tunnel (kobolds), each at its band's 10-defeat mark; Renew and Healing Stream (murlocs), Sinister Shank
+   (bandits) and Firebomb (goblins), each at its set's 25-defeat mark. All at 87-125% of the budget. Battle Shout,
+   Shield Wall and Renew take the game's own names. Healing Stream is a 3-turn Lasting card for now, not a tide totem.
+   A deck's code now carries its band cards apart ("_" between), so the bands can grow past 62 codes.
+
 ## What it takes
 
 1. **Stores** in the rules engine (Duel.lua), with combo points moved onto them; the counters in the window. Small.

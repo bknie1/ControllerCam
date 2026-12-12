@@ -1578,6 +1578,11 @@ Lancer de rocher
 Brute trogg
 Implorateur de la terre trogg
 Ruée de Voûte-de-Pierre
+Filet
+Malédiction du tunnel
+Courant de soins
+Surin pernicieux
+Bombe incendiaire
 Jugé : %d d'attaque
 Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
 Jugé : soigne %d
@@ -1698,6 +1703,7 @@ Vos troggs donnent %d blocage de plus
 Gagnez %d trouvaille au début de votre tour
 Vos attaques infligent %d de plus ce tour pour chaque gnoll joué avant
 Transformez tout votre blocage en attaque
+Leur prochaine carte coûte %d de plus
 Si vous avez une trouvaille, dépensez-la : lancez chaque dé deux fois et gardez le meilleur
 Tes attaques de coût 0-1 font %d de plus
 Tes coups te soignent de %d
@@ -1813,6 +1819,7 @@ Ignore %d
 Sauvé à 1, une fois
 Camouflé
 Combo %d
+Prochaine carte : %d de plus
 Pièges %d
 Empoisonné : %d pendant %d tours
 Pioche %d, défausse %d

@@ -1578,6 +1578,11 @@ Arremessar Pedra
 Bruto Trogg
 Clamaterra Trogg
 Investida da Abóbada de Pedra
+Rede
+Maldição do Túnel
+Corrente Curativa
+Estocada Sinistra
+Bomba de Fogo
 Julgado: %d de ataque
 Julgado: %d de ataque; seus ataques causam %d a mais neste turno
 Julgado: cura %d
@@ -1698,6 +1703,7 @@ Seus troggs dão %d de bloqueio a mais
 Ganhe %d achado no início do seu turno
 Seus ataques causam %d a mais neste turno para cada gnoll jogado antes
 Transforme todo o seu bloqueio em ataque
+A próxima carta deles custa %d a mais
 Se tiver um achado, gaste-o: role cada dado duas vezes e fique com o melhor
 Seus ataques de custo 0-1 causam %d a mais
 Seus golpes curam você em %d
@@ -1813,6 +1819,7 @@ Ignora %d
 Salvo em 1, uma vez
 Em Furtividade
 Combo %d
+Próxima carta custa %d a mais
 Armadilhas %d
 Envenenado: %d por %d turnos
 Monte de compra %d, descarte %d
