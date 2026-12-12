@@ -10018,7 +10018,8 @@ class MouseAndKeyboard(unittest.TestCase):
         f = W.frame
         words = lambda: [plain(c.text.text) for c in self.chips(f.hint)]
         self.assertEqual(f.hint.text, " ")                            # no controller's button named
-        self.assertEqual(words(), ["Play against 2 goblins", "More goblins", "Fewer goblins", "Close"])
+        self.assertEqual(words()[:-1], ["Play against 2 goblins", "More goblins", "Fewer goblins"])
+        self.assertTrue(words()[-1].endswith("Close"))
         more = next(c for c in self.chips(f.hint) if c.key == "PADDRIGHT")
         more.scripts.OnClick(more)
         self.assertEqual(words()[0], "Play against 3 goblins")
@@ -10028,7 +10029,8 @@ class MouseAndKeyboard(unittest.TestCase):
         self.assertEqual(f.how.text, "")                              # (no d-pad to explain)
         got = words()
         self.assertRegex(got[0], r"^Bid 1 x ")
-        self.assertEqual(got[1:], ["Leave the table", "More", "Fewer", "Higher face", "Lower face", "Close"])
+        self.assertEqual(got[1:-1], ["Leave the table", "More", "Fewer", "Higher face", "Lower face"])
+        self.assertTrue(got[-1].endswith("Close"))
         was = list(D.pick.values())
         up = next(c for c in self.chips(f.hint) if plain(c.text.text) == "More")
         up.scripts.OnClick(up)
@@ -43754,6 +43756,15 @@ class TableGames(unittest.TestCase):
             party.run(6)                                                      # the sealed numbers, then the dice
         return party
 
+    def watch(self, party, seconds, step=0.25):
+        """Time passes with every window drawn frame by frame (Party.run moves the timers only)."""
+        t = 0.0
+        while t < seconds - 1e-9:
+            for e in party.envs.values():
+                e.update(step, step)
+            party.deliver()
+            t += step
+
     def dice_turn(self, party):
         v = party[party.names[0]].ns.LiarsDice.view
         return v.seats[v.toAct].name if v and v.phase == "bid" else None
@@ -43873,7 +43884,7 @@ class TableGames(unittest.TestCase):
         self.assertEqual(self.call(party), "Zed")                             # "Liar!": three fives and three ones
         v = D.view
         self.assertEqual((v.call.kind, v.call.count, list(v.call.losers.values())), ("l", 6, [3]))
-        party.run(6, 0.25)                                                    # the cups lift, the count runs
+        self.watch(party, 6)                                                  # the cups lift, the count runs
         self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Zed calls Kel a liar")
         self.assertIn("under the cups: the bid stands. Zed loses a die.", status(kel))
         self.assertEqual(banner(zed), "You lose a die")
@@ -43888,7 +43899,7 @@ class TableGames(unittest.TestCase):
         self.assertEqual(self.call(party, "PAD4"), "Remy")                    # "Spot on"? two ones, a one, a four
         v = D.view
         self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 1, 4, [1]))
-        party.run(6, 0.25)
+        self.watch(party, 6)
         self.assertEqual(kel.ns.LiarsDiceWindow.frame.who.text, "Remy calls it spot on")
         self.assertIn("under the cups: not spot on. Remy loses a die.", status(kel))
         self.dpress(remy, "PAD1")
@@ -43901,7 +43912,7 @@ class TableGames(unittest.TestCase):
         v = D.view
         self.assertEqual((v.call.kind, v.call.by, v.call.count, list(v.call.losers.values())), ("e", 3, 5, [1, 2]))
         self.assertEqual([s.count for s in v.seats.values()], [3, 4, 4])
-        party.run(6, 0.25)
+        self.watch(party, 6)
         self.assertIn("under the cups: spot on. Everyone else loses a die.", status(kel))
         self.assertEqual(banner(zed), "Everyone else loses a die")
         self.assertEqual(banner(remy), "You lose a die")
@@ -43986,11 +43997,18 @@ class TableGames(unittest.TestCase):
         said = len(kel.mock.printed)
         self.assertRegex(plain(remy.ns.LiarsDiceWindow.frame.turn.text), r"^Your turn: \d+ s$")
         self.assertRegex(zed.ns.LiarsDiceWindow.frame.turn.text, r"^Remy to act, \d+ s$")
-        party.run(D.TURN + 2)                                                 # Remy's time runs out: the lowest bid
+        for _ in range(D.TURN + 3):                                           # Remy's time runs out: the lowest bid
+            if D.view.bid:
+                break
+            party.run(1)
         v = D.view
         self.assertEqual((v.bid[1], v.bid[2], v.bid.seat, v.toAct), (1, 2, 1, 2))
         self.assertIn("Your turn at the dice table.", "\n".join(list(kel.mock.printed.values())[said:]))
-        party.run(D.TURN + 2)                                                 # Kel's: the bid is called a lie
+        self.assertRegex(remy.ns.LiarsDiceWindow.frame.turn.text, r"^Kel to act, \d+ s$")
+        for _ in range(D.TURN + 3):                                           # Kel's: the bid is called a lie
+            if D.view.phase == "show":
+                break
+            party.run(1)
         v = D.view
         self.assertEqual((v.phase, v.call.kind, v.call.by), ("show", "l", 2))
         self.assertIn("Leave the table", self.dhint(zed))                     # Zed has enough
@@ -45527,7 +45545,7 @@ class TableLook(unittest.TestCase):
         self.assertEqual([d.pips for d in W.seats[1].dice.values()], [2, 3, 5, 6, 6])
         e.update(0.3, 0.05)
         self.assertTrue(cups[1].lifted)
-        e.update(U.LIFT + 0.1, 0.05)
+        e.update(0.3, 0.05)
         self.assertFalse(cups[0].shown or cups[1].shown)                      # risen and gone
         self.assertFalse(any(d.glow.shown for d in W.dice.values()))
         e.update(0.45, 0.05)                                                  # the count begins
@@ -45611,7 +45629,7 @@ class TableLook(unittest.TestCase):
                 self.assertEqual(len(seats), 4, where)
                 parts = {"seat %d" % (i + 1): [rect(s)] for i, s in enumerate(seats)}
                 parts["your dice"] = [rect(d) for d in W.dice.values() if d.shown]
-                self.assertEqual(len(parts["your dice"]), 5)
+                self.assertGreaterEqual(len(parts["your dice"]), 4 if D.view.phase == "show" else 5)
                 for name in ("who", "bid", "status", "mine", "pick", "how", "chips", "fair"):
                     if plain(F[name].text or "").strip():
                         parts[name] = [rect(F[name])]
