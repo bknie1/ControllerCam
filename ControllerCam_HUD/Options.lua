@@ -207,7 +207,7 @@ local LAYOUT = {
         { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime", "chatLinks" },
         { head = "Names in chat", "Class colours for names in chat" },
         { head = "Channels", "chatNotices", "comm", "updateNotice" },
-        { head = "Card games", "cardTable", "cardSound" },
+        { head = "Card games", "cardTable", "cardSound", "blackjackCoach" },
         { head = "Filters", "chatSpam", "chatAds" },
         { head = "Error messages", "quietErrors", "quietNotReady", "quietFocus" },
     } },
@@ -244,7 +244,7 @@ local LAYOUT = {
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame", "fishJournalKey", "guildFish" },
-        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideChord", "guideMacro", "guideNews", "guideLook", "guideFills", "guideFullText", "guideScale" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideChord", "guideMacro", "guideNews", "guideSound", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },

@@ -2602,6 +2602,8 @@ Aspecto de la guía de campo
 un libro: el pergamino del libro de hechizos del juego alrededor de un panel marrón oscuro, como sus ventanas de instructor; o la página oscura del HUD
 Tamaño de la guía de campo
 el tamaño con que se dibuja la guía de campo, en porcentaje de la escala de interfaz del juego (100 es el tamaño de las ventanas del juego)
+Sonidos de la guía de campo
+los sonidos de libro propios del juego cuando la guía de campo se abre, se cierra y pasa una página, y un repique cuando tiene algo nuevo que mostrar
 abrir o cerrar la guía de campo: las criaturas que has visto, los lugares que has recorrido, cada pez, hierba, mineral y piel, dónde se encuentra y cuánto paga, y lo que vale tu tiempo; con parte de un nombre, se abre en ese objeto, criatura o lugar
 No queda hueco libre en tus barras del mando. La macro de la Guía de campo está en tus macros: ponla donde quieras.
 Este juego no tiene barras de mando donde poner la Guía de campo. La abren su macro o su asignación de tecla.

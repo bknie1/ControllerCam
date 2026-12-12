@@ -2602,6 +2602,8 @@ Aussehen des Feldführers
 ein Buch: das Pergament des Zauberbuchs des Spiels um eine dunkelbraune Fläche, wie bei seinen Lehrerfenstern; oder die dunkle Seite des HUD
 Größe des Feldführers
 wie groß der Feldführer gezeichnet wird, in Prozent der Interface-Skalierung des Spiels (100 ist die Größe der Spielfenster)
+Klänge des Feldführers
+die eigenen Buchklänge des Spiels, wenn der Feldführer sich öffnet, schließt und eine Seite umblättert, und ein Glockenton, wenn er etwas Neues zu zeigen hat
 den Feldführer öffnen oder schließen: die Kreaturen, denen Ihr begegnet seid, die Orte, die Ihr bereist habt, jeder Fisch, jedes Kraut, Erz und Leder, wo es zu finden ist und was es einbringt, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand, dieser Kreatur oder diesem Ort
 Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
 Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Sein Makro oder seine Tastenbelegung öffnet ihn.

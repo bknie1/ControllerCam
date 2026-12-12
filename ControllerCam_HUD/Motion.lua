@@ -6,6 +6,8 @@
 --     frame takes over from the strength it has reached: opening during a close never snaps. A frame faded out
 --     is hidden at the strength it rests at, so a plain Show afterwards finds it whole.
 --   * ns.Tween is the same clock for anything else that has to get from here to there.
+--   * ns.Glide is a tween with a name on its owner: a new one takes over from the old, and with Reduce animations
+--     on it is at its end at once (ns.GlideSettle: all of an owner's at their ends now).
 -- Fades are not motion: they run with Reduce animations on too. They only ever write alpha, and are meant for
 -- frames of ours: never a frame of the game's, never one the game protects in a fight.
 
@@ -205,4 +207,55 @@ function ns.Tween(time, fn, done, ease)
     fn(0)
     Wake()
     return w
+end
+
+---------------------------------------------------------------------------
+-- Glides: one thing on its way at a time, by name
+---------------------------------------------------------------------------
+-- ns.Glide(owner, key, time, fn, done, ease, always): fn(k) each frame as ns.Tween runs it, kept on the owner
+-- under `key`. A second glide under the same key takes over from the first, which is left where it was (its done
+-- is never called). With Reduce animations on nothing travels: fn(1) and done() at once, unless `always` (a fade,
+-- which is not motion: the caller then moves nothing in fn). Returns the tween, or nil where there was none to run.
+function ns.Glide(owner, key, time, fn, done, ease, always)
+    local all = owner.glides
+    if not all then all = {}; owner.glides = all end
+    if all[key] then all[key]:Cancel(); all[key] = nil end
+    if not always and ns.Calm() then
+        fn(1)
+        if done then done() end
+        return nil
+    end
+    local w
+    w = ns.Tween(time, fn, function()
+        if all[key] == w then all[key] = nil end
+        if done then done() end
+    end, ease)
+    if w:Running() then all[key] = w end
+    return w
+end
+
+-- Is one of the owner's glides on its way (under this key, or any)?
+function ns.Gliding(owner, key)
+    local all = owner.glides
+    if not all then return false end
+    if key then return all[key] ~= nil end
+    return next(all) ~= nil
+end
+
+-- Every glide of the owner's (or the one under `key`) at its end now
+function ns.GlideSettle(owner, key)
+    local all = owner.glides
+    if not all then return end
+    if key then
+        local w = all[key]
+        all[key] = nil
+        if w then w:Finish() end
+        return
+    end
+    local list = {}
+    for k, w in pairs(all) do list[#list + 1] = { k, w } end
+    for _, kw in ipairs(list) do
+        if all[kw[1]] == kw[2] then all[kw[1]] = nil end
+        kw[2]:Finish()
+    end
 end

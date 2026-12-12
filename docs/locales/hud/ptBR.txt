@@ -2602,6 +2602,8 @@ Aparência do guia de campo
 um livro: o pergaminho do grimório do jogo em volta de um painel marrom-escuro, como as janelas dos instrutores; ou a página escura do HUD
 Tamanho do guia de campo
 o tamanho em que o guia de campo é desenhado, em porcentagem da escala de interface do jogo (100 é o tamanho das janelas do jogo)
+Sons do guia de campo
+os sons de livro do próprio jogo quando o guia de campo abre, fecha e vira uma página, e um sino quando ele tem algo novo para mostrar
 abrir ou fechar o guia de campo: as criaturas que você encontrou, os lugares por onde passou, cada peixe, erva, minério e couro, onde é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, ele abre nesse item, criatura ou lugar
 Não há espaço vazio nas suas barras de controle. A macro do Guia de campo está nas suas macros: coloque onde quiser.
 Este jogo não tem barras de controle para o Guia de campo. A macro ou a tecla de atalho dele o abre.

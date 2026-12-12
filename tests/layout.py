@@ -133,6 +133,44 @@ def new_env(db=None, screen=None, game_frames=None, **kw):
     return e
 
 
+WRAP_EACH_LINE = r"""
+local L = ...
+local old = L.textSize
+local function Units(line)
+    local units = 0
+    for i = 1, #line do
+        local b = line:byte(i)
+        if b == 1 then units = units + 1
+        elseif b < 0x80 then units = units + L.CHAR
+        elseif b >= 0xE3 and b <= 0xED then units = units + 1
+        elseif b >= 0xC0 then units = units + L.CHAR
+        end
+    end
+    return units
+end
+function L.textSize(f)
+    local box, h, ink, inkH, empty = old(f)
+    local set = tonumber(f.width)
+    if empty or not (set and set > 0) or f.wordWrap == false then return box, h, ink, inkH, empty end
+    local size = (tonumber(f.fontSize) or L.FONT) * (tonumber(f.textScale) or 1)
+    local lines = 0
+    for line in (L.plain(f.text) .. "\n"):gmatch("(.-)\n") do
+        lines = lines + math.max(1, math.ceil(Units(line) * size * 1.04 / set))
+    end
+    local tall = lines * size * L.LINE + math.max(0, lines - 1) * (tonumber(f.spacing) or 0)
+    return box, tonumber(f.height) or tall, ink, tall, false
+end
+"""
+
+
+def wrap_each_line(e):
+    """A closer guess at a wrapped text's height, for a window of long entries (the Field Guide): every line of
+    the text wraps on its own (the helper's own guess wraps only the longest), a word that does not fit takes
+    a little room with it, and the room between lines that the addon set is counted."""
+    e.lua.eval("function(...) " + WRAP_EACH_LINE + " end")(e.lay)
+    return e
+
+
 class Node:
     """One frame, texture or font string of the session, as the snapshot has it."""
 
