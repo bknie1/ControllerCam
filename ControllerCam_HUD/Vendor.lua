@@ -2466,15 +2466,144 @@ function V:Repair()
     return true
 end
 
+---------------------------------------------------------------------------
+-- Buying an amount: Y on one of a vendor's items asks how many (the game gives the controller no way to; with a
+-- mouse its own Shift-click does). Y buys, too: over a game window, A may go to the item under the question.
+---------------------------------------------------------------------------
+V.BUY_STACKS = 10                -- the most asked for at once, in full stacks
+V.BUY_SINGLES = 20               -- and of things that do not stack
+V.Y_GAP = 0.3                    -- (one press of Y, heard two ways, is one press)
+
+-- What a call of the game's gives back first, or nil
+local function Get(fn, ...)
+    local ok, v = Try(fn, ...)
+    if ok then return v end
+end
+
+-- The vendor's item the controller's cursor is on: its number on the vendor's list, or nil
+local function PointedMerchant()
+    local merchant = rawget(_G, "MerchantFrame")
+    if not ns.ShownPlain(merchant) or ns.Plain(merchant.selectedTab) == 2 then return nil end   -- (2: buy back)
+    local button = CursorButton()
+    if not button or type(button.GetName) ~= "function" then return nil end
+    local name = Str(Get(button.GetName, button))
+    if not (name and name:find("^MerchantItem%d+ItemButton$")) then return nil end
+    local index = Num(Get(button.GetID, button))
+    return index and index > 0 and index or nil
+end
+
+-- What may be asked for of that item: { n, min, max, step, big, ... }. nil when it is not sold this way (it costs
+-- tokens), and nil, "short" when you cannot take even one lot.
+function V.BuyInfo(index)
+    local name, price, lot, left, tokens
+    local M = rawget(_G, "C_MerchantFrame")
+    if M and M.GetItemInfo then
+        local info = Get(M.GetItemInfo, index)
+        if type(info) == "table" then
+            name, price, lot, left, tokens = info.name, info.price, info.stackCount, info.numAvailable,
+                info.hasExtendedCost
+        end
+    end
+    if price == nil and GetMerchantItemInfo then
+        local ok, n, _, p, q, a, _, _, x = pcall(GetMerchantItemInfo, index)
+        if ok then name, price, lot, left, tokens = n, p, q, a, x end
+    end
+    name, price, lot, left = Str(name), Num(price), math.max(1, Num(lot) or 1), Num(left)
+    if not (name and price and price > 0) or ns.Yes(tokens) then return nil end
+    local stack = Num(Get(GetMerchantItemMaxStack, index)) or 1
+    local max = math.floor((Num(Get(GetMoney)) or 0) / (price / lot))
+    if left and left >= 0 then max = math.min(max, left * lot) end           -- (-1: as many as you like)
+    if stack > 1 then max = math.min(max, stack * V.BUY_STACKS)
+    else max = math.min(max, V.BUY_SINGLES, FreeBagSlots() * lot) end
+    max = max - max % lot
+    if max < lot then return nil, "short" end
+    return { index = index, name = name, link = Str(Get(GetMerchantItemLink, index)), price = price, lot = lot,
+             stack = stack, n = lot, min = lot, max = max, step = lot, big = stack > lot and stack or lot * 5 }
+end
+
+function V.Buy(a)
+    if not (a and BuyMerchantItem) then return false end
+    if Str(Get(GetMerchantItemLink, a.index)) ~= a.link then return false end      -- (the list moved: not that)
+    local most = a.stack > 1 and math.max(a.stack, a.lot) or a.lot                 -- (what one purchase may take)
+    local left = a.n
+    while left > 0 do
+        local q = math.min(most, left)
+        if not pcall(BuyMerchantItem, a.index, q) then return false end
+        left = left - q
+    end
+    ns.Note("bought an amount: %d of %s", a.n, a.name)
+    return true
+end
+
+ns.Dialog.Define("CCHUD_BUY", {
+    text = "", Amount = true, button2 = L["Cancel"], button4 = L["Buy"],
+    Head = function(a)
+        return ("%s\n\n%s\n\n%s"):format(a.name,
+            L["%d for %s"]:format(a.n, ns.MoneyColored(math.floor(a.price * a.n / a.lot + 0.5))),
+            L["Change the amount on the d-pad: left and right by %d, up and down by %d. Up to %d."]:format(a.step, a.big, a.max))
+    end,
+    OnExtra = function()
+        V.yAt = GetTime()
+        V.Buy(V.buying)
+    end,
+})
+
+local buyWatch, buyKeys = CreateFrame("Frame"), nil
+V.yDown, V.yAt = false, 0
+
+function V.AskBuy()
+    if ns.Dialog.visible or GetTime() - V.yAt < V.Y_GAP then return end
+    local index = PointedMerchant()
+    if not index then return end
+    local a, why = V.BuyInfo(index)
+    V.yAt = GetTime()
+    if not a then
+        if why then say(L["You can't buy that now: not enough money or bag room."]) end
+        return
+    end
+    V.buying = a
+    ns.Dialog.Show("CCHUD_BUY", a)
+end
+
+-- While the vendor is open: Y is ours only with the cursor on one of its items. The key is also watched, as an
+-- override binding is not always heard over a game window.
+local function Watch()
+    local down = ns.KeyHeld("PAD4")
+    local pressed = down and not V.yDown
+    V.yDown = down
+    local visible = ns.Dialog.visible
+    if buyKeys then buyKeys:Set(not visible and PointedMerchant() ~= nil) end
+    if not pressed then return end
+    if visible and visible.which == "CCHUD_BUY" then
+        if GetTime() - V.yAt >= V.Y_GAP then ns.Dialog.Click(4) end
+    else
+        V.AskBuy()
+    end
+end
+
+function V:BuyWatch(on)
+    if on and ns.IsGamepadUI() then
+        buyKeys = buyKeys or ns.PadKeys("Buy", { "PAD4" }, function() V.AskBuy() end)
+        V.yDown = ns.KeyHeld("PAD4")
+        buyWatch:SetScript("OnUpdate", ns.Protect(Watch))
+    else
+        buyWatch:SetScript("OnUpdate", nil)
+        if buyKeys then buyKeys:Set(false) end
+        if ns.Dialog.visible and ns.Dialog.visible.which == "CCHUD_BUY" then ns.Dialog.Close("override") end
+    end
+end
+
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", ns.Protect(function(_, event)
     if event == "MERCHANT_SHOW" then
         V.merchantOpen = true
         V:MerchantButton(true)
+        V:BuyWatch(true)
         if ns.db.autoRepair then V:Repair() end
         if ns.db.sell.auto then V:AutoSell() end
     elseif event == "MERCHANT_CLOSED" then
         V.merchantOpen = false
+        V:BuyWatch(false)
     elseif event == "BANKFRAME_OPENED" then
         V.bankOpen = true
         V:BankButtons(true)
@@ -2506,6 +2635,7 @@ function V:Apply(run)
         self.queue, self.pending = nil, nil
         self:BankButtons(false)
         self:MerchantButton(false)
+        self:BuyWatch(false)
         if ns.Dialog.visible and ns.Dialog.visible.which:find("^CCHUD_SELL") then ns.Dialog.Close("override") end
     end
 end

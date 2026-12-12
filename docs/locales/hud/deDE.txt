@@ -210,6 +210,11 @@ Kaufe sie bis zum Ausloggen über den Rückkauf-Reiter eines Händlers zurück.
 Für %s aus der Gildenbank repariert
 Nicht genug Gold, um alles zu reparieren (%s).
 Für %s repariert
+Abbrechen
+Kaufen
+%d für %s
+Ändere die Menge mit dem Steuerkreuz: links und rechts um %d, oben und unten um %d. Höchstens %d.
+Das kannst du gerade nicht kaufen: zu wenig Geld oder Taschenplatz.
 Verbesserungen: für welche Spezialisierungen
 für welche deiner Spezialisierungen eine Verbesserung zählt, in Tooltips, auf dem Markt und bei dem, was nie verkauft wird: die Talente, die du gerade aktiv hast, beide Talentgruppen oder jeder Talentbaum deiner Klasse
 Einlagern bringt auch Gegenstände in die Bank, von denen du dort schon welche hast
@@ -1256,7 +1261,6 @@ Kein freier Platz.
 %s liegt auf Eurer Gamepad-Leiste, Seite %d: %s.
 %s hängt am Mauszeiger: legt es auf eine Taste Eurer Gamepad-Leiste.
 Einen Bankfach-Taschenplatz für %s kaufen?
-Kaufen
 Belegen
 Hier ablegen
 Stapel teilen
@@ -3330,7 +3334,6 @@ Dein Preis
 Preis um 10%
 Dauer
 Vorgeschlagener Preis
-Abbrechen
 Verkauft
 das Geld kommt per Post
 unterboten: %s

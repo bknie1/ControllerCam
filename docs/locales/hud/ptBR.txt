@@ -210,6 +210,11 @@ Recompre estes na aba de recompra de um vendedor até sair do jogo.
 Reparado por %s do banco da guilda
 Ouro insuficiente para reparar tudo (%s).
 Reparado por %s
+Cancelar
+Comprar
+%d por %s
+Mude a quantidade no direcional: esquerda e direita, passos de %d; cima e baixo, passos de %d. Até %d.
+Não dá para comprar agora: falta dinheiro ou espaço nas bolsas.
 Melhorias: para quais especializações
 para quais das suas especializações uma melhoria conta, nas dicas, no Mercado e no que nunca é vendido: os talentos ativos agora, seus dois grupos de talentos ou qualquer árvore de talentos da sua classe
 Depositar também guarda os itens que você já tem no banco
@@ -1256,7 +1261,6 @@ Não foi possível colocar %s na sua barra.
 %s está na sua barra do controle, página %d: %s.
 %s está no cursor: coloque-o em um botão da sua barra do controle.
 Comprar um espaço de bolsa do banco por %s?
-Comprar
 Atribuir
 Soltar aqui
 Dividir pilha
@@ -3330,7 +3334,6 @@ Seu preço
 Preço em 10%
 Duração
 Preço sugerido
-Cancelar
 Vendido
 o dinheiro chega pelo correio
 superado: %s

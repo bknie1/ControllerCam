@@ -210,6 +210,11 @@ Buy these back from a vendor's Buyback tab until you log out.
 Repaired for %s from the guild bank
 Not enough gold to repair everything (%s).
 Repaired for %s
+Cancel
+Buy
+%d for %s
+Change the amount on the d-pad: left and right by %d, up and down by %d. Up to %d.
+You can't buy that now: not enough money or bag room.
 Upgrades: for which specs
 which of your specs an upgrade counts for, in tooltips, on the Market and in what is never sold: the talents you have on now, both of your talent groups, or any of your class's talent trees
 Deposit also banks items you already keep there
@@ -1256,7 +1261,6 @@ No empty slot.
 %s is on your bar, page %d: %s.
 %s is on your cursor: put it on a button of your gamepad bar.
 Buy a bank bag slot for %s?
-Buy
 Bind
 Put down here
 Split stack
@@ -3330,7 +3334,6 @@ Your price
 Price by 10%
 How long
 Suggested price
-Cancel
 Sold
 the money comes by mail
 undercut: %s

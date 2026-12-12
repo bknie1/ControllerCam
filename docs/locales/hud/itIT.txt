@@ -210,6 +210,11 @@ Ricomprali dalla scheda Riacquista di un mercante finché non esci dal gioco.
 Riparato per %s dalla banca di gilda
 Oro insufficiente per riparare tutto (%s).
 Riparato per %s
+Annulla
+Compra
+%d per %s
+Cambia la quantità con la croce direzionale: sinistra e destra di %d, su e giù di %d. Fino a %d.
+Ora non puoi comprarlo: non hai abbastanza denaro o spazio nelle borse.
 Miglioramenti: per quali specializzazioni
 per quali delle tue specializzazioni conta un miglioramento, nei tooltip, nel Mercato e in ciò che non viene mai venduto: i talenti che hai attivi ora, entrambi i gruppi di talenti o qualsiasi albero di talenti della tua classe
 Il deposito mette in banca anche gli oggetti che tieni già lì
@@ -1256,7 +1261,6 @@ Impossibile mettere %s sulla tua barra del gamepad.
 %s è sulla tua barra del gamepad, pagina %d: %s.
 %s è sul cursore: mettilo su un pulsante della tua barra del gamepad.
 Comprare uno slot borsa della banca per %s?
-Compra
 Assegna
 Posa qui
 Dividi pila
@@ -3330,7 +3334,6 @@ Il tuo prezzo
 Prezzo del 10%
 Durata
 Prezzo suggerito
-Annulla
 Venduta
 il denaro arriva per posta
 battuta: %s

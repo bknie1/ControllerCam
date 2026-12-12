@@ -812,7 +812,8 @@ end
 -- as a row is ticked or not. The d-pad's up and down pick a row, X (or a click on it) takes it off the list or puts
 -- it back (spec.RowWord(row) names that on X's button), and OnAccept(rows) is told which rows are still on.
 local Dialog = { specs = {}, log = {}, KEYS = { "PAD1", "PAD2", "PAD3", "PAD4", "ESCAPE" },
-                 ROW_KEYS = { "PADDUP", "PADDDOWN" }, ROWS = 10, ROW = 18 }
+                 ROW_KEYS = { "PADDUP", "PADDDOWN" }, ROWS = 10, ROW = 18,
+                 AMOUNT_KEYS = { "PADDLEFT", "PADDRIGHT", "PADDUP", "PADDDOWN" } }
 ns.Dialog = Dialog
 local dialogFrame
 
@@ -861,7 +862,8 @@ local function BuildDialog()
     Dialog.keys = ns.PadKeys("Ask", Dialog.KEYS, function(key)
         local v = Dialog.visible
         if not v then return end
-        if key == "PAD1" then Dialog.Click(1)
+        if key == "PAD1" then
+            if v.dialog.button1 or not v.amount then Dialog.Click(1) end
         elseif key == "PAD2" then Dialog.Click(2)
         elseif key == "PAD3" then if v.rows then Dialog.Toggle() elseif v.dialog.button3 then Dialog.Click(3) end
         elseif key == "PAD4" then if v.dialog.button4 then Dialog.Click(4) end
@@ -871,6 +873,7 @@ local function BuildDialog()
     Dialog.rowKeys = ns.PadKeys("AskRows", Dialog.ROW_KEYS, function(key)
         Dialog.Pick(key == "PADDUP" and -1 or 1)
     end)
+    Dialog.amountKeys = ns.PadKeys("AskAmount", Dialog.AMOUNT_KEYS, function(key) Dialog.Step(key) end)
 end
 
 -- One row of a list question: a button the width of the window (a click takes it off the list or puts it back)
@@ -933,6 +936,7 @@ function Dialog.Draw()
     if not (v and f) then return end
     local spec, rows = v.dialog, v.rows
     local text = v.head or v.text
+    if v.amount then text = Asked(spec, spec.Head, v.amount) end
     if rows then
         text = Asked(spec, spec.Head, rows)
         v.tail = Asked(spec, spec.Tail, rows)
@@ -1018,12 +1022,15 @@ function Dialog.Show(which, ...)
         local okF, footer = pcall(spec.Footer)
         if okF and type(footer) == "string" and footer ~= "" then text = text .. "\n\n" .. footer end
     end
-    Dialog.visible = { which = which, text = text, head = text, dialog = spec, rows = rows, at = 1, top = 1 }
+    local amount = spec.Amount and ... or nil                 -- (a question of how many: { n, min, max, step, big })
+    Dialog.visible = { which = which, text = text, head = text, dialog = spec, rows = rows, at = 1, top = 1,
+                       amount = amount }
     Dialog.Draw()
     f:Show()
     Dialog.log[#Dialog.log + 1] = Dialog.visible
     Dialog.keys:Set(true)
     if Dialog.rowKeys then Dialog.rowKeys:Set(rows ~= nil) end
+    if Dialog.amountKeys then Dialog.amountKeys:Set(amount ~= nil) end
     ns.CheckBar("question " .. tostring(which) .. " asked")
     return true
 end
@@ -1045,12 +1052,24 @@ function Dialog.Toggle()
     Dialog.Draw()
 end
 
+-- The d-pad in a question of how many: left and right by one step, up and down by the big one
+function Dialog.Step(key)
+    local v = Dialog.visible
+    local a = v and v.amount
+    if not a then return end
+    local by = (key == "PADDLEFT" and -a.step) or (key == "PADDRIGHT" and a.step) or (key == "PADDUP" and a.big)
+        or -a.big
+    a.n = math.max(a.min, math.min(a.max, a.n + by))
+    Dialog.Draw()
+end
+
 local function TakeDown()
     local v = Dialog.visible
     Dialog.visible = nil
     if dialogFrame then dialogFrame:Hide() end
     if Dialog.keys then Dialog.keys:Set(false) end
     if Dialog.rowKeys then Dialog.rowKeys:Set(false) end
+    if Dialog.amountKeys then Dialog.amountKeys:Set(false) end
     return v
 end
 

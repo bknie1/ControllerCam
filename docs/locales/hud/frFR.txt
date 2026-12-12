@@ -210,6 +210,11 @@ Rachetez-les dans l'onglet Rachat d'un marchand jusqu'à votre déconnexion.
 Réparé pour %s depuis la banque de guilde
 Pas assez d'or pour tout réparer (%s).
 Réparé pour %s
+Annuler
+Acheter
+%d pour %s
+Changez la quantité avec la croix : gauche et droite par %d, haut et bas par %d. Jusqu'à %d.
+Vous ne pouvez pas acheter cela : pas assez d'argent ou de place dans les sacs.
 Améliorations : pour quelles spécialisations
 pour quelles spécialisations une amélioration compte, dans les infobulles, sur le Marché et dans ce qui n'est jamais vendu : les talents actifs maintenant, vos deux groupes de talents ou n'importe quel arbre de talents de votre classe
 Le dépôt met aussi en banque les objets que vous y gardez déjà
@@ -1256,7 +1261,6 @@ Aucun emplacement libre.
 %s est sur votre barre manette, page %d : %s.
 %s est sur le curseur : placez-le sur un bouton de votre barre manette.
 Acheter un emplacement de sac de banque pour %s ?
-Acheter
 Assigner
 Poser ici
 Diviser la pile
@@ -3330,7 +3334,6 @@ Votre prix
 Prix par 10%
 Durée
 Prix suggéré
-Annuler
 Vendue
 l'argent arrive par courrier
 sous-cotée : %s

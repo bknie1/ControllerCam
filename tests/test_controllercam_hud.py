@@ -3332,6 +3332,72 @@ class Professions(SellWhenUnsure, unittest.TestCase):
         self.assertIsNone(P.Wants(2770))                             # another realm: cannot be mailed there
 
 
+class BuyAnAmount(unittest.TestCase):
+    """Y on a vendor's item asks how many, and Y buys them."""
+
+    def env(self, money=10000, stack=20, lot=5):
+        e = Env()
+        e.lua.execute("""MerchantFrame = CreateFrame("Frame", "MerchantFrame", UIParent); MerchantFrame.selectedTab = 1
+            local b = CreateFrame("Button", "MerchantItem1ItemButton", MerchantFrame); b.GetID = function() return 1 end
+            SmartNavigation = { IsCursorHidden = function() return false end, IsShown = function() return true end,
+                                GetCurrentButton = function() return MerchantItem1ItemButton end }
+            C_MerchantFrame = { GetItemInfo = function() return { name = "Spring Water", price = 25, stackCount = %d,
+                                numAvailable = -1 } end }
+            GetMerchantItemMaxStack = function() return %d end
+            GetMerchantItemLink = function() return "|Hitem:159::|h[Spring Water]|h" end
+            GetMoney = function() return %d end
+            BOUGHT = {}; BuyMerchantItem = function(i, q) BOUGHT[#BOUGHT + 1] = q end""" % (lot, stack, money))
+        e.ns.Vendor.merchantOpen = True
+        e.ns.Vendor.BuyWatch(e.ns.Vendor, True)
+        e.update(0.5, 0.05)
+        return e
+
+    def press(self, e, key):
+        e.mock.keysDown[key] = True
+        e.update(0.05, 0.05)
+        e.mock.keysDown[key] = False
+        e.update(0.5, 0.05)
+
+    def bought(self, e):
+        return list(e.g.BOUGHT.values())
+
+    def test_y_asks_how_many_and_y_buys_them(self):
+        e = self.env()
+        D = e.ns.Dialog
+        self.press(e, "PAD4")
+        self.assertEqual(D.visible.which, "CCHUD_BUY")
+        self.assertIn("5 for", D.frame.text.text)
+        D.Step("PADDRIGHT")                                        # one lot more
+        D.Step("PADDUP")                                           # and a stack more
+        self.assertIn("30 for", D.frame.text.text)
+        D.Step("PADDDOWN")
+        D.Step("PADDDOWN")
+        self.assertEqual(D.visible.amount.n, 5)                    # never under one lot
+        for _ in range(20):
+            D.Step("PADDUP")
+        self.assertEqual(D.visible.amount.n, 200)                  # ten stacks at most
+        D.Step("PADDDOWN")
+        self.press(e, "PAD4")
+        self.assertIsNone(D.visible)                               # one press: bought, and not asked again
+        self.assertEqual(sum(self.bought(e)), 180)
+        self.assertEqual(max(self.bought(e)), 20)                  # a stack at a time
+        self.assertEqual(e.errors(), [])
+
+    def test_no_more_than_you_can_pay_and_not_off_the_item(self):
+        e = self.env(money=60)                                     # 25 for five: ten, not fifteen
+        self.press(e, "PAD4")
+        self.assertEqual(e.ns.Dialog.visible.amount.max, 10)
+        e.ns.Dialog.Click(2)
+        self.assertEqual(self.bought(e), [])
+        e.lua.execute("SmartNavigation.GetCurrentButton = function() return MerchantFrame end")
+        self.press(e, "PAD4")
+        self.assertIsNone(e.ns.Dialog.visible)                     # the cursor on no item: Y is the game's
+        e = self.env(money=10)
+        self.press(e, "PAD4")
+        self.assertIsNone(e.ns.Dialog.visible)
+        self.assertIn("not enough money", "\n".join(list(e.mock.printed.values())))
+        self.assertEqual(e.errors(), [])
+
 class Vendor(SellWhenUnsure, unittest.TestCase):
     def stock(self, e):
         put, T = e.mock.put, e.lua.table

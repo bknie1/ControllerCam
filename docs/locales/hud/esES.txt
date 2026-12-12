@@ -210,6 +210,11 @@ Recompra estos objetos en la pestaña de recompra de un vendedor hasta que cierr
 Reparado por %s desde el banco de hermandad
 No hay oro suficiente para repararlo todo (%s).
 Reparado por %s
+Cancelar
+Comprar
+%d por %s
+Cambia la cantidad con la cruceta: izquierda y derecha, pasos de %d; arriba y abajo, pasos de %d. Hasta %d.
+Ahora no puedes comprarlo: te falta dinero o espacio en las bolsas.
 Mejoras: para qué especializaciones
 para cuáles de tus especializaciones cuenta una mejora, en las descripciones, en el Mercado y en lo que nunca se vende: los talentos que tienes activos ahora, tus dos grupos de talentos o cualquier árbol de talentos de tu clase
 Depositar también guarda los objetos que ya tienes en el banco
@@ -1256,7 +1261,6 @@ No se pudo poner %s en tu barra del mando.
 %s está en tu barra del mando, página %d: %s.
 %s está en el cursor: ponlo en un botón de tu barra del mando.
 ¿Comprar una ranura de bolsa del banco por %s?
-Comprar
 Asignar
 Dejar aquí
 Dividir montón
@@ -3330,7 +3334,6 @@ Tu precio
 Precio en 10%
 Duración
 Precio sugerido
-Cancelar
 Vendida
 el dinero llega por correo
 rebajada: %s
