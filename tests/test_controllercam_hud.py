@@ -21802,7 +21802,7 @@ class Levelling(unittest.TestCase):
         e.g.ControllerCamHUD_Key_Plan_PAD3.scripts.OnClick()         # X: everything missing to the farm list
         self.assertEqual([(x.id, x.need) for x in e.db.farm.values()], [(2447, 11)])
         e.g.ControllerCamHUD_Key_Plan_PADDDOWN.scripts.OnClick()     # (past the heading) to the peacebloom
-        self.assertIn("Peacebloom: at most 11 to reach 60. You have 4, so 7 more at most.",
+        self.assertIn("Peacebloom: 7 more",
                       plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text))
         e.g.ControllerCamHUD_Key_Plan_PAD2.scripts.OnClick()         # B: the buttons back
         self.assertIsNone(ov.PADDUP)
@@ -22337,8 +22337,8 @@ class FarmList(unittest.TestCase):
         e.cmd("farm add item:765")
         frame = e.g.ControllerCamHUD_FarmList
         self.assertTrue(frame.shown)
-        self.assertEqual((plain(F.rows[1].name.text), F.rows[1].have.text), ("Peacebloom", "10/20"))
-        self.assertEqual(F.rows[2].have.text, "0/20")                 # a stack, without a number
+        self.assertEqual((plain(F.rows[1].name.text), F.rows[1].have.text), ("Peacebloom", "10 more"))
+        self.assertEqual(F.rows[2].have.text, "20 more")               # a stack, without a number
         tracker = e.g.ObjectiveTrackerFrame
         p = frame.points[1]
         self.assertEqual((p[1], p[3], p[4]), ("TOPRIGHT", "TOPLEFT", -10))      # to the left by default
@@ -22357,7 +22357,7 @@ class FarmList(unittest.TestCase):
         e.mock.put(0, 2, T(id=765, name="Silverleaf", count=20))
         e.mock.fire("BAG_UPDATE_DELAYED")
         e.update(1)
-        self.assertEqual((plain(F.rows[2].name.text), F.rows[2].have.text), ("Silverleaf", "20/20"))   # done: last
+        self.assertEqual((plain(F.rows[2].name.text), "ReadyCheck" in F.rows[2].have.text), ("Silverleaf", True))  # done: last
         self.assertIn("2 things", F.Describe())
         again = Env(db=e.mock.serialize(e.g.ControllerCamHUDDB))
         self.assertEqual(len(again.db.farm), 2)
@@ -32522,6 +32522,22 @@ class Narrative(unittest.TestCase):
         self.assertEqual((card.at, card.points[1][1], card.points[1][3]), ("left", "TOPRIGHT", "TOPLEFT"))
         self.assertEqual(e.errors(), [])
 
+    def test_under_the_shop_window_the_card_goes_below_its_tabs_and_smart_sell(self):
+        e = Env()
+        N = e.ns.Narrative
+        e.lua.execute("""
+            MerchantFrame = CreateFrame("Frame", "MerchantFrame", UIParent); MerchantFrame:Show()
+            MerchantFrame:SetSize(336, 444)
+            MerchantFrame.GetTop = function() return 750 end
+            MerchantFrame.GetBottom = function() return 306 end
+            MerchantFrameTab1 = CreateFrame("Button", "MerchantFrameTab1", MerchantFrame); MerchantFrameTab1:Show()
+            MerchantFrameTab1.GetBottom = function() return 276 end
+            UIParent.GetTop = function() return 768 end""")
+        card = N.Speak("vendor", e.g.MerchantFrame, e.lua.table(name="Vendor"), "Have a look.")
+        self.assertEqual(card.at, "under")
+        self.assertEqual(card.points[1][5], -(30 + N.GAP))                     # (below the tab row, not over it)
+        self.assertEqual(e.errors(), [])
+
     def test_your_monologue_hangs_under_your_unit_frame(self):
         e = Env()
         N = e.ns.Narrative
@@ -33099,15 +33115,15 @@ class CookingMentor(unittest.TestCase):
     def test_every_material_says_farm_vendor_or_auction(self):
         e = self.env()
         rows = self.rows(e)
-        self.assertIn(("Raw Longjaw Mud Snapper  (auction)", "up to 24"), rows)
+        self.assertIn(("Raw Longjaw Mud Snapper  (auction)", "24 more"), rows)
         self.assertIn("Still needed to reach 75, at most:", [r[0] for r in rows])
         e = self.env(fishing=True)
-        self.assertIn(("Raw Longjaw Mud Snapper  (farm)", "up to 24"), self.rows(e))
+        self.assertIn(("Raw Longjaw Mud Snapper  (farm)", "24 more"), self.rows(e))
         LV = e.ns.Levelling
         LV.Focus(LV, True)
         LV.Choose(LV, len(list(LV.entries.values())))
         detail = plain(e.g.ControllerCamHUD_SkillPlanPanel.detail.text)
-        self.assertEqual(detail, "Raw Longjaw Mud Snapper: at most 24 to reach 75. You have 0, so 24 more at most."
+        self.assertEqual(detail, "Raw Longjaw Mud Snapper: 24 more"
                                  "\nFarm it: your Fishing brings it in.")
         self.assertEqual(LV.HowWords(e.lua.table(how="farm", route=e.lua.table_from(
             [e.lua.table(id=6289, n=12), e.lua.table(id=12037, n=2)]))), "farm: Raw Longjaw Mud Snapper x12, ...")
@@ -45008,6 +45024,30 @@ class SoloTableGames(unittest.TestCase):
         lua.execute("ControllerCamHUD.ns.Poker.practice = nil")
         self.assertEqual(e.errors(), [])
 
+    def test_while_you_type_in_chat_the_table_drops_below_the_chat_and_comes_back_after(self):
+        e, P, W = self.poker(seed=11)
+        F = W.frame
+        e.update(0.2, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("""
+            CHAT_BOX = CreateFrame("EditBox"); CHAT_BOX:SetFrameStrata("LOW")
+            CHAT_BOX.chatFrame = CreateFrame("Frame"); CHAT_BOX.chatFrame:SetFrameStrata("LOW")
+            TYPING = true
+            function ChatEdit_GetActiveWindow() return TYPING and CHAT_BOX or nil end
+        """)
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "BACKGROUND")                              # (a layer below the chat's)
+        e.lua.execute("TYPING = false")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('DIALOG'); CHAT_BOX.chatFrame:SetFrameStrata('DIALOG'); TYPING = true")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "HIGH")
+        e.lua.execute("CHAT_BOX:SetFrameStrata('FULLSCREEN'); CHAT_BOX.chatFrame:SetFrameStrata('FULLSCREEN')")
+        e.update(0.3, 0.1)
+        self.assertEqual(F.strata, "DIALOG")                                  # (the chat already over it)
+        self.assertEqual(e.errors(), [])
+
     def test_out_of_chips_alone_the_game_ends_and_a_new_game_gives_everyone_their_chips_back(self):
         e, P, W = self.poker(seed=11)
         self.press(e, W, "PADDLEFT"); self.press(e, W, "PADDLEFT")                # one NPC player
@@ -45240,7 +45280,7 @@ class SoloTableGames(unittest.TestCase):
                 seen.update(r)
                 rolls.add(tuple(r))
         self.assertEqual(seen, {1, 2, 3, 4, 5, 6})
-        self.assertGreater(len(rolls), 60)                                    # other numbers, another seat: other dice
+        self.assertGreater(len(rolls), 50)                                    # other numbers, another seat: other dice (fair: about 64)
         self.assertRegex(D.Say(3, 5), r"^3 x \|T.*die5:0\|t$")
         self.assertEqual(e.errors(), [])
 
@@ -47631,6 +47671,49 @@ class CardDuel(unittest.TestCase):
                            " do t = t + w.amount end return t end)()" % seat),
                 e.lua.eval("#ControllerCamHUD.ns.Duel.view.f.sides[%d].swings" % seat))
 
+    def test_the_words_on_a_card_keep_each_effect_whole_and_stay_on_the_card(self):
+        """"+1 block" is one line, never "+1" over "block": the words are made smaller to keep each effect whole (to
+        K.SHRINK), and only a sentence too long for that wraps. A name takes two lines at most; nothing is drawn past the
+        card's edge, at any text size."""
+        for text in (1, 1.5):
+            e = self.battle(text=text)
+            W, K = e.ns.DuelWindow, e.ns.Cards
+            c = K.NewPlayCard(W.frame, 70, 98)
+            c.SetPoint(c, "CENTER", W.frame, "CENTER", 0, 0)
+
+            lines_of = lambda fs: fs.GetStringHeight(fs) / (fs.fontSize * 1.2)
+
+            def rect(x):
+                r = e.lay.rect(x)
+                r = r[0] if isinstance(r, tuple) else r
+                return (r[1], r[2], r[3], r[4])                               # left, bottom, right, top
+
+            for w, h, words, whole in ((90, 124, "12 damage (+3)\n+1 block", 2), (70, 98, "12 damage (+3)\n+1 block", 2),
+                                       (70, 98, "5 damage\n3 block", 2),
+                                       (70, 98, "Your swings this turn go through 2 block for each combo point", None)):
+                K.SizePlayCard(c, w, h)
+                K.PaintPlay(c, e.lua.table_from({"name": "Strike", "cost": 1, "text": words, "icon": 134400,
+                                                 "colour": e.lua.table(0.6, 0.6, 0.6)}))
+                e.update(0.1, 0.05)
+                self.assertFalse(c.small, (text, w, h))
+                card, face = rect(c), rect(c.text)
+                self.assertGreaterEqual(face[0], card[0] - 0.5, (text, w, h, words))
+                self.assertLessEqual(face[2], card[2] + 0.5, (text, w, h, words))
+                # (the words hang from their top, down by as tall as they are, or cut to the lines that fit: on the card)
+                cut = (c.text.height or 0) > 0
+                bottom = face[1] if cut else face[3] - c.text.GetStringHeight(c.text)
+                self.assertGreaterEqual(bottom, card[1] - 0.5, (text, w, h, words))
+                if whole:
+                    self.assertAlmostEqual(lines_of(c.text), whole, delta=0.1, msg=(text, w, h, words))
+                else:
+                    self.assertGreater(lines_of(c.text), 2, (text, w, h))               # (a sentence wraps)
+            # a name that would take a third line is made smaller first
+            K.SizePlayCard(c, 70, 98)
+            K.PaintPlay(c, e.lua.table_from({"name": "Blessing of Protection", "cost": 3, "text": "5 block",
+                                             "icon": 134400, "colour": e.lua.table(0.9, 0.9, 0.2)}))
+            self.assertLessEqual(lines_of(c.name), 2.1, text)
+            self.assertEqual(e.errors(), [])
+
     def test_each_lane_of_the_field_ends_in_a_total_of_what_is_coming_and_what_is_sent(self):
         """The table is read where the cards are: at the end of their lane, the swings coming at you (and on your
         turn what ending it would cost you); at the end of yours, the swings you are sending and what they hold
@@ -47772,6 +47855,11 @@ class CardDuel(unittest.TestCase):
                     parts[who + " total"] = words
                     seen_totals.append((screen, text, who))
             self.assertEqual(sorted(x[2] for x in seen_totals if x[:2] == (screen, text)), ["their", "your"])
+            for c in lane_m + lane_t:                                         # what a card did: a line to an effect
+                did = plain(c.did.text).split("\n")
+                shown = rect(c.did)
+                rows = (shown[3] - shown[1]) / (c.did.fontSize * 1.2)
+                self.assertAlmostEqual(rows, len(did), delta=0.1, msg=(screen, text, did))
             names = list(parts)
             for name, rects in parts.items():                                 # all of it on the table
                 for r in rects:

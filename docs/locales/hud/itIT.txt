@@ -3445,7 +3445,7 @@ Per uno
 Dà ancora un punto ogni tanto, quindi crealo ora: %s lo usa.
 Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.
 Le guide salgono questo tratto raccogliendo %s.
-%s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.
+altri %d
 per %s
 Costa meno comprarlo che produrlo con %s
 Prodotto con %s
@@ -3462,7 +3462,6 @@ Raccogli %s
 fino a x%d
 tienili, più altri %d, per %s (%d)
 tienili per %s (%d)
-fino a %d
 Fai clic su una voce per farmarla.
 Farma tutto
 Il piano
@@ -3483,7 +3482,6 @@ Sotto le missioni
 La lista da farmare è piena.
 Lista da farmare: %s, %d voluti.
 Da farmare
-altri %d
 Ancora niente da farmare.
 Fai clic su una voce per sceglierla.
 Una pila in più

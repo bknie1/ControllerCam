@@ -3445,7 +3445,7 @@ Each
 It still gives a point now and then, so make it now: %s uses it.
 Grey for you now, so it gives no skill points. Make it for %s.
 The guides level this stretch by gathering %s.
-%s: at most %d to reach %d. You have %d, so %d more at most.
+%d more
 for %s
 Cheaper to buy it than to make it from %s
 Made from %s
@@ -3462,7 +3462,6 @@ Gather %s
 up to x%d
 keep them, and %d more, for %s (%d)
 keep them for %s (%d)
-up to %d
 Click an entry to farm it.
 Farm all
 The plan
@@ -3483,7 +3482,6 @@ Under the quests
 The farm list is full.
 Farm list: %s, %d wanted.
 Farm
-%d more
 Nothing to farm yet.
 Click an entry to choose it.
 A stack more

@@ -3454,7 +3454,7 @@ local ENGLISH = {
     "It still gives a point now and then, so make it now: %s uses it.",  -- 3445
     "Grey for you now, so it gives no skill points. Make it for %s.",  -- 3446
     "The guides level this stretch by gathering %s.",  -- 3447
-    "%s: at most %d to reach %d. You have %d, so %d more at most.",  -- 3448
+    "%d more",  -- 3448
     "for %s",  -- 3449
     "Cheaper to buy it than to make it from %s",  -- 3450
     "Made from %s",  -- 3451
@@ -3471,538 +3471,536 @@ local ENGLISH = {
     "up to x%d",  -- 3462
     "keep them, and %d more, for %s (%d)",  -- 3463
     "keep them for %s (%d)",  -- 3464
-    "up to %d",  -- 3465
-    "Click an entry to farm it.",  -- 3466
-    "Farm all",  -- 3467
-    "The plan",  -- 3468
-    "Farm this",  -- 3469
-    "With the bank",  -- 3470
-    "Hide",  -- 3471
-    "Use the plan",  -- 3472
-    "twice to hide",  -- 3473
-    "Nothing here to try on.",  -- 3474
-    "%d added to the farm list.",  -- 3475
-    "Nothing missing: you have what it takes.",  -- 3476
-    "Open a profession's window to make a plan.",  -- 3477
-    "The Mentor (levelling plan): show / hide",  -- 3478
-    "show the levelling plan of the profession window you opened last, with the controller's buttons on it",  -- 3479
-    "Left of the quests",  -- 3480
-    "Right of the quests",  -- 3481
-    "Under the quests",  -- 3482
-    "The farm list is full.",  -- 3483
-    "Farm list: %s, %d wanted.",  -- 3484
-    "Farm",  -- 3485
-    "%d more",  -- 3486
-    "Nothing to farm yet.",  -- 3487
-    "Click an entry to choose it.",  -- 3488
-    "A stack more",  -- 3489
-    "Take off",  -- 3490
-    "Clear",  -- 3491
-    "Take everything off the farm list?",  -- 3492
-    "Farm list: choose / done",  -- 3493
-    "Farm list: add the item you point at",  -- 3494
-    "That is not on the farm list.",  -- 3495
-    "The farm list is empty.",  -- 3496
-    "Farm list: where it sits",  -- 3497
-    "the farm list to the left of the quest list, to its right, or under its quests",  -- 3498
-    "the farm list beside the quest list: choose with the controller; add <item> [how many], remove <item>, clear, or left / right / bottom for where it sits",  -- 3499
-    "Threat percent",  -- 3500
-    "your share of the threat as a number beside the threat icon, on the target frame and nameplates",  -- 3501
-    "Health number",  -- 3502
-    "the health left, shortened (12.3k), on the bar (not on compact plates, where the percent is enough)",  -- 3503
-    "Your debuffs",  -- 3504
-    "your debuffs on the unit, above its name, with their time",  -- 3505
-    "Everyone's debuffs",  -- 3506
-    "the debuffs the game marks for nameplates from everyone, not only yours",  -- 3507
-    "Enemy buffs",  -- 3508
-    "an enemy's buffs beside its debuffs: the ones that matter (important, enraged, or ones you can dispel or steal), or all of them when Only the effects that matter is off",  -- 3509
-    "Crowd control icon",  -- 3510
-    "a large icon with its time when the unit is stunned, rooted, feared...",  -- 3511
-    "Aggro glow",  -- 3512
-    "a shield icon and a glow behind the name: red while it attacks you, red and yellow when you are about to pull it, yellow and blue when you are losing it, blue when it is not on you",  -- 3513
-    "Quest marker",  -- 3514
-    "a gold marker on units your quests still need",  -- 3515
-    "Nameplate animations",  -- 3516
-    "plates fade in, low health breathes, crowd control shimmers",  -- 3517
-    "Small",  -- 3518
-    "Normal",  -- 3519
-    "Large",  -- 3520
-    "Full name",  -- 3521
-    "Short name",  -- 3522
-    "No name",  -- 3523
-    "Minimal mini",  -- 3524
-    "Nameplate size",  -- 3525
-    "how big the bars on nameplates are: small and slim, normal, or large (wider and taller)",  -- 3526
-    "Names on nameplates",  -- 3527
-    "the name on a plate with a health bar: in full, shortened, or hidden (the target frame has the full name; the level and class icon stay). Plates with no bar, such as a friendly NPC's, always keep their name",  -- 3528
-    "Nameplate look",  -- 3529
-    "all the nameplate settings in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",  -- 3530
-    "Player titles",  -- 3531
-    "show a player's title with their name",  -- 3532
-    "Guilds and NPC jobs",  -- 3533
-    "a line under the name: the player's guild, or what the NPC does",  -- 3534
-    "Bars for friends in a fight",  -- 3535
-    "friendly plates show health, power and casts while that unit is in combat",  -- 3536
-    "The game's friendly nameplates",  -- 3537
-    "friendly plates (your party, other players, friendly NPCs) keep the game's look; ours only on enemies",  -- 3538
-    "Power bars",  -- 3539
-    "a thin mana, rage or energy bar under the health bar",  -- 3540
-    "Cast target",  -- 3541
-    "who a cast is aimed at, next to the spell's name",  -- 3542
-    "Health percent",  -- 3543
-    "the health percent on the bar",  -- 3544
-    "Name on your target's plate",  -- 3545
-    "off: no name or level on your target's plate (they are on the target frame)",  -- 3546
-    "Levels on nameplates",  -- 3547
-    "the level in front of an enemy's name, coloured by difficulty",  -- 3548
-    "Compact nameplates",  -- 3549
-    "nameplates about half as wide",  -- 3550
-    "Loud enemy casts",  -- 3551
-    "an enemy's cast flashes, swells and pulses ever faster until it lands, so it can be interrupted in time",  -- 3552
-    "Class icons on nameplates",  -- 3553
-    "a player's class icon in front of their name, friend or enemy",  -- 3554
-    "What NPCs do, as icons",  -- 3555
-    "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's icons; they appear even while the plate itself is hidden until you point at it)",  -- 3556
-    "Friendly NPCs only when pointed at",  -- 3557
-    "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip",  -- 3558
-    "Names on things you can interact with",  -- 3559
-    "a name over ore, chests, plaques and the like while you face them (off: no name, as the game's prompt already names them)",  -- 3560
-    "Compact player plates in crowds",  -- 3561
-    "in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)",  -- 3562
-    "Mark your group and guild",  -- 3563
-    "a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates",  -- 3564
-    "Mini plates",  -- 3565
-    "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; whether they have plates at all is the game's option)",  -- 3566
-    "Party nameplates in dungeons: names only",  -- 3567
-    "inside a dungeon or raid the game draws friendly players' nameplates and addons can't change them, so there the game's options are set to show class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); your options are restored when you leave",  -- 3568
-    "Party nameplates in dungeons: hidden",  -- 3569
-    "inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)",  -- 3570
-    "show what the game gives for your target's name (for troubleshooting)",  -- 3571
-    "list the nameplates on screen and whether they wear our look (for troubleshooting)",  -- 3572
-    "Right, then.",  -- 3573
-    "Och, what a heap.",  -- 3574
-    "Now, let's see, let's see...",  -- 3575
-    "Elune grant me patience.",  -- 3576
-    "By the Naaru, such a jumble.",  -- 3577
-    "Blasted pack.",  -- 3578
-    "A tidy pack is a light pack.",  -- 3579
-    "Bah. Too much clutter.",  -- 3580
-    "Dead weight, the lot of it.",  -- 3581
-    "Patience. The Earth Mother provides.",  -- 3582
-    "Ey, what we got here, mon?",  -- 3583
-    "Such clutter. Unbecoming.",  -- 3584
-    "Time is money. Let's count it.",  -- 3585
-    "Disorder. This will not do.",  -- 3586
-    "Too heavy. The wind likes a light traveller.",  -- 3587
-    "Aye, that'll do.",  -- 3588
-    "Elune be thanked.",  -- 3589
-    "The Light provides.",  -- 3590
-    "Hrm. Good enough.",  -- 3591
-    "Hm. Enough to fight with.",  -- 3592
-    "Travelling light. Good.",  -- 3593
-    "Acceptable. Barely.",  -- 3594
-    "Everything catalogued. Good.",  -- 3595
-    "Light enough for the wind. Good.",  -- 3596
-    "Not a slot to spare. The junk would fetch %s: selling it makes room.",  -- 3597
-    "Not a slot to spare. Anything I won't need on the road can wait in the bank.",  -- 3598
-    "Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot.",  -- 3599
-    "%d of these belong in the bank: I keep more of the same there, or I marked them. Deposit, and in they go.",  -- 3600
-    "Only %d slots left. The junk would fetch %s at any vendor.",  -- 3601
-    "Only %d slots left. Time to sell or bank a few things.",  -- 3602
-    "New since I last looked: %d. The gold dot marks each one.",  -- 3603
-    "Worth selling: %d. They're all under the Sell filter, and each tooltip says where it fetches most.",  -- 3604
-    "Junk: %d, worth %s. The next vendor can have it.",  -- 3605
-    "Just the essentials. Nothing worth selling.",  -- 3606
-    "All in order, and %d slots free.",  -- 3607
-    "Your gear's mended: %s.",  -- 3608
-    "I can mend your gear for %s; a broken piece gives you none of its armour or stats.",  -- 3609
-    "Your bags are full. I'll take %d things for %s: Smart sell, and you have room again.",  -- 3610
-    "I'll give you %s for %d things: the junk, and what the auction house wouldn't pay more for. Smart sell, and it's done.",  -- 3611
-    "Keep the %d the auction house wants: it pays %s more than I would.",  -- 3612
-    "Your bags are full. Sell me something before you buy.",  -- 3613
-    "Nothing in your bags I'd pay well for. Have a look at my wares.",  -- 3614
-    "%d of what you carry belong in here: I hold more of the same, or you marked them. Press Deposit and I'll put them away.",  -- 3615
-    "I hold more of %d things you carry. Press Withdraw and I'll top your bags up before you head out.",  -- 3616
-    "Your bags are nearly full. Leave what you won't need on the road with me.",  -- 3617
-    "All safe with me, and your bags have %d slots free.",  -- 3618
-    "Nothing for you today. I checked twice.",  -- 3619
-    "Letters for you: %d, nothing attached. Read them when you like.",  -- 3620
-    "Letters for you: %d. In them: %s.",  -- 3621
-    "Press Take everything to empty them in one go.",  -- 3622
-    "Coin on delivery: %d. Those you open and pay for yourself.",  -- 3623
-    "Your bags are full: the items wait in their letters.",  -- 3624
-    "Where to? Point at a place and I'll tell you how long the ride takes.",  -- 3625
-    "%s: about %s by the map. You haven't flown that one yet.",  -- 3626
-    "%s: about %s, going by your last flight there.",  -- 3627
-    "%s: I can't say how long yet. Fly it once and I'll know.",  -- 3628
-    "%d got away. This water wants more skill than I have: bait helps, and so does a better pole.",  -- 3629
-    "No bait on the hook. It adds to my skill, so fewer get away.",  -- 3630
-    "Bait's nearly spent. Another on the hook keeps my skill up.",  -- 3631
-    "Every catch goes in my Field Guide, with its weight and its stars. I can open it with %s between casts.",  -- 3632
-    "Fish here I haven't landed yet: %d. Keep casting.",  -- 3633
-    "I've landed every fish this water has. Somewhere new, then.",  -- 3634
-    "Nothing landed yet. The first fish of every water goes in here.",  -- 3635
-    "Kinds landed: %d. Every water hides a few more: there's a ? on the fishing panel for each I haven't caught there.",  -- 3636
-    "Kinds landed: %d. Every water has fish of its own.",  -- 3637
-    "Rested by the fire: the next %d experience from kills comes double.",  -- 3638
-    "No rest saved up. A night at an inn or in a city, and kills give double experience for a while.",  -- 3639
-    "“%s”",  -- 3640
-    "Well now, what have we here?",  -- 3641
-    "Light's grace, there's a new one!",  -- 3642
-    "Och, now what're you, then?",  -- 3643
-    "Aye, there's a new find!",  -- 3644
-    "Ooh! A new specimen!",  -- 3645
-    "Fascinating! Does it come with a manual?",  -- 3646
-    "By Elune's light, what are you?",  -- 3647
-    "The deep still has something to show me.",  -- 3648
-    "The Light shows me something new!",  -- 3649
-    "Ah! We have not met, little one.",  -- 3650
-    "Hrm. Now that's one I don't know.",  -- 3651
-    "Well, well. A newcomer.",  -- 3652
-    "Ah, a new friend! Welcome, welcome.",  -- 3653
-    "Every pond has a surprise.",  -- 3654
-    "Hah! A new foe. A short fight.",  -- 3655
-    "Spirits, what is this one?",  -- 3656
-    "Dragged up from the deep. I know the feeling.",  -- 3657
-    "A new one. Relax, being dead isn't so bad.",  -- 3658
-    "A new face from the water. Greetings, little one.",  -- 3659
-    "The Earth Mother still has things to show me.",  -- 3660
-    "Ain't never seen ya kind on me hook, mon!",  -- 3661
-    "What da loa be sendin' me now?",  -- 3662
-    "Oh? Something I haven't seen.",  -- 3663
-    "How exotic. And how damp.",  -- 3664
-    "New merchandise! I wonder what it'll fetch.",  -- 3665
-    "Never seen one. Nobody needs to know that.",  -- 3666
-    "Unrecorded, until now. I shall correct that.",  -- 3667
-    "A new specimen. The archives will want this.",  -- 3668
-    "Something I don't know yet. The winds still teach.",  -- 3669
-    "The wind led me to the right water.",  -- 3670
-    "That'd feed the whole village!",  -- 3671
-    "Now that's fit for the king's own table!",  -- 3672
-    "Och, would ye look at the size o' that!",  -- 3673
-    "By the forge, there's a find for the museum!",  -- 3674
-    "Remarkable! My scales were not built for this!",  -- 3675
-    "A new record! I'm going to need a bigger net!",  -- 3676
-    "Elune's light falls kindly on me.",  -- 3677
-    "A magnificent creature. Of course it came to me.",  -- 3678
-    "By the Naaru, it is magnificent!",  -- 3679
-    "A great gift. I am grateful.",  -- 3680
-    "Blimey, that's a monster!",  -- 3681
-    "Now that is a proper catch.",  -- 3682
-    "Ho ho! That one is a feast all by itself!",  -- 3683
-    "Be patient, and look what comes!",  -- 3684
-    "A worthy opponent!",  -- 3685
-    "It fought with honour. It will feed us well.",  -- 3686
-    "Well. That almost made me feel something.",  -- 3687
-    "Look at that. Something down there was thriving.",  -- 3688
-    "The Earth Mother is generous today.",  -- 3689
-    "That deserves a quiet pipe of peacebloom.",  -- 3690
-    "Whoa, mon! Dat's a big one!",  -- 3691
-    "Da loa be generous. Dey gonna want somethin' back.",  -- 3692
-    "Now that is worthy of me.",  -- 3693
-    "Magnificent. Naturally.",  -- 3694
-    "Cha-ching! Look at the size of that!",  -- 3695
-    "And when I tell it, it'll be twice as big!",  -- 3696
-    "Exceptional. And no spirit had to hand it to me.",  -- 3697
-    "Remarkable. Our scholars would envy this.",  -- 3698
-    "A great gift! I owe the wind for this one.",  -- 3699
-    "Look at that! A debt I'll gladly pay.",  -- 3700
-    "And that's the end of that!",  -- 3701
-    "The Light stands with us!",  -- 3702
-    "Ha! Down ye go, and stay down!",  -- 3703
-    "That's worth a round o' ale!",  -- 3704
-    "Hypothesis confirmed: we win!",  -- 3705
-    "Test complete! Hardly any explosions!",  -- 3706
-    "Elune's light has judged you.",  -- 3707
-    "It is done. It was never truly in doubt.",  -- 3708
-    "The Light prevails!",  -- 3709
-    "It is finished. May it trouble no one again.",  -- 3710
-    "Stay down this time.",  -- 3711
-    "Hunt's over.",  -- 3712
-    "A fine fight! Now, who is hungry?",  -- 3713
-    "Breathe out. It is over.",  -- 3714
-    "Victory! Lok'tar!",  -- 3715
-    "You fought well. Die with honour.",  -- 3716
-    "Stay dead. Some of us didn't.",  -- 3717
-    "Welcome to the other side. You get used to the smell.",  -- 3718
-    "Walk with the ancestors now.",  -- 3719
-    "It is done. Let the land rest.",  -- 3720
-    "Stay down, mon, an' take ya bad juju wit' ya!",  -- 3721
-    "Da loa seen dat. Hope dey liked it.",  -- 3722
-    "Flawless. As expected.",  -- 3723
-    "How tiresome. Next?",  -- 3724
-    "Ha! Did you SEE that?",  -- 3725
-    "Small package, big finish!",  -- 3726
-    "Skill and study. We needed nothing else.",  -- 3727
-    "More proof of what we can do on our own.",  -- 3728
-    "The winds were with us. We owe them for it.",  -- 3729
-    "It is done. Give the wind its due.",  -- 3730
-    "Light's mercy, look at this!",  -- 3731
-    "That'll help see us through the winter!",  -- 3732
-    "Och, now there's a bit o' treasure!",  -- 3733
-    "Aye, worth the diggin'!",  -- 3734
-    "Ooh, what's inside? What's inside?",  -- 3735
-    "A mystery box! My favourite kind!",  -- 3736
-    "What others lose, Elune reveals.",  -- 3737
-    "Well hidden. Not well enough.",  -- 3738
-    "A blessing, unlooked for!",  -- 3739
-    "Someone's loss. May it find good use.",  -- 3740
-    "Hrm. Smelled that one coming.",  -- 3741
-    "Let's see what was worth hiding.",  -- 3742
-    "Ooh, a present! For me?",  -- 3743
-    "Every box holds a story. Some hold snacks.",  -- 3744
-    "Spoils! Good.",  -- 3745
-    "Take it. Whoever left it could not keep it.",  -- 3746
-    "The last owner isn't complaining.",  -- 3747
-    "A gift from the dearly departed. Don't mind if I do.",  -- 3748
-    "Let us take only what we need.",  -- 3749
-    "May whoever left this be at peace.",  -- 3750
-    "Ooh, shiny! Hope it ain't cursed, mon.",  -- 3751
-    "Nobody leave loot for free. Watch ya back.",  -- 3752
-    "At last, something with taste.",  -- 3753
-    "Dusty. Still, I'll take it.",  -- 3754
-    "Jackpot! I mean... a very modest find.",  -- 3755
-    "Finder's fee: all of it!",  -- 3756
-    "Lost to others. Recovered by those who look.",  -- 3757
-    "Let's see what lesser seekers overlooked.",  -- 3758
-    "The wind leads, and look what's there!",  -- 3759
-    "A gift along the way. Remember to give something back.",  -- 3760
-    "Worth remembering where it came from.",  -- 3761
-    "Another page for the journal.",  -- 3762
-    "Heavy for its kind. That one has been eating well.",  -- 3763
-    "A big one. It put up a proper argument.",  -- 3764
-    "You don't see many that size.",  -- 3765
-    "My arms noticed that one.",  -- 3766
-    "Barely worth the bait. It can tell its friends it was bigger.",  -- 3767
-    "A little one. Given another season, it would have been a real catch.",  -- 3768
-    "Small, but it counts.",  -- 3769
-    "More promise than fish.",  -- 3770
-    "Snappers have the jaws for the name. Mind your fingers on the hook.",  -- 3771
-    "Catfish feel their way along the bottom with those whiskers. Muddy water is no trouble to them.",  -- 3772
-    "Eels are all muscle and slime. Getting one off the hook is a fight of its own.",  -- 3773
-    "Salmon swim against the current. Is that stubbornness, or knowing the way home?",  -- 3774
-    "Trout like cold, clear, moving water, and they spook at a shadow.",  -- 3775
-    "Cod is honest food: plain, filling, and it keeps well salted.",  -- 3776
-    "Where there's one mackerel there's usually a shoal.",  -- 3777
-    "Albacore are built for speed. That one never stopped pulling.",  -- 3778
-    "Small fry. A pan full of them still makes a meal.",  -- 3779
-    "Lobsters don't so much bite as hold on and refuse to let go.",  -- 3780
-    "Squid. Mind the ink.",  -- 3781
-    "Bass fight hard, and jump when they can.",  -- 3782
-    "Sagefish keep to quiet water. Do they know something the others don't?",  -- 3783
-    "Mightfish earns its name on the end of a line.",  -- 3784
-    "While the line is out, nothing else needs deciding.",  -- 3785
-    "How long have I been standing here?",  -- 3786
-    "Quiet water. Time to think.",  -- 3787
-    "I wonder what else is down there.",  -- 3788
-    "Who else has stood on this spot with a line in the water?",  -- 3789
-    "One more cast, or back to the road?",  -- 3790
-    "Not a fish. Somebody may be missing that.",  -- 3791
-    "The water gives back all sorts.",  -- 3792
-    "That has been down there a while.",  -- 3793
-    "Not what I was after. How did it get down there?",  -- 3794
-    "Somebody left this behind. Did they mean to come back?",  -- 3795
-    "Who packed this, and what happened to them?",  -- 3796
-    "How long has this been sitting here?",  -- 3797
-    "Does this still belong to anyone?",  -- 3798
-    "Every closed lid is a question.",  -- 3799
-    "That was worth stopping for.",  -- 3800
-    "Why would anyone leave something like this behind?",  -- 3801
-    "Somebody must have missed this.",  -- 3802
-    "That came up from the bottom. Who dropped it?",  -- 3803
-    "A box on a fishing line. What could be inside?",  -- 3804
-    "Rain coming on. The road will be mud within the hour.",  -- 3805
-    "The first drops. Somewhere a farmer is glad of it.",  -- 3806
-    "Rain. Everything smells of wet earth all at once.",  -- 3807
-    "It's started raining. Who out here has a roof to get under?",  -- 3808
-    "Rain on the leaves, then on everything else.",  -- 3809
-    "That's a downpour. Hard to hear anything over it.",  -- 3810
-    "Rain coming down in sheets. Every path is a stream now.",  -- 3811
-    "Soaked in a minute. Will anything in these bags be dry tonight?",  -- 3812
-    "A proper storm. The animals have all gone quiet.",  -- 3813
-    "Snow, falling soft. The world goes quiet under it.",  -- 3814
-    "Snowflakes on my sleeve. Every one a different shape, they say.",  -- 3815
-    "It's snowing. Tracks will be easy to follow now, and to be followed by.",  -- 3816
-    "Snow on the wind. How cold does it get here at night?",  -- 3817
-    "Snow coming down. Everything looks newer under it.",  -- 3818
-    "A real blizzard. Hard to see more than a few paces.",  -- 3819
-    "Snow driving sideways. Where does anyone shelter out here?",  -- 3820
-    "White on every side. Which way was the road?",  -- 3821
-    "Sand on the wind. It gets into everything.",  -- 3822
-    "A sandstorm rolling in. Eyes down, mouth shut.",  -- 3823
-    "Grit in my teeth already. How do the people here bear it?",  -- 3824
-    "The horizon's gone brown. Sand coming.",  -- 3825
-    "The rain's stopped. Everything is dripping and bright.",  -- 3826
-    "Clearing up. The air smells washed.",  -- 3827
-    "Rain's done. The puddles have the sky in them now.",  -- 3828
-    "The clouds are breaking. That was a good soaking.",  -- 3829
-    "The snow's stopped. Not a sound anywhere.",  -- 3830
-    "Snow's eased off. Every footprint will show now.",  -- 3831
-    "No more snow falling. The cold stays, though.",  -- 3832
-    "The sand's settled. The horizon is back.",  -- 3833
-    "The wind's dropped. Half the desert came along in my boots.",  -- 3834
-    "The sandstorm's passed. Everything is a shade more yellow.",  -- 3835
-    "A cavern of fire right under Orgrimmar. Do the people overhead ever think about it?",  -- 3836
-    "The Searing Blade made themselves at home down here, with a whole city overhead.",  -- 3837
-    "The Defias turned an old mine into a hideout, with room down here for a ship.",  -- 3838
-    "All that digging, and it ends up sheltering the Defias.",  -- 3839
-    "A druid came here to heal the land through the Emerald Dream. These caverns show how that went.",  -- 3840
-    "All this water under the dry Barrens. No wonder someone thought healing could start here.",  -- 3841
-    "Arugal summoned the worgen, and they overran this keep.",  -- 3842
-    "A whole keep in Silverpine, and the worgen have the run of it.",  -- 3843
-    "This was a temple to Elune once, before the water and worse things took it.",  -- 3844
-    "The Twilight's Hammer picked a drowned temple to gather in. They never choose anywhere cheerful.",  -- 3845
-    "A prison in the middle of Stormwind, and the prisoners took it over.",  -- 3846
-    "Strange to think of ordinary city streets just above all that.",  -- 3847
-    "The gnomes lost their whole city here. Every broken machine was somebody's work.",  -- 3848
-    "Troggs came up from below, and what was meant to stop them poisoned the city.",  -- 3849
-    "The quillboar hold these thorns sacred. How must we look to them, walking in like this?",  -- 3850
-    "The story goes that these thorns grew where the demigod Agamaggan fell.",  -- 3851
-    "Quillboar thorns again, with the dead stirring among them. The Scourge has found its way here.",  -- 3852
-    "Someone has been raising the dead on ground the quillboar hold sacred.",  -- 3853
-    "The Scarlet Crusade set out to fight the Scourge. When did they start seeing it in everyone?",  -- 3854
-    "These halls are as grand as any chapel. What gets preached in them now?",  -- 3855
-    "The titans left this place long before any of today's kingdoms. Who has been through it since?",  -- 3856
-    "Dwarves have been digging here for answers about where they came from.",  -- 3857
-    "The Sandfury trolls have held this city through more sandstorms than anyone has counted.",  -- 3858
-    "A troll city out in Tanaris, and the desert still hasn't swallowed it.",  -- 3859
-    "The centaur hold this place sacred. Their story began down here.",  -- 3860
-    "If the old tale is true, every centaur descends from Zaetar and Theradras.",  -- 3861
-    "The Atal'ai raised this temple for Hakkar. It went down into the swamp for good reason.",  -- 3862
-    "The green dragonflight sank this place, and they're still keeping watch over it.",  -- 3863
-    "A whole Dark Iron city inside the mountain. How long would it take to learn every road in it?",  -- 3864
-    "The Dark Irons answer to Ragnaros down here, whether they like it or not.",  -- 3865
-    "Orcs and black dragons, all wanting the same mountain.",  -- 3866
-    "Rend Blackhand calls himself warchief up here. Not every orc would agree.",  -- 3867
-    "This was a night elf city once. Ogres and satyrs squat in what's left.",  -- 3868
-    "All that old learning, and now the ogres have a king in the ruins.",  -- 3869
-    "A school for necromancy under Caer Darrow. Who signs up for lessons like these?",  -- 3870
-    "This ground belonged to the Barov family once. What would they make of it now?",  -- 3871
-    "This was a living city once. Arthas saw to it that it wouldn't be again.",  -- 3872
-    "Parts of the city still burn. Some stories don't end, they smoulder.",  -- 3873
-    "All this fire, and Ragnaros at the heart of it.",  -- 3874
-    "A black dragon doesn't give up her lair politely.",  -- 3875
-    "One less thing waiting in the dark.",  -- 3876
-    "I wonder what it was guarding, and for whom.",  -- 3877
-    "Will anyone miss it?",  -- 3878
-    "That's the end of its story. How did it begin?",  -- 3879
-    "%s. Worth a good look around.",  -- 3880
-    "%s. I wonder who calls this home, and how they like it.",  -- 3881
-    "%s. Eyes open: every place has its own trouble.",  -- 3882
-    "%s. What stories do they tell about a place like this?",  -- 3883
-    "“%s”, done. That one was no errand.",  -- 3884
-    "“%s” is finished. Was it worth what it took?",  -- 3885
-    "“%s”, finished. Someone's day just got better.",  -- 3886
-    "“%s”, done. I wonder what happens to them now.",  -- 3887
-    "That makes %d of these in my journal.",  -- 3888
-    "My journal's first of these came from %s.",  -- 3889
-    "My heaviest of these is still %s, landed at %s.",  -- 3890
-    "That's %d of these since I got to this water.",  -- 3891
-    "%d got away since I started here. This one didn't.",  -- 3892
-    "Catch number %d for the journal.",  -- 3893
-    "%s, %s.",  -- 3894
-    "%s.",  -- 3895
-    "A new one for my journal.",  -- 3896
-    "My best before was %s.",  -- 3897
-    "%d finds like this since I started keeping count.",  -- 3898
-    "%s is down.",  -- 3899
-    "%s again. That makes %d times.",  -- 3900
-    "I know this fight. That makes %d times.",  -- 3901
-    "earlier today",  -- 3902
-    "a few days ago",  -- 3903
-    "about a week ago",  -- 3904
-    "a few weeks ago",  -- 3905
-    "months ago",  -- 3906
-    "Back in %s. Last time was %s.",  -- 3907
-    "%s again. I was last here %s.",  -- 3908
-    "Here again: %s. Last came through %s.",  -- 3909
-    "Back in %s. Last time was %s, and I was level %d then.",  -- 3910
-    "%s again. I was last here %s, at level %d.",  -- 3911
-    "I did plenty of work for them while I was here.",  -- 3912
-    "I did a few jobs for them while I was here.",  -- 3913
-    "I did a job for them while I was here.",  -- 3914
-    "Spent a good while fishing, too.",  -- 3915
-    "%s. Catches from here in my journal: %d.",  -- 3916
-    "%s: %d jobs done here since I started keeping count.",  -- 3917
-    "Character commentary",  -- 3918
-    "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",  -- 3919
-    "%d absorbed",  -- 3920
-    "Feed on the right",  -- 3921
-    "One in the middle",  -- 3922
-    "%d crit heals",  -- 3923
-    "%d crits",  -- 3924
-    "Judgement",  -- 3925
-    "Big moments: where",  -- 3926
-    "a block just above the cooldown callouts on the right of your character, the newest nearest them and the older ones moving up over it as they fade, or one at a time in the middle",  -- 3927
-    "show what a big moment looks and feels like",  -- 3928
-    "Stories are written in English only for now.",  -- 3929
-    "Stories are off: /cchud stories on (they need the narrative on too).",  -- 3930
-    "Stories are held until you are out of combat.",  -- 3931
-    "No story comes to mind just now.",  -- 3932
-    "Stories are put off for half an hour. /cchud story tells one sooner.",  -- 3933
-    "Story: pause, go on, or tell one now",  -- 3934
-    "Story: not now",  -- 3935
-    "Nothing has been shown to mark yet.",  -- 3936
-    "Marked: %s",  -- 3937
-    "Nothing more to think about this place for now.",  -- 3938
-    "This character has heard none of the stories now.",  -- 3939
-    "Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.",  -- 3940
-    "Story rehearsal: off. Stories are back to their usual pace.",  -- 3941
-    "Story rehearsal is on: /cchud storytest off ends it.",  -- 3942
-    "pause the story being told or go on with it; with none, tell one now",  -- 3943
-    "stop the story being told and put stories off for half an hour",  -- 3944
-    "try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again",  -- 3945
-    "Honor",  -- 3946
-    "Choose one of these rewards:",  -- 3947
-    "Rewards",  -- 3948
-    "Goodbye",  -- 3949
-    "Okay",  -- 3950
-    "Accept",  -- 3951
-    "Decline",  -- 3952
-    "Required items:",  -- 3953
-    "Complete quest",  -- 3954
-    "Choose your reward first.",  -- 3955
-    "Currently equipped",  -- 3956
-    "Pause",  -- 3957
-    "Skip",  -- 3958
-    "%d experience",  -- 3959
-    "Quest Objectives",  -- 3960
-    "More below: right stick",  -- 3961
-    "More below: mouse wheel",  -- 3962
-    "Resume",  -- 3963
-    "Hold %s to skip",  -- 3964
-    "The controller is on another window, so you can't pick an answer with the d-pad. Press %s to bring it here.",  -- 3965
-    "Press %s again to complete the quest.",  -- 3966
-    "Click again to complete the quest.",  -- 3967
-    "Press %s to choose this reward.",  -- 3968
-    "Click to choose this reward.",  -- 3969
-    "collected",  -- 3970
-    "collected from another item",  -- 3971
-    "not collected yet",  -- 3972
-    "Appearance",  -- 3973
-    "Pick a set to put its pieces on your outfit. Press %s to keep it; nothing is paid before that.",  -- 3974
-    "Looking through your collection...",  -- 3975
-    "Your outfit is back as it was.",  -- 3976
-    "%s: %d of %d pieces put on.",  -- 3977
-    "%d could not go on this outfit.",  -- 3978
-    "One complete set",  -- 3979
-    "One set you have pieces of",  -- 3980
-    "%d complete sets",  -- 3981
-    "%d sets you have pieces of",  -- 3982
-    "you can't wear this",  -- 3983
-    "missing",  -- 3984
-    "All %d pieces",  -- 3985
-    "%d of %d pieces",  -- 3986
-    "Missing: %s",  -- 3987
-    "No complete sets yet. Press %s to see all your sets.",  -- 3988
-    "Show all sets",  -- 3989
-    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 3990
-    "Undo",  -- 3991
-    "Complete sets only",  -- 3992
-    "Delete the custom set %s? It can't be brought back.",  -- 3993
-    "Delete",  -- 3994
-    "Point at a custom set first.",  -- 3995
-    "%s  Delete custom set",  -- 3996
+    "Click an entry to farm it.",  -- 3465
+    "Farm all",  -- 3466
+    "The plan",  -- 3467
+    "Farm this",  -- 3468
+    "With the bank",  -- 3469
+    "Hide",  -- 3470
+    "Use the plan",  -- 3471
+    "twice to hide",  -- 3472
+    "Nothing here to try on.",  -- 3473
+    "%d added to the farm list.",  -- 3474
+    "Nothing missing: you have what it takes.",  -- 3475
+    "Open a profession's window to make a plan.",  -- 3476
+    "The Mentor (levelling plan): show / hide",  -- 3477
+    "show the levelling plan of the profession window you opened last, with the controller's buttons on it",  -- 3478
+    "Left of the quests",  -- 3479
+    "Right of the quests",  -- 3480
+    "Under the quests",  -- 3481
+    "The farm list is full.",  -- 3482
+    "Farm list: %s, %d wanted.",  -- 3483
+    "Farm",  -- 3484
+    "Nothing to farm yet.",  -- 3485
+    "Click an entry to choose it.",  -- 3486
+    "A stack more",  -- 3487
+    "Take off",  -- 3488
+    "Clear",  -- 3489
+    "Take everything off the farm list?",  -- 3490
+    "Farm list: choose / done",  -- 3491
+    "Farm list: add the item you point at",  -- 3492
+    "That is not on the farm list.",  -- 3493
+    "The farm list is empty.",  -- 3494
+    "Farm list: where it sits",  -- 3495
+    "the farm list to the left of the quest list, to its right, or under its quests",  -- 3496
+    "the farm list beside the quest list: choose with the controller; add <item> [how many], remove <item>, clear, or left / right / bottom for where it sits",  -- 3497
+    "Threat percent",  -- 3498
+    "your share of the threat as a number beside the threat icon, on the target frame and nameplates",  -- 3499
+    "Health number",  -- 3500
+    "the health left, shortened (12.3k), on the bar (not on compact plates, where the percent is enough)",  -- 3501
+    "Your debuffs",  -- 3502
+    "your debuffs on the unit, above its name, with their time",  -- 3503
+    "Everyone's debuffs",  -- 3504
+    "the debuffs the game marks for nameplates from everyone, not only yours",  -- 3505
+    "Enemy buffs",  -- 3506
+    "an enemy's buffs beside its debuffs: the ones that matter (important, enraged, or ones you can dispel or steal), or all of them when Only the effects that matter is off",  -- 3507
+    "Crowd control icon",  -- 3508
+    "a large icon with its time when the unit is stunned, rooted, feared...",  -- 3509
+    "Aggro glow",  -- 3510
+    "a shield icon and a glow behind the name: red while it attacks you, red and yellow when you are about to pull it, yellow and blue when you are losing it, blue when it is not on you",  -- 3511
+    "Quest marker",  -- 3512
+    "a gold marker on units your quests still need",  -- 3513
+    "Nameplate animations",  -- 3514
+    "plates fade in, low health breathes, crowd control shimmers",  -- 3515
+    "Small",  -- 3516
+    "Normal",  -- 3517
+    "Large",  -- 3518
+    "Full name",  -- 3519
+    "Short name",  -- 3520
+    "No name",  -- 3521
+    "Minimal mini",  -- 3522
+    "Nameplate size",  -- 3523
+    "how big the bars on nameplates are: small and slim, normal, or large (wider and taller)",  -- 3524
+    "Names on nameplates",  -- 3525
+    "the name on a plate with a health bar: in full, shortened, or hidden (the target frame has the full name; the level and class icon stay). Plates with no bar, such as a friendly NPC's, always keep their name",  -- 3526
+    "Nameplate look",  -- 3527
+    "all the nameplate settings in one press. Full: everything. Minimal: no power bar, guild or title, short names. Minimal mini: small bars with health, your debuffs and the buffs that matter, level and class, no name (the target frame has it). Threat, crowd control and loud casts always stay",  -- 3528
+    "Player titles",  -- 3529
+    "show a player's title with their name",  -- 3530
+    "Guilds and NPC jobs",  -- 3531
+    "a line under the name: the player's guild, or what the NPC does",  -- 3532
+    "Bars for friends in a fight",  -- 3533
+    "friendly plates show health, power and casts while that unit is in combat",  -- 3534
+    "The game's friendly nameplates",  -- 3535
+    "friendly plates (your party, other players, friendly NPCs) keep the game's look; ours only on enemies",  -- 3536
+    "Power bars",  -- 3537
+    "a thin mana, rage or energy bar under the health bar",  -- 3538
+    "Cast target",  -- 3539
+    "who a cast is aimed at, next to the spell's name",  -- 3540
+    "Health percent",  -- 3541
+    "the health percent on the bar",  -- 3542
+    "Name on your target's plate",  -- 3543
+    "off: no name or level on your target's plate (they are on the target frame)",  -- 3544
+    "Levels on nameplates",  -- 3545
+    "the level in front of an enemy's name, coloured by difficulty",  -- 3546
+    "Compact nameplates",  -- 3547
+    "nameplates about half as wide",  -- 3548
+    "Loud enemy casts",  -- 3549
+    "an enemy's cast flashes, swells and pulses ever faster until it lands, so it can be interrupted in time",  -- 3550
+    "Class icons on nameplates",  -- 3551
+    "a player's class icon in front of their name, friend or enemy",  -- 3552
+    "What NPCs do, as icons",  -- 3553
+    "an icon over friendly NPCs that offer something: a bag over vendors, an anvil over smiths who repair, a book over trainers... (the game's icons; they appear even while the plate itself is hidden until you point at it)",  -- 3554
+    "Friendly NPCs only when pointed at",  -- 3555
+    "the plates of friendly NPCs (vendors, quest givers, townsfolk) show only while you point at them, like their tooltip",  -- 3556
+    "Names on things you can interact with",  -- 3557
+    "a name over ore, chests, plaques and the like while you face them (off: no name, as the game's prompt already names them)",  -- 3558
+    "Compact player plates in crowds",  -- 3559
+    "in a capital city, or wherever many players gather out in the world, other players' plates show only level, class icon and first name, with a slim bar while they fight, so a busy square stays readable; the one you target or point at shows in full (in dungeons and raids the game draws friendly plates itself)",  -- 3560
+    "Mark your group and guild",  -- 3561
+    "a soft glow behind the name of a player in your group or guild, in the colour of your party (or raid) and guild chat, so you spot them in passing; a guildmate's guild line takes that colour too, and in a crowd your group keeps full plates",  -- 3562
+    "Mini plates",  -- 3563
+    "minions, critters and grey enemies that give no experience get a small plate: a slim bar with your debuffs on it and no name (a critter, with no bar, keeps its name; whether they have plates at all is the game's option)",  -- 3564
+    "Party nameplates in dungeons: names only",  -- 3565
+    "inside a dungeon or raid the game draws friendly players' nameplates and addons can't change them, so there the game's options are set to show class-coloured names without bars, like ours, with the game's bars back while you fight (when bars for friends in a fight are on); your options are restored when you leave",  -- 3566
+    "Party nameplates in dungeons: hidden",  -- 3567
+    "inside a dungeon or raid, switch the game's nameplates for friendly players off altogether (and back the way you had them when you leave)",  -- 3568
+    "show what the game gives for your target's name (for troubleshooting)",  -- 3569
+    "list the nameplates on screen and whether they wear our look (for troubleshooting)",  -- 3570
+    "Right, then.",  -- 3571
+    "Och, what a heap.",  -- 3572
+    "Now, let's see, let's see...",  -- 3573
+    "Elune grant me patience.",  -- 3574
+    "By the Naaru, such a jumble.",  -- 3575
+    "Blasted pack.",  -- 3576
+    "A tidy pack is a light pack.",  -- 3577
+    "Bah. Too much clutter.",  -- 3578
+    "Dead weight, the lot of it.",  -- 3579
+    "Patience. The Earth Mother provides.",  -- 3580
+    "Ey, what we got here, mon?",  -- 3581
+    "Such clutter. Unbecoming.",  -- 3582
+    "Time is money. Let's count it.",  -- 3583
+    "Disorder. This will not do.",  -- 3584
+    "Too heavy. The wind likes a light traveller.",  -- 3585
+    "Aye, that'll do.",  -- 3586
+    "Elune be thanked.",  -- 3587
+    "The Light provides.",  -- 3588
+    "Hrm. Good enough.",  -- 3589
+    "Hm. Enough to fight with.",  -- 3590
+    "Travelling light. Good.",  -- 3591
+    "Acceptable. Barely.",  -- 3592
+    "Everything catalogued. Good.",  -- 3593
+    "Light enough for the wind. Good.",  -- 3594
+    "Not a slot to spare. The junk would fetch %s: selling it makes room.",  -- 3595
+    "Not a slot to spare. Anything I won't need on the road can wait in the bank.",  -- 3596
+    "Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot.",  -- 3597
+    "%d of these belong in the bank: I keep more of the same there, or I marked them. Deposit, and in they go.",  -- 3598
+    "Only %d slots left. The junk would fetch %s at any vendor.",  -- 3599
+    "Only %d slots left. Time to sell or bank a few things.",  -- 3600
+    "New since I last looked: %d. The gold dot marks each one.",  -- 3601
+    "Worth selling: %d. They're all under the Sell filter, and each tooltip says where it fetches most.",  -- 3602
+    "Junk: %d, worth %s. The next vendor can have it.",  -- 3603
+    "Just the essentials. Nothing worth selling.",  -- 3604
+    "All in order, and %d slots free.",  -- 3605
+    "Your gear's mended: %s.",  -- 3606
+    "I can mend your gear for %s; a broken piece gives you none of its armour or stats.",  -- 3607
+    "Your bags are full. I'll take %d things for %s: Smart sell, and you have room again.",  -- 3608
+    "I'll give you %s for %d things: the junk, and what the auction house wouldn't pay more for. Smart sell, and it's done.",  -- 3609
+    "Keep the %d the auction house wants: it pays %s more than I would.",  -- 3610
+    "Your bags are full. Sell me something before you buy.",  -- 3611
+    "Nothing in your bags I'd pay well for. Have a look at my wares.",  -- 3612
+    "%d of what you carry belong in here: I hold more of the same, or you marked them. Press Deposit and I'll put them away.",  -- 3613
+    "I hold more of %d things you carry. Press Withdraw and I'll top your bags up before you head out.",  -- 3614
+    "Your bags are nearly full. Leave what you won't need on the road with me.",  -- 3615
+    "All safe with me, and your bags have %d slots free.",  -- 3616
+    "Nothing for you today. I checked twice.",  -- 3617
+    "Letters for you: %d, nothing attached. Read them when you like.",  -- 3618
+    "Letters for you: %d. In them: %s.",  -- 3619
+    "Press Take everything to empty them in one go.",  -- 3620
+    "Coin on delivery: %d. Those you open and pay for yourself.",  -- 3621
+    "Your bags are full: the items wait in their letters.",  -- 3622
+    "Where to? Point at a place and I'll tell you how long the ride takes.",  -- 3623
+    "%s: about %s by the map. You haven't flown that one yet.",  -- 3624
+    "%s: about %s, going by your last flight there.",  -- 3625
+    "%s: I can't say how long yet. Fly it once and I'll know.",  -- 3626
+    "%d got away. This water wants more skill than I have: bait helps, and so does a better pole.",  -- 3627
+    "No bait on the hook. It adds to my skill, so fewer get away.",  -- 3628
+    "Bait's nearly spent. Another on the hook keeps my skill up.",  -- 3629
+    "Every catch goes in my Field Guide, with its weight and its stars. I can open it with %s between casts.",  -- 3630
+    "Fish here I haven't landed yet: %d. Keep casting.",  -- 3631
+    "I've landed every fish this water has. Somewhere new, then.",  -- 3632
+    "Nothing landed yet. The first fish of every water goes in here.",  -- 3633
+    "Kinds landed: %d. Every water hides a few more: there's a ? on the fishing panel for each I haven't caught there.",  -- 3634
+    "Kinds landed: %d. Every water has fish of its own.",  -- 3635
+    "Rested by the fire: the next %d experience from kills comes double.",  -- 3636
+    "No rest saved up. A night at an inn or in a city, and kills give double experience for a while.",  -- 3637
+    "“%s”",  -- 3638
+    "Well now, what have we here?",  -- 3639
+    "Light's grace, there's a new one!",  -- 3640
+    "Och, now what're you, then?",  -- 3641
+    "Aye, there's a new find!",  -- 3642
+    "Ooh! A new specimen!",  -- 3643
+    "Fascinating! Does it come with a manual?",  -- 3644
+    "By Elune's light, what are you?",  -- 3645
+    "The deep still has something to show me.",  -- 3646
+    "The Light shows me something new!",  -- 3647
+    "Ah! We have not met, little one.",  -- 3648
+    "Hrm. Now that's one I don't know.",  -- 3649
+    "Well, well. A newcomer.",  -- 3650
+    "Ah, a new friend! Welcome, welcome.",  -- 3651
+    "Every pond has a surprise.",  -- 3652
+    "Hah! A new foe. A short fight.",  -- 3653
+    "Spirits, what is this one?",  -- 3654
+    "Dragged up from the deep. I know the feeling.",  -- 3655
+    "A new one. Relax, being dead isn't so bad.",  -- 3656
+    "A new face from the water. Greetings, little one.",  -- 3657
+    "The Earth Mother still has things to show me.",  -- 3658
+    "Ain't never seen ya kind on me hook, mon!",  -- 3659
+    "What da loa be sendin' me now?",  -- 3660
+    "Oh? Something I haven't seen.",  -- 3661
+    "How exotic. And how damp.",  -- 3662
+    "New merchandise! I wonder what it'll fetch.",  -- 3663
+    "Never seen one. Nobody needs to know that.",  -- 3664
+    "Unrecorded, until now. I shall correct that.",  -- 3665
+    "A new specimen. The archives will want this.",  -- 3666
+    "Something I don't know yet. The winds still teach.",  -- 3667
+    "The wind led me to the right water.",  -- 3668
+    "That'd feed the whole village!",  -- 3669
+    "Now that's fit for the king's own table!",  -- 3670
+    "Och, would ye look at the size o' that!",  -- 3671
+    "By the forge, there's a find for the museum!",  -- 3672
+    "Remarkable! My scales were not built for this!",  -- 3673
+    "A new record! I'm going to need a bigger net!",  -- 3674
+    "Elune's light falls kindly on me.",  -- 3675
+    "A magnificent creature. Of course it came to me.",  -- 3676
+    "By the Naaru, it is magnificent!",  -- 3677
+    "A great gift. I am grateful.",  -- 3678
+    "Blimey, that's a monster!",  -- 3679
+    "Now that is a proper catch.",  -- 3680
+    "Ho ho! That one is a feast all by itself!",  -- 3681
+    "Be patient, and look what comes!",  -- 3682
+    "A worthy opponent!",  -- 3683
+    "It fought with honour. It will feed us well.",  -- 3684
+    "Well. That almost made me feel something.",  -- 3685
+    "Look at that. Something down there was thriving.",  -- 3686
+    "The Earth Mother is generous today.",  -- 3687
+    "That deserves a quiet pipe of peacebloom.",  -- 3688
+    "Whoa, mon! Dat's a big one!",  -- 3689
+    "Da loa be generous. Dey gonna want somethin' back.",  -- 3690
+    "Now that is worthy of me.",  -- 3691
+    "Magnificent. Naturally.",  -- 3692
+    "Cha-ching! Look at the size of that!",  -- 3693
+    "And when I tell it, it'll be twice as big!",  -- 3694
+    "Exceptional. And no spirit had to hand it to me.",  -- 3695
+    "Remarkable. Our scholars would envy this.",  -- 3696
+    "A great gift! I owe the wind for this one.",  -- 3697
+    "Look at that! A debt I'll gladly pay.",  -- 3698
+    "And that's the end of that!",  -- 3699
+    "The Light stands with us!",  -- 3700
+    "Ha! Down ye go, and stay down!",  -- 3701
+    "That's worth a round o' ale!",  -- 3702
+    "Hypothesis confirmed: we win!",  -- 3703
+    "Test complete! Hardly any explosions!",  -- 3704
+    "Elune's light has judged you.",  -- 3705
+    "It is done. It was never truly in doubt.",  -- 3706
+    "The Light prevails!",  -- 3707
+    "It is finished. May it trouble no one again.",  -- 3708
+    "Stay down this time.",  -- 3709
+    "Hunt's over.",  -- 3710
+    "A fine fight! Now, who is hungry?",  -- 3711
+    "Breathe out. It is over.",  -- 3712
+    "Victory! Lok'tar!",  -- 3713
+    "You fought well. Die with honour.",  -- 3714
+    "Stay dead. Some of us didn't.",  -- 3715
+    "Welcome to the other side. You get used to the smell.",  -- 3716
+    "Walk with the ancestors now.",  -- 3717
+    "It is done. Let the land rest.",  -- 3718
+    "Stay down, mon, an' take ya bad juju wit' ya!",  -- 3719
+    "Da loa seen dat. Hope dey liked it.",  -- 3720
+    "Flawless. As expected.",  -- 3721
+    "How tiresome. Next?",  -- 3722
+    "Ha! Did you SEE that?",  -- 3723
+    "Small package, big finish!",  -- 3724
+    "Skill and study. We needed nothing else.",  -- 3725
+    "More proof of what we can do on our own.",  -- 3726
+    "The winds were with us. We owe them for it.",  -- 3727
+    "It is done. Give the wind its due.",  -- 3728
+    "Light's mercy, look at this!",  -- 3729
+    "That'll help see us through the winter!",  -- 3730
+    "Och, now there's a bit o' treasure!",  -- 3731
+    "Aye, worth the diggin'!",  -- 3732
+    "Ooh, what's inside? What's inside?",  -- 3733
+    "A mystery box! My favourite kind!",  -- 3734
+    "What others lose, Elune reveals.",  -- 3735
+    "Well hidden. Not well enough.",  -- 3736
+    "A blessing, unlooked for!",  -- 3737
+    "Someone's loss. May it find good use.",  -- 3738
+    "Hrm. Smelled that one coming.",  -- 3739
+    "Let's see what was worth hiding.",  -- 3740
+    "Ooh, a present! For me?",  -- 3741
+    "Every box holds a story. Some hold snacks.",  -- 3742
+    "Spoils! Good.",  -- 3743
+    "Take it. Whoever left it could not keep it.",  -- 3744
+    "The last owner isn't complaining.",  -- 3745
+    "A gift from the dearly departed. Don't mind if I do.",  -- 3746
+    "Let us take only what we need.",  -- 3747
+    "May whoever left this be at peace.",  -- 3748
+    "Ooh, shiny! Hope it ain't cursed, mon.",  -- 3749
+    "Nobody leave loot for free. Watch ya back.",  -- 3750
+    "At last, something with taste.",  -- 3751
+    "Dusty. Still, I'll take it.",  -- 3752
+    "Jackpot! I mean... a very modest find.",  -- 3753
+    "Finder's fee: all of it!",  -- 3754
+    "Lost to others. Recovered by those who look.",  -- 3755
+    "Let's see what lesser seekers overlooked.",  -- 3756
+    "The wind leads, and look what's there!",  -- 3757
+    "A gift along the way. Remember to give something back.",  -- 3758
+    "Worth remembering where it came from.",  -- 3759
+    "Another page for the journal.",  -- 3760
+    "Heavy for its kind. That one has been eating well.",  -- 3761
+    "A big one. It put up a proper argument.",  -- 3762
+    "You don't see many that size.",  -- 3763
+    "My arms noticed that one.",  -- 3764
+    "Barely worth the bait. It can tell its friends it was bigger.",  -- 3765
+    "A little one. Given another season, it would have been a real catch.",  -- 3766
+    "Small, but it counts.",  -- 3767
+    "More promise than fish.",  -- 3768
+    "Snappers have the jaws for the name. Mind your fingers on the hook.",  -- 3769
+    "Catfish feel their way along the bottom with those whiskers. Muddy water is no trouble to them.",  -- 3770
+    "Eels are all muscle and slime. Getting one off the hook is a fight of its own.",  -- 3771
+    "Salmon swim against the current. Is that stubbornness, or knowing the way home?",  -- 3772
+    "Trout like cold, clear, moving water, and they spook at a shadow.",  -- 3773
+    "Cod is honest food: plain, filling, and it keeps well salted.",  -- 3774
+    "Where there's one mackerel there's usually a shoal.",  -- 3775
+    "Albacore are built for speed. That one never stopped pulling.",  -- 3776
+    "Small fry. A pan full of them still makes a meal.",  -- 3777
+    "Lobsters don't so much bite as hold on and refuse to let go.",  -- 3778
+    "Squid. Mind the ink.",  -- 3779
+    "Bass fight hard, and jump when they can.",  -- 3780
+    "Sagefish keep to quiet water. Do they know something the others don't?",  -- 3781
+    "Mightfish earns its name on the end of a line.",  -- 3782
+    "While the line is out, nothing else needs deciding.",  -- 3783
+    "How long have I been standing here?",  -- 3784
+    "Quiet water. Time to think.",  -- 3785
+    "I wonder what else is down there.",  -- 3786
+    "Who else has stood on this spot with a line in the water?",  -- 3787
+    "One more cast, or back to the road?",  -- 3788
+    "Not a fish. Somebody may be missing that.",  -- 3789
+    "The water gives back all sorts.",  -- 3790
+    "That has been down there a while.",  -- 3791
+    "Not what I was after. How did it get down there?",  -- 3792
+    "Somebody left this behind. Did they mean to come back?",  -- 3793
+    "Who packed this, and what happened to them?",  -- 3794
+    "How long has this been sitting here?",  -- 3795
+    "Does this still belong to anyone?",  -- 3796
+    "Every closed lid is a question.",  -- 3797
+    "That was worth stopping for.",  -- 3798
+    "Why would anyone leave something like this behind?",  -- 3799
+    "Somebody must have missed this.",  -- 3800
+    "That came up from the bottom. Who dropped it?",  -- 3801
+    "A box on a fishing line. What could be inside?",  -- 3802
+    "Rain coming on. The road will be mud within the hour.",  -- 3803
+    "The first drops. Somewhere a farmer is glad of it.",  -- 3804
+    "Rain. Everything smells of wet earth all at once.",  -- 3805
+    "It's started raining. Who out here has a roof to get under?",  -- 3806
+    "Rain on the leaves, then on everything else.",  -- 3807
+    "That's a downpour. Hard to hear anything over it.",  -- 3808
+    "Rain coming down in sheets. Every path is a stream now.",  -- 3809
+    "Soaked in a minute. Will anything in these bags be dry tonight?",  -- 3810
+    "A proper storm. The animals have all gone quiet.",  -- 3811
+    "Snow, falling soft. The world goes quiet under it.",  -- 3812
+    "Snowflakes on my sleeve. Every one a different shape, they say.",  -- 3813
+    "It's snowing. Tracks will be easy to follow now, and to be followed by.",  -- 3814
+    "Snow on the wind. How cold does it get here at night?",  -- 3815
+    "Snow coming down. Everything looks newer under it.",  -- 3816
+    "A real blizzard. Hard to see more than a few paces.",  -- 3817
+    "Snow driving sideways. Where does anyone shelter out here?",  -- 3818
+    "White on every side. Which way was the road?",  -- 3819
+    "Sand on the wind. It gets into everything.",  -- 3820
+    "A sandstorm rolling in. Eyes down, mouth shut.",  -- 3821
+    "Grit in my teeth already. How do the people here bear it?",  -- 3822
+    "The horizon's gone brown. Sand coming.",  -- 3823
+    "The rain's stopped. Everything is dripping and bright.",  -- 3824
+    "Clearing up. The air smells washed.",  -- 3825
+    "Rain's done. The puddles have the sky in them now.",  -- 3826
+    "The clouds are breaking. That was a good soaking.",  -- 3827
+    "The snow's stopped. Not a sound anywhere.",  -- 3828
+    "Snow's eased off. Every footprint will show now.",  -- 3829
+    "No more snow falling. The cold stays, though.",  -- 3830
+    "The sand's settled. The horizon is back.",  -- 3831
+    "The wind's dropped. Half the desert came along in my boots.",  -- 3832
+    "The sandstorm's passed. Everything is a shade more yellow.",  -- 3833
+    "A cavern of fire right under Orgrimmar. Do the people overhead ever think about it?",  -- 3834
+    "The Searing Blade made themselves at home down here, with a whole city overhead.",  -- 3835
+    "The Defias turned an old mine into a hideout, with room down here for a ship.",  -- 3836
+    "All that digging, and it ends up sheltering the Defias.",  -- 3837
+    "A druid came here to heal the land through the Emerald Dream. These caverns show how that went.",  -- 3838
+    "All this water under the dry Barrens. No wonder someone thought healing could start here.",  -- 3839
+    "Arugal summoned the worgen, and they overran this keep.",  -- 3840
+    "A whole keep in Silverpine, and the worgen have the run of it.",  -- 3841
+    "This was a temple to Elune once, before the water and worse things took it.",  -- 3842
+    "The Twilight's Hammer picked a drowned temple to gather in. They never choose anywhere cheerful.",  -- 3843
+    "A prison in the middle of Stormwind, and the prisoners took it over.",  -- 3844
+    "Strange to think of ordinary city streets just above all that.",  -- 3845
+    "The gnomes lost their whole city here. Every broken machine was somebody's work.",  -- 3846
+    "Troggs came up from below, and what was meant to stop them poisoned the city.",  -- 3847
+    "The quillboar hold these thorns sacred. How must we look to them, walking in like this?",  -- 3848
+    "The story goes that these thorns grew where the demigod Agamaggan fell.",  -- 3849
+    "Quillboar thorns again, with the dead stirring among them. The Scourge has found its way here.",  -- 3850
+    "Someone has been raising the dead on ground the quillboar hold sacred.",  -- 3851
+    "The Scarlet Crusade set out to fight the Scourge. When did they start seeing it in everyone?",  -- 3852
+    "These halls are as grand as any chapel. What gets preached in them now?",  -- 3853
+    "The titans left this place long before any of today's kingdoms. Who has been through it since?",  -- 3854
+    "Dwarves have been digging here for answers about where they came from.",  -- 3855
+    "The Sandfury trolls have held this city through more sandstorms than anyone has counted.",  -- 3856
+    "A troll city out in Tanaris, and the desert still hasn't swallowed it.",  -- 3857
+    "The centaur hold this place sacred. Their story began down here.",  -- 3858
+    "If the old tale is true, every centaur descends from Zaetar and Theradras.",  -- 3859
+    "The Atal'ai raised this temple for Hakkar. It went down into the swamp for good reason.",  -- 3860
+    "The green dragonflight sank this place, and they're still keeping watch over it.",  -- 3861
+    "A whole Dark Iron city inside the mountain. How long would it take to learn every road in it?",  -- 3862
+    "The Dark Irons answer to Ragnaros down here, whether they like it or not.",  -- 3863
+    "Orcs and black dragons, all wanting the same mountain.",  -- 3864
+    "Rend Blackhand calls himself warchief up here. Not every orc would agree.",  -- 3865
+    "This was a night elf city once. Ogres and satyrs squat in what's left.",  -- 3866
+    "All that old learning, and now the ogres have a king in the ruins.",  -- 3867
+    "A school for necromancy under Caer Darrow. Who signs up for lessons like these?",  -- 3868
+    "This ground belonged to the Barov family once. What would they make of it now?",  -- 3869
+    "This was a living city once. Arthas saw to it that it wouldn't be again.",  -- 3870
+    "Parts of the city still burn. Some stories don't end, they smoulder.",  -- 3871
+    "All this fire, and Ragnaros at the heart of it.",  -- 3872
+    "A black dragon doesn't give up her lair politely.",  -- 3873
+    "One less thing waiting in the dark.",  -- 3874
+    "I wonder what it was guarding, and for whom.",  -- 3875
+    "Will anyone miss it?",  -- 3876
+    "That's the end of its story. How did it begin?",  -- 3877
+    "%s. Worth a good look around.",  -- 3878
+    "%s. I wonder who calls this home, and how they like it.",  -- 3879
+    "%s. Eyes open: every place has its own trouble.",  -- 3880
+    "%s. What stories do they tell about a place like this?",  -- 3881
+    "“%s”, done. That one was no errand.",  -- 3882
+    "“%s” is finished. Was it worth what it took?",  -- 3883
+    "“%s”, finished. Someone's day just got better.",  -- 3884
+    "“%s”, done. I wonder what happens to them now.",  -- 3885
+    "That makes %d of these in my journal.",  -- 3886
+    "My journal's first of these came from %s.",  -- 3887
+    "My heaviest of these is still %s, landed at %s.",  -- 3888
+    "That's %d of these since I got to this water.",  -- 3889
+    "%d got away since I started here. This one didn't.",  -- 3890
+    "Catch number %d for the journal.",  -- 3891
+    "%s, %s.",  -- 3892
+    "%s.",  -- 3893
+    "A new one for my journal.",  -- 3894
+    "My best before was %s.",  -- 3895
+    "%d finds like this since I started keeping count.",  -- 3896
+    "%s is down.",  -- 3897
+    "%s again. That makes %d times.",  -- 3898
+    "I know this fight. That makes %d times.",  -- 3899
+    "earlier today",  -- 3900
+    "a few days ago",  -- 3901
+    "about a week ago",  -- 3902
+    "a few weeks ago",  -- 3903
+    "months ago",  -- 3904
+    "Back in %s. Last time was %s.",  -- 3905
+    "%s again. I was last here %s.",  -- 3906
+    "Here again: %s. Last came through %s.",  -- 3907
+    "Back in %s. Last time was %s, and I was level %d then.",  -- 3908
+    "%s again. I was last here %s, at level %d.",  -- 3909
+    "I did plenty of work for them while I was here.",  -- 3910
+    "I did a few jobs for them while I was here.",  -- 3911
+    "I did a job for them while I was here.",  -- 3912
+    "Spent a good while fishing, too.",  -- 3913
+    "%s. Catches from here in my journal: %d.",  -- 3914
+    "%s: %d jobs done here since I started keeping count.",  -- 3915
+    "Character commentary",  -- 3916
+    "now and then your character has something to say about a catch, a chest, a dungeon boss, a new place, the weather turning or a quest done: out loud in your race's voice, or a quiet thought in plain words. On screen only, never in chat, and never in a fight. It needs the narrative switched on",  -- 3917
+    "%d absorbed",  -- 3918
+    "Feed on the right",  -- 3919
+    "One in the middle",  -- 3920
+    "%d crit heals",  -- 3921
+    "%d crits",  -- 3922
+    "Judgement",  -- 3923
+    "Big moments: where",  -- 3924
+    "a block just above the cooldown callouts on the right of your character, the newest nearest them and the older ones moving up over it as they fade, or one at a time in the middle",  -- 3925
+    "show what a big moment looks and feels like",  -- 3926
+    "Stories are written in English only for now.",  -- 3927
+    "Stories are off: /cchud stories on (they need the narrative on too).",  -- 3928
+    "Stories are held until you are out of combat.",  -- 3929
+    "No story comes to mind just now.",  -- 3930
+    "Stories are put off for half an hour. /cchud story tells one sooner.",  -- 3931
+    "Story: pause, go on, or tell one now",  -- 3932
+    "Story: not now",  -- 3933
+    "Nothing has been shown to mark yet.",  -- 3934
+    "Marked: %s",  -- 3935
+    "Nothing more to think about this place for now.",  -- 3936
+    "This character has heard none of the stories now.",  -- 3937
+    "Story rehearsal: on. Stories come far sooner, on foot too, and each is written down to read back. /cchud storytest flag <a note> marks the last; /cchud storytest off ends it.",  -- 3938
+    "Story rehearsal: off. Stories are back to their usual pace.",  -- 3939
+    "Story rehearsal is on: /cchud storytest off ends it.",  -- 3940
+    "pause the story being told or go on with it; with none, tell one now",  -- 3941
+    "stop the story being told and put stories off for half an hour",  -- 3942
+    "try the stories out: far sooner, on foot too, each written down. here: a thought about this place now; flag <a note>: mark the last one; reset: hear them all again",  -- 3943
+    "Honor",  -- 3944
+    "Choose one of these rewards:",  -- 3945
+    "Rewards",  -- 3946
+    "Goodbye",  -- 3947
+    "Okay",  -- 3948
+    "Accept",  -- 3949
+    "Decline",  -- 3950
+    "Required items:",  -- 3951
+    "Complete quest",  -- 3952
+    "Choose your reward first.",  -- 3953
+    "Currently equipped",  -- 3954
+    "Pause",  -- 3955
+    "Skip",  -- 3956
+    "%d experience",  -- 3957
+    "Quest Objectives",  -- 3958
+    "More below: right stick",  -- 3959
+    "More below: mouse wheel",  -- 3960
+    "Resume",  -- 3961
+    "Hold %s to skip",  -- 3962
+    "The controller is on another window, so you can't pick an answer with the d-pad. Press %s to bring it here.",  -- 3963
+    "Press %s again to complete the quest.",  -- 3964
+    "Click again to complete the quest.",  -- 3965
+    "Press %s to choose this reward.",  -- 3966
+    "Click to choose this reward.",  -- 3967
+    "collected",  -- 3968
+    "collected from another item",  -- 3969
+    "not collected yet",  -- 3970
+    "Appearance",  -- 3971
+    "Pick a set to put its pieces on your outfit. Press %s to keep it; nothing is paid before that.",  -- 3972
+    "Looking through your collection...",  -- 3973
+    "Your outfit is back as it was.",  -- 3974
+    "%s: %d of %d pieces put on.",  -- 3975
+    "%d could not go on this outfit.",  -- 3976
+    "One complete set",  -- 3977
+    "One set you have pieces of",  -- 3978
+    "%d complete sets",  -- 3979
+    "%d sets you have pieces of",  -- 3980
+    "you can't wear this",  -- 3981
+    "missing",  -- 3982
+    "All %d pieces",  -- 3983
+    "%d of %d pieces",  -- 3984
+    "Missing: %s",  -- 3985
+    "No complete sets yet. Press %s to see all your sets.",  -- 3986
+    "Show all sets",  -- 3987
+    "No sets yet. Items that share a name, like Green Iron Helm and Green Iron Gauntlets, show here once you have one of them.",  -- 3988
+    "Undo",  -- 3989
+    "Complete sets only",  -- 3990
+    "Delete the custom set %s? It can't be brought back.",  -- 3991
+    "Delete",  -- 3992
+    "Point at a custom set first.",  -- 3993
+    "%s  Delete custom set",  -- 3994
 }
 
 local TRANSLATIONS = {
@@ -7454,7 +7452,7 @@ local TRANSLATIONS = {
         "Es gibt noch ab und zu einen Punkt, also stell es jetzt her: %s braucht es.",  -- 3445
         "Für dich jetzt grau, gibt also keine Fertigkeitspunkte. Stelle es für %s her.",  -- 3446
         "Die Anleitungen leveln diesen Abschnitt mit dem Sammeln von %s.",  -- 3447
-        "%s: höchstens %d bis %d. Du hast %d, also noch höchstens %d.",  -- 3448
+        "%d weitere",  -- 3448
         "für %s",  -- 3449
         "Kaufen ist billiger, als es aus %s herzustellen",  -- 3450
         "Hergestellt aus %s",  -- 3451
@@ -7471,538 +7469,536 @@ local TRANSLATIONS = {
         "bis zu x%d",  -- 3462
         "behalten, dazu %d weitere, für %s (%d)",  -- 3463
         "behalten für %s (%d)",  -- 3464
-        "bis zu %d",  -- 3465
-        "Klicke auf einen Eintrag, um ihn zu farmen.",  -- 3466
-        "Alles farmen",  -- 3467
-        "Der Plan",  -- 3468
-        "Das farmen",  -- 3469
-        "Mit der Bank",  -- 3470
-        "Ausblenden",  -- 3471
-        "Plan bedienen",  -- 3472
-        "zweimal zum Ausblenden",  -- 3473
-        "Hier gibt es nichts anzuprobieren.",  -- 3474
-        "%d zur Farmliste hinzugefügt.",  -- 3475
-        "Nichts fehlt: Du hast alles, was nötig ist.",  -- 3476
-        "Öffne das Fenster eines Berufs, um einen Plan zu erstellen.",  -- 3477
-        "Der Mentor (Levelplan): zeigen / verbergen",  -- 3478
-        "zeigt den Levelplan des zuletzt geöffneten Berufsfensters, mit den Tasten des Controllers darauf",  -- 3479
-        "Links der Quests",  -- 3480
-        "Rechts der Quests",  -- 3481
-        "Unter den Quests",  -- 3482
-        "Die Farmliste ist voll.",  -- 3483
-        "Farmliste: %s, %d gewünscht.",  -- 3484
-        "Farmen",  -- 3485
-        "%d weitere",  -- 3486
-        "Noch nichts zu farmen.",  -- 3487
-        "Klicke auf einen Eintrag, um ihn zu wählen.",  -- 3488
-        "Einen Stapel mehr",  -- 3489
-        "Entfernen",  -- 3490
-        "Leeren",  -- 3491
-        "Alles von der Farmliste nehmen?",  -- 3492
-        "Farmliste: wählen / fertig",  -- 3493
-        "Farmliste: den Gegenstand hinzufügen, auf den du zeigst",  -- 3494
-        "Das steht nicht auf der Farmliste.",  -- 3495
-        "Die Farmliste ist leer.",  -- 3496
-        "Farmliste: wo sie sitzt",  -- 3497
-        "die Farmliste links der Questliste, rechts davon oder unter ihren Quests",  -- 3498
-        "die Farmliste neben der Questliste: mit dem Controller wählen; add <Gegenstand> [wie viele], remove <Gegenstand>, clear, oder left / right / bottom für ihren Platz",  -- 3499
-        "Bedrohung in Prozent",  -- 3500
-        "dein Anteil an der Bedrohung als Zahl neben dem Bedrohungssymbol, am Zielrahmen und an Namensplaketten",  -- 3501
-        "Gesundheitszahl",  -- 3502
-        "die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten, wo der Prozentwert reicht)",  -- 3503
-        "Deine Debuffs",  -- 3504
-        "deine Debuffs auf der Einheit, über ihrem Namen, mit ihrer Zeit",  -- 3505
-        "Debuffs von allen",  -- 3506
-        "die Debuffs, die das Spiel für Namensplaketten von allen markiert, nicht nur von dir",  -- 3507
-        "Gegnerische Buffs",  -- 3508
-        "die Stärkungen eines Feindes neben seinen Schwächungen: die wichtigen (wichtig, wütend oder von dir bannbar oder stehlbar), oder alle, wenn Nur die Effekte, die zählen aus ist",  -- 3509
-        "Massenkontroll-Symbol",  -- 3510
-        "ein großes Symbol mit Restzeit, wenn die Einheit betäubt, bewegungsunfähig, in Furcht versetzt ist...",  -- 3511
-        "Aggro-Leuchten",  -- 3512
-        "ein Schildsymbol und ein Leuchten hinter dem Namen: rot, solange es dich angreift, rot und gelb, wenn du es gleich ziehst, gelb und blau, wenn du es verlierst, blau, wenn es nicht auf dir ist",  -- 3513
-        "Questmarkierung",  -- 3514
-        "eine goldene Markierung an Einheiten, die deine Quests noch brauchen",  -- 3515
-        "Namensplaketten-Animationen",  -- 3516
-        "Plaketten blenden ein, niedrige Gesundheit atmet, Massenkontrolle schimmert",  -- 3517
-        "Klein",  -- 3518
-        "Normal",  -- 3519
-        "Groß",  -- 3520
-        "Voller Name",  -- 3521
-        "Kurzer Name",  -- 3522
-        "Kein Name",  -- 3523
-        "Minimal mini",  -- 3524
-        "Namensplakettengröße",  -- 3525
-        "wie groß die Leisten auf Namensplaketten sind: klein und schmal, normal oder groß (breiter und höher)",  -- 3526
-        "Namen auf Namensplaketten",  -- 3527
-        "der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder ausgeblendet (der Zielrahmen hat den vollen Namen; Stufe und Klassensymbol bleiben). Plaketten ohne Leiste, etwa die eines freundlichen NPCs, behalten immer ihren Namen",  -- 3528
-        "Aussehen der Namensplaketten",  -- 3529
-        "alle Einstellungen der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer",  -- 3530
-        "Spielertitel",  -- 3531
-        "zeigt den Titel eines Spielers neben seinem Namen an",  -- 3532
-        "Gilden und NSC-Berufe",  -- 3533
-        "eine Zeile unter dem Namen: die Gilde des Spielers oder die Tätigkeit des NSC",  -- 3534
-        "Leisten für Freunde im Kampf",  -- 3535
-        "freundliche Namensplaketten zeigen Gesundheit, Ressource und Zauber, solange sich die Einheit im Kampf befindet",  -- 3536
-        "Die freundlichen Namensplaketten des Spiels",  -- 3537
-        "freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) behalten das Aussehen des Spiels; unsere nur bei Feinden",  -- 3538
-        "Ressourcenleisten",  -- 3539
-        "eine schmale Mana-, Wut- oder Energieleiste unter der Gesundheitsleiste",  -- 3540
-        "Zauberziel",  -- 3541
-        "wer das Ziel eines Zaubers ist, neben dem Namen des Zaubers",  -- 3542
-        "Gesundheit in Prozent",  -- 3543
-        "der Gesundheitswert in Prozent auf der Leiste",  -- 3544
-        "Name auf der Plakette deines Ziels",  -- 3545
-        "aus: kein Name und keine Stufe auf der Plakette deines Ziels (sie stehen im Zielrahmen)",  -- 3546
-        "Stufen auf Namensplaketten",  -- 3547
-        "die Stufe vor dem Namen eines Gegners, nach Schwierigkeit gefärbt",  -- 3548
-        "Kompakte Namensplaketten",  -- 3549
-        "Namensplaketten etwa halb so breit",  -- 3550
-        "Auffällige Gegnerzauber",  -- 3551
-        "der Zauber eines Gegners blinkt, schwillt an und pulsiert immer schneller, bis er gewirkt wird, damit er rechtzeitig unterbrochen werden kann",  -- 3552
-        "Klassensymbole auf Namensplaketten",  -- 3553
-        "das Klassensymbol eines Spielers vor seinem Namen, ob Freund oder Feind",  -- 3554
-        "Was NPCs tun, als Symbole",  -- 3555
-        "ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die Symbole des Spiels; sie erscheinen auch, solange die Plakette selbst verborgen ist, bis du auf sie zeigst)",  -- 3556
-        "Freundliche NPCs nur beim Zeigen",  -- 3557
-        "die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip",  -- 3558
-        "Namen über Dingen, mit denen du interagieren kannst",  -- 3559
-        "ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: kein Name, da die Anzeige des Spiels sie bereits benennt)",  -- 3560
-        "Kompakte Spieler-Namensplaketten in Menschenmengen",  -- 3561
-        "in einer Hauptstadt oder wo sich draußen in der Welt viele Spieler sammeln, zeigen die Plaketten anderer Spieler nur Stufe, Klassensymbol und Vornamen, mit einer schmalen Leiste, während sie kämpfen, damit ein voller Platz lesbar bleibt; wen du anvisierst oder auf wen du zeigst, erscheint vollständig (in Dungeons und Schlachtzügen zeichnet das Spiel freundliche Plaketten selbst)",  -- 3562
-        "Gruppe und Gilde hervorheben",  -- 3563
-        "ein sanftes Leuchten hinter dem Namen eines Spielers aus deiner Gruppe oder Gilde, in der Farbe deines Gruppen- (oder Schlachtzugs-) und Gildenchats, damit du sie im Vorbeigehen erkennst; die Gildenzeile eines Gildenmitglieds nimmt diese Farbe ebenfalls an, und im Gedränge behält deine Gruppe volle Namensplaketten",  -- 3564
-        "Mini-Namensplaketten",  -- 3565
-        "Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, ist eine Option des Spiels)",  -- 3566
-        "Gruppen-Namensplaketten in Dungeons: nur Namen",  -- 3567
-        "in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler, und Addons können sie nicht ändern, daher werden dort die Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); deine Optionen werden beim Verlassen wiederhergestellt",  -- 3568
-        "Gruppen-Namensplaketten in Dungeons: ausgeblendet",  -- 3569
-        "in einem Dungeon oder Schlachtzug die Namensplaketten des Spiels für freundliche Spieler ganz ausschalten (und beim Verlassen wieder so, wie du sie hattest)",  -- 3570
-        "zeigt, was das Spiel für den Namen deines Ziels liefert (zur Fehlersuche)",  -- 3571
-        "die Namensplaketten auf dem Bildschirm auflisten und ob sie unser Aussehen tragen (zur Fehlersuche)",  -- 3572
-        "Also gut.",  -- 3573
-        "Och, was für ein Haufen.",  -- 3574
-        "So, mal sehen, mal sehen...",  -- 3575
-        "Elune, gib mir Geduld.",  -- 3576
-        "Bei den Naaru, was für ein Durcheinander.",  -- 3577
-        "Verflixter Rucksack.",  -- 3578
-        "Ein ordentlicher Rucksack ist ein leichter Rucksack.",  -- 3579
-        "Pah. Zu viel Kram.",  -- 3580
-        "Totes Gewicht, das alles.",  -- 3581
-        "Geduld. Die Erdenmutter sorgt für uns.",  -- 3582
-        "Ey, was ham wir denn hier, Mann?",  -- 3583
-        "Welch ein Durcheinander. Unschicklich.",  -- 3584
-        "Zeit ist Geld. Zählen wir nach.",  -- 3585
-        "Unordnung. So geht das nicht.",  -- 3586
-        "Zu schwer. Der Wind mag leichtes Gepäck.",  -- 3587
-        "Jo, das reicht.",  -- 3588
-        "Elune sei Dank.",  -- 3589
-        "Das Licht sorgt für uns.",  -- 3590
-        "Hrm. Gut genug.",  -- 3591
-        "Hm. Genug zum Kämpfen.",  -- 3592
-        "Mit leichtem Gepäck. Gut.",  -- 3593
-        "Annehmbar. Gerade so.",  -- 3594
-        "Alles erfasst. Gut.",  -- 3595
-        "Leicht genug für den Wind. Gut.",  -- 3596
-        "Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.",  -- 3597
-        "Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.",  -- 3598
-        "Plunder: %d, hier %s wert. X verkauft das Gewählte, oder Schlau verkaufen für alles.",  -- 3599
-        "%d davon gehören in die Bank: dort habe ich schon mehr davon, oder ich habe sie markiert. Einlagern, und rein damit.",  -- 3600
-        "Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.",  -- 3601
-        "Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.",  -- 3602
-        "Neu seit dem letzten Blick: %d. Der goldene Punkt markiert jedes.",  -- 3603
-        "Lohnt den Verkauf: %d. Sie stehen alle unter dem Filter Verkaufen, und jeder Tooltip sagt, wo es am meisten bringt.",  -- 3604
-        "Plunder: %d, %s wert. Der nächste Händler kann ihn haben.",  -- 3605
-        "Nur das Nötigste. Nichts, was sich zu verkaufen lohnt.",  -- 3606
-        "Alles in Ordnung, und %d Plätze frei.",  -- 3607
-        "Deine Ausrüstung ist repariert: %s.",  -- 3608
-        "Ich kann deine Ausrüstung für %s reparieren; ein kaputtes Teil gibt dir weder Rüstung noch Werte.",  -- 3609
-        "Deine Taschen sind voll. Ich nehme %d Sachen für %s: Schlau verkaufen, und du hast wieder Platz.",  -- 3610
-        "Ich gebe dir %s für %d Sachen: den Plunder und was das Auktionshaus nicht besser bezahlt. Schlau verkaufen, und fertig.",  -- 3611
-        "Behalte die %d, die das Auktionshaus will: es zahlt %s mehr als ich.",  -- 3612
-        "Deine Taschen sind voll. Verkauf mir erst etwas, bevor du kaufst.",  -- 3613
-        "Nichts in deinen Taschen, wofür ich gut zahlen würde. Sieh dir meine Waren an.",  -- 3614
-        "%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Drück Einlagern, und ich räume sie weg.",  -- 3615
-        "Ich verwahre mehr von %d Sachen, die du trägst. Drück Abheben, und ich fülle deine Taschen auf, bevor du aufbrichst.",  -- 3616
-        "Deine Taschen sind fast voll. Lass bei mir, was du unterwegs nicht brauchst.",  -- 3617
-        "Alles sicher bei mir, und deine Taschen haben %d Plätze frei.",  -- 3618
-        "Heute nichts für dich. Ich hab zweimal nachgesehen.",  -- 3619
-        "Briefe für dich: %d, nichts angehängt. Lies sie, wann du magst.",  -- 3620
-        "Briefe für dich: %d. Darin: %s.",  -- 3621
-        "Drücke Alles nehmen, um sie in einem Rutsch zu leeren.",  -- 3622
-        "Nachnahme: %d. Die öffnest und bezahlst du selbst.",  -- 3623
-        "Deine Taschen sind voll: die Gegenstände warten in ihren Briefen.",  -- 3624
-        "Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.",  -- 3625
-        "%s: etwa %s laut Karte. Diese Strecke bist du noch nicht geflogen.",  -- 3626
-        "%s: etwa %s, nach deinem letzten Flug dorthin.",  -- 3627
-        "%s: wie lange, kann ich noch nicht sagen. Flieg es einmal, dann weiß ich es.",  -- 3628
-        "%d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.",  -- 3629
-        "Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.",  -- 3630
-        "Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.",  -- 3631
-        "Jeder Fang kommt in meinen Feldführer, mit Gewicht und Sternen. Zwischen den Würfen kann ich ihn mit %s öffnen.",  -- 3632
-        "Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.",  -- 3633
-        "Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.",  -- 3634
-        "Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.",  -- 3635
-        "Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: auf der Angelanzeige steht ein ? für jede, die ich dort noch nicht gefangen habe.",  -- 3636
-        "Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.",  -- 3637
-        "Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.",  -- 3638
-        "Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.",  -- 3639
-        "„%s“",  -- 3640
-        "Na, was haben wir denn da?",  -- 3641
-        "Beim Licht, da ist ja was Neues!",  -- 3642
-        "Och, was bist du denn für einer?",  -- 3643
-        "Aye, das ist 'n neuer Fund!",  -- 3644
-        "Ooh! Ein neues Exemplar!",  -- 3645
-        "Faszinierend! Liegt da eine Anleitung bei?",  -- 3646
-        "Bei Elunes Licht, was bist du?",  -- 3647
-        "Die Tiefe hat mir noch immer etwas zu zeigen.",  -- 3648
-        "Das Licht zeigt mir etwas Neues!",  -- 3649
-        "Ah! Wir kennen uns noch nicht, Kleines.",  -- 3650
-        "Hrm. Den da kenne ich nicht.",  -- 3651
-        "Na so was. Ein Neuling.",  -- 3652
-        "Ah, ein neuer Freund! Willkommen, willkommen.",  -- 3653
-        "Jeder Teich hat eine Überraschung.",  -- 3654
-        "Hah! Ein neuer Gegner. Ein kurzer Kampf.",  -- 3655
-        "Geister, was ist das für einer?",  -- 3656
-        "Aus der Tiefe gezerrt. Das Gefühl kenne ich.",  -- 3657
-        "Ein Neuer. Ganz ruhig, tot sein ist gar nicht so schlimm.",  -- 3658
-        "Ein neues Gesicht aus dem Wasser. Sei gegrüßt, Kleines.",  -- 3659
-        "Die Erdenmutter hat mir noch immer etwas zu zeigen.",  -- 3660
-        "So einen hatt ich noch nie am Haken, Mann!",  -- 3661
-        "Was schicken mir die Loa jetz'?",  -- 3662
-        "Oh? Etwas, das ich noch nicht gesehen habe.",  -- 3663
-        "Wie exotisch. Und wie nass.",  -- 3664
-        "Neue Ware! Was die wohl einbringt?",  -- 3665
-        "So was noch nie gesehen. Muss ja keiner wissen.",  -- 3666
-        "Bisher nirgends verzeichnet. Das werde ich ändern.",  -- 3667
-        "Ein neues Exemplar. Das gehört in die Archive.",  -- 3668
-        "Etwas, das ich noch nicht kenne. Die Winde lehren noch immer.",  -- 3669
-        "Der Wind hat mich ans richtige Wasser geführt.",  -- 3670
-        "Davon würde das ganze Dorf satt!",  -- 3671
-        "Also der gehört auf die Tafel des Königs!",  -- 3672
-        "Och, nu guck dir diesen Brocken an!",  -- 3673
-        "Bei der Esse, der gehört ins Museum!",  -- 3674
-        "Bemerkenswert! Dafür ist meine Waage nicht gebaut!",  -- 3675
-        "Ein neuer Rekord! Ich brauche ein größeres Netz!",  -- 3676
-        "Elunes Licht meint es gut mit mir.",  -- 3677
-        "Ein prachtvolles Geschöpf. Natürlich kam es zu mir.",  -- 3678
-        "Bei den Naaru, wie prächtig!",  -- 3679
-        "Ein großes Geschenk. Ich danke dafür.",  -- 3680
-        "Donnerwetter, was für ein Ungetüm!",  -- 3681
-        "Das nenne ich mal einen Fang.",  -- 3682
-        "Ho ho! Der ist ja allein schon ein Festmahl!",  -- 3683
-        "Hab Geduld, und sieh, was kommt!",  -- 3684
-        "Ein würdiger Gegner!",  -- 3685
-        "Er hat ehrenhaft gekämpft. Er wird uns gut nähren.",  -- 3686
-        "Tja. Da hätte ich fast etwas gefühlt.",  -- 3687
-        "Sieh an. Da unten ist etwas prächtig gediehen.",  -- 3688
-        "Die Erdenmutter ist heute großzügig.",  -- 3689
-        "Darauf eine ruhige Pfeife Friedensblume.",  -- 3690
-        "Boah, Mann! Is' das 'n Riese!",  -- 3691
-        "Die Loa sind großzügig. Die wolln dafür was zurück.",  -- 3692
-        "Das ist meiner doch würdig.",  -- 3693
-        "Prächtig. Natürlich.",  -- 3694
-        "Ka-tsching! Seht euch diese Größe an!",  -- 3695
-        "Und wenn ich's erzähle, ist er doppelt so groß!",  -- 3696
-        "Außergewöhnlich. Und kein Geist musste ihn mir reichen.",  -- 3697
-        "Bemerkenswert. Unsere Gelehrten wären neidisch.",  -- 3698
-        "Ein großes Geschenk! Dafür stehe ich beim Wind in der Schuld.",  -- 3699
-        "Seht nur! Diese Schuld begleiche ich gern.",  -- 3700
-        "Und damit hat sich's!",  -- 3701
-        "Das Licht steht uns bei!",  -- 3702
-        "Ha! Runter mit dir, und bleib liegen!",  -- 3703
-        "Darauf 'ne Runde Bier!",  -- 3704
-        "Hypothese bestätigt: Wir gewinnen!",  -- 3705
-        "Testlauf beendet! Kaum Explosionen!",  -- 3706
-        "Elunes Licht hat dich gerichtet.",  -- 3707
-        "Es ist vollbracht. Es stand nie wirklich in Zweifel.",  -- 3708
-        "Das Licht siegt!",  -- 3709
-        "Es ist zu Ende. Möge es niemanden mehr plagen.",  -- 3710
-        "Diesmal bleibst du liegen.",  -- 3711
-        "Die Jagd ist vorbei.",  -- 3712
-        "Ein guter Kampf! Na, wer hat Hunger?",  -- 3713
-        "Ausatmen. Es ist vorbei.",  -- 3714
-        "Sieg! Lok'tar!",  -- 3715
-        "Du hast gut gekämpft. Stirb in Ehren.",  -- 3716
-        "Bleib tot. Manche von uns durften das nicht.",  -- 3717
-        "Willkommen auf der anderen Seite. An den Geruch gewöhnt man sich.",  -- 3718
-        "Wandle nun mit den Ahnen.",  -- 3719
-        "Es ist getan. Lasst das Land ruhen.",  -- 3720
-        "Bleib liegen, Mann, un' nimm dein' bösen Juju mit!",  -- 3721
-        "Die Loa ham's gesehn. Hoffentlich hat's denen gefallen.",  -- 3722
-        "Makellos. Wie erwartet.",  -- 3723
-        "Wie ermüdend. Der Nächste?",  -- 3724
-        "Ha! Habt ihr DAS gesehen?",  -- 3725
-        "Kleines Paket, großes Finale!",  -- 3726
-        "Können und Studium. Mehr haben wir nicht gebraucht.",  -- 3727
-        "Ein weiterer Beweis, was wir aus eigener Kraft vermögen.",  -- 3728
-        "Die Winde waren mit uns. Dafür schulden wir ihnen etwas.",  -- 3729
-        "Es ist getan. Gebt dem Wind, was ihm zusteht.",  -- 3730
-        "Beim Licht, seht euch das an!",  -- 3731
-        "Das hilft uns über den Winter!",  -- 3732
-        "Och, na das is' mal 'n Schatz!",  -- 3733
-        "Aye, das Graben hat sich gelohnt!",  -- 3734
-        "Ooh, was ist drin? Was ist drin?",  -- 3735
-        "Eine Überraschungskiste! Die liebste Sorte!",  -- 3736
-        "Was andere verlieren, enthüllt Elune.",  -- 3737
-        "Gut versteckt. Nicht gut genug.",  -- 3738
-        "Ein unverhoffter Segen!",  -- 3739
-        "Der Verlust eines anderen. Möge er gut genutzt werden.",  -- 3740
-        "Hrm. Das hab ich kommen riechen.",  -- 3741
-        "Mal sehen, was das Verstecken wert war.",  -- 3742
-        "Oh, ein Geschenk! Für mich?",  -- 3743
-        "In jeder Kiste steckt eine Geschichte. In manchen auch Naschwerk.",  -- 3744
-        "Beute! Gut.",  -- 3745
-        "Nimm es. Wer es hierließ, konnte es nicht halten.",  -- 3746
-        "Der Vorbesitzer beschwert sich nicht.",  -- 3747
-        "Ein Geschenk von lieben Verblichenen. Da sage ich nicht nein.",  -- 3748
-        "Nehmen wir nur, was wir brauchen.",  -- 3749
-        "Möge Frieden finden, wer dies zurückließ.",  -- 3750
-        "Ooh, glänzt ja! Hoffentlich is' da kein Fluch drauf, Mann.",  -- 3751
-        "Keiner lässt Beute umsonst liegen. Pass auf dein' Rücken auf.",  -- 3752
-        "Endlich etwas mit Geschmack.",  -- 3753
-        "Staubig. Ich nehme es trotzdem.",  -- 3754
-        "Hauptgewinn! Ich meine... ein sehr bescheidener Fund.",  -- 3755
-        "Finderlohn: alles!",  -- 3756
-        "Von anderen verloren. Von denen geborgen, die hinsehen.",  -- 3757
-        "Mal sehen, was geringere Sucher übersehen haben.",  -- 3758
-        "Der Wind führt, und seht, was da liegt!",  -- 3759
-        "Eine Gabe am Wegesrand. Vergiss nicht, etwas zurückzugeben.",  -- 3760
-        "Merk dir, wo der herkam.",  -- 3761
-        "Noch eine Seite fürs Journal.",  -- 3762
-        "Schwer für seine Art. Der hat gut gefressen.",  -- 3763
-        "Ein großer. Der hat sich ordentlich gewehrt.",  -- 3764
-        "So große sieht man nicht oft.",  -- 3765
-        "Den haben meine Arme gespürt.",  -- 3766
-        "Kaum den Köder wert. Seinen Freunden kann er erzählen, er sei größer gewesen.",  -- 3767
-        "Ein kleiner. In einem Jahr wäre das ein richtiger Fang gewesen.",  -- 3768
-        "Klein, aber er zählt.",  -- 3769
-        "Mehr Versprechen als Fisch.",  -- 3770
-        "Schnapper haben das Maul zum Namen. Vorsicht mit den Fingern am Haken.",  -- 3771
-        "Welse tasten sich mit ihren Barteln über den Grund. Trübes Wasser macht ihnen nichts.",  -- 3772
-        "Aale sind nur Muskeln und Schleim. Einen vom Haken zu bekommen ist ein Kampf für sich.",  -- 3773
-        "Lachse schwimmen gegen den Strom. Ist das Sturheit, oder kennen sie den Heimweg?",  -- 3774
-        "Forellen mögen kaltes, klares, fließendes Wasser, und ein Schatten verscheucht sie.",  -- 3775
-        "Kabeljau ist ehrliches Essen: schlicht, sättigend und gesalzen lange haltbar.",  -- 3776
-        "Wo eine Makrele ist, ist meist ein ganzer Schwarm.",  -- 3777
-        "Thunfische sind für Tempo gebaut. Der hat nicht aufgehört zu ziehen.",  -- 3778
-        "Kleinzeug. Eine volle Pfanne davon macht trotzdem satt.",  -- 3779
-        "Hummer beißen weniger an, als dass sie sich festhalten und nicht mehr loslassen.",  -- 3780
-        "Tintenfisch. Vorsicht mit der Tinte.",  -- 3781
-        "Barsche kämpfen hart und springen, wann sie nur können.",  -- 3782
-        "Die hier halten sich an stilles Wasser. Wissen sie etwas, was die anderen nicht wissen?",  -- 3783
-        "Seine Kraft beweist so einer am Ende der Schnur.",  -- 3784
-        "Solange die Schnur draußen ist, muss nichts anderes entschieden werden.",  -- 3785
-        "Wie lange stehe ich schon hier?",  -- 3786
-        "Stilles Wasser. Zeit zum Nachdenken.",  -- 3787
-        "Was wohl sonst noch da unten ist?",  -- 3788
-        "Wer wohl sonst schon an dieser Stelle die Angel ausgeworfen hat?",  -- 3789
-        "Noch ein Wurf, oder zurück auf die Straße?",  -- 3790
-        "Kein Fisch. Das vermisst vielleicht jemand.",  -- 3791
-        "Das Wasser gibt allerlei zurück.",  -- 3792
-        "Das lag schon eine Weile da unten.",  -- 3793
-        "Nicht das, worauf ich aus war. Wie ist das da hinuntergekommen?",  -- 3794
-        "Das hat jemand zurückgelassen. Wollte er noch einmal wiederkommen?",  -- 3795
-        "Wer hat das wohl gepackt, und was ist aus ihm geworden?",  -- 3796
-        "Wie lange liegt das schon hier?",  -- 3797
-        "Gehört das noch jemandem?",  -- 3798
-        "Jeder geschlossene Deckel ist eine Frage.",  -- 3799
-        "Dafür hat sich der Halt gelohnt.",  -- 3800
-        "Warum sollte jemand so etwas zurücklassen?",  -- 3801
-        "Das hat bestimmt jemand vermisst.",  -- 3802
-        "Das kam vom Grund herauf. Wer hat es fallen lassen?",  -- 3803
-        "Eine Kiste an der Angel. Was wohl drin ist?",  -- 3804
-        "Regen zieht auf. In einer Stunde ist der Weg nur noch Schlamm.",  -- 3805
-        "Die ersten Tropfen. Irgendwo freut sich ein Bauer.",  -- 3806
-        "Regen. Auf einmal riecht alles nach nasser Erde.",  -- 3807
-        "Es hat angefangen zu regnen. Wer hat hier draußen schon ein Dach zum Unterstellen?",  -- 3808
-        "Regen auf den Blättern, dann auf allem anderen.",  -- 3809
-        "Das ist ein Wolkenbruch. Man hört kaum noch etwas anderes.",  -- 3810
-        "Es schüttet wie aus Eimern. Jeder Pfad ist jetzt ein Bach.",  -- 3811
-        "In einer Minute durchnässt. Ob heute Nacht irgendwas in diesen Taschen trocken ist?",  -- 3812
-        "Ein richtiges Unwetter. Die Tiere sind alle verstummt.",  -- 3813
-        "Schnee, der sacht fällt. Darunter wird die Welt still.",  -- 3814
-        "Schneeflocken auf meinem Ärmel. Jede hat eine andere Form, sagt man.",  -- 3815
-        "Es schneit. Spuren lassen sich jetzt leicht verfolgen, und meine auch.",  -- 3816
-        "Schnee im Wind. Wie kalt wird es hier nachts?",  -- 3817
-        "Schnee fällt. Darunter wirkt alles wie neu.",  -- 3818
-        "Ein echter Schneesturm. Man sieht kaum ein paar Schritte weit.",  -- 3819
-        "Der Schnee kommt von der Seite. Wo sucht man hier draußen Schutz?",  -- 3820
-        "Weiß, wohin man schaut. Wo war noch mal der Weg?",  -- 3821
-        "Sand im Wind. Er dringt überall hinein.",  -- 3822
-        "Ein Sandsturm zieht auf. Augen runter, Mund zu.",  -- 3823
-        "Schon Sand zwischen den Zähnen. Wie halten die Leute hier das aus?",  -- 3824
-        "Der Horizont ist braun geworden. Sand kommt.",  -- 3825
-        "Der Regen hat aufgehört. Alles tropft und glänzt.",  -- 3826
-        "Es klart auf. Die Luft riecht frisch gewaschen.",  -- 3827
-        "Der Regen ist vorbei. In den Pfützen liegt jetzt der Himmel.",  -- 3828
-        "Die Wolken reißen auf. Das war eine ordentliche Dusche.",  -- 3829
-        "Es schneit nicht mehr. Nirgends ein Laut.",  -- 3830
-        "Der Schneefall hat nachgelassen. Jetzt sieht man jeden Fußabdruck.",  -- 3831
-        "Kein Schnee mehr. Die Kälte bleibt aber.",  -- 3832
-        "Der Sand hat sich gelegt. Der Horizont ist wieder da.",  -- 3833
-        "Der Wind hat sich gelegt. Die halbe Wüste steckt in meinen Stiefeln.",  -- 3834
-        "Der Sandsturm ist vorbei. Alles ist einen Hauch gelber.",  -- 3835
-        "Eine Höhle voller Feuer, genau unter Orgrimmar. Ob die Leute oben je daran denken?",  -- 3836
-        "Die Sengende Klinge hat sich hier unten eingerichtet, mit einer ganzen Stadt über dem Kopf.",  -- 3837
-        "Die Defias haben aus einer alten Mine ein Versteck gemacht, mit Platz für ein Schiff.",  -- 3838
-        "So viel Graberei, und am Ende finden die Defias darin Unterschlupf.",  -- 3839
-        "Ein Druide kam her, um das Land durch den Smaragdgrünen Traum zu heilen. Diese Höhlen zeigen, wie es ausging.",  -- 3840
-        "So viel Wasser unter dem trockenen Brachland. Kein Wunder, dass jemand glaubte, hier könne die Heilung beginnen.",  -- 3841
-        "Arugal hat die Worgen beschworen, und sie haben diese Burg überrannt.",  -- 3842
-        "Eine ganze Burg im Silberwald, und die Worgen haben darin das Sagen.",  -- 3843
-        "Dies war einst ein Tempel der Elune, bevor das Wasser und Schlimmeres ihn nahmen.",  -- 3844
-        "Der Schattenhammer hat sich für seine Treffen einen versunkenen Tempel ausgesucht. Heitere Orte wählt er nie.",  -- 3845
-        "Ein Gefängnis mitten in Sturmwind, und die Gefangenen haben es übernommen.",  -- 3846
-        "Seltsam, dass gleich darüber ganz gewöhnliche Straßen liegen.",  -- 3847
-        "Hier haben die Gnome ihre ganze Stadt verloren. Jede kaputte Maschine war jemandes Werk.",  -- 3848
-        "Die Troggs kamen von unten, und was sie aufhalten sollte, hat die Stadt vergiftet.",  -- 3849
-        "Den Stachelschweinmenschen sind diese Dornen heilig. Wie müssen wir auf sie wirken, wenn wir so hier eindringen?",  -- 3850
-        "Es heißt, diese Dornen wuchsen dort, wo der Halbgott Agamaggan fiel.",  -- 3851
-        "Wieder die Dornen der Stachelschweinmenschen, und dazwischen regen sich Tote. Die Geißel hat hergefunden.",  -- 3852
-        "Jemand hat auf Boden, der den Stachelschweinmenschen heilig ist, die Toten erweckt.",  -- 3853
-        "Der Scharlachrote Kreuzzug zog aus, die Geißel zu bekämpfen. Wann hat er angefangen, sie in jedem zu sehen?",  -- 3854
-        "Diese Hallen sind so prächtig wie nur je eine Kapelle. Was wird jetzt darin gepredigt?",  -- 3855
-        "Die Titanen haben diesen Ort lange vor allen heutigen Reichen verlassen. Wer ist seither hindurchgegangen?",  -- 3856
-        "Zwerge graben hier nach Antworten darauf, woher sie kommen.",  -- 3857
-        "Die Sandwüter haben diese Stadt durch mehr Sandstürme gehalten, als je einer gezählt hat.",  -- 3858
-        "Eine Trollstadt mitten in Tanaris, und die Wüste hat sie noch immer nicht verschluckt.",  -- 3859
-        "Den Zentauren ist dieser Ort heilig. Ihre Geschichte begann hier unten.",  -- 3860
-        "Wenn die alte Sage stimmt, stammt jeder Zentaur von Zaetar und Theradras ab.",  -- 3861
-        "Die Atal'ai haben diesen Tempel für Hakkar errichtet. Er versank nicht ohne Grund im Sumpf.",  -- 3862
-        "Der grüne Drachenschwarm hat diesen Ort versenkt und wacht noch immer darüber.",  -- 3863
-        "Eine ganze Stadt der Dunkeleisen im Berg. Wie lange es wohl dauert, jeden Weg darin zu kennen?",  -- 3864
-        "Hier unten gehorchen die Dunkeleisen Ragnaros, ob es ihnen gefällt oder nicht.",  -- 3865
-        "Orcs und schwarze Drachen, und alle wollen denselben Berg.",  -- 3866
-        "Rend Schwarzfaust nennt sich hier oben Kriegshäuptling. Nicht jeder Orc sähe das so.",  -- 3867
-        "Das war einst eine Stadt der Nachtelfen. In ihren Resten hausen Oger und Satyrn.",  -- 3868
-        "All die alte Gelehrsamkeit, und nun haben die Oger in den Ruinen einen König.",  -- 3869
-        "Eine Schule der Totenbeschwörung unter Caer Darrow. Wer meldet sich für solchen Unterricht?",  -- 3870
-        "Dieser Grund gehörte einst der Familie Barov. Was würde sie jetzt dazu sagen?",  -- 3871
-        "Das war einst eine lebendige Stadt. Arthas sorgte dafür, dass sie es nie wieder sein würde.",  -- 3872
-        "Teile der Stadt brennen noch immer. Manche Geschichten enden nicht, sie schwelen.",  -- 3873
-        "All das Feuer, und mittendrin Ragnaros.",  -- 3874
-        "Ein schwarzer Drache gibt seinen Hort nicht höflich auf.",  -- 3875
-        "Etwas weniger, das im Dunkeln lauert.",  -- 3876
-        "Was es wohl bewacht hat, und für wen?",  -- 3877
-        "Wird es jemand vermissen?",  -- 3878
-        "Seine Geschichte ist zu Ende. Wie hat sie wohl begonnen?",  -- 3879
-        "%s. Hier lohnt es, sich gut umzusehen.",  -- 3880
-        "%s. Wer hier wohl zu Hause ist, und wie es denen gefällt?",  -- 3881
-        "%s. Augen auf: Jeder Ort hat seine eigenen Sorgen.",  -- 3882
-        "%s. Welche Geschichten man sich über so einen Ort wohl erzählt?",  -- 3883
-        "„%s“ ist erledigt. Das war kein Botengang.",  -- 3884
-        "„%s“ ist geschafft. War es den Preis wert?",  -- 3885
-        "„%s“ ist erledigt. Jemand hat jetzt einen besseren Tag.",  -- 3886
-        "„%s“ ist erledigt. Was jetzt wohl aus ihnen wird?",  -- 3887
-        "Damit stehen %d davon in meinem Journal.",  -- 3888
-        "Den ersten davon in meinem Journal gab es hier: %s.",  -- 3889
-        "Mein schwerster davon ist noch immer %s, geangelt hier: %s.",  -- 3890
-        "Das sind %d davon, seit ich an diesem Gewässer bin.",  -- 3891
-        "%d sind entkommen, seit ich hier angefangen habe. Dieser nicht.",  -- 3892
-        "Fang Nummer %d fürs Journal.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Ein Neuer für mein Journal.",  -- 3896
-        "Mein bisher bester war %s.",  -- 3897
-        "%d solche Funde, seit ich mitzähle.",  -- 3898
-        "%s ist besiegt.",  -- 3899
-        "Wieder %s. Das macht %d Mal.",  -- 3900
-        "Diesen Kampf kenne ich. Das macht %d Mal.",  -- 3901
-        "heute schon einmal",  -- 3902
-        "vor ein paar Tagen",  -- 3903
-        "vor etwa einer Woche",  -- 3904
-        "vor ein paar Wochen",  -- 3905
-        "vor Monaten",  -- 3906
-        "Wieder in %s. Das letzte Mal war %s.",  -- 3907
-        "Wieder %s. Zuletzt war ich %s hier.",  -- 3908
-        "Wieder hier: %s. Zuletzt durchgekommen %s.",  -- 3909
-        "Wieder in %s. Das letzte Mal war %s, damals auf Stufe %d.",  -- 3910
-        "Wieder %s. Zuletzt war ich %s hier, auf Stufe %d.",  -- 3911
-        "Ich habe damals eine Menge Arbeit für die Leute hier erledigt.",  -- 3912
-        "Ich habe damals ein paar Aufträge für die Leute hier erledigt.",  -- 3913
-        "Ich habe damals einen Auftrag für die Leute hier erledigt.",  -- 3914
-        "Und eine ganze Weile geangelt.",  -- 3915
-        "%s. Fänge von hier in meinem Journal: %d.",  -- 3916
-        "%s: %d Aufgaben hier erledigt, seit ich mitzähle.",  -- 3917
-        "Kommentare deines Charakters",  -- 3918
-        "ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort, einem Wetterumschwung oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein",  -- 3919
-        "%d absorbiert",  -- 3920
-        "Liste rechts",  -- 3921
-        "Einzeln in der Mitte",  -- 3922
-        "%d kritische Heilungen",  -- 3923
-        "%d Krits",  -- 3924
-        "Richturteil",  -- 3925
-        "Große Momente: wo",  -- 3926
-        "ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neueste am nächsten daran und die älteren darüber aufsteigend, während sie verblassen, oder einzeln in der Mitte",  -- 3927
-        "zeigt, wie ein großer Moment aussieht und sich anfühlt",  -- 3928
-        "Die Geschichten gibt es vorerst nur auf Englisch.",  -- 3929
-        "Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).",  -- 3930
-        "Geschichten werden zurückgehalten, bis du nicht mehr im Kampf bist.",  -- 3931
-        "Gerade fällt deinem Charakter keine Geschichte ein.",  -- 3932
-        "Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.",  -- 3933
-        "Geschichte: anhalten, weiter oder jetzt eine erzählen",  -- 3934
-        "Geschichte: nicht jetzt",  -- 3935
-        "Noch nichts gezeigt, das sich markieren ließe.",  -- 3936
-        "Markiert: %s",  -- 3937
-        "Zu diesem Ort gibt es vorerst nichts mehr zu denken.",  -- 3938
-        "Diese Figur hat jetzt noch keine der Geschichten gehört.",  -- 3939
-        "Geschichtenprobe: an. Geschichten kommen viel früher, auch zu Fuß, und jede wird zum Nachlesen notiert. /cchud storytest flag <Notiz> markiert die letzte; /cchud storytest off beendet die Probe.",  -- 3940
-        "Geschichtenprobe: aus. Geschichten kommen wieder im gewohnten Takt.",  -- 3941
-        "Die Geschichtenprobe läuft: /cchud storytest off beendet sie.",  -- 3942
-        "die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen",  -- 3943
-        "die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben",  -- 3944
-        "die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören",  -- 3945
-        "Ehre",  -- 3946
-        "Wähle eine dieser Belohnungen:",  -- 3947
-        "Belohnungen",  -- 3948
-        "Lebt wohl",  -- 3949
-        "Okay",  -- 3950
-        "Annehmen",  -- 3951
-        "Ablehnen",  -- 3952
-        "Benötigte Gegenstände:",  -- 3953
-        "Quest abschließen",  -- 3954
-        "Wähle zuerst deine Belohnung.",  -- 3955
-        "Derzeit angelegt",  -- 3956
-        "Pause",  -- 3957
-        "Überspringen",  -- 3958
-        "%d Erfahrung",  -- 3959
-        "Questziele",  -- 3960
-        "Mehr darunter: rechter Stick",  -- 3961
-        "Mehr darunter: Mausrad",  -- 3962
-        "Fortsetzen",  -- 3963
-        "%s halten zum Überspringen",  -- 3964
-        "Der Controller ist bei einem anderen Fenster, darum kannst du mit dem Steuerkreuz keine Antwort wählen. Drücke %s, um ihn hierher zu holen.",  -- 3965
-        "Drücke %s erneut, um die Quest abzuschließen.",  -- 3966
-        "Klicke erneut, um die Quest abzuschließen.",  -- 3967
-        "Drücke %s, um diese Belohnung zu wählen.",  -- 3968
-        "Klicke, um diese Belohnung zu wählen.",  -- 3969
-        "gesammelt",  -- 3970
-        "über einen anderen Gegenstand gesammelt",  -- 3971
-        "noch nicht gesammelt",  -- 3972
-        "Vorlage",  -- 3973
-        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. Drücke %s, um es zu behalten; vorher wird nichts bezahlt.",  -- 3974
-        "Deine Sammlung wird durchgesehen...",  -- 3975
-        "Dein Outfit ist wieder wie vorher.",  -- 3976
-        "%s: %d von %d Teilen angelegt.",  -- 3977
-        "%d konnten nicht auf dieses Outfit.",  -- 3978
-        "Ein vollständiges Set",  -- 3979
-        "Ein Set, von dem du Teile hast",  -- 3980
-        "%d vollständige Sets",  -- 3981
-        "%d Sets, von denen du Teile hast",  -- 3982
-        "kannst du nicht tragen",  -- 3983
-        "fehlt",  -- 3984
-        "Alle %d Teile",  -- 3985
-        "%d von %d Teilen",  -- 3986
-        "Fehlt: %s",  -- 3987
-        "Noch keine vollständigen Sets. Drücke %s, um alle deine Sets zu sehen.",  -- 3988
-        "Alle Sets zeigen",  -- 3989
-        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 3990
-        "Rückgängig",  -- 3991
-        "Nur vollständige Sets",  -- 3992
-        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 3993
-        "Löschen",  -- 3994
-        "Zeigt zuerst auf ein eigenes Set.",  -- 3995
-        "%s  Eigenes Set löschen",  -- 3996
+        "Klicke auf einen Eintrag, um ihn zu farmen.",  -- 3465
+        "Alles farmen",  -- 3466
+        "Der Plan",  -- 3467
+        "Das farmen",  -- 3468
+        "Mit der Bank",  -- 3469
+        "Ausblenden",  -- 3470
+        "Plan bedienen",  -- 3471
+        "zweimal zum Ausblenden",  -- 3472
+        "Hier gibt es nichts anzuprobieren.",  -- 3473
+        "%d zur Farmliste hinzugefügt.",  -- 3474
+        "Nichts fehlt: Du hast alles, was nötig ist.",  -- 3475
+        "Öffne das Fenster eines Berufs, um einen Plan zu erstellen.",  -- 3476
+        "Der Mentor (Levelplan): zeigen / verbergen",  -- 3477
+        "zeigt den Levelplan des zuletzt geöffneten Berufsfensters, mit den Tasten des Controllers darauf",  -- 3478
+        "Links der Quests",  -- 3479
+        "Rechts der Quests",  -- 3480
+        "Unter den Quests",  -- 3481
+        "Die Farmliste ist voll.",  -- 3482
+        "Farmliste: %s, %d gewünscht.",  -- 3483
+        "Farmen",  -- 3484
+        "Noch nichts zu farmen.",  -- 3485
+        "Klicke auf einen Eintrag, um ihn zu wählen.",  -- 3486
+        "Einen Stapel mehr",  -- 3487
+        "Entfernen",  -- 3488
+        "Leeren",  -- 3489
+        "Alles von der Farmliste nehmen?",  -- 3490
+        "Farmliste: wählen / fertig",  -- 3491
+        "Farmliste: den Gegenstand hinzufügen, auf den du zeigst",  -- 3492
+        "Das steht nicht auf der Farmliste.",  -- 3493
+        "Die Farmliste ist leer.",  -- 3494
+        "Farmliste: wo sie sitzt",  -- 3495
+        "die Farmliste links der Questliste, rechts davon oder unter ihren Quests",  -- 3496
+        "die Farmliste neben der Questliste: mit dem Controller wählen; add <Gegenstand> [wie viele], remove <Gegenstand>, clear, oder left / right / bottom für ihren Platz",  -- 3497
+        "Bedrohung in Prozent",  -- 3498
+        "dein Anteil an der Bedrohung als Zahl neben dem Bedrohungssymbol, am Zielrahmen und an Namensplaketten",  -- 3499
+        "Gesundheitszahl",  -- 3500
+        "die verbleibende Gesundheit, gekürzt (12.3k), auf der Leiste (nicht auf kompakten Plaketten, wo der Prozentwert reicht)",  -- 3501
+        "Deine Debuffs",  -- 3502
+        "deine Debuffs auf der Einheit, über ihrem Namen, mit ihrer Zeit",  -- 3503
+        "Debuffs von allen",  -- 3504
+        "die Debuffs, die das Spiel für Namensplaketten von allen markiert, nicht nur von dir",  -- 3505
+        "Gegnerische Buffs",  -- 3506
+        "die Stärkungen eines Feindes neben seinen Schwächungen: die wichtigen (wichtig, wütend oder von dir bannbar oder stehlbar), oder alle, wenn Nur die Effekte, die zählen aus ist",  -- 3507
+        "Massenkontroll-Symbol",  -- 3508
+        "ein großes Symbol mit Restzeit, wenn die Einheit betäubt, bewegungsunfähig, in Furcht versetzt ist...",  -- 3509
+        "Aggro-Leuchten",  -- 3510
+        "ein Schildsymbol und ein Leuchten hinter dem Namen: rot, solange es dich angreift, rot und gelb, wenn du es gleich ziehst, gelb und blau, wenn du es verlierst, blau, wenn es nicht auf dir ist",  -- 3511
+        "Questmarkierung",  -- 3512
+        "eine goldene Markierung an Einheiten, die deine Quests noch brauchen",  -- 3513
+        "Namensplaketten-Animationen",  -- 3514
+        "Plaketten blenden ein, niedrige Gesundheit atmet, Massenkontrolle schimmert",  -- 3515
+        "Klein",  -- 3516
+        "Normal",  -- 3517
+        "Groß",  -- 3518
+        "Voller Name",  -- 3519
+        "Kurzer Name",  -- 3520
+        "Kein Name",  -- 3521
+        "Minimal mini",  -- 3522
+        "Namensplakettengröße",  -- 3523
+        "wie groß die Leisten auf Namensplaketten sind: klein und schmal, normal oder groß (breiter und höher)",  -- 3524
+        "Namen auf Namensplaketten",  -- 3525
+        "der Name auf einer Plakette mit Gesundheitsleiste: voll, gekürzt oder ausgeblendet (der Zielrahmen hat den vollen Namen; Stufe und Klassensymbol bleiben). Plaketten ohne Leiste, etwa die eines freundlichen NPCs, behalten immer ihren Namen",  -- 3526
+        "Aussehen der Namensplaketten",  -- 3527
+        "alle Einstellungen der Namensplaketten auf einen Druck. Voll: alles. Minimal: keine Ressourcenleiste, Gilde oder Titel, kurze Namen. Minimal mini: kleine Leisten mit Gesundheit, Euren Schwächungen und den wichtigen Stärkungen, Stufe und Klasse, kein Name (der Zielrahmen hat ihn). Bedrohung, Kontrolleffekte und laute Zauber bleiben immer",  -- 3528
+        "Spielertitel",  -- 3529
+        "zeigt den Titel eines Spielers neben seinem Namen an",  -- 3530
+        "Gilden und NSC-Berufe",  -- 3531
+        "eine Zeile unter dem Namen: die Gilde des Spielers oder die Tätigkeit des NSC",  -- 3532
+        "Leisten für Freunde im Kampf",  -- 3533
+        "freundliche Namensplaketten zeigen Gesundheit, Ressource und Zauber, solange sich die Einheit im Kampf befindet",  -- 3534
+        "Die freundlichen Namensplaketten des Spiels",  -- 3535
+        "freundliche Plaketten (deine Gruppe, andere Spieler, freundliche NPCs) behalten das Aussehen des Spiels; unsere nur bei Feinden",  -- 3536
+        "Ressourcenleisten",  -- 3537
+        "eine schmale Mana-, Wut- oder Energieleiste unter der Gesundheitsleiste",  -- 3538
+        "Zauberziel",  -- 3539
+        "wer das Ziel eines Zaubers ist, neben dem Namen des Zaubers",  -- 3540
+        "Gesundheit in Prozent",  -- 3541
+        "der Gesundheitswert in Prozent auf der Leiste",  -- 3542
+        "Name auf der Plakette deines Ziels",  -- 3543
+        "aus: kein Name und keine Stufe auf der Plakette deines Ziels (sie stehen im Zielrahmen)",  -- 3544
+        "Stufen auf Namensplaketten",  -- 3545
+        "die Stufe vor dem Namen eines Gegners, nach Schwierigkeit gefärbt",  -- 3546
+        "Kompakte Namensplaketten",  -- 3547
+        "Namensplaketten etwa halb so breit",  -- 3548
+        "Auffällige Gegnerzauber",  -- 3549
+        "der Zauber eines Gegners blinkt, schwillt an und pulsiert immer schneller, bis er gewirkt wird, damit er rechtzeitig unterbrochen werden kann",  -- 3550
+        "Klassensymbole auf Namensplaketten",  -- 3551
+        "das Klassensymbol eines Spielers vor seinem Namen, ob Freund oder Feind",  -- 3552
+        "Was NPCs tun, als Symbole",  -- 3553
+        "ein Symbol über freundlichen NPCs, die etwas anbieten: eine Tasche über Händlern, ein Amboss über Schmieden, die reparieren, ein Buch über Lehrern... (die Symbole des Spiels; sie erscheinen auch, solange die Plakette selbst verborgen ist, bis du auf sie zeigst)",  -- 3554
+        "Freundliche NPCs nur beim Zeigen",  -- 3555
+        "die Plaketten freundlicher NPCs (Händler, Questgeber, Stadtbewohner) erscheinen nur, solange du auf sie zeigst, wie ihr Tooltip",  -- 3556
+        "Namen über Dingen, mit denen du interagieren kannst",  -- 3557
+        "ein Name über Erz, Truhen, Tafeln und dergleichen, solange du ihnen zugewandt bist (aus: kein Name, da die Anzeige des Spiels sie bereits benennt)",  -- 3558
+        "Kompakte Spieler-Namensplaketten in Menschenmengen",  -- 3559
+        "in einer Hauptstadt oder wo sich draußen in der Welt viele Spieler sammeln, zeigen die Plaketten anderer Spieler nur Stufe, Klassensymbol und Vornamen, mit einer schmalen Leiste, während sie kämpfen, damit ein voller Platz lesbar bleibt; wen du anvisierst oder auf wen du zeigst, erscheint vollständig (in Dungeons und Schlachtzügen zeichnet das Spiel freundliche Plaketten selbst)",  -- 3560
+        "Gruppe und Gilde hervorheben",  -- 3561
+        "ein sanftes Leuchten hinter dem Namen eines Spielers aus deiner Gruppe oder Gilde, in der Farbe deines Gruppen- (oder Schlachtzugs-) und Gildenchats, damit du sie im Vorbeigehen erkennst; die Gildenzeile eines Gildenmitglieds nimmt diese Farbe ebenfalls an, und im Gedränge behält deine Gruppe volle Namensplaketten",  -- 3562
+        "Mini-Namensplaketten",  -- 3563
+        "Diener, Kleintiere und graue Gegner ohne Erfahrung bekommen eine kleine Plakette: eine schmale Leiste mit deinen Schwächungen darauf und ohne Namen (ein Kleintier ohne Leiste behält seinen Namen; ob sie überhaupt Plaketten haben, ist eine Option des Spiels)",  -- 3564
+        "Gruppen-Namensplaketten in Dungeons: nur Namen",  -- 3565
+        "in einem Dungeon oder Schlachtzug zeichnet das Spiel die Namensplaketten freundlicher Spieler, und Addons können sie nicht ändern, daher werden dort die Optionen des Spiels so gesetzt, dass sie als klassenfarbige Namen ohne Leisten erscheinen, wie unsere, und im Kampf kommen die Leisten des Spiels zurück (wenn Leisten für Freunde im Kampf an sind); deine Optionen werden beim Verlassen wiederhergestellt",  -- 3566
+        "Gruppen-Namensplaketten in Dungeons: ausgeblendet",  -- 3567
+        "in einem Dungeon oder Schlachtzug die Namensplaketten des Spiels für freundliche Spieler ganz ausschalten (und beim Verlassen wieder so, wie du sie hattest)",  -- 3568
+        "zeigt, was das Spiel für den Namen deines Ziels liefert (zur Fehlersuche)",  -- 3569
+        "die Namensplaketten auf dem Bildschirm auflisten und ob sie unser Aussehen tragen (zur Fehlersuche)",  -- 3570
+        "Also gut.",  -- 3571
+        "Och, was für ein Haufen.",  -- 3572
+        "So, mal sehen, mal sehen...",  -- 3573
+        "Elune, gib mir Geduld.",  -- 3574
+        "Bei den Naaru, was für ein Durcheinander.",  -- 3575
+        "Verflixter Rucksack.",  -- 3576
+        "Ein ordentlicher Rucksack ist ein leichter Rucksack.",  -- 3577
+        "Pah. Zu viel Kram.",  -- 3578
+        "Totes Gewicht, das alles.",  -- 3579
+        "Geduld. Die Erdenmutter sorgt für uns.",  -- 3580
+        "Ey, was ham wir denn hier, Mann?",  -- 3581
+        "Welch ein Durcheinander. Unschicklich.",  -- 3582
+        "Zeit ist Geld. Zählen wir nach.",  -- 3583
+        "Unordnung. So geht das nicht.",  -- 3584
+        "Zu schwer. Der Wind mag leichtes Gepäck.",  -- 3585
+        "Jo, das reicht.",  -- 3586
+        "Elune sei Dank.",  -- 3587
+        "Das Licht sorgt für uns.",  -- 3588
+        "Hrm. Gut genug.",  -- 3589
+        "Hm. Genug zum Kämpfen.",  -- 3590
+        "Mit leichtem Gepäck. Gut.",  -- 3591
+        "Annehmbar. Gerade so.",  -- 3592
+        "Alles erfasst. Gut.",  -- 3593
+        "Leicht genug für den Wind. Gut.",  -- 3594
+        "Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.",  -- 3595
+        "Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.",  -- 3596
+        "Plunder: %d, hier %s wert. X verkauft das Gewählte, oder Schlau verkaufen für alles.",  -- 3597
+        "%d davon gehören in die Bank: dort habe ich schon mehr davon, oder ich habe sie markiert. Einlagern, und rein damit.",  -- 3598
+        "Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.",  -- 3599
+        "Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.",  -- 3600
+        "Neu seit dem letzten Blick: %d. Der goldene Punkt markiert jedes.",  -- 3601
+        "Lohnt den Verkauf: %d. Sie stehen alle unter dem Filter Verkaufen, und jeder Tooltip sagt, wo es am meisten bringt.",  -- 3602
+        "Plunder: %d, %s wert. Der nächste Händler kann ihn haben.",  -- 3603
+        "Nur das Nötigste. Nichts, was sich zu verkaufen lohnt.",  -- 3604
+        "Alles in Ordnung, und %d Plätze frei.",  -- 3605
+        "Deine Ausrüstung ist repariert: %s.",  -- 3606
+        "Ich kann deine Ausrüstung für %s reparieren; ein kaputtes Teil gibt dir weder Rüstung noch Werte.",  -- 3607
+        "Deine Taschen sind voll. Ich nehme %d Sachen für %s: Schlau verkaufen, und du hast wieder Platz.",  -- 3608
+        "Ich gebe dir %s für %d Sachen: den Plunder und was das Auktionshaus nicht besser bezahlt. Schlau verkaufen, und fertig.",  -- 3609
+        "Behalte die %d, die das Auktionshaus will: es zahlt %s mehr als ich.",  -- 3610
+        "Deine Taschen sind voll. Verkauf mir erst etwas, bevor du kaufst.",  -- 3611
+        "Nichts in deinen Taschen, wofür ich gut zahlen würde. Sieh dir meine Waren an.",  -- 3612
+        "%d deiner Sachen gehören hierher: ich verwahre mehr davon, oder du hast sie markiert. Drück Einlagern, und ich räume sie weg.",  -- 3613
+        "Ich verwahre mehr von %d Sachen, die du trägst. Drück Abheben, und ich fülle deine Taschen auf, bevor du aufbrichst.",  -- 3614
+        "Deine Taschen sind fast voll. Lass bei mir, was du unterwegs nicht brauchst.",  -- 3615
+        "Alles sicher bei mir, und deine Taschen haben %d Plätze frei.",  -- 3616
+        "Heute nichts für dich. Ich hab zweimal nachgesehen.",  -- 3617
+        "Briefe für dich: %d, nichts angehängt. Lies sie, wann du magst.",  -- 3618
+        "Briefe für dich: %d. Darin: %s.",  -- 3619
+        "Drücke Alles nehmen, um sie in einem Rutsch zu leeren.",  -- 3620
+        "Nachnahme: %d. Die öffnest und bezahlst du selbst.",  -- 3621
+        "Deine Taschen sind voll: die Gegenstände warten in ihren Briefen.",  -- 3622
+        "Wohin? Zeig auf einen Ort, und ich sage dir, wie lange der Flug dauert.",  -- 3623
+        "%s: etwa %s laut Karte. Diese Strecke bist du noch nicht geflogen.",  -- 3624
+        "%s: etwa %s, nach deinem letzten Flug dorthin.",  -- 3625
+        "%s: wie lange, kann ich noch nicht sagen. Flieg es einmal, dann weiß ich es.",  -- 3626
+        "%d sind entwischt. Dieses Gewässer verlangt mehr Können, als ich habe: Köder hilft, eine bessere Angel auch.",  -- 3627
+        "Kein Köder am Haken. Er erhöht mein Können, dann entwischen weniger.",  -- 3628
+        "Der Köder ist fast aufgebraucht. Ein neuer am Haken hält mein Können oben.",  -- 3629
+        "Jeder Fang kommt in meinen Feldführer, mit Gewicht und Sternen. Zwischen den Würfen kann ich ihn mit %s öffnen.",  -- 3630
+        "Fische hier, die ich noch nicht gefangen habe: %d. Weiter auswerfen.",  -- 3631
+        "Ich habe jeden Fisch dieses Gewässers gefangen. Dann etwas Neues.",  -- 3632
+        "Noch nichts gefangen. Der erste Fisch jedes Gewässers kommt hier hinein.",  -- 3633
+        "Gefangene Arten: %d. Jedes Gewässer versteckt noch ein paar: auf der Angelanzeige steht ein ? für jede, die ich dort noch nicht gefangen habe.",  -- 3634
+        "Gefangene Arten: %d. Jedes Gewässer hat seine eigenen Fische.",  -- 3635
+        "Am Feuer ausgeruht: die nächsten %d Erfahrung aus Kämpfen zählen doppelt.",  -- 3636
+        "Keine Erholung angespart. Eine Nacht im Gasthaus oder in einer Stadt, und Kämpfe geben eine Weile doppelte Erfahrung.",  -- 3637
+        "„%s“",  -- 3638
+        "Na, was haben wir denn da?",  -- 3639
+        "Beim Licht, da ist ja was Neues!",  -- 3640
+        "Och, was bist du denn für einer?",  -- 3641
+        "Aye, das ist 'n neuer Fund!",  -- 3642
+        "Ooh! Ein neues Exemplar!",  -- 3643
+        "Faszinierend! Liegt da eine Anleitung bei?",  -- 3644
+        "Bei Elunes Licht, was bist du?",  -- 3645
+        "Die Tiefe hat mir noch immer etwas zu zeigen.",  -- 3646
+        "Das Licht zeigt mir etwas Neues!",  -- 3647
+        "Ah! Wir kennen uns noch nicht, Kleines.",  -- 3648
+        "Hrm. Den da kenne ich nicht.",  -- 3649
+        "Na so was. Ein Neuling.",  -- 3650
+        "Ah, ein neuer Freund! Willkommen, willkommen.",  -- 3651
+        "Jeder Teich hat eine Überraschung.",  -- 3652
+        "Hah! Ein neuer Gegner. Ein kurzer Kampf.",  -- 3653
+        "Geister, was ist das für einer?",  -- 3654
+        "Aus der Tiefe gezerrt. Das Gefühl kenne ich.",  -- 3655
+        "Ein Neuer. Ganz ruhig, tot sein ist gar nicht so schlimm.",  -- 3656
+        "Ein neues Gesicht aus dem Wasser. Sei gegrüßt, Kleines.",  -- 3657
+        "Die Erdenmutter hat mir noch immer etwas zu zeigen.",  -- 3658
+        "So einen hatt ich noch nie am Haken, Mann!",  -- 3659
+        "Was schicken mir die Loa jetz'?",  -- 3660
+        "Oh? Etwas, das ich noch nicht gesehen habe.",  -- 3661
+        "Wie exotisch. Und wie nass.",  -- 3662
+        "Neue Ware! Was die wohl einbringt?",  -- 3663
+        "So was noch nie gesehen. Muss ja keiner wissen.",  -- 3664
+        "Bisher nirgends verzeichnet. Das werde ich ändern.",  -- 3665
+        "Ein neues Exemplar. Das gehört in die Archive.",  -- 3666
+        "Etwas, das ich noch nicht kenne. Die Winde lehren noch immer.",  -- 3667
+        "Der Wind hat mich ans richtige Wasser geführt.",  -- 3668
+        "Davon würde das ganze Dorf satt!",  -- 3669
+        "Also der gehört auf die Tafel des Königs!",  -- 3670
+        "Och, nu guck dir diesen Brocken an!",  -- 3671
+        "Bei der Esse, der gehört ins Museum!",  -- 3672
+        "Bemerkenswert! Dafür ist meine Waage nicht gebaut!",  -- 3673
+        "Ein neuer Rekord! Ich brauche ein größeres Netz!",  -- 3674
+        "Elunes Licht meint es gut mit mir.",  -- 3675
+        "Ein prachtvolles Geschöpf. Natürlich kam es zu mir.",  -- 3676
+        "Bei den Naaru, wie prächtig!",  -- 3677
+        "Ein großes Geschenk. Ich danke dafür.",  -- 3678
+        "Donnerwetter, was für ein Ungetüm!",  -- 3679
+        "Das nenne ich mal einen Fang.",  -- 3680
+        "Ho ho! Der ist ja allein schon ein Festmahl!",  -- 3681
+        "Hab Geduld, und sieh, was kommt!",  -- 3682
+        "Ein würdiger Gegner!",  -- 3683
+        "Er hat ehrenhaft gekämpft. Er wird uns gut nähren.",  -- 3684
+        "Tja. Da hätte ich fast etwas gefühlt.",  -- 3685
+        "Sieh an. Da unten ist etwas prächtig gediehen.",  -- 3686
+        "Die Erdenmutter ist heute großzügig.",  -- 3687
+        "Darauf eine ruhige Pfeife Friedensblume.",  -- 3688
+        "Boah, Mann! Is' das 'n Riese!",  -- 3689
+        "Die Loa sind großzügig. Die wolln dafür was zurück.",  -- 3690
+        "Das ist meiner doch würdig.",  -- 3691
+        "Prächtig. Natürlich.",  -- 3692
+        "Ka-tsching! Seht euch diese Größe an!",  -- 3693
+        "Und wenn ich's erzähle, ist er doppelt so groß!",  -- 3694
+        "Außergewöhnlich. Und kein Geist musste ihn mir reichen.",  -- 3695
+        "Bemerkenswert. Unsere Gelehrten wären neidisch.",  -- 3696
+        "Ein großes Geschenk! Dafür stehe ich beim Wind in der Schuld.",  -- 3697
+        "Seht nur! Diese Schuld begleiche ich gern.",  -- 3698
+        "Und damit hat sich's!",  -- 3699
+        "Das Licht steht uns bei!",  -- 3700
+        "Ha! Runter mit dir, und bleib liegen!",  -- 3701
+        "Darauf 'ne Runde Bier!",  -- 3702
+        "Hypothese bestätigt: Wir gewinnen!",  -- 3703
+        "Testlauf beendet! Kaum Explosionen!",  -- 3704
+        "Elunes Licht hat dich gerichtet.",  -- 3705
+        "Es ist vollbracht. Es stand nie wirklich in Zweifel.",  -- 3706
+        "Das Licht siegt!",  -- 3707
+        "Es ist zu Ende. Möge es niemanden mehr plagen.",  -- 3708
+        "Diesmal bleibst du liegen.",  -- 3709
+        "Die Jagd ist vorbei.",  -- 3710
+        "Ein guter Kampf! Na, wer hat Hunger?",  -- 3711
+        "Ausatmen. Es ist vorbei.",  -- 3712
+        "Sieg! Lok'tar!",  -- 3713
+        "Du hast gut gekämpft. Stirb in Ehren.",  -- 3714
+        "Bleib tot. Manche von uns durften das nicht.",  -- 3715
+        "Willkommen auf der anderen Seite. An den Geruch gewöhnt man sich.",  -- 3716
+        "Wandle nun mit den Ahnen.",  -- 3717
+        "Es ist getan. Lasst das Land ruhen.",  -- 3718
+        "Bleib liegen, Mann, un' nimm dein' bösen Juju mit!",  -- 3719
+        "Die Loa ham's gesehn. Hoffentlich hat's denen gefallen.",  -- 3720
+        "Makellos. Wie erwartet.",  -- 3721
+        "Wie ermüdend. Der Nächste?",  -- 3722
+        "Ha! Habt ihr DAS gesehen?",  -- 3723
+        "Kleines Paket, großes Finale!",  -- 3724
+        "Können und Studium. Mehr haben wir nicht gebraucht.",  -- 3725
+        "Ein weiterer Beweis, was wir aus eigener Kraft vermögen.",  -- 3726
+        "Die Winde waren mit uns. Dafür schulden wir ihnen etwas.",  -- 3727
+        "Es ist getan. Gebt dem Wind, was ihm zusteht.",  -- 3728
+        "Beim Licht, seht euch das an!",  -- 3729
+        "Das hilft uns über den Winter!",  -- 3730
+        "Och, na das is' mal 'n Schatz!",  -- 3731
+        "Aye, das Graben hat sich gelohnt!",  -- 3732
+        "Ooh, was ist drin? Was ist drin?",  -- 3733
+        "Eine Überraschungskiste! Die liebste Sorte!",  -- 3734
+        "Was andere verlieren, enthüllt Elune.",  -- 3735
+        "Gut versteckt. Nicht gut genug.",  -- 3736
+        "Ein unverhoffter Segen!",  -- 3737
+        "Der Verlust eines anderen. Möge er gut genutzt werden.",  -- 3738
+        "Hrm. Das hab ich kommen riechen.",  -- 3739
+        "Mal sehen, was das Verstecken wert war.",  -- 3740
+        "Oh, ein Geschenk! Für mich?",  -- 3741
+        "In jeder Kiste steckt eine Geschichte. In manchen auch Naschwerk.",  -- 3742
+        "Beute! Gut.",  -- 3743
+        "Nimm es. Wer es hierließ, konnte es nicht halten.",  -- 3744
+        "Der Vorbesitzer beschwert sich nicht.",  -- 3745
+        "Ein Geschenk von lieben Verblichenen. Da sage ich nicht nein.",  -- 3746
+        "Nehmen wir nur, was wir brauchen.",  -- 3747
+        "Möge Frieden finden, wer dies zurückließ.",  -- 3748
+        "Ooh, glänzt ja! Hoffentlich is' da kein Fluch drauf, Mann.",  -- 3749
+        "Keiner lässt Beute umsonst liegen. Pass auf dein' Rücken auf.",  -- 3750
+        "Endlich etwas mit Geschmack.",  -- 3751
+        "Staubig. Ich nehme es trotzdem.",  -- 3752
+        "Hauptgewinn! Ich meine... ein sehr bescheidener Fund.",  -- 3753
+        "Finderlohn: alles!",  -- 3754
+        "Von anderen verloren. Von denen geborgen, die hinsehen.",  -- 3755
+        "Mal sehen, was geringere Sucher übersehen haben.",  -- 3756
+        "Der Wind führt, und seht, was da liegt!",  -- 3757
+        "Eine Gabe am Wegesrand. Vergiss nicht, etwas zurückzugeben.",  -- 3758
+        "Merk dir, wo der herkam.",  -- 3759
+        "Noch eine Seite fürs Journal.",  -- 3760
+        "Schwer für seine Art. Der hat gut gefressen.",  -- 3761
+        "Ein großer. Der hat sich ordentlich gewehrt.",  -- 3762
+        "So große sieht man nicht oft.",  -- 3763
+        "Den haben meine Arme gespürt.",  -- 3764
+        "Kaum den Köder wert. Seinen Freunden kann er erzählen, er sei größer gewesen.",  -- 3765
+        "Ein kleiner. In einem Jahr wäre das ein richtiger Fang gewesen.",  -- 3766
+        "Klein, aber er zählt.",  -- 3767
+        "Mehr Versprechen als Fisch.",  -- 3768
+        "Schnapper haben das Maul zum Namen. Vorsicht mit den Fingern am Haken.",  -- 3769
+        "Welse tasten sich mit ihren Barteln über den Grund. Trübes Wasser macht ihnen nichts.",  -- 3770
+        "Aale sind nur Muskeln und Schleim. Einen vom Haken zu bekommen ist ein Kampf für sich.",  -- 3771
+        "Lachse schwimmen gegen den Strom. Ist das Sturheit, oder kennen sie den Heimweg?",  -- 3772
+        "Forellen mögen kaltes, klares, fließendes Wasser, und ein Schatten verscheucht sie.",  -- 3773
+        "Kabeljau ist ehrliches Essen: schlicht, sättigend und gesalzen lange haltbar.",  -- 3774
+        "Wo eine Makrele ist, ist meist ein ganzer Schwarm.",  -- 3775
+        "Thunfische sind für Tempo gebaut. Der hat nicht aufgehört zu ziehen.",  -- 3776
+        "Kleinzeug. Eine volle Pfanne davon macht trotzdem satt.",  -- 3777
+        "Hummer beißen weniger an, als dass sie sich festhalten und nicht mehr loslassen.",  -- 3778
+        "Tintenfisch. Vorsicht mit der Tinte.",  -- 3779
+        "Barsche kämpfen hart und springen, wann sie nur können.",  -- 3780
+        "Die hier halten sich an stilles Wasser. Wissen sie etwas, was die anderen nicht wissen?",  -- 3781
+        "Seine Kraft beweist so einer am Ende der Schnur.",  -- 3782
+        "Solange die Schnur draußen ist, muss nichts anderes entschieden werden.",  -- 3783
+        "Wie lange stehe ich schon hier?",  -- 3784
+        "Stilles Wasser. Zeit zum Nachdenken.",  -- 3785
+        "Was wohl sonst noch da unten ist?",  -- 3786
+        "Wer wohl sonst schon an dieser Stelle die Angel ausgeworfen hat?",  -- 3787
+        "Noch ein Wurf, oder zurück auf die Straße?",  -- 3788
+        "Kein Fisch. Das vermisst vielleicht jemand.",  -- 3789
+        "Das Wasser gibt allerlei zurück.",  -- 3790
+        "Das lag schon eine Weile da unten.",  -- 3791
+        "Nicht das, worauf ich aus war. Wie ist das da hinuntergekommen?",  -- 3792
+        "Das hat jemand zurückgelassen. Wollte er noch einmal wiederkommen?",  -- 3793
+        "Wer hat das wohl gepackt, und was ist aus ihm geworden?",  -- 3794
+        "Wie lange liegt das schon hier?",  -- 3795
+        "Gehört das noch jemandem?",  -- 3796
+        "Jeder geschlossene Deckel ist eine Frage.",  -- 3797
+        "Dafür hat sich der Halt gelohnt.",  -- 3798
+        "Warum sollte jemand so etwas zurücklassen?",  -- 3799
+        "Das hat bestimmt jemand vermisst.",  -- 3800
+        "Das kam vom Grund herauf. Wer hat es fallen lassen?",  -- 3801
+        "Eine Kiste an der Angel. Was wohl drin ist?",  -- 3802
+        "Regen zieht auf. In einer Stunde ist der Weg nur noch Schlamm.",  -- 3803
+        "Die ersten Tropfen. Irgendwo freut sich ein Bauer.",  -- 3804
+        "Regen. Auf einmal riecht alles nach nasser Erde.",  -- 3805
+        "Es hat angefangen zu regnen. Wer hat hier draußen schon ein Dach zum Unterstellen?",  -- 3806
+        "Regen auf den Blättern, dann auf allem anderen.",  -- 3807
+        "Das ist ein Wolkenbruch. Man hört kaum noch etwas anderes.",  -- 3808
+        "Es schüttet wie aus Eimern. Jeder Pfad ist jetzt ein Bach.",  -- 3809
+        "In einer Minute durchnässt. Ob heute Nacht irgendwas in diesen Taschen trocken ist?",  -- 3810
+        "Ein richtiges Unwetter. Die Tiere sind alle verstummt.",  -- 3811
+        "Schnee, der sacht fällt. Darunter wird die Welt still.",  -- 3812
+        "Schneeflocken auf meinem Ärmel. Jede hat eine andere Form, sagt man.",  -- 3813
+        "Es schneit. Spuren lassen sich jetzt leicht verfolgen, und meine auch.",  -- 3814
+        "Schnee im Wind. Wie kalt wird es hier nachts?",  -- 3815
+        "Schnee fällt. Darunter wirkt alles wie neu.",  -- 3816
+        "Ein echter Schneesturm. Man sieht kaum ein paar Schritte weit.",  -- 3817
+        "Der Schnee kommt von der Seite. Wo sucht man hier draußen Schutz?",  -- 3818
+        "Weiß, wohin man schaut. Wo war noch mal der Weg?",  -- 3819
+        "Sand im Wind. Er dringt überall hinein.",  -- 3820
+        "Ein Sandsturm zieht auf. Augen runter, Mund zu.",  -- 3821
+        "Schon Sand zwischen den Zähnen. Wie halten die Leute hier das aus?",  -- 3822
+        "Der Horizont ist braun geworden. Sand kommt.",  -- 3823
+        "Der Regen hat aufgehört. Alles tropft und glänzt.",  -- 3824
+        "Es klart auf. Die Luft riecht frisch gewaschen.",  -- 3825
+        "Der Regen ist vorbei. In den Pfützen liegt jetzt der Himmel.",  -- 3826
+        "Die Wolken reißen auf. Das war eine ordentliche Dusche.",  -- 3827
+        "Es schneit nicht mehr. Nirgends ein Laut.",  -- 3828
+        "Der Schneefall hat nachgelassen. Jetzt sieht man jeden Fußabdruck.",  -- 3829
+        "Kein Schnee mehr. Die Kälte bleibt aber.",  -- 3830
+        "Der Sand hat sich gelegt. Der Horizont ist wieder da.",  -- 3831
+        "Der Wind hat sich gelegt. Die halbe Wüste steckt in meinen Stiefeln.",  -- 3832
+        "Der Sandsturm ist vorbei. Alles ist einen Hauch gelber.",  -- 3833
+        "Eine Höhle voller Feuer, genau unter Orgrimmar. Ob die Leute oben je daran denken?",  -- 3834
+        "Die Sengende Klinge hat sich hier unten eingerichtet, mit einer ganzen Stadt über dem Kopf.",  -- 3835
+        "Die Defias haben aus einer alten Mine ein Versteck gemacht, mit Platz für ein Schiff.",  -- 3836
+        "So viel Graberei, und am Ende finden die Defias darin Unterschlupf.",  -- 3837
+        "Ein Druide kam her, um das Land durch den Smaragdgrünen Traum zu heilen. Diese Höhlen zeigen, wie es ausging.",  -- 3838
+        "So viel Wasser unter dem trockenen Brachland. Kein Wunder, dass jemand glaubte, hier könne die Heilung beginnen.",  -- 3839
+        "Arugal hat die Worgen beschworen, und sie haben diese Burg überrannt.",  -- 3840
+        "Eine ganze Burg im Silberwald, und die Worgen haben darin das Sagen.",  -- 3841
+        "Dies war einst ein Tempel der Elune, bevor das Wasser und Schlimmeres ihn nahmen.",  -- 3842
+        "Der Schattenhammer hat sich für seine Treffen einen versunkenen Tempel ausgesucht. Heitere Orte wählt er nie.",  -- 3843
+        "Ein Gefängnis mitten in Sturmwind, und die Gefangenen haben es übernommen.",  -- 3844
+        "Seltsam, dass gleich darüber ganz gewöhnliche Straßen liegen.",  -- 3845
+        "Hier haben die Gnome ihre ganze Stadt verloren. Jede kaputte Maschine war jemandes Werk.",  -- 3846
+        "Die Troggs kamen von unten, und was sie aufhalten sollte, hat die Stadt vergiftet.",  -- 3847
+        "Den Stachelschweinmenschen sind diese Dornen heilig. Wie müssen wir auf sie wirken, wenn wir so hier eindringen?",  -- 3848
+        "Es heißt, diese Dornen wuchsen dort, wo der Halbgott Agamaggan fiel.",  -- 3849
+        "Wieder die Dornen der Stachelschweinmenschen, und dazwischen regen sich Tote. Die Geißel hat hergefunden.",  -- 3850
+        "Jemand hat auf Boden, der den Stachelschweinmenschen heilig ist, die Toten erweckt.",  -- 3851
+        "Der Scharlachrote Kreuzzug zog aus, die Geißel zu bekämpfen. Wann hat er angefangen, sie in jedem zu sehen?",  -- 3852
+        "Diese Hallen sind so prächtig wie nur je eine Kapelle. Was wird jetzt darin gepredigt?",  -- 3853
+        "Die Titanen haben diesen Ort lange vor allen heutigen Reichen verlassen. Wer ist seither hindurchgegangen?",  -- 3854
+        "Zwerge graben hier nach Antworten darauf, woher sie kommen.",  -- 3855
+        "Die Sandwüter haben diese Stadt durch mehr Sandstürme gehalten, als je einer gezählt hat.",  -- 3856
+        "Eine Trollstadt mitten in Tanaris, und die Wüste hat sie noch immer nicht verschluckt.",  -- 3857
+        "Den Zentauren ist dieser Ort heilig. Ihre Geschichte begann hier unten.",  -- 3858
+        "Wenn die alte Sage stimmt, stammt jeder Zentaur von Zaetar und Theradras ab.",  -- 3859
+        "Die Atal'ai haben diesen Tempel für Hakkar errichtet. Er versank nicht ohne Grund im Sumpf.",  -- 3860
+        "Der grüne Drachenschwarm hat diesen Ort versenkt und wacht noch immer darüber.",  -- 3861
+        "Eine ganze Stadt der Dunkeleisen im Berg. Wie lange es wohl dauert, jeden Weg darin zu kennen?",  -- 3862
+        "Hier unten gehorchen die Dunkeleisen Ragnaros, ob es ihnen gefällt oder nicht.",  -- 3863
+        "Orcs und schwarze Drachen, und alle wollen denselben Berg.",  -- 3864
+        "Rend Schwarzfaust nennt sich hier oben Kriegshäuptling. Nicht jeder Orc sähe das so.",  -- 3865
+        "Das war einst eine Stadt der Nachtelfen. In ihren Resten hausen Oger und Satyrn.",  -- 3866
+        "All die alte Gelehrsamkeit, und nun haben die Oger in den Ruinen einen König.",  -- 3867
+        "Eine Schule der Totenbeschwörung unter Caer Darrow. Wer meldet sich für solchen Unterricht?",  -- 3868
+        "Dieser Grund gehörte einst der Familie Barov. Was würde sie jetzt dazu sagen?",  -- 3869
+        "Das war einst eine lebendige Stadt. Arthas sorgte dafür, dass sie es nie wieder sein würde.",  -- 3870
+        "Teile der Stadt brennen noch immer. Manche Geschichten enden nicht, sie schwelen.",  -- 3871
+        "All das Feuer, und mittendrin Ragnaros.",  -- 3872
+        "Ein schwarzer Drache gibt seinen Hort nicht höflich auf.",  -- 3873
+        "Etwas weniger, das im Dunkeln lauert.",  -- 3874
+        "Was es wohl bewacht hat, und für wen?",  -- 3875
+        "Wird es jemand vermissen?",  -- 3876
+        "Seine Geschichte ist zu Ende. Wie hat sie wohl begonnen?",  -- 3877
+        "%s. Hier lohnt es, sich gut umzusehen.",  -- 3878
+        "%s. Wer hier wohl zu Hause ist, und wie es denen gefällt?",  -- 3879
+        "%s. Augen auf: Jeder Ort hat seine eigenen Sorgen.",  -- 3880
+        "%s. Welche Geschichten man sich über so einen Ort wohl erzählt?",  -- 3881
+        "„%s“ ist erledigt. Das war kein Botengang.",  -- 3882
+        "„%s“ ist geschafft. War es den Preis wert?",  -- 3883
+        "„%s“ ist erledigt. Jemand hat jetzt einen besseren Tag.",  -- 3884
+        "„%s“ ist erledigt. Was jetzt wohl aus ihnen wird?",  -- 3885
+        "Damit stehen %d davon in meinem Journal.",  -- 3886
+        "Den ersten davon in meinem Journal gab es hier: %s.",  -- 3887
+        "Mein schwerster davon ist noch immer %s, geangelt hier: %s.",  -- 3888
+        "Das sind %d davon, seit ich an diesem Gewässer bin.",  -- 3889
+        "%d sind entkommen, seit ich hier angefangen habe. Dieser nicht.",  -- 3890
+        "Fang Nummer %d fürs Journal.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Ein Neuer für mein Journal.",  -- 3894
+        "Mein bisher bester war %s.",  -- 3895
+        "%d solche Funde, seit ich mitzähle.",  -- 3896
+        "%s ist besiegt.",  -- 3897
+        "Wieder %s. Das macht %d Mal.",  -- 3898
+        "Diesen Kampf kenne ich. Das macht %d Mal.",  -- 3899
+        "heute schon einmal",  -- 3900
+        "vor ein paar Tagen",  -- 3901
+        "vor etwa einer Woche",  -- 3902
+        "vor ein paar Wochen",  -- 3903
+        "vor Monaten",  -- 3904
+        "Wieder in %s. Das letzte Mal war %s.",  -- 3905
+        "Wieder %s. Zuletzt war ich %s hier.",  -- 3906
+        "Wieder hier: %s. Zuletzt durchgekommen %s.",  -- 3907
+        "Wieder in %s. Das letzte Mal war %s, damals auf Stufe %d.",  -- 3908
+        "Wieder %s. Zuletzt war ich %s hier, auf Stufe %d.",  -- 3909
+        "Ich habe damals eine Menge Arbeit für die Leute hier erledigt.",  -- 3910
+        "Ich habe damals ein paar Aufträge für die Leute hier erledigt.",  -- 3911
+        "Ich habe damals einen Auftrag für die Leute hier erledigt.",  -- 3912
+        "Und eine ganze Weile geangelt.",  -- 3913
+        "%s. Fänge von hier in meinem Journal: %d.",  -- 3914
+        "%s: %d Aufgaben hier erledigt, seit ich mitzähle.",  -- 3915
+        "Kommentare deines Charakters",  -- 3916
+        "ab und zu hat dein Charakter etwas zu einem Fang, einer Truhe, einem Dungeonboss, einem neuen Ort, einem Wetterumschwung oder einer erledigten Quest zu sagen: laut in der Mundart deines Volkes oder als leiser Gedanke in schlichten Worten. Nur auf dem Bildschirm, nie im Chat und nie im Kampf. Dafür muss die Erzählung eingeschaltet sein",  -- 3917
+        "%d absorbiert",  -- 3918
+        "Liste rechts",  -- 3919
+        "Einzeln in der Mitte",  -- 3920
+        "%d kritische Heilungen",  -- 3921
+        "%d Krits",  -- 3922
+        "Richturteil",  -- 3923
+        "Große Momente: wo",  -- 3924
+        "ein Block direkt über den Abklingzeit-Meldungen rechts von Eurer Figur, der neueste am nächsten daran und die älteren darüber aufsteigend, während sie verblassen, oder einzeln in der Mitte",  -- 3925
+        "zeigt, wie ein großer Moment aussieht und sich anfühlt",  -- 3926
+        "Die Geschichten gibt es vorerst nur auf Englisch.",  -- 3927
+        "Die Geschichten sind aus: /cchud stories on (dazu muss auch die Erzählung an sein).",  -- 3928
+        "Geschichten werden zurückgehalten, bis du nicht mehr im Kampf bist.",  -- 3929
+        "Gerade fällt deinem Charakter keine Geschichte ein.",  -- 3930
+        "Geschichten sind um eine halbe Stunde verschoben. /cchud story erzählt früher eine.",  -- 3931
+        "Geschichte: anhalten, weiter oder jetzt eine erzählen",  -- 3932
+        "Geschichte: nicht jetzt",  -- 3933
+        "Noch nichts gezeigt, das sich markieren ließe.",  -- 3934
+        "Markiert: %s",  -- 3935
+        "Zu diesem Ort gibt es vorerst nichts mehr zu denken.",  -- 3936
+        "Diese Figur hat jetzt noch keine der Geschichten gehört.",  -- 3937
+        "Geschichtenprobe: an. Geschichten kommen viel früher, auch zu Fuß, und jede wird zum Nachlesen notiert. /cchud storytest flag <Notiz> markiert die letzte; /cchud storytest off beendet die Probe.",  -- 3938
+        "Geschichtenprobe: aus. Geschichten kommen wieder im gewohnten Takt.",  -- 3939
+        "Die Geschichtenprobe läuft: /cchud storytest off beendet sie.",  -- 3940
+        "die laufende Geschichte anhalten oder fortsetzen; läuft keine, jetzt eine erzählen",  -- 3941
+        "die laufende Geschichte beenden und Geschichten um eine halbe Stunde verschieben",  -- 3942
+        "die Geschichten ausprobieren: viel früher, auch zu Fuß, jede notiert. here: jetzt ein Gedanke zu diesem Ort; flag <Notiz>: die letzte markieren; reset: alle noch einmal hören",  -- 3943
+        "Ehre",  -- 3944
+        "Wähle eine dieser Belohnungen:",  -- 3945
+        "Belohnungen",  -- 3946
+        "Lebt wohl",  -- 3947
+        "Okay",  -- 3948
+        "Annehmen",  -- 3949
+        "Ablehnen",  -- 3950
+        "Benötigte Gegenstände:",  -- 3951
+        "Quest abschließen",  -- 3952
+        "Wähle zuerst deine Belohnung.",  -- 3953
+        "Derzeit angelegt",  -- 3954
+        "Pause",  -- 3955
+        "Überspringen",  -- 3956
+        "%d Erfahrung",  -- 3957
+        "Questziele",  -- 3958
+        "Mehr darunter: rechter Stick",  -- 3959
+        "Mehr darunter: Mausrad",  -- 3960
+        "Fortsetzen",  -- 3961
+        "%s halten zum Überspringen",  -- 3962
+        "Der Controller ist bei einem anderen Fenster, darum kannst du mit dem Steuerkreuz keine Antwort wählen. Drücke %s, um ihn hierher zu holen.",  -- 3963
+        "Drücke %s erneut, um die Quest abzuschließen.",  -- 3964
+        "Klicke erneut, um die Quest abzuschließen.",  -- 3965
+        "Drücke %s, um diese Belohnung zu wählen.",  -- 3966
+        "Klicke, um diese Belohnung zu wählen.",  -- 3967
+        "gesammelt",  -- 3968
+        "über einen anderen Gegenstand gesammelt",  -- 3969
+        "noch nicht gesammelt",  -- 3970
+        "Vorlage",  -- 3971
+        "Wähle ein Set, um seine Teile auf dein Outfit zu legen. Drücke %s, um es zu behalten; vorher wird nichts bezahlt.",  -- 3972
+        "Deine Sammlung wird durchgesehen...",  -- 3973
+        "Dein Outfit ist wieder wie vorher.",  -- 3974
+        "%s: %d von %d Teilen angelegt.",  -- 3975
+        "%d konnten nicht auf dieses Outfit.",  -- 3976
+        "Ein vollständiges Set",  -- 3977
+        "Ein Set, von dem du Teile hast",  -- 3978
+        "%d vollständige Sets",  -- 3979
+        "%d Sets, von denen du Teile hast",  -- 3980
+        "kannst du nicht tragen",  -- 3981
+        "fehlt",  -- 3982
+        "Alle %d Teile",  -- 3983
+        "%d von %d Teilen",  -- 3984
+        "Fehlt: %s",  -- 3985
+        "Noch keine vollständigen Sets. Drücke %s, um alle deine Sets zu sehen.",  -- 3986
+        "Alle Sets zeigen",  -- 3987
+        "Noch keine Sets. Gegenstände mit gleichem Namen, wie Grüner Eisenhelm und Grüne Eisenstulpen, erscheinen hier, sobald du einen davon hast.",  -- 3988
+        "Rückgängig",  -- 3989
+        "Nur vollständige Sets",  -- 3990
+        "Das eigene Set %s löschen? Es lässt sich nicht wiederherstellen.",  -- 3991
+        "Löschen",  -- 3992
+        "Zeigt zuerst auf ein eigenes Set.",  -- 3993
+        "%s  Eigenes Set löschen",  -- 3994
     },
     esES = {
         "error:",  -- 1
@@ -11452,7 +11448,7 @@ local TRANSLATIONS = {
         "Todavía da un punto de vez en cuando, así que hazlo ahora: %s lo usa.",  -- 3445
         "Ya te sale en gris, así que no sube habilidad. Fabrícalo para %s.",  -- 3446
         "Las guías suben este tramo recolectando %s.",  -- 3447
-        "%s: como máximo %d para llegar a %d. Tienes %d, así que faltan %d como máximo.",  -- 3448
+        "%d más",  -- 3448
         "para %s",  -- 3449
         "Es más barato comprarlo que fabricarlo con %s",  -- 3450
         "Hecho con %s",  -- 3451
@@ -11469,538 +11465,536 @@ local TRANSLATIONS = {
         "hasta x%d",  -- 3462
         "guárdalos, y %d más, para %s (%d)",  -- 3463
         "guárdalos para %s (%d)",  -- 3464
-        "hasta %d",  -- 3465
-        "Haz clic en una entrada para farmearla.",  -- 3466
-        "Farmear todo",  -- 3467
-        "El plan",  -- 3468
-        "Farmear esto",  -- 3469
-        "Con el banco",  -- 3470
-        "Ocultar",  -- 3471
-        "Usar el plan",  -- 3472
-        "dos veces para ocultar",  -- 3473
-        "Aquí no hay nada que probarse.",  -- 3474
-        "%d añadido(s) a la lista de farmeo.",  -- 3475
-        "No falta nada: tienes lo necesario.",  -- 3476
-        "Abre la ventana de una profesión para hacer un plan.",  -- 3477
-        "El Mentor (plan de subida): mostrar / ocultar",  -- 3478
-        "muestra el plan de subida de la última ventana de profesión abierta, con los botones del mando en él",  -- 3479
-        "A la izquierda de las misiones",  -- 3480
-        "A la derecha de las misiones",  -- 3481
-        "Bajo las misiones",  -- 3482
-        "La lista de farmeo está llena.",  -- 3483
-        "Lista de farmeo: %s, %d deseados.",  -- 3484
-        "Farmeo",  -- 3485
-        "%d más",  -- 3486
-        "Nada que farmear aún.",  -- 3487
-        "Haz clic en una entrada para elegirla.",  -- 3488
-        "Una pila más",  -- 3489
-        "Quitar",  -- 3490
-        "Vaciar",  -- 3491
-        "¿Quitar todo de la lista de farmeo?",  -- 3492
-        "Lista de farmeo: elegir / hecho",  -- 3493
-        "Lista de farmeo: añadir el objeto al que apuntas",  -- 3494
-        "Eso no está en la lista de farmeo.",  -- 3495
-        "La lista de farmeo está vacía.",  -- 3496
-        "Lista de farmeo: dónde se sitúa",  -- 3497
-        "la lista de farmeo a la izquierda de la lista de misiones, a su derecha o bajo sus misiones",  -- 3498
-        "la lista de farmeo junto a la lista de misiones: elige con el mando; add <objeto> [cuántos], remove <objeto>, clear, o left / right / bottom para su sitio",  -- 3499
-        "Porcentaje de amenaza",  -- 3500
-        "tu parte de la amenaza como número junto al icono de amenaza, en el marco del objetivo y en las placas de nombre",  -- 3501
-        "Número de salud",  -- 3502
-        "la salud restante, abreviada (12.3k), en la barra (no en las placas compactas, donde basta el porcentaje)",  -- 3503
-        "Tus perjuicios",  -- 3504
-        "tus perjuicios sobre la unidad, sobre su nombre, con su tiempo",  -- 3505
-        "Perjuicios de todos",  -- 3506
-        "los perjuicios que el juego marca para las placas de nombre de todos, no solo los tuyos",  -- 3507
-        "Beneficios del enemigo",  -- 3508
-        "los beneficios de un enemigo junto a sus perjuicios: los que importan (importantes, enfurecido o que puedes disipar o robar), o todos si Solo los efectos que importan está desactivado",  -- 3509
-        "Icono de control de masas",  -- 3510
-        "un icono grande con su tiempo cuando la unidad está aturdida, inmovilizada, aterrorizada...",  -- 3511
-        "Resplandor de amenaza",  -- 3512
-        "un icono de escudo y un brillo tras el nombre: rojo mientras te ataca, rojo y amarillo cuando estás a punto de atraerlo, amarillo y azul cuando lo estás perdiendo, azul cuando no está sobre ti",  -- 3513
-        "Marcador de misión",  -- 3514
-        "una marca dorada en las unidades que tus misiones aún necesitan",  -- 3515
-        "Animaciones de placas de nombre",  -- 3516
-        "las placas aparecen con fundido, la salud baja respira, el control de masas brilla",  -- 3517
-        "Pequeño",  -- 3518
-        "Normal",  -- 3519
-        "Grande",  -- 3520
-        "Nombre completo",  -- 3521
-        "Nombre corto",  -- 3522
-        "Sin nombre",  -- 3523
-        "Mínimo mini",  -- 3524
-        "Tamaño de las placas",  -- 3525
-        "lo grandes que son las barras de las placas de nombre: pequeñas y finas, normales o grandes (más anchas y altas)",  -- 3526
-        "Nombres en las placas",  -- 3527
-        "el nombre en una placa con barra de salud: completo, abreviado u oculto (el marco del objetivo tiene el nombre completo; el nivel y el icono de clase se quedan). Las placas sin barra, como la de un PNJ amistoso, siempre conservan su nombre",  -- 3528
-        "Aspecto de las placas",  -- 3529
-        "todos los ajustes de las placas de una vez. Completo: todo. Mínimo: sin barra de poder, hermandad ni título, nombres cortos. Mínimo mini: barras pequeñas con salud, tus perjuicios y los beneficios que importan, nivel y clase, sin nombre (lo tiene el marco del objetivo). La amenaza, el control y los lanzamientos llamativos siempre se quedan",  -- 3530
-        "Títulos de jugador",  -- 3531
-        "muestra el título de un jugador junto a su nombre",  -- 3532
-        "Hermandades y oficios de PNJ",  -- 3533
-        "una línea bajo el nombre: la hermandad del jugador o a qué se dedica el PNJ",  -- 3534
-        "Barras de amigos en combate",  -- 3535
-        "las placas de nombre amistosas muestran salud, poder y lanzamientos mientras esa unidad está en combate",  -- 3536
-        "Placas de nombre amistosas del juego",  -- 3537
-        "las placas amistosas (tu grupo, otros jugadores, PNJ amistosos) conservan el aspecto del juego; las nuestras solo en enemigos",  -- 3538
-        "Barras de poder",  -- 3539
-        "una barra fina de maná, ira o energía bajo la barra de salud",  -- 3540
-        "Objetivo del lanzamiento",  -- 3541
-        "a quién va dirigido un lanzamiento, junto al nombre del hechizo",  -- 3542
-        "Porcentaje de salud",  -- 3543
-        "el porcentaje de salud en la barra",  -- 3544
-        "Nombre en la placa de tu objetivo",  -- 3545
-        "desactivado: sin nombre ni nivel en la placa de tu objetivo (están en el marco del objetivo)",  -- 3546
-        "Niveles en las placas de nombre",  -- 3547
-        "el nivel delante del nombre de un enemigo, coloreado según la dificultad",  -- 3548
-        "Placas de nombre compactas",  -- 3549
-        "placas de nombre de aproximadamente la mitad de ancho",  -- 3550
-        "Lanzamientos enemigos llamativos",  -- 3551
-        "el lanzamiento de un enemigo parpadea, se hincha y pulsa cada vez más rápido hasta completarse, para que puedas interrumpirlo a tiempo",  -- 3552
-        "Iconos de clase en las placas",  -- 3553
-        "el icono de clase de un jugador delante de su nombre, amigo o enemigo",  -- 3554
-        "Lo que hacen los PNJ, como iconos",  -- 3555
-        "un icono sobre los PNJ amistosos que ofrecen algo: una bolsa sobre los vendedores, un yunque sobre los herreros que reparan, un libro sobre los instructores... (los iconos del juego; aparecen aunque la placa esté oculta hasta que la señales)",  -- 3556
-        "PNJ amistosos solo al apuntarlos",  -- 3557
-        "las placas de los PNJ amistosos (vendedores, dadores de misiones, habitantes) solo se muestran mientras los apuntas, como su descripción",  -- 3558
-        "Nombres sobre las cosas con las que puedes interactuar",  -- 3559
-        "un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: sin nombre, ya que el aviso del juego ya los nombra)",  -- 3560
-        "Placas de jugadores compactas en multitudes",  -- 3561
-        "en una capital, o donde se reúnen muchos jugadores en el mundo, las placas de otros jugadores muestran solo nivel, icono de clase y nombre de pila, con una barra fina mientras luchan, para que una plaza llena siga siendo legible; a quien tengas como objetivo o señales se muestra completo (en mazmorras y bandas el juego dibuja él mismo las placas amistosas)",  -- 3562
-        "Destacar tu grupo y hermandad",  -- 3563
-        "un brillo suave tras el nombre de un jugador de tu grupo o hermandad, del color de tu chat de grupo (o de banda) y de hermandad, para reconocerlos al pasar; la línea de hermandad de un compañero de hermandad también toma ese color, y en una multitud tu grupo conserva las placas completas",  -- 3564
-        "Minipanel de nombre",  -- 3565
-        "esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; si tienen placa o no es una opción del juego)",  -- 3566
-        "Placas de nombre del grupo en mazmorras: solo nombres",  -- 3567
-        "dentro de una mazmorra o banda el juego dibuja las placas de nombre de los jugadores amistosos y los addons no pueden cambiarlas, así que allí se ajustan las opciones del juego para mostrar nombres con el color de clase y sin barras, como las nuestras, con las barras del juego de vuelta mientras luchas (si las barras de amigos en combate están activadas); tus opciones se restauran al salir",  -- 3568
-        "Placas de nombre del grupo en mazmorras: ocultas",  -- 3569
-        "dentro de una mazmorra o banda, apagar del todo las placas de nombre del juego para los jugadores amistosos (y dejarlas como las tenías al salir)",  -- 3570
-        "muestra lo que da el juego para el nombre de tu objetivo (para solucionar problemas)",  -- 3571
-        "lista las placas de nombre en pantalla y si llevan nuestro aspecto (para solucionar problemas)",  -- 3572
-        "Bueno, veamos.",  -- 3573
-        "Ay, menudo montón.",  -- 3574
-        "A ver, a ver...",  -- 3575
-        "Elune, dame paciencia.",  -- 3576
-        "Por los naaru, qué revoltijo.",  -- 3577
-        "Maldita mochila.",  -- 3578
-        "Mochila ordenada, mochila ligera.",  -- 3579
-        "Bah. Demasiados trastos.",  -- 3580
-        "Peso muerto, todo esto.",  -- 3581
-        "Paciencia. La Madre Tierra provee.",  -- 3582
-        "Eh, ¿qué tenemos aquí, man?",  -- 3583
-        "Qué desorden. Impropio.",  -- 3584
-        "El tiempo es oro. Contemos.",  -- 3585
-        "Desorden. Así no puede ser.",  -- 3586
-        "Demasiado peso. Al viento le gusta quien viaja ligero.",  -- 3587
-        "Sí, con esto basta.",  -- 3588
-        "Gracias a Elune.",  -- 3589
-        "La Luz provee.",  -- 3590
-        "Hrm. Suficiente.",  -- 3591
-        "Hm. Basta para pelear.",  -- 3592
-        "Viajo ligero. Bien.",  -- 3593
-        "Aceptable. Apenas.",  -- 3594
-        "Todo catalogado. Bien.",  -- 3595
-        "Lo bastante ligero para el viento. Bien.",  -- 3596
-        "No queda ni un hueco. La basura daría %s: venderla hace sitio.",  -- 3597
-        "No queda ni un hueco. Lo que no necesite en el camino puede esperar en el banco.",  -- 3598
-        "Basura: %d, vale %s aquí. X para vender lo que he elegido, o Venta inteligente para todo.",  -- 3599
-        "%d de estos van al banco: allí guardo más iguales, o los marqué. Deposita y entran.",  -- 3600
-        "Solo quedan %d huecos. La basura daría %s en cualquier vendedor.",  -- 3601
-        "Solo quedan %d huecos. Hora de vender o guardar en el banco unas cuantas cosas.",  -- 3602
-        "Nuevo desde la última vez: %d. El punto dorado marca cada uno.",  -- 3603
-        "Vale la pena vender: %d. Están todos en el filtro Vender, y cada descripción dice dónde se paga más.",  -- 3604
-        "Basura: %d, vale %s. Para el próximo vendedor.",  -- 3605
-        "Solo lo esencial. Nada que valga la pena vender.",  -- 3606
-        "Todo en orden, y %d huecos libres.",  -- 3607
-        "Tu equipo está reparado: %s.",  -- 3608
-        "Puedo reparar tu equipo por %s; una pieza rota no te da ni armadura ni atributos.",  -- 3609
-        "Tus bolsas están llenas. Me quedo %d cosas por %s: Venta inteligente, y vuelves a tener sitio.",  -- 3610
-        "Te doy %s por %d cosas: la basura y lo que la casa de subastas no pagaría mejor. Venta inteligente, y listo.",  -- 3611
-        "Quédate los %d que quiere la casa de subastas: paga %s más que yo.",  -- 3612
-        "Tus bolsas están llenas. Véndeme algo antes de comprar.",  -- 3613
-        "Nada en tus bolsas por lo que pagaría bien. Echa un vistazo a mi mercancía.",  -- 3614
-        "%d de lo que llevas va aquí: guardo más iguales, o los marcaste. Pulsa Depositar y los guardaré.",  -- 3615
-        "Guardo más de %d cosas que llevas. Pulsa Retirar y rellenaré tus bolsas antes de que partas.",  -- 3616
-        "Tus bolsas están casi llenas. Déjame lo que no necesites en el camino.",  -- 3617
-        "Todo a salvo conmigo, y tus bolsas tienen %d huecos libres.",  -- 3618
-        "Hoy no hay nada para ti. Lo he mirado dos veces.",  -- 3619
-        "Cartas para ti: %d, sin nada adjunto. Léelas cuando quieras.",  -- 3620
-        "Cartas para ti: %d. Dentro: %s.",  -- 3621
-        "Pulsa Recogerlo todo para vaciarlas de una vez.",  -- 3622
-        "Contra reembolso: %d. Esas las abres y pagas tú.",  -- 3623
-        "Tus bolsas están llenas: los objetos esperan en sus cartas.",  -- 3624
-        "¿Adónde? Señala un lugar y te diré cuánto dura el viaje.",  -- 3625
-        "%s: unos %s según el mapa. Esa ruta aún no la has volado.",  -- 3626
-        "%s: unos %s, según tu último vuelo allí.",  -- 3627
-        "%s: aún no sé decirte cuánto. Vuélalo una vez y lo sabré.",  -- 3628
-        "Se han escapado %d. Esta agua pide más habilidad de la que tengo: el cebo ayuda, y una caña mejor también.",  -- 3629
-        "No hay cebo en el anzuelo. Suma a mi habilidad, y así se escapan menos.",  -- 3630
-        "El cebo casi se ha acabado. Otro en el anzuelo mantiene mi habilidad.",  -- 3631
-        "Cada captura va a mi Guía de campo, con su peso y sus estrellas. Puedo abrirla con %s entre lances.",  -- 3632
-        "Peces de aquí que aún no he pescado: %d. A seguir lanzando.",  -- 3633
-        "He pescado todos los peces de esta agua. A otro sitio, entonces.",  -- 3634
-        "Aún no he pescado nada. El primer pez de cada agua va aquí.",  -- 3635
-        "Especies pescadas: %d. Cada agua esconde algunas más: hay un ? en el panel de pesca por cada una que no he pescado allí.",  -- 3636
-        "Especies pescadas: %d. Cada agua tiene sus propios peces.",  -- 3637
-        "Descansado junto al fuego: los próximos %d de experiencia por muertes valen el doble.",  -- 3638
-        "Sin descanso acumulado. Una noche en una posada o en una ciudad, y las muertes dan el doble de experiencia un rato.",  -- 3639
-        "«%s»",  -- 3640
-        "Vaya, vaya, ¿qué tenemos aquí?",  -- 3641
-        "¡Por la Luz, uno nuevo!",  -- 3642
-        "Och, ¿y tú qué eres?",  -- 3643
-        "¡Sí, señor, un hallazgo nuevo!",  -- 3644
-        "¡Uuh! ¡Un espécimen nuevo!",  -- 3645
-        "¡Fascinante! ¿Viene con manual?",  -- 3646
-        "Por la luz de Elune, ¿qué eres?",  -- 3647
-        "Las profundidades aún tienen algo que mostrarme.",  -- 3648
-        "¡La Luz me muestra algo nuevo!",  -- 3649
-        "¡Ah! No nos conocíamos, pequeñín.",  -- 3650
-        "Hum. A este no lo conozco.",  -- 3651
-        "Vaya, vaya. Un recién llegado.",  -- 3652
-        "¡Ah, un amigo nuevo! Bienvenido, bienvenido.",  -- 3653
-        "Cada estanque guarda una sorpresa.",  -- 3654
-        "¡Ja! Un enemigo nuevo. Un combate corto.",  -- 3655
-        "Espíritus, ¿qué es esto?",  -- 3656
-        "Arrancado de las profundidades. Conozco la sensación.",  -- 3657
-        "Uno nuevo. Tranquilo, estar muerto no es para tanto.",  -- 3658
-        "Una cara nueva salida del agua. Saludos, pequeñín.",  -- 3659
-        "La Madre Tierra aún tiene cosas que mostrarme.",  -- 3660
-        "¡Nunca había visto uno como tú en mi anzuelo, mon!",  -- 3661
-        "¿Qué me mandan ahora los loa?",  -- 3662
-        "¿Oh? Algo que no había visto.",  -- 3663
-        "Qué exótico. Y qué mojado.",  -- 3664
-        "¡Mercancía nueva! ¿Cuánto darán por ella?",  -- 3665
-        "Nunca había visto uno. No hace falta que nadie lo sepa.",  -- 3666
-        "Sin registrar, hasta ahora. Eso voy a corregirlo.",  -- 3667
-        "Un espécimen nuevo. Los archivos lo querrán.",  -- 3668
-        "Algo que aún no conozco. Los vientos siguen enseñando.",  -- 3669
-        "El viento me ha traído al agua adecuada.",  -- 3670
-        "¡Con eso come toda la aldea!",  -- 3671
-        "¡Esto es digno de la mesa del rey!",  -- 3672
-        "¡Och, mira qué tamaño tiene!",  -- 3673
-        "¡Por la forja, esto es pieza de museo!",  -- 3674
-        "¡Extraordinario! ¡Mi báscula no está hecha para esto!",  -- 3675
-        "¡Nuevo récord! ¡Voy a necesitar una red más grande!",  -- 3676
-        "La luz de Elune me sonríe.",  -- 3677
-        "Una criatura magnífica. Claro que ha venido a mí.",  -- 3678
-        "¡Por los naaru, es magnífico!",  -- 3679
-        "Un gran regalo. Doy las gracias.",  -- 3680
-        "¡Caray, qué monstruo!",  -- 3681
-        "Eso sí que es una buena captura.",  -- 3682
-        "¡Jo, jo! ¡Ese es un banquete él solo!",  -- 3683
-        "¡Ten paciencia y mira lo que llega!",  -- 3684
-        "¡Un rival digno!",  -- 3685
-        "Ha luchado con honor. Nos alimentará bien.",  -- 3686
-        "Vaya. Casi he sentido algo.",  -- 3687
-        "Mira eso. A algo le iba muy bien ahí abajo.",  -- 3688
-        "La Madre Tierra está generosa hoy.",  -- 3689
-        "Esto merece una pipa tranquila de flor de paz.",  -- 3690
-        "¡Uoh, mon! ¡Qué grandote e'!",  -- 3691
-        "Los loa e'tán generosos. Van a querer algo a cambio.",  -- 3692
-        "Esto sí que está a mi altura.",  -- 3693
-        "Magnífico. Naturalmente.",  -- 3694
-        "¡Chachín! ¡Mirad qué tamaño!",  -- 3695
-        "¡Y cuando lo cuente, será el doble de grande!",  -- 3696
-        "Excepcional. Y ningún espíritu ha tenido que dármelo.",  -- 3697
-        "Extraordinario. Nuestros eruditos lo envidiarían.",  -- 3698
-        "¡Un gran regalo! Por este quedo en deuda con el viento.",  -- 3699
-        "¡Mirad eso! Una deuda que pagaré con gusto.",  -- 3700
-        "¡Y se acabó!",  -- 3701
-        "¡La Luz está con nosotros!",  -- 3702
-        "¡Ja! ¡Al suelo, y ahí te quedas!",  -- 3703
-        "¡Esto merece una ronda de cerveza!",  -- 3704
-        "Hipótesis confirmada: ¡ganamos!",  -- 3705
-        "¡Prueba completada! ¡Casi sin explosiones!",  -- 3706
-        "La luz de Elune te ha juzgado.",  -- 3707
-        "Está hecho. Nunca hubo verdadera duda.",  -- 3708
-        "¡La Luz prevalece!",  -- 3709
-        "Se acabó. Que no vuelva a molestar a nadie.",  -- 3710
-        "Esta vez quédate en el suelo.",  -- 3711
-        "Se acabó la caza.",  -- 3712
-        "¡Buen combate! A ver, ¿quién tiene hambre?",  -- 3713
-        "Suelta el aire. Ya ha terminado.",  -- 3714
-        "¡Victoria! ¡Lok'tar!",  -- 3715
-        "Has luchado bien. Muere con honor.",  -- 3716
-        "Quédate muerto. A algunos no nos dejaron.",  -- 3717
-        "Bienvenido al otro lado. Al olor te acostumbras.",  -- 3718
-        "Camina ahora con los ancestros.",  -- 3719
-        "Está hecho. Que la tierra descanse.",  -- 3720
-        "¡Quédate ahí, mon, y llévate tu mal juju!",  -- 3721
-        "Los loa lo han vi'to. E'pero que les haya gu'tado.",  -- 3722
-        "Impecable. Como cabía esperar.",  -- 3723
-        "Qué tedio. ¿El siguiente?",  -- 3724
-        "¡Ja! ¿Habéis VISTO eso?",  -- 3725
-        "¡Envase pequeño, final a lo grande!",  -- 3726
-        "Destreza y estudio. No nos hizo falta nada más.",  -- 3727
-        "Otra prueba de lo que podemos lograr por nuestra cuenta.",  -- 3728
-        "Los vientos estaban con nosotros. Se lo debemos.",  -- 3729
-        "Está hecho. Dad al viento lo que le corresponde.",  -- 3730
-        "¡Por la Luz, mirad esto!",  -- 3731
-        "¡Con esto pasamos el invierno!",  -- 3732
-        "¡Och, esto sí que es un tesorillo!",  -- 3733
-        "¡Sí, señor, ha valido la pena cavar!",  -- 3734
-        "Uuh, ¿qué hay dentro? ¿Qué hay dentro?",  -- 3735
-        "¡Una caja sorpresa! ¡Mis favoritas!",  -- 3736
-        "Lo que otros pierden, Elune lo revela.",  -- 3737
-        "Bien escondido. No lo suficiente.",  -- 3738
-        "¡Una bendición inesperada!",  -- 3739
-        "Lo que alguien perdió. Que tenga buen uso.",  -- 3740
-        "Hum. Esto lo olí venir.",  -- 3741
-        "A ver qué merecía la pena esconder.",  -- 3742
-        "¡Uh, un regalo! ¿Para mí?",  -- 3743
-        "Cada caja guarda una historia. Algunas guardan chucherías.",  -- 3744
-        "¡Botín! Bien.",  -- 3745
-        "Cógelo. Quien lo dejó no pudo conservarlo.",  -- 3746
-        "El anterior dueño no se queja.",  -- 3747
-        "Un regalo de los queridos difuntos. No voy a decir que no.",  -- 3748
-        "Tomemos solo lo que necesitemos.",  -- 3749
-        "Que quien dejó esto descanse en paz.",  -- 3750
-        "¡Uuh, cómo brilla! E'pero que no e'té maldito, mon.",  -- 3751
-        "Nadie deja botín de gratis. Cuida tu e'palda.",  -- 3752
-        "Por fin, algo con gusto.",  -- 3753
-        "Tiene polvo. Aun así, me lo quedo.",  -- 3754
-        "¡Premio gordo! Digo... un hallazgo muy modesto.",  -- 3755
-        "Comisión por encontrarlo: ¡todo!",  -- 3756
-        "Perdido por otros. Recuperado por quien sabe mirar.",  -- 3757
-        "Veamos qué pasaron por alto buscadores menores.",  -- 3758
-        "¡El viento guía, y mirad lo que hay!",  -- 3759
-        "Un regalo del camino. Recuerda dar algo a cambio.",  -- 3760
-        "Habrá que recordar de dónde ha salido.",  -- 3761
-        "Otra página para el diario.",  -- 3762
-        "Pesa mucho para su especie. Este ha comido bien.",  -- 3763
-        "Uno grande. Ha discutido como es debido.",  -- 3764
-        "No se ven muchos de ese tamaño.",  -- 3765
-        "Mis brazos lo han notado.",  -- 3766
-        "Apenas valía el cebo. A sus amigos puede decirles que era más grande.",  -- 3767
-        "Uno pequeño. En una temporada más habría sido una buena captura.",  -- 3768
-        "Pequeño, pero cuenta.",  -- 3769
-        "Más promesa que pez.",  -- 3770
-        "Los pargos tienen mandíbulas de cuidado. Ojo con los dedos en el anzuelo.",  -- 3771
-        "Los bagres tantean el fondo con sus bigotes. El agua turbia no les estorba.",  -- 3772
-        "Las anguilas son puro músculo y baba. Sacarlas del anzuelo es otra pelea.",  -- 3773
-        "El salmón nada contra corriente. ¿Es terquedad, o es que sabe el camino a casa?",  -- 3774
-        "A la trucha le gusta el agua fría, clara y corriente, y se espanta de una sombra.",  -- 3775
-        "El bacalao es comida honrada: sencilla, llena y en salazón aguanta mucho.",  -- 3776
-        "Donde hay una caballa suele haber un banco entero.",  -- 3777
-        "Los atunes están hechos para la velocidad. Ese no ha dejado de tirar.",  -- 3778
-        "Morralla. Aun así, una sartén llena da para comer.",  -- 3779
-        "Las langostas, más que picar, se agarran y no sueltan.",  -- 3780
-        "Calamar. Cuidado con la tinta.",  -- 3781
-        "Las lubinas pelean duro y saltan cuando pueden.",  -- 3782
-        "Estos no salen del agua tranquila. ¿Sabrán algo que los demás no saben?",  -- 3783
-        "La fuerza que tiene se nota al final del sedal.",  -- 3784
-        "Mientras el sedal está en el agua, no hay nada más que decidir.",  -- 3785
-        "¿Cuánto tiempo llevo aquí de pie?",  -- 3786
-        "Agua tranquila. Tiempo para pensar.",  -- 3787
-        "¿Qué más habrá ahí abajo?",  -- 3788
-        "¿Quién más habrá echado el sedal desde este sitio?",  -- 3789
-        "¿Un lance más, o de vuelta al camino?",  -- 3790
-        "No es un pez. Puede que alguien lo eche de menos.",  -- 3791
-        "El agua devuelve de todo.",  -- 3792
-        "Eso llevaba tiempo ahí abajo.",  -- 3793
-        "No es lo que buscaba. ¿Cómo habrá llegado ahí abajo?",  -- 3794
-        "Alguien dejó esto aquí. ¿Pensaba volver?",  -- 3795
-        "¿Quién habrá guardado esto, y qué habrá sido de esa persona?",  -- 3796
-        "¿Cuánto tiempo llevará esto aquí?",  -- 3797
-        "¿Seguirá siendo de alguien?",  -- 3798
-        "Cada tapa cerrada es una pregunta.",  -- 3799
-        "Ha valido la pena parar.",  -- 3800
-        "¿Por qué dejaría alguien algo así?",  -- 3801
-        "Alguien tiene que haberlo echado de menos.",  -- 3802
-        "Esto ha subido del fondo. ¿A quién se le caería?",  -- 3803
-        "Una caja en el sedal. ¿Qué habrá dentro?",  -- 3804
-        "Se acerca la lluvia. En una hora el camino será puro barro.",  -- 3805
-        "Las primeras gotas. En algún sitio un granjero se alegra.",  -- 3806
-        "Lluvia. De pronto todo huele a tierra mojada.",  -- 3807
-        "Ha empezado a llover. ¿Quién tiene aquí un techo bajo el que meterse?",  -- 3808
-        "Lluvia sobre las hojas, y luego sobre todo lo demás.",  -- 3809
-        "Menudo chaparrón. Apenas se oye nada más.",  -- 3810
-        "Llueve a cántaros. Cada sendero es ahora un arroyo.",  -- 3811
-        "Todo empapado en un minuto. ¿Quedará algo seco en estas bolsas esta noche?",  -- 3812
-        "Una tormenta de verdad. Los animales se han callado.",  -- 3813
-        "Nieve, cayendo suave. El mundo se queda en silencio bajo ella.",  -- 3814
-        "Copos de nieve en la manga. Dicen que no hay dos iguales.",  -- 3815
-        "Está nevando. Ahora será fácil seguir huellas, y que te sigan a ti.",  -- 3816
-        "Nieve en el viento. ¿Cuánto frío hará aquí de noche?",  -- 3817
-        "Cae la nieve. Todo parece más nuevo debajo.",  -- 3818
-        "Una ventisca de verdad. Apenas se ve a unos pasos.",  -- 3819
-        "La nieve viene de lado. ¿Dónde se resguarda la gente aquí?",  -- 3820
-        "Blanco por todas partes. ¿Por dónde iba el camino?",  -- 3821
-        "Arena en el viento. Se mete en todo.",  -- 3822
-        "Llega una tormenta de arena. Ojos abajo, boca cerrada.",  -- 3823
-        "Ya tengo arena entre los dientes. ¿Cómo lo aguanta la gente de aquí?",  -- 3824
-        "El horizonte se ha vuelto pardo. Viene arena.",  -- 3825
-        "Ha parado de llover. Todo gotea y brilla.",  -- 3826
-        "Escampa. El aire huele a limpio.",  -- 3827
-        "Se acabó la lluvia. Ahora los charcos tienen el cielo dentro.",  -- 3828
-        "Las nubes se abren. Menudo remojón.",  -- 3829
-        "Ha dejado de nevar. Ni un ruido en ninguna parte.",  -- 3830
-        "Ya nieva menos. Ahora se verá cada pisada.",  -- 3831
-        "Ya no nieva. Pero el frío se queda.",  -- 3832
-        "La arena se ha asentado. El horizonte ha vuelto.",  -- 3833
-        "El viento ha amainado. Medio desierto se me ha metido en las botas.",  -- 3834
-        "La tormenta de arena ha pasado. Todo está un tono más amarillo.",  -- 3835
-        "Una caverna de fuego justo bajo Orgrimmar. ¿Pensarán en ello los de arriba?",  -- 3836
-        "El Filo Ardiente se ha instalado aquí abajo, con toda una ciudad encima.",  -- 3837
-        "Los Defias convirtieron una vieja mina en guarida, con sitio para un barco.",  -- 3838
-        "Tanto excavar, y al final sirve de refugio a los Defias.",  -- 3839
-        "Un druida vino a sanar la tierra a través del Sueño Esmeralda. Estas cuevas muestran cómo salió.",  -- 3840
-        "Toda esta agua bajo los secos Baldíos. No es raro que alguien pensara que la sanación podía empezar aquí.",  -- 3841
-        "Arugal invocó a los huargen, y arrasaron este castillo.",  -- 3842
-        "Un castillo entero en Argénteos, y los huargen mandan en él.",  -- 3843
-        "Esto fue un templo de Elune, antes de que se lo quedaran el agua y cosas peores.",  -- 3844
-        "El Martillo Crepuscular eligió un templo hundido para reunirse. Nunca escogen un sitio alegre.",  -- 3845
-        "Una prisión en pleno Ventormenta, y los presos se hicieron con ella.",  -- 3846
-        "Qué raro pensar que justo encima hay calles de lo más corriente.",  -- 3847
-        "Aquí los gnomos perdieron su ciudad entera. Cada máquina rota fue el trabajo de alguien.",  -- 3848
-        "Los troggs subieron desde abajo, y lo que debía detenerlos envenenó la ciudad.",  -- 3849
-        "Para los jabaespines estas espinas son sagradas. ¿Cómo nos verán, entrando así?",  -- 3850
-        "Cuentan que estas espinas crecieron donde cayó el semidiós Agamaggan.",  -- 3851
-        "Otra vez espinas de jabaespín, y muertos que se agitan entre ellas. La Plaga ha llegado hasta aquí.",  -- 3852
-        "Alguien ha estado alzando muertos en tierra sagrada para los jabaespines.",  -- 3853
-        "La Cruzada Escarlata nació para combatir a la Plaga. ¿Cuándo empezó a verla en todo el mundo?",  -- 3854
-        "Estas salas son tan grandiosas como cualquier capilla. ¿Qué se predica ahora en ellas?",  -- 3855
-        "Los titanes dejaron este lugar mucho antes de los reinos de hoy. ¿Quién habrá pasado por aquí desde entonces?",  -- 3856
-        "Los enanos excavan aquí en busca de respuestas sobre su origen.",  -- 3857
-        "Los trols Furiarena han conservado esta ciudad durante más tormentas de arena de las que nadie ha contado.",  -- 3858
-        "Una ciudad trol en pleno Tanaris, y el desierto aún no se la ha tragado.",  -- 3859
-        "Para los centauros este lugar es sagrado. Su historia empezó aquí abajo.",  -- 3860
-        "Si el viejo relato es cierto, todo centauro desciende de Zaetar y Theradras.",  -- 3861
-        "Los Atal'ai alzaron este templo para Hakkar. Por algo acabó hundido en el pantano.",  -- 3862
-        "El vuelo verde hundió este lugar, y aún lo vigila.",  -- 3863
-        "Toda una ciudad Hierro Negro dentro de la montaña. ¿Cuánto se tardará en aprender todos sus caminos?",  -- 3864
-        "Aquí abajo los Hierro Negro responden ante Ragnaros, les guste o no.",  -- 3865
-        "Orcos y dragones negros, y todos quieren la misma montaña.",  -- 3866
-        "Aquí arriba Rend Puño Negro se hace llamar Jefe de Guerra. No todos los orcos estarían de acuerdo.",  -- 3867
-        "Esto fue una ciudad de elfos de la noche. En lo que queda malviven ogros y sátiros.",  -- 3868
-        "Tanto saber antiguo, y ahora los ogros tienen un rey entre las ruinas.",  -- 3869
-        "Una escuela de nigromancia bajo Castel Darrow. ¿Quién se apunta a unas clases así?",  -- 3870
-        "Estas tierras fueron de la familia Barov. ¿Qué dirían de ellas ahora?",  -- 3871
-        "Esto fue una ciudad viva. Arthas se encargó de que no volviera a serlo.",  -- 3872
-        "Parte de la ciudad aún arde. Hay historias que no acaban: siguen en rescoldo.",  -- 3873
-        "Todo este fuego, y Ragnaros en su corazón.",  -- 3874
-        "Un dragón negro no entrega su guarida por las buenas.",  -- 3875
-        "Una cosa menos acechando en la oscuridad.",  -- 3876
-        "¿Qué estaría guardando, y para quién?",  -- 3877
-        "¿Alguien lo echará de menos?",  -- 3878
-        "Ahí termina su historia. ¿Cómo empezaría?",  -- 3879
-        "%s. Merece la pena echar un buen vistazo.",  -- 3880
-        "%s. ¿Quién tendrá aquí su hogar, y qué le parecerá?",  -- 3881
-        "%s. Ojo avizor: cada lugar tiene sus propios problemas.",  -- 3882
-        "%s. ¿Qué historias contarán de un sitio así?",  -- 3883
-        "«%s», hecho. Eso no era un simple recado.",  -- 3884
-        "«%s» ya está. ¿Habrá merecido lo que ha costado?",  -- 3885
-        "«%s», terminado. Alguien tiene hoy un día mejor.",  -- 3886
-        "«%s», hecho. ¿Qué será de esa gente ahora?",  -- 3887
-        "Con este van %d como él en mi diario.",  -- 3888
-        "El primero así de mi diario salió de: %s.",  -- 3889
-        "El más pesado así que tengo sigue siendo de %s, pescado en: %s.",  -- 3890
-        "Ya van %d como este desde que llegué a estas aguas.",  -- 3891
-        "Se han escapado %d desde que empecé aquí. Este no.",  -- 3892
-        "Captura número %d para el diario.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Uno nuevo para mi diario.",  -- 3896
-        "Mi mejor marca era %s.",  -- 3897
-        "Ya van %d hallazgos así desde que llevo la cuenta.",  -- 3898
-        "%s ha caído.",  -- 3899
-        "%s otra vez. Con esta van %d veces.",  -- 3900
-        "Este combate me lo conozco. Con esta van %d veces.",  -- 3901
-        "hoy mismo, más temprano",  -- 3902
-        "hace unos días",  -- 3903
-        "hace cosa de una semana",  -- 3904
-        "hace unas semanas",  -- 3905
-        "hace meses",  -- 3906
-        "De vuelta en %s. La última vez fue %s.",  -- 3907
-        "%s otra vez. Estuve aquí por última vez %s.",  -- 3908
-        "Aquí de nuevo: %s. Pasé por última vez %s.",  -- 3909
-        "De vuelta en %s. La última vez fue %s, y entonces era de nivel %d.",  -- 3910
-        "%s otra vez. Estuve aquí por última vez %s, con nivel %d.",  -- 3911
-        "Trabajé bastante para la gente de aquí.",  -- 3912
-        "Hice unos cuantos encargos para la gente de aquí.",  -- 3913
-        "Hice un encargo para la gente de aquí.",  -- 3914
-        "Y pasé un buen rato pescando.",  -- 3915
-        "%s. Capturas de aquí en mi diario: %d.",  -- 3916
-        "%s: %d encargos hechos aquí desde que llevo la cuenta.",  -- 3917
-        "Comentarios de tu personaje",  -- 3918
-        "de vez en cuando tu personaje tiene algo que decir sobre una captura, un cofre, un jefe de mazmorra, un lugar nuevo, un cambio de tiempo o una misión terminada: en voz alta con el habla de su pueblo, o en un pensamiento callado y llano. Solo en pantalla, nunca en el chat y nunca en combate. Necesita la narración activada",  -- 3919
-        "%d absorbido",  -- 3920
-        "Lista a la derecha",  -- 3921
-        "Uno en el centro",  -- 3922
-        "%d sanaciones críticas",  -- 3923
-        "%d críticos",  -- 3924
-        "Sentencia",  -- 3925
-        "Grandes momentos: dónde",  -- 3926
-        "un bloque justo encima de los avisos de reutilización a la derecha de tu personaje, el más reciente junto a ellos y los anteriores subiendo por encima mientras se desvanecen, o uno a la vez en el centro",  -- 3927
-        "muestra cómo se ve y se siente un gran momento",  -- 3928
-        "Por ahora las historias solo están escritas en inglés.",  -- 3929
-        "Las historias están desactivadas: /cchud stories on (también necesitan la narración activada).",  -- 3930
-        "Las historias se retienen hasta que salgas de combate.",  -- 3931
-        "Ahora mismo no le viene ninguna historia a la cabeza.",  -- 3932
-        "Las historias quedan aplazadas media hora. /cchud story cuenta una antes.",  -- 3933
-        "Historia: pausar, seguir o contar una ahora",  -- 3934
-        "Historia: ahora no",  -- 3935
-        "Aún no se ha mostrado nada que marcar.",  -- 3936
-        "Marcado: %s",  -- 3937
-        "Por ahora no hay nada más que pensar sobre este lugar.",  -- 3938
-        "Este personaje ya no ha oído ninguna de las historias.",  -- 3939
-        "Ensayo de historias: activado. Las historias llegan mucho antes, también a pie, y cada una se anota para releerla. /cchud storytest flag <una nota> marca la última; /cchud storytest off lo termina.",  -- 3940
-        "Ensayo de historias: desactivado. Las historias vuelven a su ritmo habitual.",  -- 3941
-        "El ensayo de historias está activado: /cchud storytest off lo termina.",  -- 3942
-        "pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora",  -- 3943
-        "detiene la historia que se está contando y aplaza las historias media hora",  -- 3944
-        "probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas",  -- 3945
-        "Honor",  -- 3946
-        "Elige una de estas recompensas:",  -- 3947
-        "Recompensas",  -- 3948
-        "Adiós",  -- 3949
-        "Vale",  -- 3950
-        "Aceptar",  -- 3951
-        "Rechazar",  -- 3952
-        "Objetos necesarios:",  -- 3953
-        "Completar misión",  -- 3954
-        "Elige primero tu recompensa.",  -- 3955
-        "Equipado actualmente",  -- 3956
-        "Pausa",  -- 3957
-        "Saltar",  -- 3958
-        "%d de experiencia",  -- 3959
-        "Objetivos de la misión",  -- 3960
-        "Hay más abajo: stick derecho",  -- 3961
-        "Hay más abajo: rueda del ratón",  -- 3962
-        "Reanudar",  -- 3963
-        "Mantén %s para saltar",  -- 3964
-        "El mando está en otra ventana, así que no puedes elegir una respuesta con la cruceta. Pulsa %s para traerlo aquí.",  -- 3965
-        "Pulsa %s otra vez para completar la misión.",  -- 3966
-        "Haz clic otra vez para completar la misión.",  -- 3967
-        "Pulsa %s para elegir esta recompensa.",  -- 3968
-        "Haz clic para elegir esta recompensa.",  -- 3969
-        "conseguida",  -- 3970
-        "conseguida con otro objeto",  -- 3971
-        "aún no conseguida",  -- 3972
-        "Apariencia",  -- 3973
-        "Elige un conjunto para poner sus piezas en tu atuendo. Pulsa %s para guardarlo; no se paga nada antes.",  -- 3974
-        "Revisando tu colección...",  -- 3975
-        "Tu atuendo vuelve a estar como antes.",  -- 3976
-        "%s: %d de %d piezas puestas.",  -- 3977
-        "%d no se pudieron poner en este atuendo.",  -- 3978
-        "Un conjunto completo",  -- 3979
-        "Un conjunto del que tienes piezas",  -- 3980
-        "%d conjuntos completos",  -- 3981
-        "%d conjuntos de los que tienes piezas",  -- 3982
-        "no puedes llevarlo",  -- 3983
-        "falta",  -- 3984
-        "Las %d piezas",  -- 3985
-        "%d de %d piezas",  -- 3986
-        "Falta: %s",  -- 3987
-        "Aún no hay conjuntos completos. Pulsa %s para ver todos tus conjuntos.",  -- 3988
-        "Ver todos los conjuntos",  -- 3989
-        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 3990
-        "Deshacer",  -- 3991
-        "Solo conjuntos completos",  -- 3992
-        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 3993
-        "Borrar",  -- 3994
-        "Apunta primero a un conjunto personalizado.",  -- 3995
-        "%s  Borrar conjunto personalizado",  -- 3996
+        "Haz clic en una entrada para farmearla.",  -- 3465
+        "Farmear todo",  -- 3466
+        "El plan",  -- 3467
+        "Farmear esto",  -- 3468
+        "Con el banco",  -- 3469
+        "Ocultar",  -- 3470
+        "Usar el plan",  -- 3471
+        "dos veces para ocultar",  -- 3472
+        "Aquí no hay nada que probarse.",  -- 3473
+        "%d añadido(s) a la lista de farmeo.",  -- 3474
+        "No falta nada: tienes lo necesario.",  -- 3475
+        "Abre la ventana de una profesión para hacer un plan.",  -- 3476
+        "El Mentor (plan de subida): mostrar / ocultar",  -- 3477
+        "muestra el plan de subida de la última ventana de profesión abierta, con los botones del mando en él",  -- 3478
+        "A la izquierda de las misiones",  -- 3479
+        "A la derecha de las misiones",  -- 3480
+        "Bajo las misiones",  -- 3481
+        "La lista de farmeo está llena.",  -- 3482
+        "Lista de farmeo: %s, %d deseados.",  -- 3483
+        "Farmeo",  -- 3484
+        "Nada que farmear aún.",  -- 3485
+        "Haz clic en una entrada para elegirla.",  -- 3486
+        "Una pila más",  -- 3487
+        "Quitar",  -- 3488
+        "Vaciar",  -- 3489
+        "¿Quitar todo de la lista de farmeo?",  -- 3490
+        "Lista de farmeo: elegir / hecho",  -- 3491
+        "Lista de farmeo: añadir el objeto al que apuntas",  -- 3492
+        "Eso no está en la lista de farmeo.",  -- 3493
+        "La lista de farmeo está vacía.",  -- 3494
+        "Lista de farmeo: dónde se sitúa",  -- 3495
+        "la lista de farmeo a la izquierda de la lista de misiones, a su derecha o bajo sus misiones",  -- 3496
+        "la lista de farmeo junto a la lista de misiones: elige con el mando; add <objeto> [cuántos], remove <objeto>, clear, o left / right / bottom para su sitio",  -- 3497
+        "Porcentaje de amenaza",  -- 3498
+        "tu parte de la amenaza como número junto al icono de amenaza, en el marco del objetivo y en las placas de nombre",  -- 3499
+        "Número de salud",  -- 3500
+        "la salud restante, abreviada (12.3k), en la barra (no en las placas compactas, donde basta el porcentaje)",  -- 3501
+        "Tus perjuicios",  -- 3502
+        "tus perjuicios sobre la unidad, sobre su nombre, con su tiempo",  -- 3503
+        "Perjuicios de todos",  -- 3504
+        "los perjuicios que el juego marca para las placas de nombre de todos, no solo los tuyos",  -- 3505
+        "Beneficios del enemigo",  -- 3506
+        "los beneficios de un enemigo junto a sus perjuicios: los que importan (importantes, enfurecido o que puedes disipar o robar), o todos si Solo los efectos que importan está desactivado",  -- 3507
+        "Icono de control de masas",  -- 3508
+        "un icono grande con su tiempo cuando la unidad está aturdida, inmovilizada, aterrorizada...",  -- 3509
+        "Resplandor de amenaza",  -- 3510
+        "un icono de escudo y un brillo tras el nombre: rojo mientras te ataca, rojo y amarillo cuando estás a punto de atraerlo, amarillo y azul cuando lo estás perdiendo, azul cuando no está sobre ti",  -- 3511
+        "Marcador de misión",  -- 3512
+        "una marca dorada en las unidades que tus misiones aún necesitan",  -- 3513
+        "Animaciones de placas de nombre",  -- 3514
+        "las placas aparecen con fundido, la salud baja respira, el control de masas brilla",  -- 3515
+        "Pequeño",  -- 3516
+        "Normal",  -- 3517
+        "Grande",  -- 3518
+        "Nombre completo",  -- 3519
+        "Nombre corto",  -- 3520
+        "Sin nombre",  -- 3521
+        "Mínimo mini",  -- 3522
+        "Tamaño de las placas",  -- 3523
+        "lo grandes que son las barras de las placas de nombre: pequeñas y finas, normales o grandes (más anchas y altas)",  -- 3524
+        "Nombres en las placas",  -- 3525
+        "el nombre en una placa con barra de salud: completo, abreviado u oculto (el marco del objetivo tiene el nombre completo; el nivel y el icono de clase se quedan). Las placas sin barra, como la de un PNJ amistoso, siempre conservan su nombre",  -- 3526
+        "Aspecto de las placas",  -- 3527
+        "todos los ajustes de las placas de una vez. Completo: todo. Mínimo: sin barra de poder, hermandad ni título, nombres cortos. Mínimo mini: barras pequeñas con salud, tus perjuicios y los beneficios que importan, nivel y clase, sin nombre (lo tiene el marco del objetivo). La amenaza, el control y los lanzamientos llamativos siempre se quedan",  -- 3528
+        "Títulos de jugador",  -- 3529
+        "muestra el título de un jugador junto a su nombre",  -- 3530
+        "Hermandades y oficios de PNJ",  -- 3531
+        "una línea bajo el nombre: la hermandad del jugador o a qué se dedica el PNJ",  -- 3532
+        "Barras de amigos en combate",  -- 3533
+        "las placas de nombre amistosas muestran salud, poder y lanzamientos mientras esa unidad está en combate",  -- 3534
+        "Placas de nombre amistosas del juego",  -- 3535
+        "las placas amistosas (tu grupo, otros jugadores, PNJ amistosos) conservan el aspecto del juego; las nuestras solo en enemigos",  -- 3536
+        "Barras de poder",  -- 3537
+        "una barra fina de maná, ira o energía bajo la barra de salud",  -- 3538
+        "Objetivo del lanzamiento",  -- 3539
+        "a quién va dirigido un lanzamiento, junto al nombre del hechizo",  -- 3540
+        "Porcentaje de salud",  -- 3541
+        "el porcentaje de salud en la barra",  -- 3542
+        "Nombre en la placa de tu objetivo",  -- 3543
+        "desactivado: sin nombre ni nivel en la placa de tu objetivo (están en el marco del objetivo)",  -- 3544
+        "Niveles en las placas de nombre",  -- 3545
+        "el nivel delante del nombre de un enemigo, coloreado según la dificultad",  -- 3546
+        "Placas de nombre compactas",  -- 3547
+        "placas de nombre de aproximadamente la mitad de ancho",  -- 3548
+        "Lanzamientos enemigos llamativos",  -- 3549
+        "el lanzamiento de un enemigo parpadea, se hincha y pulsa cada vez más rápido hasta completarse, para que puedas interrumpirlo a tiempo",  -- 3550
+        "Iconos de clase en las placas",  -- 3551
+        "el icono de clase de un jugador delante de su nombre, amigo o enemigo",  -- 3552
+        "Lo que hacen los PNJ, como iconos",  -- 3553
+        "un icono sobre los PNJ amistosos que ofrecen algo: una bolsa sobre los vendedores, un yunque sobre los herreros que reparan, un libro sobre los instructores... (los iconos del juego; aparecen aunque la placa esté oculta hasta que la señales)",  -- 3554
+        "PNJ amistosos solo al apuntarlos",  -- 3555
+        "las placas de los PNJ amistosos (vendedores, dadores de misiones, habitantes) solo se muestran mientras los apuntas, como su descripción",  -- 3556
+        "Nombres sobre las cosas con las que puedes interactuar",  -- 3557
+        "un nombre sobre minerales, cofres, placas y similares mientras los miras (desactivado: sin nombre, ya que el aviso del juego ya los nombra)",  -- 3558
+        "Placas de jugadores compactas en multitudes",  -- 3559
+        "en una capital, o donde se reúnen muchos jugadores en el mundo, las placas de otros jugadores muestran solo nivel, icono de clase y nombre de pila, con una barra fina mientras luchan, para que una plaza llena siga siendo legible; a quien tengas como objetivo o señales se muestra completo (en mazmorras y bandas el juego dibuja él mismo las placas amistosas)",  -- 3560
+        "Destacar tu grupo y hermandad",  -- 3561
+        "un brillo suave tras el nombre de un jugador de tu grupo o hermandad, del color de tu chat de grupo (o de banda) y de hermandad, para reconocerlos al pasar; la línea de hermandad de un compañero de hermandad también toma ese color, y en una multitud tu grupo conserva las placas completas",  -- 3562
+        "Minipanel de nombre",  -- 3563
+        "esbirros, alimañas y enemigos grises que no dan experiencia tienen una placa pequeña: una barra fina con tus perjuicios encima y sin nombre (una alimaña, sin barra, conserva su nombre; si tienen placa o no es una opción del juego)",  -- 3564
+        "Placas de nombre del grupo en mazmorras: solo nombres",  -- 3565
+        "dentro de una mazmorra o banda el juego dibuja las placas de nombre de los jugadores amistosos y los addons no pueden cambiarlas, así que allí se ajustan las opciones del juego para mostrar nombres con el color de clase y sin barras, como las nuestras, con las barras del juego de vuelta mientras luchas (si las barras de amigos en combate están activadas); tus opciones se restauran al salir",  -- 3566
+        "Placas de nombre del grupo en mazmorras: ocultas",  -- 3567
+        "dentro de una mazmorra o banda, apagar del todo las placas de nombre del juego para los jugadores amistosos (y dejarlas como las tenías al salir)",  -- 3568
+        "muestra lo que da el juego para el nombre de tu objetivo (para solucionar problemas)",  -- 3569
+        "lista las placas de nombre en pantalla y si llevan nuestro aspecto (para solucionar problemas)",  -- 3570
+        "Bueno, veamos.",  -- 3571
+        "Ay, menudo montón.",  -- 3572
+        "A ver, a ver...",  -- 3573
+        "Elune, dame paciencia.",  -- 3574
+        "Por los naaru, qué revoltijo.",  -- 3575
+        "Maldita mochila.",  -- 3576
+        "Mochila ordenada, mochila ligera.",  -- 3577
+        "Bah. Demasiados trastos.",  -- 3578
+        "Peso muerto, todo esto.",  -- 3579
+        "Paciencia. La Madre Tierra provee.",  -- 3580
+        "Eh, ¿qué tenemos aquí, man?",  -- 3581
+        "Qué desorden. Impropio.",  -- 3582
+        "El tiempo es oro. Contemos.",  -- 3583
+        "Desorden. Así no puede ser.",  -- 3584
+        "Demasiado peso. Al viento le gusta quien viaja ligero.",  -- 3585
+        "Sí, con esto basta.",  -- 3586
+        "Gracias a Elune.",  -- 3587
+        "La Luz provee.",  -- 3588
+        "Hrm. Suficiente.",  -- 3589
+        "Hm. Basta para pelear.",  -- 3590
+        "Viajo ligero. Bien.",  -- 3591
+        "Aceptable. Apenas.",  -- 3592
+        "Todo catalogado. Bien.",  -- 3593
+        "Lo bastante ligero para el viento. Bien.",  -- 3594
+        "No queda ni un hueco. La basura daría %s: venderla hace sitio.",  -- 3595
+        "No queda ni un hueco. Lo que no necesite en el camino puede esperar en el banco.",  -- 3596
+        "Basura: %d, vale %s aquí. X para vender lo que he elegido, o Venta inteligente para todo.",  -- 3597
+        "%d de estos van al banco: allí guardo más iguales, o los marqué. Deposita y entran.",  -- 3598
+        "Solo quedan %d huecos. La basura daría %s en cualquier vendedor.",  -- 3599
+        "Solo quedan %d huecos. Hora de vender o guardar en el banco unas cuantas cosas.",  -- 3600
+        "Nuevo desde la última vez: %d. El punto dorado marca cada uno.",  -- 3601
+        "Vale la pena vender: %d. Están todos en el filtro Vender, y cada descripción dice dónde se paga más.",  -- 3602
+        "Basura: %d, vale %s. Para el próximo vendedor.",  -- 3603
+        "Solo lo esencial. Nada que valga la pena vender.",  -- 3604
+        "Todo en orden, y %d huecos libres.",  -- 3605
+        "Tu equipo está reparado: %s.",  -- 3606
+        "Puedo reparar tu equipo por %s; una pieza rota no te da ni armadura ni atributos.",  -- 3607
+        "Tus bolsas están llenas. Me quedo %d cosas por %s: Venta inteligente, y vuelves a tener sitio.",  -- 3608
+        "Te doy %s por %d cosas: la basura y lo que la casa de subastas no pagaría mejor. Venta inteligente, y listo.",  -- 3609
+        "Quédate los %d que quiere la casa de subastas: paga %s más que yo.",  -- 3610
+        "Tus bolsas están llenas. Véndeme algo antes de comprar.",  -- 3611
+        "Nada en tus bolsas por lo que pagaría bien. Echa un vistazo a mi mercancía.",  -- 3612
+        "%d de lo que llevas va aquí: guardo más iguales, o los marcaste. Pulsa Depositar y los guardaré.",  -- 3613
+        "Guardo más de %d cosas que llevas. Pulsa Retirar y rellenaré tus bolsas antes de que partas.",  -- 3614
+        "Tus bolsas están casi llenas. Déjame lo que no necesites en el camino.",  -- 3615
+        "Todo a salvo conmigo, y tus bolsas tienen %d huecos libres.",  -- 3616
+        "Hoy no hay nada para ti. Lo he mirado dos veces.",  -- 3617
+        "Cartas para ti: %d, sin nada adjunto. Léelas cuando quieras.",  -- 3618
+        "Cartas para ti: %d. Dentro: %s.",  -- 3619
+        "Pulsa Recogerlo todo para vaciarlas de una vez.",  -- 3620
+        "Contra reembolso: %d. Esas las abres y pagas tú.",  -- 3621
+        "Tus bolsas están llenas: los objetos esperan en sus cartas.",  -- 3622
+        "¿Adónde? Señala un lugar y te diré cuánto dura el viaje.",  -- 3623
+        "%s: unos %s según el mapa. Esa ruta aún no la has volado.",  -- 3624
+        "%s: unos %s, según tu último vuelo allí.",  -- 3625
+        "%s: aún no sé decirte cuánto. Vuélalo una vez y lo sabré.",  -- 3626
+        "Se han escapado %d. Esta agua pide más habilidad de la que tengo: el cebo ayuda, y una caña mejor también.",  -- 3627
+        "No hay cebo en el anzuelo. Suma a mi habilidad, y así se escapan menos.",  -- 3628
+        "El cebo casi se ha acabado. Otro en el anzuelo mantiene mi habilidad.",  -- 3629
+        "Cada captura va a mi Guía de campo, con su peso y sus estrellas. Puedo abrirla con %s entre lances.",  -- 3630
+        "Peces de aquí que aún no he pescado: %d. A seguir lanzando.",  -- 3631
+        "He pescado todos los peces de esta agua. A otro sitio, entonces.",  -- 3632
+        "Aún no he pescado nada. El primer pez de cada agua va aquí.",  -- 3633
+        "Especies pescadas: %d. Cada agua esconde algunas más: hay un ? en el panel de pesca por cada una que no he pescado allí.",  -- 3634
+        "Especies pescadas: %d. Cada agua tiene sus propios peces.",  -- 3635
+        "Descansado junto al fuego: los próximos %d de experiencia por muertes valen el doble.",  -- 3636
+        "Sin descanso acumulado. Una noche en una posada o en una ciudad, y las muertes dan el doble de experiencia un rato.",  -- 3637
+        "«%s»",  -- 3638
+        "Vaya, vaya, ¿qué tenemos aquí?",  -- 3639
+        "¡Por la Luz, uno nuevo!",  -- 3640
+        "Och, ¿y tú qué eres?",  -- 3641
+        "¡Sí, señor, un hallazgo nuevo!",  -- 3642
+        "¡Uuh! ¡Un espécimen nuevo!",  -- 3643
+        "¡Fascinante! ¿Viene con manual?",  -- 3644
+        "Por la luz de Elune, ¿qué eres?",  -- 3645
+        "Las profundidades aún tienen algo que mostrarme.",  -- 3646
+        "¡La Luz me muestra algo nuevo!",  -- 3647
+        "¡Ah! No nos conocíamos, pequeñín.",  -- 3648
+        "Hum. A este no lo conozco.",  -- 3649
+        "Vaya, vaya. Un recién llegado.",  -- 3650
+        "¡Ah, un amigo nuevo! Bienvenido, bienvenido.",  -- 3651
+        "Cada estanque guarda una sorpresa.",  -- 3652
+        "¡Ja! Un enemigo nuevo. Un combate corto.",  -- 3653
+        "Espíritus, ¿qué es esto?",  -- 3654
+        "Arrancado de las profundidades. Conozco la sensación.",  -- 3655
+        "Uno nuevo. Tranquilo, estar muerto no es para tanto.",  -- 3656
+        "Una cara nueva salida del agua. Saludos, pequeñín.",  -- 3657
+        "La Madre Tierra aún tiene cosas que mostrarme.",  -- 3658
+        "¡Nunca había visto uno como tú en mi anzuelo, mon!",  -- 3659
+        "¿Qué me mandan ahora los loa?",  -- 3660
+        "¿Oh? Algo que no había visto.",  -- 3661
+        "Qué exótico. Y qué mojado.",  -- 3662
+        "¡Mercancía nueva! ¿Cuánto darán por ella?",  -- 3663
+        "Nunca había visto uno. No hace falta que nadie lo sepa.",  -- 3664
+        "Sin registrar, hasta ahora. Eso voy a corregirlo.",  -- 3665
+        "Un espécimen nuevo. Los archivos lo querrán.",  -- 3666
+        "Algo que aún no conozco. Los vientos siguen enseñando.",  -- 3667
+        "El viento me ha traído al agua adecuada.",  -- 3668
+        "¡Con eso come toda la aldea!",  -- 3669
+        "¡Esto es digno de la mesa del rey!",  -- 3670
+        "¡Och, mira qué tamaño tiene!",  -- 3671
+        "¡Por la forja, esto es pieza de museo!",  -- 3672
+        "¡Extraordinario! ¡Mi báscula no está hecha para esto!",  -- 3673
+        "¡Nuevo récord! ¡Voy a necesitar una red más grande!",  -- 3674
+        "La luz de Elune me sonríe.",  -- 3675
+        "Una criatura magnífica. Claro que ha venido a mí.",  -- 3676
+        "¡Por los naaru, es magnífico!",  -- 3677
+        "Un gran regalo. Doy las gracias.",  -- 3678
+        "¡Caray, qué monstruo!",  -- 3679
+        "Eso sí que es una buena captura.",  -- 3680
+        "¡Jo, jo! ¡Ese es un banquete él solo!",  -- 3681
+        "¡Ten paciencia y mira lo que llega!",  -- 3682
+        "¡Un rival digno!",  -- 3683
+        "Ha luchado con honor. Nos alimentará bien.",  -- 3684
+        "Vaya. Casi he sentido algo.",  -- 3685
+        "Mira eso. A algo le iba muy bien ahí abajo.",  -- 3686
+        "La Madre Tierra está generosa hoy.",  -- 3687
+        "Esto merece una pipa tranquila de flor de paz.",  -- 3688
+        "¡Uoh, mon! ¡Qué grandote e'!",  -- 3689
+        "Los loa e'tán generosos. Van a querer algo a cambio.",  -- 3690
+        "Esto sí que está a mi altura.",  -- 3691
+        "Magnífico. Naturalmente.",  -- 3692
+        "¡Chachín! ¡Mirad qué tamaño!",  -- 3693
+        "¡Y cuando lo cuente, será el doble de grande!",  -- 3694
+        "Excepcional. Y ningún espíritu ha tenido que dármelo.",  -- 3695
+        "Extraordinario. Nuestros eruditos lo envidiarían.",  -- 3696
+        "¡Un gran regalo! Por este quedo en deuda con el viento.",  -- 3697
+        "¡Mirad eso! Una deuda que pagaré con gusto.",  -- 3698
+        "¡Y se acabó!",  -- 3699
+        "¡La Luz está con nosotros!",  -- 3700
+        "¡Ja! ¡Al suelo, y ahí te quedas!",  -- 3701
+        "¡Esto merece una ronda de cerveza!",  -- 3702
+        "Hipótesis confirmada: ¡ganamos!",  -- 3703
+        "¡Prueba completada! ¡Casi sin explosiones!",  -- 3704
+        "La luz de Elune te ha juzgado.",  -- 3705
+        "Está hecho. Nunca hubo verdadera duda.",  -- 3706
+        "¡La Luz prevalece!",  -- 3707
+        "Se acabó. Que no vuelva a molestar a nadie.",  -- 3708
+        "Esta vez quédate en el suelo.",  -- 3709
+        "Se acabó la caza.",  -- 3710
+        "¡Buen combate! A ver, ¿quién tiene hambre?",  -- 3711
+        "Suelta el aire. Ya ha terminado.",  -- 3712
+        "¡Victoria! ¡Lok'tar!",  -- 3713
+        "Has luchado bien. Muere con honor.",  -- 3714
+        "Quédate muerto. A algunos no nos dejaron.",  -- 3715
+        "Bienvenido al otro lado. Al olor te acostumbras.",  -- 3716
+        "Camina ahora con los ancestros.",  -- 3717
+        "Está hecho. Que la tierra descanse.",  -- 3718
+        "¡Quédate ahí, mon, y llévate tu mal juju!",  -- 3719
+        "Los loa lo han vi'to. E'pero que les haya gu'tado.",  -- 3720
+        "Impecable. Como cabía esperar.",  -- 3721
+        "Qué tedio. ¿El siguiente?",  -- 3722
+        "¡Ja! ¿Habéis VISTO eso?",  -- 3723
+        "¡Envase pequeño, final a lo grande!",  -- 3724
+        "Destreza y estudio. No nos hizo falta nada más.",  -- 3725
+        "Otra prueba de lo que podemos lograr por nuestra cuenta.",  -- 3726
+        "Los vientos estaban con nosotros. Se lo debemos.",  -- 3727
+        "Está hecho. Dad al viento lo que le corresponde.",  -- 3728
+        "¡Por la Luz, mirad esto!",  -- 3729
+        "¡Con esto pasamos el invierno!",  -- 3730
+        "¡Och, esto sí que es un tesorillo!",  -- 3731
+        "¡Sí, señor, ha valido la pena cavar!",  -- 3732
+        "Uuh, ¿qué hay dentro? ¿Qué hay dentro?",  -- 3733
+        "¡Una caja sorpresa! ¡Mis favoritas!",  -- 3734
+        "Lo que otros pierden, Elune lo revela.",  -- 3735
+        "Bien escondido. No lo suficiente.",  -- 3736
+        "¡Una bendición inesperada!",  -- 3737
+        "Lo que alguien perdió. Que tenga buen uso.",  -- 3738
+        "Hum. Esto lo olí venir.",  -- 3739
+        "A ver qué merecía la pena esconder.",  -- 3740
+        "¡Uh, un regalo! ¿Para mí?",  -- 3741
+        "Cada caja guarda una historia. Algunas guardan chucherías.",  -- 3742
+        "¡Botín! Bien.",  -- 3743
+        "Cógelo. Quien lo dejó no pudo conservarlo.",  -- 3744
+        "El anterior dueño no se queja.",  -- 3745
+        "Un regalo de los queridos difuntos. No voy a decir que no.",  -- 3746
+        "Tomemos solo lo que necesitemos.",  -- 3747
+        "Que quien dejó esto descanse en paz.",  -- 3748
+        "¡Uuh, cómo brilla! E'pero que no e'té maldito, mon.",  -- 3749
+        "Nadie deja botín de gratis. Cuida tu e'palda.",  -- 3750
+        "Por fin, algo con gusto.",  -- 3751
+        "Tiene polvo. Aun así, me lo quedo.",  -- 3752
+        "¡Premio gordo! Digo... un hallazgo muy modesto.",  -- 3753
+        "Comisión por encontrarlo: ¡todo!",  -- 3754
+        "Perdido por otros. Recuperado por quien sabe mirar.",  -- 3755
+        "Veamos qué pasaron por alto buscadores menores.",  -- 3756
+        "¡El viento guía, y mirad lo que hay!",  -- 3757
+        "Un regalo del camino. Recuerda dar algo a cambio.",  -- 3758
+        "Habrá que recordar de dónde ha salido.",  -- 3759
+        "Otra página para el diario.",  -- 3760
+        "Pesa mucho para su especie. Este ha comido bien.",  -- 3761
+        "Uno grande. Ha discutido como es debido.",  -- 3762
+        "No se ven muchos de ese tamaño.",  -- 3763
+        "Mis brazos lo han notado.",  -- 3764
+        "Apenas valía el cebo. A sus amigos puede decirles que era más grande.",  -- 3765
+        "Uno pequeño. En una temporada más habría sido una buena captura.",  -- 3766
+        "Pequeño, pero cuenta.",  -- 3767
+        "Más promesa que pez.",  -- 3768
+        "Los pargos tienen mandíbulas de cuidado. Ojo con los dedos en el anzuelo.",  -- 3769
+        "Los bagres tantean el fondo con sus bigotes. El agua turbia no les estorba.",  -- 3770
+        "Las anguilas son puro músculo y baba. Sacarlas del anzuelo es otra pelea.",  -- 3771
+        "El salmón nada contra corriente. ¿Es terquedad, o es que sabe el camino a casa?",  -- 3772
+        "A la trucha le gusta el agua fría, clara y corriente, y se espanta de una sombra.",  -- 3773
+        "El bacalao es comida honrada: sencilla, llena y en salazón aguanta mucho.",  -- 3774
+        "Donde hay una caballa suele haber un banco entero.",  -- 3775
+        "Los atunes están hechos para la velocidad. Ese no ha dejado de tirar.",  -- 3776
+        "Morralla. Aun así, una sartén llena da para comer.",  -- 3777
+        "Las langostas, más que picar, se agarran y no sueltan.",  -- 3778
+        "Calamar. Cuidado con la tinta.",  -- 3779
+        "Las lubinas pelean duro y saltan cuando pueden.",  -- 3780
+        "Estos no salen del agua tranquila. ¿Sabrán algo que los demás no saben?",  -- 3781
+        "La fuerza que tiene se nota al final del sedal.",  -- 3782
+        "Mientras el sedal está en el agua, no hay nada más que decidir.",  -- 3783
+        "¿Cuánto tiempo llevo aquí de pie?",  -- 3784
+        "Agua tranquila. Tiempo para pensar.",  -- 3785
+        "¿Qué más habrá ahí abajo?",  -- 3786
+        "¿Quién más habrá echado el sedal desde este sitio?",  -- 3787
+        "¿Un lance más, o de vuelta al camino?",  -- 3788
+        "No es un pez. Puede que alguien lo eche de menos.",  -- 3789
+        "El agua devuelve de todo.",  -- 3790
+        "Eso llevaba tiempo ahí abajo.",  -- 3791
+        "No es lo que buscaba. ¿Cómo habrá llegado ahí abajo?",  -- 3792
+        "Alguien dejó esto aquí. ¿Pensaba volver?",  -- 3793
+        "¿Quién habrá guardado esto, y qué habrá sido de esa persona?",  -- 3794
+        "¿Cuánto tiempo llevará esto aquí?",  -- 3795
+        "¿Seguirá siendo de alguien?",  -- 3796
+        "Cada tapa cerrada es una pregunta.",  -- 3797
+        "Ha valido la pena parar.",  -- 3798
+        "¿Por qué dejaría alguien algo así?",  -- 3799
+        "Alguien tiene que haberlo echado de menos.",  -- 3800
+        "Esto ha subido del fondo. ¿A quién se le caería?",  -- 3801
+        "Una caja en el sedal. ¿Qué habrá dentro?",  -- 3802
+        "Se acerca la lluvia. En una hora el camino será puro barro.",  -- 3803
+        "Las primeras gotas. En algún sitio un granjero se alegra.",  -- 3804
+        "Lluvia. De pronto todo huele a tierra mojada.",  -- 3805
+        "Ha empezado a llover. ¿Quién tiene aquí un techo bajo el que meterse?",  -- 3806
+        "Lluvia sobre las hojas, y luego sobre todo lo demás.",  -- 3807
+        "Menudo chaparrón. Apenas se oye nada más.",  -- 3808
+        "Llueve a cántaros. Cada sendero es ahora un arroyo.",  -- 3809
+        "Todo empapado en un minuto. ¿Quedará algo seco en estas bolsas esta noche?",  -- 3810
+        "Una tormenta de verdad. Los animales se han callado.",  -- 3811
+        "Nieve, cayendo suave. El mundo se queda en silencio bajo ella.",  -- 3812
+        "Copos de nieve en la manga. Dicen que no hay dos iguales.",  -- 3813
+        "Está nevando. Ahora será fácil seguir huellas, y que te sigan a ti.",  -- 3814
+        "Nieve en el viento. ¿Cuánto frío hará aquí de noche?",  -- 3815
+        "Cae la nieve. Todo parece más nuevo debajo.",  -- 3816
+        "Una ventisca de verdad. Apenas se ve a unos pasos.",  -- 3817
+        "La nieve viene de lado. ¿Dónde se resguarda la gente aquí?",  -- 3818
+        "Blanco por todas partes. ¿Por dónde iba el camino?",  -- 3819
+        "Arena en el viento. Se mete en todo.",  -- 3820
+        "Llega una tormenta de arena. Ojos abajo, boca cerrada.",  -- 3821
+        "Ya tengo arena entre los dientes. ¿Cómo lo aguanta la gente de aquí?",  -- 3822
+        "El horizonte se ha vuelto pardo. Viene arena.",  -- 3823
+        "Ha parado de llover. Todo gotea y brilla.",  -- 3824
+        "Escampa. El aire huele a limpio.",  -- 3825
+        "Se acabó la lluvia. Ahora los charcos tienen el cielo dentro.",  -- 3826
+        "Las nubes se abren. Menudo remojón.",  -- 3827
+        "Ha dejado de nevar. Ni un ruido en ninguna parte.",  -- 3828
+        "Ya nieva menos. Ahora se verá cada pisada.",  -- 3829
+        "Ya no nieva. Pero el frío se queda.",  -- 3830
+        "La arena se ha asentado. El horizonte ha vuelto.",  -- 3831
+        "El viento ha amainado. Medio desierto se me ha metido en las botas.",  -- 3832
+        "La tormenta de arena ha pasado. Todo está un tono más amarillo.",  -- 3833
+        "Una caverna de fuego justo bajo Orgrimmar. ¿Pensarán en ello los de arriba?",  -- 3834
+        "El Filo Ardiente se ha instalado aquí abajo, con toda una ciudad encima.",  -- 3835
+        "Los Defias convirtieron una vieja mina en guarida, con sitio para un barco.",  -- 3836
+        "Tanto excavar, y al final sirve de refugio a los Defias.",  -- 3837
+        "Un druida vino a sanar la tierra a través del Sueño Esmeralda. Estas cuevas muestran cómo salió.",  -- 3838
+        "Toda esta agua bajo los secos Baldíos. No es raro que alguien pensara que la sanación podía empezar aquí.",  -- 3839
+        "Arugal invocó a los huargen, y arrasaron este castillo.",  -- 3840
+        "Un castillo entero en Argénteos, y los huargen mandan en él.",  -- 3841
+        "Esto fue un templo de Elune, antes de que se lo quedaran el agua y cosas peores.",  -- 3842
+        "El Martillo Crepuscular eligió un templo hundido para reunirse. Nunca escogen un sitio alegre.",  -- 3843
+        "Una prisión en pleno Ventormenta, y los presos se hicieron con ella.",  -- 3844
+        "Qué raro pensar que justo encima hay calles de lo más corriente.",  -- 3845
+        "Aquí los gnomos perdieron su ciudad entera. Cada máquina rota fue el trabajo de alguien.",  -- 3846
+        "Los troggs subieron desde abajo, y lo que debía detenerlos envenenó la ciudad.",  -- 3847
+        "Para los jabaespines estas espinas son sagradas. ¿Cómo nos verán, entrando así?",  -- 3848
+        "Cuentan que estas espinas crecieron donde cayó el semidiós Agamaggan.",  -- 3849
+        "Otra vez espinas de jabaespín, y muertos que se agitan entre ellas. La Plaga ha llegado hasta aquí.",  -- 3850
+        "Alguien ha estado alzando muertos en tierra sagrada para los jabaespines.",  -- 3851
+        "La Cruzada Escarlata nació para combatir a la Plaga. ¿Cuándo empezó a verla en todo el mundo?",  -- 3852
+        "Estas salas son tan grandiosas como cualquier capilla. ¿Qué se predica ahora en ellas?",  -- 3853
+        "Los titanes dejaron este lugar mucho antes de los reinos de hoy. ¿Quién habrá pasado por aquí desde entonces?",  -- 3854
+        "Los enanos excavan aquí en busca de respuestas sobre su origen.",  -- 3855
+        "Los trols Furiarena han conservado esta ciudad durante más tormentas de arena de las que nadie ha contado.",  -- 3856
+        "Una ciudad trol en pleno Tanaris, y el desierto aún no se la ha tragado.",  -- 3857
+        "Para los centauros este lugar es sagrado. Su historia empezó aquí abajo.",  -- 3858
+        "Si el viejo relato es cierto, todo centauro desciende de Zaetar y Theradras.",  -- 3859
+        "Los Atal'ai alzaron este templo para Hakkar. Por algo acabó hundido en el pantano.",  -- 3860
+        "El vuelo verde hundió este lugar, y aún lo vigila.",  -- 3861
+        "Toda una ciudad Hierro Negro dentro de la montaña. ¿Cuánto se tardará en aprender todos sus caminos?",  -- 3862
+        "Aquí abajo los Hierro Negro responden ante Ragnaros, les guste o no.",  -- 3863
+        "Orcos y dragones negros, y todos quieren la misma montaña.",  -- 3864
+        "Aquí arriba Rend Puño Negro se hace llamar Jefe de Guerra. No todos los orcos estarían de acuerdo.",  -- 3865
+        "Esto fue una ciudad de elfos de la noche. En lo que queda malviven ogros y sátiros.",  -- 3866
+        "Tanto saber antiguo, y ahora los ogros tienen un rey entre las ruinas.",  -- 3867
+        "Una escuela de nigromancia bajo Castel Darrow. ¿Quién se apunta a unas clases así?",  -- 3868
+        "Estas tierras fueron de la familia Barov. ¿Qué dirían de ellas ahora?",  -- 3869
+        "Esto fue una ciudad viva. Arthas se encargó de que no volviera a serlo.",  -- 3870
+        "Parte de la ciudad aún arde. Hay historias que no acaban: siguen en rescoldo.",  -- 3871
+        "Todo este fuego, y Ragnaros en su corazón.",  -- 3872
+        "Un dragón negro no entrega su guarida por las buenas.",  -- 3873
+        "Una cosa menos acechando en la oscuridad.",  -- 3874
+        "¿Qué estaría guardando, y para quién?",  -- 3875
+        "¿Alguien lo echará de menos?",  -- 3876
+        "Ahí termina su historia. ¿Cómo empezaría?",  -- 3877
+        "%s. Merece la pena echar un buen vistazo.",  -- 3878
+        "%s. ¿Quién tendrá aquí su hogar, y qué le parecerá?",  -- 3879
+        "%s. Ojo avizor: cada lugar tiene sus propios problemas.",  -- 3880
+        "%s. ¿Qué historias contarán de un sitio así?",  -- 3881
+        "«%s», hecho. Eso no era un simple recado.",  -- 3882
+        "«%s» ya está. ¿Habrá merecido lo que ha costado?",  -- 3883
+        "«%s», terminado. Alguien tiene hoy un día mejor.",  -- 3884
+        "«%s», hecho. ¿Qué será de esa gente ahora?",  -- 3885
+        "Con este van %d como él en mi diario.",  -- 3886
+        "El primero así de mi diario salió de: %s.",  -- 3887
+        "El más pesado así que tengo sigue siendo de %s, pescado en: %s.",  -- 3888
+        "Ya van %d como este desde que llegué a estas aguas.",  -- 3889
+        "Se han escapado %d desde que empecé aquí. Este no.",  -- 3890
+        "Captura número %d para el diario.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Uno nuevo para mi diario.",  -- 3894
+        "Mi mejor marca era %s.",  -- 3895
+        "Ya van %d hallazgos así desde que llevo la cuenta.",  -- 3896
+        "%s ha caído.",  -- 3897
+        "%s otra vez. Con esta van %d veces.",  -- 3898
+        "Este combate me lo conozco. Con esta van %d veces.",  -- 3899
+        "hoy mismo, más temprano",  -- 3900
+        "hace unos días",  -- 3901
+        "hace cosa de una semana",  -- 3902
+        "hace unas semanas",  -- 3903
+        "hace meses",  -- 3904
+        "De vuelta en %s. La última vez fue %s.",  -- 3905
+        "%s otra vez. Estuve aquí por última vez %s.",  -- 3906
+        "Aquí de nuevo: %s. Pasé por última vez %s.",  -- 3907
+        "De vuelta en %s. La última vez fue %s, y entonces era de nivel %d.",  -- 3908
+        "%s otra vez. Estuve aquí por última vez %s, con nivel %d.",  -- 3909
+        "Trabajé bastante para la gente de aquí.",  -- 3910
+        "Hice unos cuantos encargos para la gente de aquí.",  -- 3911
+        "Hice un encargo para la gente de aquí.",  -- 3912
+        "Y pasé un buen rato pescando.",  -- 3913
+        "%s. Capturas de aquí en mi diario: %d.",  -- 3914
+        "%s: %d encargos hechos aquí desde que llevo la cuenta.",  -- 3915
+        "Comentarios de tu personaje",  -- 3916
+        "de vez en cuando tu personaje tiene algo que decir sobre una captura, un cofre, un jefe de mazmorra, un lugar nuevo, un cambio de tiempo o una misión terminada: en voz alta con el habla de su pueblo, o en un pensamiento callado y llano. Solo en pantalla, nunca en el chat y nunca en combate. Necesita la narración activada",  -- 3917
+        "%d absorbido",  -- 3918
+        "Lista a la derecha",  -- 3919
+        "Uno en el centro",  -- 3920
+        "%d sanaciones críticas",  -- 3921
+        "%d críticos",  -- 3922
+        "Sentencia",  -- 3923
+        "Grandes momentos: dónde",  -- 3924
+        "un bloque justo encima de los avisos de reutilización a la derecha de tu personaje, el más reciente junto a ellos y los anteriores subiendo por encima mientras se desvanecen, o uno a la vez en el centro",  -- 3925
+        "muestra cómo se ve y se siente un gran momento",  -- 3926
+        "Por ahora las historias solo están escritas en inglés.",  -- 3927
+        "Las historias están desactivadas: /cchud stories on (también necesitan la narración activada).",  -- 3928
+        "Las historias se retienen hasta que salgas de combate.",  -- 3929
+        "Ahora mismo no le viene ninguna historia a la cabeza.",  -- 3930
+        "Las historias quedan aplazadas media hora. /cchud story cuenta una antes.",  -- 3931
+        "Historia: pausar, seguir o contar una ahora",  -- 3932
+        "Historia: ahora no",  -- 3933
+        "Aún no se ha mostrado nada que marcar.",  -- 3934
+        "Marcado: %s",  -- 3935
+        "Por ahora no hay nada más que pensar sobre este lugar.",  -- 3936
+        "Este personaje ya no ha oído ninguna de las historias.",  -- 3937
+        "Ensayo de historias: activado. Las historias llegan mucho antes, también a pie, y cada una se anota para releerla. /cchud storytest flag <una nota> marca la última; /cchud storytest off lo termina.",  -- 3938
+        "Ensayo de historias: desactivado. Las historias vuelven a su ritmo habitual.",  -- 3939
+        "El ensayo de historias está activado: /cchud storytest off lo termina.",  -- 3940
+        "pausa la historia que se está contando o la reanuda; si no hay ninguna, cuenta una ahora",  -- 3941
+        "detiene la historia que se está contando y aplaza las historias media hora",  -- 3942
+        "probar las historias: mucho antes, también a pie, cada una anotada. here: un pensamiento sobre este lugar ahora; flag <una nota>: marcar la última; reset: volver a oírlas todas",  -- 3943
+        "Honor",  -- 3944
+        "Elige una de estas recompensas:",  -- 3945
+        "Recompensas",  -- 3946
+        "Adiós",  -- 3947
+        "Vale",  -- 3948
+        "Aceptar",  -- 3949
+        "Rechazar",  -- 3950
+        "Objetos necesarios:",  -- 3951
+        "Completar misión",  -- 3952
+        "Elige primero tu recompensa.",  -- 3953
+        "Equipado actualmente",  -- 3954
+        "Pausa",  -- 3955
+        "Saltar",  -- 3956
+        "%d de experiencia",  -- 3957
+        "Objetivos de la misión",  -- 3958
+        "Hay más abajo: stick derecho",  -- 3959
+        "Hay más abajo: rueda del ratón",  -- 3960
+        "Reanudar",  -- 3961
+        "Mantén %s para saltar",  -- 3962
+        "El mando está en otra ventana, así que no puedes elegir una respuesta con la cruceta. Pulsa %s para traerlo aquí.",  -- 3963
+        "Pulsa %s otra vez para completar la misión.",  -- 3964
+        "Haz clic otra vez para completar la misión.",  -- 3965
+        "Pulsa %s para elegir esta recompensa.",  -- 3966
+        "Haz clic para elegir esta recompensa.",  -- 3967
+        "conseguida",  -- 3968
+        "conseguida con otro objeto",  -- 3969
+        "aún no conseguida",  -- 3970
+        "Apariencia",  -- 3971
+        "Elige un conjunto para poner sus piezas en tu atuendo. Pulsa %s para guardarlo; no se paga nada antes.",  -- 3972
+        "Revisando tu colección...",  -- 3973
+        "Tu atuendo vuelve a estar como antes.",  -- 3974
+        "%s: %d de %d piezas puestas.",  -- 3975
+        "%d no se pudieron poner en este atuendo.",  -- 3976
+        "Un conjunto completo",  -- 3977
+        "Un conjunto del que tienes piezas",  -- 3978
+        "%d conjuntos completos",  -- 3979
+        "%d conjuntos de los que tienes piezas",  -- 3980
+        "no puedes llevarlo",  -- 3981
+        "falta",  -- 3982
+        "Las %d piezas",  -- 3983
+        "%d de %d piezas",  -- 3984
+        "Falta: %s",  -- 3985
+        "Aún no hay conjuntos completos. Pulsa %s para ver todos tus conjuntos.",  -- 3986
+        "Ver todos los conjuntos",  -- 3987
+        "Aún no hay conjuntos. Los objetos que comparten nombre, como Yelmo de hierro verde y Guanteletes de hierro verde, aparecen aquí en cuanto tienes uno.",  -- 3988
+        "Deshacer",  -- 3989
+        "Solo conjuntos completos",  -- 3990
+        "¿Borrar el conjunto personalizado %s? No se puede recuperar.",  -- 3991
+        "Borrar",  -- 3992
+        "Apunta primero a un conjunto personalizado.",  -- 3993
+        "%s  Borrar conjunto personalizado",  -- 3994
     },
     frFR = {
         "erreur:",  -- 1
@@ -15450,7 +15444,7 @@ local TRANSLATIONS = {
         "Ça donne encore un point de temps en temps, alors fabrique-le maintenant : %s en a besoin.",  -- 3445
         "Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.",  -- 3446
         "Les guides montent cette étape en récoltant %s.",  -- 3447
-        "%s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.",  -- 3448
+        "%d de plus",  -- 3448
         "pour %s",  -- 3449
         "Moins cher à acheter qu'à fabriquer avec %s",  -- 3450
         "Fabriqué avec %s",  -- 3451
@@ -15467,538 +15461,536 @@ local TRANSLATIONS = {
         "jusqu'à x%d",  -- 3462
         "à garder, plus %d, pour %s (%d)",  -- 3463
         "à garder pour %s (%d)",  -- 3464
-        "jusqu'à %d",  -- 3465
-        "Clique sur une entrée pour la farmer.",  -- 3466
-        "Tout farmer",  -- 3467
-        "Le plan",  -- 3468
-        "Farmer ceci",  -- 3469
-        "Avec la banque",  -- 3470
-        "Masquer",  -- 3471
-        "Utiliser le plan",  -- 3472
-        "deux fois pour masquer",  -- 3473
-        "Rien à essayer ici.",  -- 3474
-        "%d ajouté(s) à la liste à farmer.",  -- 3475
-        "Rien ne manque : vous avez ce qu'il faut.",  -- 3476
-        "Ouvrez la fenêtre d'un métier pour faire un plan.",  -- 3477
-        "Le Mentor (plan de progression) : afficher / masquer",  -- 3478
-        "affiche le plan de progression de la dernière fenêtre de métier ouverte, avec les boutons de la manette dessus",  -- 3479
-        "À gauche des quêtes",  -- 3480
-        "À droite des quêtes",  -- 3481
-        "Sous les quêtes",  -- 3482
-        "La liste à farmer est pleine.",  -- 3483
-        "Liste à farmer : %s, %d voulu(s).",  -- 3484
-        "À farmer",  -- 3485
-        "%d de plus",  -- 3486
-        "Rien à farmer pour l'instant.",  -- 3487
-        "Clique sur une entrée pour la choisir.",  -- 3488
-        "Une pile de plus",  -- 3489
-        "Retirer",  -- 3490
-        "Vider",  -- 3491
-        "Tout retirer de la liste à farmer ?",  -- 3492
-        "Liste à farmer : choisir / terminé",  -- 3493
-        "Liste à farmer : ajouter l'objet pointé",  -- 3494
-        "Ce n'est pas sur la liste à farmer.",  -- 3495
-        "La liste à farmer est vide.",  -- 3496
-        "Liste à farmer : où elle se place",  -- 3497
-        "la liste à farmer à gauche de la liste de quêtes, à sa droite ou sous ses quêtes",  -- 3498
-        "la liste à farmer à côté de la liste de quêtes : choisir avec la manette ; add <objet> [combien], remove <objet>, clear, ou left / right / bottom pour sa place",  -- 3499
-        "Pourcentage de menace",  -- 3500
-        "votre part de la menace en chiffre à côté de l'icône de menace, sur le cadre de la cible et les barres de nom",  -- 3501
-        "Nombre de santé",  -- 3502
-        "la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes, où le pourcentage suffit)",  -- 3503
-        "Vos affaiblissements",  -- 3504
-        "vos affaiblissements sur l'unité, au-dessus de son nom, avec leur durée",  -- 3505
-        "Affaiblissements de tous",  -- 3506
-        "les affaiblissements que le jeu signale pour les barres de nom de tous, pas seulement les vôtres",  -- 3507
-        "Bonus de l'ennemi",  -- 3508
-        "les améliorations d'un ennemi à côté de ses affaiblissements : celles qui comptent (importantes, enragé, ou que vous pouvez dissiper ou voler), ou toutes si Seulement les effets qui comptent est désactivé",  -- 3509
-        "Icône de contrôle des foules",  -- 3510
-        "une grande icône avec sa durée quand l'unité est étourdie, immobilisée, effrayée...",  -- 3511
-        "Lueur d'aggro",  -- 3512
-        "une icône de bouclier et une lueur derrière le nom : rouge tant qu'il vous attaque, rouge et jaune quand vous êtes sur le point de l'attirer, jaune et bleu quand vous le perdez, bleu quand il n'est pas sur vous",  -- 3513
-        "Marqueur de quête",  -- 3514
-        "un repère doré sur les unités dont vos quêtes ont encore besoin",  -- 3515
-        "Animations des barres de nom",  -- 3516
-        "les barres apparaissent en fondu, la santé basse respire, le contrôle des foules scintille",  -- 3517
-        "Petite",  -- 3518
-        "Normale",  -- 3519
-        "Grande",  -- 3520
-        "Nom complet",  -- 3521
-        "Nom court",  -- 3522
-        "Sans nom",  -- 3523
-        "Minimal mini",  -- 3524
-        "Taille des barres d'info",  -- 3525
-        "la taille des barres sur les barres d'info : petites et fines, normales ou grandes (plus larges et plus hautes)",  -- 3526
-        "Noms sur les barres d'info",  -- 3527
-        "le nom sur une barre d'info avec barre de vie : en entier, raccourci ou masqué (le cadre de la cible a le nom en entier ; le niveau et l'icône de classe restent). Les barres d'info sans barre, comme celle d'un PNJ amical, gardent toujours leur nom",  -- 3528
-        "Style des barres d'info",  -- 3529
-        "tous les réglages des barres d'info en une pression. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours",  -- 3530
-        "Titres des joueurs",  -- 3531
-        "affiche le titre d'un joueur avec son nom",  -- 3532
-        "Guildes et métiers des PNJ",  -- 3533
-        "une ligne sous le nom : la guilde du joueur, ou ce que fait le PNJ",  -- 3534
-        "Barres des amis en combat",  -- 3535
-        "les plaques de nom amicales affichent santé, ressource et incantations tant que l'unité est en combat",  -- 3536
-        "Les barres d'info amicales du jeu",  -- 3537
-        "les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) gardent l'apparence du jeu ; les nôtres seulement sur les ennemis",  -- 3538
-        "Barres de ressource",  -- 3539
-        "une fine barre de mana, de rage ou d'énergie sous la barre de santé",  -- 3540
-        "Cible de l'incantation",  -- 3541
-        "qui est visé par une incantation, à côté du nom du sort",  -- 3542
-        "Pourcentage de santé",  -- 3543
-        "le pourcentage de santé sur la barre",  -- 3544
-        "Nom sur la barre de votre cible",  -- 3545
-        "désactivé : ni nom ni niveau sur la barre de votre cible (ils sont sur le cadre de la cible)",  -- 3546
-        "Niveaux sur les barres d'info",  -- 3547
-        "le niveau devant le nom d'un ennemi, coloré selon la difficulté",  -- 3548
-        "Barres de nom compactes",  -- 3549
-        "barres de nom environ moitié moins larges",  -- 3550
-        "Incantations ennemies marquées",  -- 3551
-        "l'incantation d'un ennemi clignote, gonfle et pulse de plus en plus vite jusqu'à son terme, pour pouvoir être interrompue à temps",  -- 3552
-        "Icônes de classe sur les barres de nom",  -- 3553
-        "l'icône de classe d'un joueur devant son nom, ami ou ennemi",  -- 3554
-        "Ce que font les PNJ, en icônes",  -- 3555
-        "une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac au-dessus des marchands, une enclume au-dessus des forgerons qui réparent, un livre au-dessus des maîtres... (les icônes du jeu ; elles apparaissent même tant que la barre elle-même est masquée jusqu'à ce que vous la pointiez)",  -- 3556
-        "PNJ amicaux seulement quand pointés",  -- 3557
-        "les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle",  -- 3558
-        "Noms sur les objets avec lesquels vous pouvez interagir",  -- 3559
-        "un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : pas de nom, car l'invite du jeu les nomme déjà)",  -- 3560
-        "Plaques de joueurs compactes dans la foule",  -- 3561
-        "dans une capitale, ou là où beaucoup de joueurs se rassemblent dans le monde, les plaques des autres joueurs n'affichent que le niveau, l'icône de classe et le prénom, avec une barre fine pendant qu'ils combattent, pour qu'une place bondée reste lisible ; celui que vous ciblez ou pointez s'affiche en entier (en donjon et en raid, le jeu dessine lui-même les plaques amicales)",  -- 3562
-        "Signaler votre groupe et votre guilde",  -- 3563
-        "une douce lueur derrière le nom d'un joueur de votre groupe ou de votre guilde, de la couleur de votre canal de groupe (ou de raid) et de guilde, pour les repérer en passant ; la ligne de guilde d'un membre de votre guilde prend aussi cette couleur, et dans une foule votre groupe garde des barres complètes",  -- 3564
-        "Mini-plaques",  -- 3565
-        "les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre : une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom ; qu'ils aient une barre ou non dépend de l'option du jeu)",  -- 3566
-        "Barres de nom du groupe en donjon: noms seuls",  -- 3567
-        "dans un donjon ou un raid, le jeu dessine les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier, donc les options du jeu y sont réglées pour afficher des noms à la couleur de la classe sans barres, comme les nôtres, avec les barres du jeu de retour pendant un combat (si les barres des alliés en combat sont activées) ; vos options sont remises en place à la sortie",  -- 3568
-        "Barres de nom du groupe en donjon: masquées",  -- 3569
-        "dans un donjon ou un raid, désactiver complètement les barres de nom du jeu pour les joueurs alliés (et les remettre comme vous les aviez à la sortie)",  -- 3570
-        "affiche ce que le jeu donne pour le nom de votre cible (pour le dépannage)",  -- 3571
-        "lister les barres d'info à l'écran et si elles portent notre apparence (pour le dépannage)",  -- 3572
-        "Bon, voyons.",  -- 3573
-        "Och, quel fatras.",  -- 3574
-        "Voyons, voyons...",  -- 3575
-        "Elune, donne-moi de la patience.",  -- 3576
-        "Par les naaru, quel fouillis.",  -- 3577
-        "Fichu sac.",  -- 3578
-        "Sac bien rangé, sac léger.",  -- 3579
-        "Bah. Trop de bric-à-brac.",  -- 3580
-        "Du poids mort, tout ça.",  -- 3581
-        "Patience. La Terre-Mère pourvoit.",  -- 3582
-        "Hé, qu'est-ce qu'on a là, mon ?",  -- 3583
-        "Quel désordre. Indigne de moi.",  -- 3584
-        "Le temps, c'est de l'argent. Comptons.",  -- 3585
-        "Quel désordre. Ça ne va pas du tout.",  -- 3586
-        "Trop lourd. Le vent aime qu'on voyage léger.",  -- 3587
-        "Ouais, ça fera l'affaire.",  -- 3588
-        "Elune soit remerciée.",  -- 3589
-        "La Lumière pourvoit.",  -- 3590
-        "Hrm. Ça ira.",  -- 3591
-        "Hm. Assez pour se battre.",  -- 3592
-        "Je voyage léger. Bien.",  -- 3593
-        "Acceptable. De justesse.",  -- 3594
-        "Tout est répertorié. Bien.",  -- 3595
-        "Assez léger pour le vent. Bien.",  -- 3596
-        "Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.",  -- 3597
-        "Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.",  -- 3598
-        "Camelote : %d, %s ici. X pour vendre celle que j'ai choisie, ou Vente futée pour tout.",  -- 3599
-        "%d d'entre eux vont à la banque : j'en garde déjà là-bas, ou je les ai marqués. Déposer, et ils y vont.",  -- 3600
-        "Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.",  -- 3601
-        "Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.",  -- 3602
-        "Nouveau depuis mon dernier coup d'œil : %d. Le point doré marque chacun.",  -- 3603
-        "Bon à vendre : %d. Ils sont tous sous le filtre Vendre, et chaque infobulle dit où ça rapporte le plus.",  -- 3604
-        "Camelote : %d, %s. Le prochain marchand peut la prendre.",  -- 3605
-        "Juste l'essentiel. Rien qui vaille la peine d'être vendu.",  -- 3606
-        "Tout est en ordre, et %d places libres.",  -- 3607
-        "Votre équipement est réparé : %s.",  -- 3608
-        "Je peux réparer votre équipement pour %s ; une pièce cassée ne donne ni armure ni caractéristiques.",  -- 3609
-        "Vos sacs sont pleins. Je prends %d objets pour %s : Vente futée, et vous avez de nouveau de la place.",  -- 3610
-        "Je vous donne %s pour %d objets : la camelote, et ce que l'hôtel des ventes ne paierait pas mieux. Vente futée, et c'est fait.",  -- 3611
-        "Gardez les %d que l'hôtel des ventes réclame : il paie %s de plus que moi.",  -- 3612
-        "Vos sacs sont pleins. Vendez-moi quelque chose avant d'acheter.",  -- 3613
-        "Rien dans vos sacs que je paierais bien. Jetez un œil à mes marchandises.",  -- 3614
-        "%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Appuyez sur Déposer et je les range.",  -- 3615
-        "Je garde davantage de %d objets que vous portez. Appuyez sur Retirer et je remplis vos sacs avant votre départ.",  -- 3616
-        "Vos sacs sont presque pleins. Laissez-moi ce dont vous n'aurez pas besoin en route.",  -- 3617
-        "Tout est en sécurité chez moi, et vos sacs ont %d places libres.",  -- 3618
-        "Rien pour vous aujourd'hui. J'ai vérifié deux fois.",  -- 3619
-        "Lettres pour vous : %d, rien de joint. Lisez-les quand vous voulez.",  -- 3620
-        "Lettres pour vous : %d. Dedans : %s.",  -- 3621
-        "Appuyez sur Tout prendre pour les vider d'un coup.",  -- 3622
-        "Contre remboursement : %d. Celles-là, vous les ouvrez et payez vous-même.",  -- 3623
-        "Vos sacs sont pleins : les objets attendent dans leurs lettres.",  -- 3624
-        "Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le trajet.",  -- 3625
-        "%s : environ %s d'après la carte. Vous n'avez pas encore fait ce trajet.",  -- 3626
-        "%s : environ %s, d'après votre dernier vol là-bas.",  -- 3627
-        "%s : je ne peux pas encore dire combien de temps. Faites-le une fois et je saurai.",  -- 3628
-        "%d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.",  -- 3629
-        "Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.",  -- 3630
-        "L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.",  -- 3631
-        "Chaque prise va dans mon Guide de terrain, avec son poids et ses étoiles. Je peux l'ouvrir avec %s entre deux lancers.",  -- 3632
-        "Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.",  -- 3633
-        "J'ai pris tous les poissons de cette eau. Ailleurs, alors.",  -- 3634
-        "Rien de pris encore. Le premier poisson de chaque eau va ici.",  -- 3635
-        "Espèces prises : %d. Chaque eau en cache quelques autres : le panneau de pêche montre un ? pour chacune que je n'y ai pas prise.",  -- 3636
-        "Espèces prises : %d. Chaque eau a ses propres poissons.",  -- 3637
-        "Reposé près du feu : les %d prochains points d'expérience des victoires comptent double.",  -- 3638
-        "Aucun repos en réserve. Une nuit à l'auberge ou en ville, et les victoires donnent double expérience pendant un moment.",  -- 3639
-        "« %s »",  -- 3640
-        "Tiens, tiens, qu'avons-nous là ?",  -- 3641
-        "Par la Lumière, en voilà un nouveau !",  -- 3642
-        "Och, et toi, t'es quoi ?",  -- 3643
-        "Pardi, une nouvelle trouvaille !",  -- 3644
-        "Oh ! Un nouveau spécimen !",  -- 3645
-        "Fascinant ! C'est livré avec un mode d'emploi ?",  -- 3646
-        "Par la lumière d'Élune, qu'es-tu ?",  -- 3647
-        "Les profondeurs ont encore des choses à me montrer.",  -- 3648
-        "La Lumière me montre quelque chose de nouveau !",  -- 3649
-        "Ah ! Nous ne nous connaissions pas, petite chose.",  -- 3650
-        "Hrm. Celui-là, je ne le connais pas.",  -- 3651
-        "Tiens donc. Un nouveau venu.",  -- 3652
-        "Ah, un nouvel ami ! Bienvenue, bienvenue.",  -- 3653
-        "Chaque étang cache une surprise.",  -- 3654
-        "Ha ! Un nouvel ennemi. Un combat vite réglé.",  -- 3655
-        "Esprits, qu'est-ce que c'est que ça ?",  -- 3656
-        "Tiré des profondeurs. Je connais cette sensation.",  -- 3657
-        "Un nouveau. Du calme, être mort, ce n'est pas si terrible.",  -- 3658
-        "Un nouveau visage sorti de l'eau. Salut à toi, petite chose.",  -- 3659
-        "La Terre-Mère a encore des choses à me montrer.",  -- 3660
-        "Jamais vu ton pareil au bout d'mon hameçon, mon gars !",  -- 3661
-        "Qu'est-ce que les loas m'envoient, là ?",  -- 3662
-        "Oh ? Quelque chose que je n'avais jamais vu.",  -- 3663
-        "Comme c'est exotique. Et mouillé.",  -- 3664
-        "De la nouvelle marchandise ! Ça va rapporter combien ?",  -- 3665
-        "Jamais vu ça. Personne n'a besoin de le savoir.",  -- 3666
-        "Jamais consigné, jusqu'ici. Je vais y remédier.",  -- 3667
-        "Un nouveau spécimen. Les archives le voudront.",  -- 3668
-        "Quelque chose que je ne connais pas encore. Les vents enseignent toujours.",  -- 3669
-        "Le vent m'a menée vers la bonne eau.",  -- 3670
-        "De quoi nourrir tout le village !",  -- 3671
-        "Voilà qui est digne de la table du roi !",  -- 3672
-        "Och, regarde-moi un peu cette taille !",  -- 3673
-        "Par la forge, en voilà un pour le musée !",  -- 3674
-        "Remarquable ! Ma balance n'est pas faite pour ça !",  -- 3675
-        "Nouveau record ! Il va me falloir un plus grand filet !",  -- 3676
-        "La lumière d'Élune me sourit.",  -- 3677
-        "Une créature magnifique. Évidemment, elle est venue à moi.",  -- 3678
-        "Par les naaru, quelle splendeur !",  -- 3679
-        "Un grand cadeau. Merci du fond du cœur.",  -- 3680
-        "Bigre, quel monstre !",  -- 3681
-        "Ça, c'est une vraie prise.",  -- 3682
-        "Ho ho ! Un festin à lui tout seul !",  -- 3683
-        "De la patience, et voyez ce qui vient !",  -- 3684
-        "Un adversaire de valeur !",  -- 3685
-        "Il s'est battu avec honneur. Il nous nourrira bien.",  -- 3686
-        "Eh bien. J'ai failli ressentir quelque chose.",  -- 3687
-        "Regardez ça. En bas, quelque chose se portait à merveille.",  -- 3688
-        "La Terre-Mère est généreuse aujourd'hui.",  -- 3689
-        "Ça mérite une pipe de pacifique, au calme.",  -- 3690
-        "Ouah, mon gars ! L'est énorme, çui-là !",  -- 3691
-        "Les loas sont généreux. Y vont vouloir quelque chose en retour.",  -- 3692
-        "Voilà qui est digne de moi.",  -- 3693
-        "Magnifique. Naturellement.",  -- 3694
-        "Dzing ! Regardez-moi cette taille !",  -- 3695
-        "Et quand je le raconterai, il sera deux fois plus gros !",  -- 3696
-        "Exceptionnel. Et aucun esprit n'a eu à me le donner.",  -- 3697
-        "Remarquable. Nos érudits en seraient jaloux.",  -- 3698
-        "Un grand cadeau ! Pour celui-là, je dois quelque chose au vent.",  -- 3699
-        "Voyez ça ! Une dette que je paierai de bon cœur.",  -- 3700
-        "Et voilà qui est réglé !",  -- 3701
-        "La Lumière est avec nous !",  -- 3702
-        "Ha ! À terre, et restes-y !",  -- 3703
-        "Ça vaut bien une tournée de bière !",  -- 3704
-        "Hypothèse confirmée : on gagne !",  -- 3705
-        "Essai terminé ! Presque pas d'explosions !",  -- 3706
-        "La lumière d'Élune t'a jugé.",  -- 3707
-        "C'est fait. Le doute n'a jamais été permis.",  -- 3708
-        "La Lumière triomphe !",  -- 3709
-        "C'est fini. Que cela ne tourmente plus personne.",  -- 3710
-        "Cette fois, reste à terre.",  -- 3711
-        "La chasse est finie.",  -- 3712
-        "Beau combat ! Alors, qui a faim ?",  -- 3713
-        "Soufflez. C'est terminé.",  -- 3714
-        "Victoire ! Lok'tar !",  -- 3715
-        "Tu t'es bien battu. Meurs avec honneur.",  -- 3716
-        "Reste mort. Certains d'entre nous n'ont pas eu cette chance.",  -- 3717
-        "Bienvenue de l'autre côté. On s'habitue à l'odeur.",  -- 3718
-        "Marche à présent avec les ancêtres.",  -- 3719
-        "C'est fait. Laissons la terre se reposer.",  -- 3720
-        "Reste couché, mon gars, et emporte ton mauvais juju !",  -- 3721
-        "Les loas ont tout vu. J'espère qu'ça leur a plu.",  -- 3722
-        "Impeccable. Comme prévu.",  -- 3723
-        "Quel ennui. Au suivant ?",  -- 3724
-        "Ha ! Vous avez VU ça ?",  -- 3725
-        "Petit format, grand final !",  -- 3726
-        "Du talent et de l'étude. Il ne nous fallait rien d'autre.",  -- 3727
-        "Une preuve de plus de ce que nous pouvons faire seuls.",  -- 3728
-        "Les vents étaient avec nous. Nous le leur devons.",  -- 3729
-        "C'est fait. Rendez au vent ce qui lui revient.",  -- 3730
-        "Par la Lumière, regardez-moi ça !",  -- 3731
-        "Voilà de quoi passer l'hiver !",  -- 3732
-        "Och, en voilà un petit trésor !",  -- 3733
-        "Pardi, ça valait la peine de creuser !",  -- 3734
-        "Oh, y a quoi dedans ? Y a quoi dedans ?",  -- 3735
-        "Une boîte mystère ! Mes préférées !",  -- 3736
-        "Ce que d'autres perdent, Élune le révèle.",  -- 3737
-        "Bien caché. Pas assez.",  -- 3738
-        "Une bénédiction inattendue !",  -- 3739
-        "La perte de quelqu'un. Qu'on en fasse bon usage.",  -- 3740
-        "Hrm. Je l'avais flairé.",  -- 3741
-        "Voyons ce qui valait la peine d'être caché.",  -- 3742
-        "Oh, un cadeau ! Pour moi ?",  -- 3743
-        "Chaque boîte renferme une histoire. Certaines, des friandises.",  -- 3744
-        "Du butin ! Bien.",  -- 3745
-        "Prends-le. Qui l'a laissé n'a pas su le garder.",  -- 3746
-        "L'ancien propriétaire ne se plaint pas.",  -- 3747
-        "Un cadeau de nos chers disparus. Ce n'est pas de refus.",  -- 3748
-        "Ne prenons que ce qu'il nous faut.",  -- 3749
-        "Que celui qui a laissé ceci repose en paix.",  -- 3750
-        "Ouh, ça brille ! Pourvu qu'ce soit pas maudit, mon gars.",  -- 3751
-        "Personne laisse un butin pour rien. Gare à ton dos.",  -- 3752
-        "Enfin, quelque chose de bon goût.",  -- 3753
-        "Poussiéreux. Je prends quand même.",  -- 3754
-        "Le gros lot ! Enfin... une trouvaille très modeste.",  -- 3755
-        "Commission pour la trouvaille : le tout !",  -- 3756
-        "Perdu par d'autres. Retrouvé par qui sait regarder.",  -- 3757
-        "Voyons ce que de moindres chercheurs ont manqué.",  -- 3758
-        "Le vent guide, et voyez ce qui est là !",  -- 3759
-        "Un cadeau sur le chemin. Pensez à donner quelque chose en retour.",  -- 3760
-        "À retenir, l'endroit d'où il vient.",  -- 3761
-        "Encore une page pour le journal.",  -- 3762
-        "Lourd pour son espèce. Celui-là a bien mangé.",  -- 3763
-        "Un gros. Il a défendu son point de vue.",  -- 3764
-        "On n'en voit pas souvent de cette taille.",  -- 3765
-        "Mes bras l'ont senti passer.",  -- 3766
-        "À peine de quoi valoir l'appât. À ses amis, il pourra dire qu'il était plus gros.",  -- 3767
-        "Un petit. Une saison de plus, et c'était une belle prise.",  -- 3768
-        "Petit, mais il compte.",  -- 3769
-        "Plus une promesse qu'un poisson.",  -- 3770
-        "Les lutjans ont de sacrées mâchoires. Gare aux doigts près de l'hameçon.",  -- 3771
-        "Les poissons-chats tâtent le fond avec leurs moustaches. L'eau trouble ne les gêne pas.",  -- 3772
-        "Les anguilles, c'est du muscle et de la bave. En décrocher une est un combat à part.",  -- 3773
-        "Le saumon nage à contre-courant. Est-ce de l'entêtement, ou connaît-il le chemin de chez lui ?",  -- 3774
-        "La truite aime l'eau froide, claire et vive, et une ombre suffit à la faire fuir.",  -- 3775
-        "La morue est une nourriture honnête : simple, bourrative, et elle se garde bien salée.",  -- 3776
-        "Là où il y a un maquereau, il y a souvent tout un banc.",  -- 3777
-        "Les thons sont taillés pour la vitesse. Celui-là n'a pas cessé de tirer.",  -- 3778
-        "Du menu fretin. Une pleine poêlée fait tout de même un repas.",  -- 3779
-        "Les homards ne mordent pas tant qu'ils s'accrochent et refusent de lâcher.",  -- 3780
-        "Un calmar. Attention à l'encre.",  -- 3781
-        "Les bars se défendent dur et sautent dès qu'ils le peuvent.",  -- 3782
-        "Ceux-là s'en tiennent aux eaux calmes. Savent-ils quelque chose que les autres ignorent ?",  -- 3783
-        "C'est au bout de la ligne qu'on mesure sa force.",  -- 3784
-        "Tant que la ligne est à l'eau, rien d'autre n'est à décider.",  -- 3785
-        "Depuis combien de temps suis-je là ?",  -- 3786
-        "Une eau tranquille. Le temps de réfléchir.",  -- 3787
-        "Qu'y a-t-il d'autre là-dessous ?",  -- 3788
-        "Qui d'autre a lancé sa ligne depuis cet endroit ?",  -- 3789
-        "Encore un lancer, ou retour sur la route ?",  -- 3790
-        "Ce n'est pas un poisson. Quelqu'un le cherche peut-être.",  -- 3791
-        "L'eau rend toutes sortes de choses.",  -- 3792
-        "Ça traînait là-dessous depuis un moment.",  -- 3793
-        "Ce n'est pas ce que je visais. Comment est-ce arrivé là-dessous ?",  -- 3794
-        "Quelqu'un a laissé ça là. Comptait-on revenir ?",  -- 3795
-        "Qui a rangé tout ça, et qu'est devenue cette personne ?",  -- 3796
-        "Depuis combien de temps est-ce là ?",  -- 3797
-        "Est-ce que ça appartient encore à quelqu'un ?",  -- 3798
-        "Chaque couvercle fermé est une question.",  -- 3799
-        "Ça valait le détour.",  -- 3800
-        "Pourquoi laisser une chose pareille derrière soi ?",  -- 3801
-        "Quelqu'un a dû le chercher.",  -- 3802
-        "C'est remonté du fond. Qui l'a laissé tomber ?",  -- 3803
-        "Une caisse au bout de la ligne. Que peut-il y avoir dedans ?",  -- 3804
-        "La pluie arrive. D'ici une heure, la route ne sera que boue.",  -- 3805
-        "Les premières gouttes. Quelque part, un fermier s'en réjouit.",  -- 3806
-        "La pluie. D'un coup, tout sent la terre mouillée.",  -- 3807
-        "Il s'est mis à pleuvoir. Qui a un toit où s'abriter, par ici ?",  -- 3808
-        "La pluie sur les feuilles, puis sur tout le reste.",  -- 3809
-        "Quelle averse. On n'entend plus qu'elle.",  -- 3810
-        "Il pleut à verse. Chaque sentier est devenu un ruisseau.",  -- 3811
-        "Tout est trempé en une minute. Restera-t-il quelque chose de sec dans ces sacs ce soir ?",  -- 3812
-        "Un vrai orage. Les bêtes se sont toutes tues.",  -- 3813
-        "La neige tombe doucement. Le monde se tait sous elle.",  -- 3814
-        "Des flocons sur ma manche. Pas deux pareils, à ce qu'on dit.",  -- 3815
-        "Il neige. Les traces seront faciles à suivre, et les miennes aussi.",  -- 3816
-        "De la neige dans le vent. Il fait froid comment, ici, la nuit ?",  -- 3817
-        "La neige tombe. Tout semble plus neuf dessous.",  -- 3818
-        "Un vrai blizzard. On ne voit pas à plus de quelques pas.",  -- 3819
-        "La neige arrive de côté. Où s'abrite-t-on, par ici ?",  -- 3820
-        "Du blanc de tous côtés. La route, c'était par où ?",  -- 3821
-        "Du sable dans le vent. Il s'infiltre partout.",  -- 3822
-        "Une tempête de sable approche. Les yeux baissés, la bouche fermée.",  -- 3823
-        "Déjà du sable entre les dents. Comment font les gens d'ici ?",  -- 3824
-        "L'horizon a bruni. Le sable arrive.",  -- 3825
-        "La pluie a cessé. Tout goutte et brille.",  -- 3826
-        "Ça se dégage. L'air sent le propre.",  -- 3827
-        "Fini, la pluie. Les flaques ont le ciel dedans, maintenant.",  -- 3828
-        "Les nuages se déchirent. C'était une bonne saucée.",  -- 3829
-        "La neige a cessé. Pas un bruit nulle part.",  -- 3830
-        "La neige se calme. Chaque empreinte se verra, maintenant.",  -- 3831
-        "Il ne neige plus. Le froid, lui, reste.",  -- 3832
-        "Le sable est retombé. L'horizon est revenu.",  -- 3833
-        "Le vent est tombé. La moitié du désert a suivi dans mes bottes.",  -- 3834
-        "La tempête de sable est passée. Tout a pris une teinte plus jaune.",  -- 3835
-        "Une caverne de feu juste sous Orgrimmar. Ceux d'en haut y pensent-ils parfois ?",  -- 3836
-        "La Lame ardente a pris ses aises ici, avec toute une ville au-dessus de la tête.",  -- 3837
-        "Les Défias ont fait d'une vieille mine un repaire, avec la place d'y loger un navire.",  -- 3838
-        "Tant creuser, pour finir par abriter les Défias.",  -- 3839
-        "Un druide est venu guérir la terre par le Rêve d'émeraude. Ces cavernes montrent ce qu'il en est advenu.",  -- 3840
-        "Toute cette eau sous les Tarides si sèches. Pas étonnant qu'on ait cru que la guérison pouvait partir d'ici.",  -- 3841
-        "Arugal a invoqué les worgens, et ils ont envahi ce donjon.",  -- 3842
-        "Tout un château dans les Pins-Argentés, et les worgens y règnent.",  -- 3843
-        "C'était jadis un temple d'Élune, avant que l'eau, et pire encore, ne le prennent.",  -- 3844
-        "Le Marteau du crépuscule a choisi un temple englouti pour se réunir. Jamais un endroit gai.",  -- 3845
-        "Une prison en plein Hurlevent, et les prisonniers s'en sont emparés.",  -- 3846
-        "Étrange de penser que des rues bien ordinaires passent juste au-dessus.",  -- 3847
-        "C'est ici que les gnomes ont perdu leur ville tout entière. Chaque machine brisée était l'ouvrage de quelqu'un.",  -- 3848
-        "Les troggs sont montés des profondeurs, et ce qui devait les arrêter a empoisonné la ville.",  -- 3849
-        "Ces ronces sont sacrées pour les hurans. De quoi avons-nous l'air, à entrer comme ça ?",  -- 3850
-        "On raconte que ces ronces ont poussé là où est tombé le demi-dieu Agamaggan.",  -- 3851
-        "Encore les ronces des hurans, et des morts qui remuent au milieu. Le Fléau est arrivé jusqu'ici.",  -- 3852
-        "Quelqu'un relève les morts sur une terre sacrée pour les hurans.",  -- 3853
-        "La Croisade écarlate s'est levée contre le Fléau. Quand s'est-elle mise à le voir en tout le monde ?",  -- 3854
-        "Ces salles ont la grandeur d'une chapelle. Qu'y prêche-t-on à présent ?",  -- 3855
-        "Les titans ont quitté ces lieux bien avant les royaumes d'aujourd'hui. Qui les a parcourus depuis ?",  -- 3856
-        "Les nains fouillent ici pour apprendre d'où ils viennent.",  -- 3857
-        "Les trolls Furie-des-sables ont tenu cette ville à travers plus de tempêtes de sable qu'on n'en a compté.",  -- 3858
-        "Une cité troll en plein Tanaris, et le désert ne l'a toujours pas avalée.",  -- 3859
-        "Ce lieu est sacré pour les centaures. Leur histoire a commencé là-dessous.",  -- 3860
-        "Si le vieux récit dit vrai, tout centaure descend de Zaetar et de Theradras.",  -- 3861
-        "Les Atal'ai ont élevé ce temple pour Hakkar. Ce n'est pas pour rien qu'il a sombré dans le marais.",  -- 3862
-        "Le Vol vert a englouti ces lieux, et veille toujours dessus.",  -- 3863
-        "Toute une cité sombrefer au cœur de la montagne. Combien de temps pour en apprendre tous les chemins ?",  -- 3864
-        "Ici-bas, les Sombrefers répondent à Ragnaros, que ça leur plaise ou non.",  -- 3865
-        "Des orcs et des dragons noirs, et tous veulent la même montagne.",  -- 3866
-        "Là-haut, Rend Main-Noire se dit chef de guerre. Tous les orcs ne seraient pas d'accord.",  -- 3867
-        "C'était jadis une cité des elfes de la nuit. Ogres et satyres squattent ce qu'il en reste.",  -- 3868
-        "Tout ce savoir ancien, et voilà que les ogres ont un roi dans les ruines.",  -- 3869
-        "Une école de nécromancie sous Caer Darrow. Qui s'inscrit à des leçons pareilles ?",  -- 3870
-        "Ces terres appartenaient à la famille Barov. Qu'en dirait-elle aujourd'hui ?",  -- 3871
-        "C'était une ville bien vivante. Arthas a fait en sorte qu'elle ne le soit plus jamais.",  -- 3872
-        "Des quartiers brûlent encore. Certaines histoires ne finissent pas : elles couvent.",  -- 3873
-        "Tout ce feu, et Ragnaros en son cœur.",  -- 3874
-        "Un dragon noir ne cède pas son antre poliment.",  -- 3875
-        "Une chose de moins tapie dans le noir.",  -- 3876
-        "Que gardait-il donc, et pour qui ?",  -- 3877
-        "Quelqu'un le regrettera-t-il ?",  -- 3878
-        "Voilà la fin de son histoire. Comment a-t-elle commencé ?",  -- 3879
-        "%s. Ça mérite qu'on regarde bien autour de soi.",  -- 3880
-        "%s. Qui peut bien vivre ici, et s'y plaît-on ?",  -- 3881
-        "%s. L'œil ouvert : chaque endroit a ses ennuis.",  -- 3882
-        "%s. Quelles histoires raconte-t-on sur un endroit pareil ?",  -- 3883
-        "« %s », c'est fait. Ce n'était pas une simple course.",  -- 3884
-        "« %s », c'est terminé. Est-ce que ça valait ce que ça a coûté ?",  -- 3885
-        "« %s », c'est fini. Quelqu'un passe une meilleure journée.",  -- 3886
-        "« %s », c'est fait. Que vont devenir ces gens, maintenant ?",  -- 3887
-        "Ça en fait %d comme celui-ci dans mon journal.",  -- 3888
-        "Le premier de ce genre dans mon journal venait d'ici : %s.",  -- 3889
-        "Mon plus lourd de ce genre reste celui de %s, pêché ici : %s.",  -- 3890
-        "Ça fait %d comme celui-ci depuis mon arrivée au bord de cette eau.",  -- 3891
-        "%d se sont échappés depuis que j'ai commencé ici. Pas celui-là.",  -- 3892
-        "Prise numéro %d pour le journal.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Un nouveau pour mon journal.",  -- 3896
-        "Mon meilleur jusqu'ici : %s.",  -- 3897
-        "Ça fait %d trouvailles comme celle-ci depuis que je tiens le compte.",  -- 3898
-        "%s est à terre.",  -- 3899
-        "Encore %s. Ça fait %d fois.",  -- 3900
-        "Ce combat, je le connais. Ça fait %d fois.",  -- 3901
-        "plus tôt aujourd'hui",  -- 3902
-        "il y a quelques jours",  -- 3903
-        "il y a une semaine environ",  -- 3904
-        "il y a quelques semaines",  -- 3905
-        "il y a des mois",  -- 3906
-        "De retour à %s. La dernière fois, c'était %s.",  -- 3907
-        "Encore %s. J'y étais pour la dernière fois %s.",  -- 3908
-        "Me revoilà : %s. Dernier passage %s.",  -- 3909
-        "De retour à %s. La dernière fois, c'était %s, et j'étais niveau %d.",  -- 3910
-        "Encore %s. J'y étais pour la dernière fois %s, au niveau %d.",  -- 3911
-        "J'ai beaucoup travaillé pour les gens d'ici.",  -- 3912
-        "J'ai fait quelques travaux pour les gens d'ici.",  -- 3913
-        "J'ai fait un travail pour les gens d'ici.",  -- 3914
-        "Et j'ai pêché un bon moment, aussi.",  -- 3915
-        "%s. Prises d'ici dans mon journal : %d.",  -- 3916
-        "%s : %d tâches accomplies ici depuis que je tiens le compte.",  -- 3917
-        "Commentaires de votre personnage",  -- 3918
-        "de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau, un changement de temps ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée",  -- 3919
-        "%d absorbés",  -- 3920
-        "Liste à droite",  -- 3921
-        "Un au centre",  -- 3922
-        "%d soins critiques",  -- 3923
-        "%d critiques",  -- 3924
-        "Jugement",  -- 3925
-        "Grands moments : où",  -- 3926
-        "un bloc juste au-dessus des annonces de temps de recharge à droite de votre personnage, le plus récent au plus près et les précédents montant au-dessus en s'effaçant, ou un seul à la fois au centre",  -- 3927
-        "montre l'aspect et la sensation d'un grand moment",  -- 3928
-        "Les histoires ne sont écrites qu'en anglais pour l'instant.",  -- 3929
-        "Les histoires sont désactivées : /cchud stories on (la narration doit aussi être activée).",  -- 3930
-        "Les histoires attendent que vous soyez hors combat.",  -- 3931
-        "Aucune histoire ne lui revient pour l'instant.",  -- 3932
-        "Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.",  -- 3933
-        "Histoire : pause, reprise, ou en raconter une maintenant",  -- 3934
-        "Histoire : pas maintenant",  -- 3935
-        "Rien n'a encore été montré à marquer.",  -- 3936
-        "Marqué : %s",  -- 3937
-        "Plus rien à penser de cet endroit pour l'instant.",  -- 3938
-        "Ce personnage n'a plus entendu aucune des histoires.",  -- 3939
-        "Répétition des histoires : activée. Les histoires viennent bien plus tôt, à pied aussi, et chacune est notée pour être relue. /cchud storytest flag <une note> marque la dernière ; /cchud storytest off y met fin.",  -- 3940
-        "Répétition des histoires : désactivée. Les histoires reprennent leur rythme habituel.",  -- 3941
-        "La répétition des histoires est activée : /cchud storytest off y met fin.",  -- 3942
-        "met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant",  -- 3943
-        "arrête l'histoire en cours et remet les histoires à dans une demi-heure",  -- 3944
-        "essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes",  -- 3945
-        "Honneur",  -- 3946
-        "Choisissez une de ces récompenses :",  -- 3947
-        "Récompenses",  -- 3948
-        "Au revoir",  -- 3949
-        "D'accord",  -- 3950
-        "Accepter",  -- 3951
-        "Refuser",  -- 3952
-        "Objets requis :",  -- 3953
-        "Terminer la quête",  -- 3954
-        "Choisissez d'abord votre récompense.",  -- 3955
-        "Actuellement équipé",  -- 3956
-        "Pause",  -- 3957
-        "Passer",  -- 3958
-        "%d points d'expérience",  -- 3959
-        "Objectifs de la quête",  -- 3960
-        "Suite plus bas : stick droit",  -- 3961
-        "Suite plus bas : molette de la souris",  -- 3962
-        "Reprendre",  -- 3963
-        "Maintenir %s pour passer",  -- 3964
-        "La manette est sur une autre fenêtre, donc vous ne pouvez pas choisir une réponse avec la croix directionnelle. Appuyez sur %s pour la ramener ici.",  -- 3965
-        "Appuie de nouveau sur %s pour terminer la quête.",  -- 3966
-        "Clique de nouveau pour terminer la quête.",  -- 3967
-        "Appuie sur %s pour choisir cette récompense.",  -- 3968
-        "Clique pour choisir cette récompense.",  -- 3969
-        "collectée",  -- 3970
-        "collectée via un autre objet",  -- 3971
-        "pas encore collectée",  -- 3972
-        "Apparence",  -- 3973
-        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. Appuyez sur %s pour la garder ; rien n'est payé avant.",  -- 3974
-        "Examen de votre collection...",  -- 3975
-        "Votre tenue est revenue telle qu'elle était.",  -- 3976
-        "%s : %d pièces sur %d mises en place.",  -- 3977
-        "%d n'ont pas pu aller sur cette tenue.",  -- 3978
-        "Un ensemble complet",  -- 3979
-        "Un ensemble dont vous avez des pièces",  -- 3980
-        "%d ensembles complets",  -- 3981
-        "%d ensembles dont vous avez des pièces",  -- 3982
-        "vous ne pouvez pas le porter",  -- 3983
-        "manquant",  -- 3984
-        "Les %d pièces",  -- 3985
-        "%d pièces sur %d",  -- 3986
-        "Manque : %s",  -- 3987
-        "Pas encore d'ensemble complet. Appuyez sur %s pour voir tous vos ensembles.",  -- 3988
-        "Tous les ensembles",  -- 3989
-        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 3990
-        "Annuler",  -- 3991
-        "Ensembles complets",  -- 3992
-        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 3993
-        "Supprimer",  -- 3994
-        "Visez d'abord un ensemble personnalisé.",  -- 3995
-        "%s  Supprimer l'ensemble personnalisé",  -- 3996
+        "Clique sur une entrée pour la farmer.",  -- 3465
+        "Tout farmer",  -- 3466
+        "Le plan",  -- 3467
+        "Farmer ceci",  -- 3468
+        "Avec la banque",  -- 3469
+        "Masquer",  -- 3470
+        "Utiliser le plan",  -- 3471
+        "deux fois pour masquer",  -- 3472
+        "Rien à essayer ici.",  -- 3473
+        "%d ajouté(s) à la liste à farmer.",  -- 3474
+        "Rien ne manque : vous avez ce qu'il faut.",  -- 3475
+        "Ouvrez la fenêtre d'un métier pour faire un plan.",  -- 3476
+        "Le Mentor (plan de progression) : afficher / masquer",  -- 3477
+        "affiche le plan de progression de la dernière fenêtre de métier ouverte, avec les boutons de la manette dessus",  -- 3478
+        "À gauche des quêtes",  -- 3479
+        "À droite des quêtes",  -- 3480
+        "Sous les quêtes",  -- 3481
+        "La liste à farmer est pleine.",  -- 3482
+        "Liste à farmer : %s, %d voulu(s).",  -- 3483
+        "À farmer",  -- 3484
+        "Rien à farmer pour l'instant.",  -- 3485
+        "Clique sur une entrée pour la choisir.",  -- 3486
+        "Une pile de plus",  -- 3487
+        "Retirer",  -- 3488
+        "Vider",  -- 3489
+        "Tout retirer de la liste à farmer ?",  -- 3490
+        "Liste à farmer : choisir / terminé",  -- 3491
+        "Liste à farmer : ajouter l'objet pointé",  -- 3492
+        "Ce n'est pas sur la liste à farmer.",  -- 3493
+        "La liste à farmer est vide.",  -- 3494
+        "Liste à farmer : où elle se place",  -- 3495
+        "la liste à farmer à gauche de la liste de quêtes, à sa droite ou sous ses quêtes",  -- 3496
+        "la liste à farmer à côté de la liste de quêtes : choisir avec la manette ; add <objet> [combien], remove <objet>, clear, ou left / right / bottom pour sa place",  -- 3497
+        "Pourcentage de menace",  -- 3498
+        "votre part de la menace en chiffre à côté de l'icône de menace, sur le cadre de la cible et les barres de nom",  -- 3499
+        "Nombre de santé",  -- 3500
+        "la santé restante, abrégée (12.3k), sur la barre (pas sur les barres de nom compactes, où le pourcentage suffit)",  -- 3501
+        "Vos affaiblissements",  -- 3502
+        "vos affaiblissements sur l'unité, au-dessus de son nom, avec leur durée",  -- 3503
+        "Affaiblissements de tous",  -- 3504
+        "les affaiblissements que le jeu signale pour les barres de nom de tous, pas seulement les vôtres",  -- 3505
+        "Bonus de l'ennemi",  -- 3506
+        "les améliorations d'un ennemi à côté de ses affaiblissements : celles qui comptent (importantes, enragé, ou que vous pouvez dissiper ou voler), ou toutes si Seulement les effets qui comptent est désactivé",  -- 3507
+        "Icône de contrôle des foules",  -- 3508
+        "une grande icône avec sa durée quand l'unité est étourdie, immobilisée, effrayée...",  -- 3509
+        "Lueur d'aggro",  -- 3510
+        "une icône de bouclier et une lueur derrière le nom : rouge tant qu'il vous attaque, rouge et jaune quand vous êtes sur le point de l'attirer, jaune et bleu quand vous le perdez, bleu quand il n'est pas sur vous",  -- 3511
+        "Marqueur de quête",  -- 3512
+        "un repère doré sur les unités dont vos quêtes ont encore besoin",  -- 3513
+        "Animations des barres de nom",  -- 3514
+        "les barres apparaissent en fondu, la santé basse respire, le contrôle des foules scintille",  -- 3515
+        "Petite",  -- 3516
+        "Normale",  -- 3517
+        "Grande",  -- 3518
+        "Nom complet",  -- 3519
+        "Nom court",  -- 3520
+        "Sans nom",  -- 3521
+        "Minimal mini",  -- 3522
+        "Taille des barres d'info",  -- 3523
+        "la taille des barres sur les barres d'info : petites et fines, normales ou grandes (plus larges et plus hautes)",  -- 3524
+        "Noms sur les barres d'info",  -- 3525
+        "le nom sur une barre d'info avec barre de vie : en entier, raccourci ou masqué (le cadre de la cible a le nom en entier ; le niveau et l'icône de classe restent). Les barres d'info sans barre, comme celle d'un PNJ amical, gardent toujours leur nom",  -- 3526
+        "Style des barres d'info",  -- 3527
+        "tous les réglages des barres d'info en une pression. Complet : tout. Minimal : pas de barre de ressource, de guilde ni de titre, noms courts. Minimal mini : petites barres avec la vie, vos affaiblissements et les améliorations qui comptent, niveau et classe, sans nom (le cadre de la cible l'a). La menace, les contrôles et les incantations voyantes restent toujours",  -- 3528
+        "Titres des joueurs",  -- 3529
+        "affiche le titre d'un joueur avec son nom",  -- 3530
+        "Guildes et métiers des PNJ",  -- 3531
+        "une ligne sous le nom : la guilde du joueur, ou ce que fait le PNJ",  -- 3532
+        "Barres des amis en combat",  -- 3533
+        "les plaques de nom amicales affichent santé, ressource et incantations tant que l'unité est en combat",  -- 3534
+        "Les barres d'info amicales du jeu",  -- 3535
+        "les barres amicales (votre groupe, les autres joueurs, les PNJ amicaux) gardent l'apparence du jeu ; les nôtres seulement sur les ennemis",  -- 3536
+        "Barres de ressource",  -- 3537
+        "une fine barre de mana, de rage ou d'énergie sous la barre de santé",  -- 3538
+        "Cible de l'incantation",  -- 3539
+        "qui est visé par une incantation, à côté du nom du sort",  -- 3540
+        "Pourcentage de santé",  -- 3541
+        "le pourcentage de santé sur la barre",  -- 3542
+        "Nom sur la barre de votre cible",  -- 3543
+        "désactivé : ni nom ni niveau sur la barre de votre cible (ils sont sur le cadre de la cible)",  -- 3544
+        "Niveaux sur les barres d'info",  -- 3545
+        "le niveau devant le nom d'un ennemi, coloré selon la difficulté",  -- 3546
+        "Barres de nom compactes",  -- 3547
+        "barres de nom environ moitié moins larges",  -- 3548
+        "Incantations ennemies marquées",  -- 3549
+        "l'incantation d'un ennemi clignote, gonfle et pulse de plus en plus vite jusqu'à son terme, pour pouvoir être interrompue à temps",  -- 3550
+        "Icônes de classe sur les barres de nom",  -- 3551
+        "l'icône de classe d'un joueur devant son nom, ami ou ennemi",  -- 3552
+        "Ce que font les PNJ, en icônes",  -- 3553
+        "une icône au-dessus des PNJ amicaux qui proposent quelque chose : un sac au-dessus des marchands, une enclume au-dessus des forgerons qui réparent, un livre au-dessus des maîtres... (les icônes du jeu ; elles apparaissent même tant que la barre elle-même est masquée jusqu'à ce que vous la pointiez)",  -- 3554
+        "PNJ amicaux seulement quand pointés",  -- 3555
+        "les barres des PNJ amicaux (marchands, donneurs de quêtes, habitants) ne s'affichent que lorsque vous les pointez, comme leur infobulle",  -- 3556
+        "Noms sur les objets avec lesquels vous pouvez interagir",  -- 3557
+        "un nom au-dessus des minerais, coffres, plaques et autres tant que vous leur faites face (désactivé : pas de nom, car l'invite du jeu les nomme déjà)",  -- 3558
+        "Plaques de joueurs compactes dans la foule",  -- 3559
+        "dans une capitale, ou là où beaucoup de joueurs se rassemblent dans le monde, les plaques des autres joueurs n'affichent que le niveau, l'icône de classe et le prénom, avec une barre fine pendant qu'ils combattent, pour qu'une place bondée reste lisible ; celui que vous ciblez ou pointez s'affiche en entier (en donjon et en raid, le jeu dessine lui-même les plaques amicales)",  -- 3560
+        "Signaler votre groupe et votre guilde",  -- 3561
+        "une douce lueur derrière le nom d'un joueur de votre groupe ou de votre guilde, de la couleur de votre canal de groupe (ou de raid) et de guilde, pour les repérer en passant ; la ligne de guilde d'un membre de votre guilde prend aussi cette couleur, et dans une foule votre groupe garde des barres complètes",  -- 3562
+        "Mini-plaques",  -- 3563
+        "les serviteurs, bestioles et ennemis gris qui ne donnent pas d'expérience ont une petite barre : une barre fine avec vos affaiblissements dessus et sans nom (une bestiole, sans barre, garde son nom ; qu'ils aient une barre ou non dépend de l'option du jeu)",  -- 3564
+        "Barres de nom du groupe en donjon: noms seuls",  -- 3565
+        "dans un donjon ou un raid, le jeu dessine les barres de nom des joueurs alliés et les addons ne peuvent pas les modifier, donc les options du jeu y sont réglées pour afficher des noms à la couleur de la classe sans barres, comme les nôtres, avec les barres du jeu de retour pendant un combat (si les barres des alliés en combat sont activées) ; vos options sont remises en place à la sortie",  -- 3566
+        "Barres de nom du groupe en donjon: masquées",  -- 3567
+        "dans un donjon ou un raid, désactiver complètement les barres de nom du jeu pour les joueurs alliés (et les remettre comme vous les aviez à la sortie)",  -- 3568
+        "affiche ce que le jeu donne pour le nom de votre cible (pour le dépannage)",  -- 3569
+        "lister les barres d'info à l'écran et si elles portent notre apparence (pour le dépannage)",  -- 3570
+        "Bon, voyons.",  -- 3571
+        "Och, quel fatras.",  -- 3572
+        "Voyons, voyons...",  -- 3573
+        "Elune, donne-moi de la patience.",  -- 3574
+        "Par les naaru, quel fouillis.",  -- 3575
+        "Fichu sac.",  -- 3576
+        "Sac bien rangé, sac léger.",  -- 3577
+        "Bah. Trop de bric-à-brac.",  -- 3578
+        "Du poids mort, tout ça.",  -- 3579
+        "Patience. La Terre-Mère pourvoit.",  -- 3580
+        "Hé, qu'est-ce qu'on a là, mon ?",  -- 3581
+        "Quel désordre. Indigne de moi.",  -- 3582
+        "Le temps, c'est de l'argent. Comptons.",  -- 3583
+        "Quel désordre. Ça ne va pas du tout.",  -- 3584
+        "Trop lourd. Le vent aime qu'on voyage léger.",  -- 3585
+        "Ouais, ça fera l'affaire.",  -- 3586
+        "Elune soit remerciée.",  -- 3587
+        "La Lumière pourvoit.",  -- 3588
+        "Hrm. Ça ira.",  -- 3589
+        "Hm. Assez pour se battre.",  -- 3590
+        "Je voyage léger. Bien.",  -- 3591
+        "Acceptable. De justesse.",  -- 3592
+        "Tout est répertorié. Bien.",  -- 3593
+        "Assez léger pour le vent. Bien.",  -- 3594
+        "Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.",  -- 3595
+        "Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.",  -- 3596
+        "Camelote : %d, %s ici. X pour vendre celle que j'ai choisie, ou Vente futée pour tout.",  -- 3597
+        "%d d'entre eux vont à la banque : j'en garde déjà là-bas, ou je les ai marqués. Déposer, et ils y vont.",  -- 3598
+        "Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.",  -- 3599
+        "Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.",  -- 3600
+        "Nouveau depuis mon dernier coup d'œil : %d. Le point doré marque chacun.",  -- 3601
+        "Bon à vendre : %d. Ils sont tous sous le filtre Vendre, et chaque infobulle dit où ça rapporte le plus.",  -- 3602
+        "Camelote : %d, %s. Le prochain marchand peut la prendre.",  -- 3603
+        "Juste l'essentiel. Rien qui vaille la peine d'être vendu.",  -- 3604
+        "Tout est en ordre, et %d places libres.",  -- 3605
+        "Votre équipement est réparé : %s.",  -- 3606
+        "Je peux réparer votre équipement pour %s ; une pièce cassée ne donne ni armure ni caractéristiques.",  -- 3607
+        "Vos sacs sont pleins. Je prends %d objets pour %s : Vente futée, et vous avez de nouveau de la place.",  -- 3608
+        "Je vous donne %s pour %d objets : la camelote, et ce que l'hôtel des ventes ne paierait pas mieux. Vente futée, et c'est fait.",  -- 3609
+        "Gardez les %d que l'hôtel des ventes réclame : il paie %s de plus que moi.",  -- 3610
+        "Vos sacs sont pleins. Vendez-moi quelque chose avant d'acheter.",  -- 3611
+        "Rien dans vos sacs que je paierais bien. Jetez un œil à mes marchandises.",  -- 3612
+        "%d de vos objets ont leur place ici : j'en garde déjà, ou vous les avez marqués. Appuyez sur Déposer et je les range.",  -- 3613
+        "Je garde davantage de %d objets que vous portez. Appuyez sur Retirer et je remplis vos sacs avant votre départ.",  -- 3614
+        "Vos sacs sont presque pleins. Laissez-moi ce dont vous n'aurez pas besoin en route.",  -- 3615
+        "Tout est en sécurité chez moi, et vos sacs ont %d places libres.",  -- 3616
+        "Rien pour vous aujourd'hui. J'ai vérifié deux fois.",  -- 3617
+        "Lettres pour vous : %d, rien de joint. Lisez-les quand vous voulez.",  -- 3618
+        "Lettres pour vous : %d. Dedans : %s.",  -- 3619
+        "Appuyez sur Tout prendre pour les vider d'un coup.",  -- 3620
+        "Contre remboursement : %d. Celles-là, vous les ouvrez et payez vous-même.",  -- 3621
+        "Vos sacs sont pleins : les objets attendent dans leurs lettres.",  -- 3622
+        "Où allons-nous ? Montrez un endroit et je vous dirai combien de temps dure le trajet.",  -- 3623
+        "%s : environ %s d'après la carte. Vous n'avez pas encore fait ce trajet.",  -- 3624
+        "%s : environ %s, d'après votre dernier vol là-bas.",  -- 3625
+        "%s : je ne peux pas encore dire combien de temps. Faites-le une fois et je saurai.",  -- 3626
+        "%d se sont échappés. Cette eau demande plus de compétence que la mienne : un appât aide, une meilleure canne aussi.",  -- 3627
+        "Pas d'appât sur l'hameçon. Il ajoute à ma compétence, donc moins s'échappent.",  -- 3628
+        "L'appât est presque épuisé. Un autre sur l'hameçon garde ma compétence.",  -- 3629
+        "Chaque prise va dans mon Guide de terrain, avec son poids et ses étoiles. Je peux l'ouvrir avec %s entre deux lancers.",  -- 3630
+        "Poissons d'ici que je n'ai pas encore pris : %d. On continue de lancer.",  -- 3631
+        "J'ai pris tous les poissons de cette eau. Ailleurs, alors.",  -- 3632
+        "Rien de pris encore. Le premier poisson de chaque eau va ici.",  -- 3633
+        "Espèces prises : %d. Chaque eau en cache quelques autres : le panneau de pêche montre un ? pour chacune que je n'y ai pas prise.",  -- 3634
+        "Espèces prises : %d. Chaque eau a ses propres poissons.",  -- 3635
+        "Reposé près du feu : les %d prochains points d'expérience des victoires comptent double.",  -- 3636
+        "Aucun repos en réserve. Une nuit à l'auberge ou en ville, et les victoires donnent double expérience pendant un moment.",  -- 3637
+        "« %s »",  -- 3638
+        "Tiens, tiens, qu'avons-nous là ?",  -- 3639
+        "Par la Lumière, en voilà un nouveau !",  -- 3640
+        "Och, et toi, t'es quoi ?",  -- 3641
+        "Pardi, une nouvelle trouvaille !",  -- 3642
+        "Oh ! Un nouveau spécimen !",  -- 3643
+        "Fascinant ! C'est livré avec un mode d'emploi ?",  -- 3644
+        "Par la lumière d'Élune, qu'es-tu ?",  -- 3645
+        "Les profondeurs ont encore des choses à me montrer.",  -- 3646
+        "La Lumière me montre quelque chose de nouveau !",  -- 3647
+        "Ah ! Nous ne nous connaissions pas, petite chose.",  -- 3648
+        "Hrm. Celui-là, je ne le connais pas.",  -- 3649
+        "Tiens donc. Un nouveau venu.",  -- 3650
+        "Ah, un nouvel ami ! Bienvenue, bienvenue.",  -- 3651
+        "Chaque étang cache une surprise.",  -- 3652
+        "Ha ! Un nouvel ennemi. Un combat vite réglé.",  -- 3653
+        "Esprits, qu'est-ce que c'est que ça ?",  -- 3654
+        "Tiré des profondeurs. Je connais cette sensation.",  -- 3655
+        "Un nouveau. Du calme, être mort, ce n'est pas si terrible.",  -- 3656
+        "Un nouveau visage sorti de l'eau. Salut à toi, petite chose.",  -- 3657
+        "La Terre-Mère a encore des choses à me montrer.",  -- 3658
+        "Jamais vu ton pareil au bout d'mon hameçon, mon gars !",  -- 3659
+        "Qu'est-ce que les loas m'envoient, là ?",  -- 3660
+        "Oh ? Quelque chose que je n'avais jamais vu.",  -- 3661
+        "Comme c'est exotique. Et mouillé.",  -- 3662
+        "De la nouvelle marchandise ! Ça va rapporter combien ?",  -- 3663
+        "Jamais vu ça. Personne n'a besoin de le savoir.",  -- 3664
+        "Jamais consigné, jusqu'ici. Je vais y remédier.",  -- 3665
+        "Un nouveau spécimen. Les archives le voudront.",  -- 3666
+        "Quelque chose que je ne connais pas encore. Les vents enseignent toujours.",  -- 3667
+        "Le vent m'a menée vers la bonne eau.",  -- 3668
+        "De quoi nourrir tout le village !",  -- 3669
+        "Voilà qui est digne de la table du roi !",  -- 3670
+        "Och, regarde-moi un peu cette taille !",  -- 3671
+        "Par la forge, en voilà un pour le musée !",  -- 3672
+        "Remarquable ! Ma balance n'est pas faite pour ça !",  -- 3673
+        "Nouveau record ! Il va me falloir un plus grand filet !",  -- 3674
+        "La lumière d'Élune me sourit.",  -- 3675
+        "Une créature magnifique. Évidemment, elle est venue à moi.",  -- 3676
+        "Par les naaru, quelle splendeur !",  -- 3677
+        "Un grand cadeau. Merci du fond du cœur.",  -- 3678
+        "Bigre, quel monstre !",  -- 3679
+        "Ça, c'est une vraie prise.",  -- 3680
+        "Ho ho ! Un festin à lui tout seul !",  -- 3681
+        "De la patience, et voyez ce qui vient !",  -- 3682
+        "Un adversaire de valeur !",  -- 3683
+        "Il s'est battu avec honneur. Il nous nourrira bien.",  -- 3684
+        "Eh bien. J'ai failli ressentir quelque chose.",  -- 3685
+        "Regardez ça. En bas, quelque chose se portait à merveille.",  -- 3686
+        "La Terre-Mère est généreuse aujourd'hui.",  -- 3687
+        "Ça mérite une pipe de pacifique, au calme.",  -- 3688
+        "Ouah, mon gars ! L'est énorme, çui-là !",  -- 3689
+        "Les loas sont généreux. Y vont vouloir quelque chose en retour.",  -- 3690
+        "Voilà qui est digne de moi.",  -- 3691
+        "Magnifique. Naturellement.",  -- 3692
+        "Dzing ! Regardez-moi cette taille !",  -- 3693
+        "Et quand je le raconterai, il sera deux fois plus gros !",  -- 3694
+        "Exceptionnel. Et aucun esprit n'a eu à me le donner.",  -- 3695
+        "Remarquable. Nos érudits en seraient jaloux.",  -- 3696
+        "Un grand cadeau ! Pour celui-là, je dois quelque chose au vent.",  -- 3697
+        "Voyez ça ! Une dette que je paierai de bon cœur.",  -- 3698
+        "Et voilà qui est réglé !",  -- 3699
+        "La Lumière est avec nous !",  -- 3700
+        "Ha ! À terre, et restes-y !",  -- 3701
+        "Ça vaut bien une tournée de bière !",  -- 3702
+        "Hypothèse confirmée : on gagne !",  -- 3703
+        "Essai terminé ! Presque pas d'explosions !",  -- 3704
+        "La lumière d'Élune t'a jugé.",  -- 3705
+        "C'est fait. Le doute n'a jamais été permis.",  -- 3706
+        "La Lumière triomphe !",  -- 3707
+        "C'est fini. Que cela ne tourmente plus personne.",  -- 3708
+        "Cette fois, reste à terre.",  -- 3709
+        "La chasse est finie.",  -- 3710
+        "Beau combat ! Alors, qui a faim ?",  -- 3711
+        "Soufflez. C'est terminé.",  -- 3712
+        "Victoire ! Lok'tar !",  -- 3713
+        "Tu t'es bien battu. Meurs avec honneur.",  -- 3714
+        "Reste mort. Certains d'entre nous n'ont pas eu cette chance.",  -- 3715
+        "Bienvenue de l'autre côté. On s'habitue à l'odeur.",  -- 3716
+        "Marche à présent avec les ancêtres.",  -- 3717
+        "C'est fait. Laissons la terre se reposer.",  -- 3718
+        "Reste couché, mon gars, et emporte ton mauvais juju !",  -- 3719
+        "Les loas ont tout vu. J'espère qu'ça leur a plu.",  -- 3720
+        "Impeccable. Comme prévu.",  -- 3721
+        "Quel ennui. Au suivant ?",  -- 3722
+        "Ha ! Vous avez VU ça ?",  -- 3723
+        "Petit format, grand final !",  -- 3724
+        "Du talent et de l'étude. Il ne nous fallait rien d'autre.",  -- 3725
+        "Une preuve de plus de ce que nous pouvons faire seuls.",  -- 3726
+        "Les vents étaient avec nous. Nous le leur devons.",  -- 3727
+        "C'est fait. Rendez au vent ce qui lui revient.",  -- 3728
+        "Par la Lumière, regardez-moi ça !",  -- 3729
+        "Voilà de quoi passer l'hiver !",  -- 3730
+        "Och, en voilà un petit trésor !",  -- 3731
+        "Pardi, ça valait la peine de creuser !",  -- 3732
+        "Oh, y a quoi dedans ? Y a quoi dedans ?",  -- 3733
+        "Une boîte mystère ! Mes préférées !",  -- 3734
+        "Ce que d'autres perdent, Élune le révèle.",  -- 3735
+        "Bien caché. Pas assez.",  -- 3736
+        "Une bénédiction inattendue !",  -- 3737
+        "La perte de quelqu'un. Qu'on en fasse bon usage.",  -- 3738
+        "Hrm. Je l'avais flairé.",  -- 3739
+        "Voyons ce qui valait la peine d'être caché.",  -- 3740
+        "Oh, un cadeau ! Pour moi ?",  -- 3741
+        "Chaque boîte renferme une histoire. Certaines, des friandises.",  -- 3742
+        "Du butin ! Bien.",  -- 3743
+        "Prends-le. Qui l'a laissé n'a pas su le garder.",  -- 3744
+        "L'ancien propriétaire ne se plaint pas.",  -- 3745
+        "Un cadeau de nos chers disparus. Ce n'est pas de refus.",  -- 3746
+        "Ne prenons que ce qu'il nous faut.",  -- 3747
+        "Que celui qui a laissé ceci repose en paix.",  -- 3748
+        "Ouh, ça brille ! Pourvu qu'ce soit pas maudit, mon gars.",  -- 3749
+        "Personne laisse un butin pour rien. Gare à ton dos.",  -- 3750
+        "Enfin, quelque chose de bon goût.",  -- 3751
+        "Poussiéreux. Je prends quand même.",  -- 3752
+        "Le gros lot ! Enfin... une trouvaille très modeste.",  -- 3753
+        "Commission pour la trouvaille : le tout !",  -- 3754
+        "Perdu par d'autres. Retrouvé par qui sait regarder.",  -- 3755
+        "Voyons ce que de moindres chercheurs ont manqué.",  -- 3756
+        "Le vent guide, et voyez ce qui est là !",  -- 3757
+        "Un cadeau sur le chemin. Pensez à donner quelque chose en retour.",  -- 3758
+        "À retenir, l'endroit d'où il vient.",  -- 3759
+        "Encore une page pour le journal.",  -- 3760
+        "Lourd pour son espèce. Celui-là a bien mangé.",  -- 3761
+        "Un gros. Il a défendu son point de vue.",  -- 3762
+        "On n'en voit pas souvent de cette taille.",  -- 3763
+        "Mes bras l'ont senti passer.",  -- 3764
+        "À peine de quoi valoir l'appât. À ses amis, il pourra dire qu'il était plus gros.",  -- 3765
+        "Un petit. Une saison de plus, et c'était une belle prise.",  -- 3766
+        "Petit, mais il compte.",  -- 3767
+        "Plus une promesse qu'un poisson.",  -- 3768
+        "Les lutjans ont de sacrées mâchoires. Gare aux doigts près de l'hameçon.",  -- 3769
+        "Les poissons-chats tâtent le fond avec leurs moustaches. L'eau trouble ne les gêne pas.",  -- 3770
+        "Les anguilles, c'est du muscle et de la bave. En décrocher une est un combat à part.",  -- 3771
+        "Le saumon nage à contre-courant. Est-ce de l'entêtement, ou connaît-il le chemin de chez lui ?",  -- 3772
+        "La truite aime l'eau froide, claire et vive, et une ombre suffit à la faire fuir.",  -- 3773
+        "La morue est une nourriture honnête : simple, bourrative, et elle se garde bien salée.",  -- 3774
+        "Là où il y a un maquereau, il y a souvent tout un banc.",  -- 3775
+        "Les thons sont taillés pour la vitesse. Celui-là n'a pas cessé de tirer.",  -- 3776
+        "Du menu fretin. Une pleine poêlée fait tout de même un repas.",  -- 3777
+        "Les homards ne mordent pas tant qu'ils s'accrochent et refusent de lâcher.",  -- 3778
+        "Un calmar. Attention à l'encre.",  -- 3779
+        "Les bars se défendent dur et sautent dès qu'ils le peuvent.",  -- 3780
+        "Ceux-là s'en tiennent aux eaux calmes. Savent-ils quelque chose que les autres ignorent ?",  -- 3781
+        "C'est au bout de la ligne qu'on mesure sa force.",  -- 3782
+        "Tant que la ligne est à l'eau, rien d'autre n'est à décider.",  -- 3783
+        "Depuis combien de temps suis-je là ?",  -- 3784
+        "Une eau tranquille. Le temps de réfléchir.",  -- 3785
+        "Qu'y a-t-il d'autre là-dessous ?",  -- 3786
+        "Qui d'autre a lancé sa ligne depuis cet endroit ?",  -- 3787
+        "Encore un lancer, ou retour sur la route ?",  -- 3788
+        "Ce n'est pas un poisson. Quelqu'un le cherche peut-être.",  -- 3789
+        "L'eau rend toutes sortes de choses.",  -- 3790
+        "Ça traînait là-dessous depuis un moment.",  -- 3791
+        "Ce n'est pas ce que je visais. Comment est-ce arrivé là-dessous ?",  -- 3792
+        "Quelqu'un a laissé ça là. Comptait-on revenir ?",  -- 3793
+        "Qui a rangé tout ça, et qu'est devenue cette personne ?",  -- 3794
+        "Depuis combien de temps est-ce là ?",  -- 3795
+        "Est-ce que ça appartient encore à quelqu'un ?",  -- 3796
+        "Chaque couvercle fermé est une question.",  -- 3797
+        "Ça valait le détour.",  -- 3798
+        "Pourquoi laisser une chose pareille derrière soi ?",  -- 3799
+        "Quelqu'un a dû le chercher.",  -- 3800
+        "C'est remonté du fond. Qui l'a laissé tomber ?",  -- 3801
+        "Une caisse au bout de la ligne. Que peut-il y avoir dedans ?",  -- 3802
+        "La pluie arrive. D'ici une heure, la route ne sera que boue.",  -- 3803
+        "Les premières gouttes. Quelque part, un fermier s'en réjouit.",  -- 3804
+        "La pluie. D'un coup, tout sent la terre mouillée.",  -- 3805
+        "Il s'est mis à pleuvoir. Qui a un toit où s'abriter, par ici ?",  -- 3806
+        "La pluie sur les feuilles, puis sur tout le reste.",  -- 3807
+        "Quelle averse. On n'entend plus qu'elle.",  -- 3808
+        "Il pleut à verse. Chaque sentier est devenu un ruisseau.",  -- 3809
+        "Tout est trempé en une minute. Restera-t-il quelque chose de sec dans ces sacs ce soir ?",  -- 3810
+        "Un vrai orage. Les bêtes se sont toutes tues.",  -- 3811
+        "La neige tombe doucement. Le monde se tait sous elle.",  -- 3812
+        "Des flocons sur ma manche. Pas deux pareils, à ce qu'on dit.",  -- 3813
+        "Il neige. Les traces seront faciles à suivre, et les miennes aussi.",  -- 3814
+        "De la neige dans le vent. Il fait froid comment, ici, la nuit ?",  -- 3815
+        "La neige tombe. Tout semble plus neuf dessous.",  -- 3816
+        "Un vrai blizzard. On ne voit pas à plus de quelques pas.",  -- 3817
+        "La neige arrive de côté. Où s'abrite-t-on, par ici ?",  -- 3818
+        "Du blanc de tous côtés. La route, c'était par où ?",  -- 3819
+        "Du sable dans le vent. Il s'infiltre partout.",  -- 3820
+        "Une tempête de sable approche. Les yeux baissés, la bouche fermée.",  -- 3821
+        "Déjà du sable entre les dents. Comment font les gens d'ici ?",  -- 3822
+        "L'horizon a bruni. Le sable arrive.",  -- 3823
+        "La pluie a cessé. Tout goutte et brille.",  -- 3824
+        "Ça se dégage. L'air sent le propre.",  -- 3825
+        "Fini, la pluie. Les flaques ont le ciel dedans, maintenant.",  -- 3826
+        "Les nuages se déchirent. C'était une bonne saucée.",  -- 3827
+        "La neige a cessé. Pas un bruit nulle part.",  -- 3828
+        "La neige se calme. Chaque empreinte se verra, maintenant.",  -- 3829
+        "Il ne neige plus. Le froid, lui, reste.",  -- 3830
+        "Le sable est retombé. L'horizon est revenu.",  -- 3831
+        "Le vent est tombé. La moitié du désert a suivi dans mes bottes.",  -- 3832
+        "La tempête de sable est passée. Tout a pris une teinte plus jaune.",  -- 3833
+        "Une caverne de feu juste sous Orgrimmar. Ceux d'en haut y pensent-ils parfois ?",  -- 3834
+        "La Lame ardente a pris ses aises ici, avec toute une ville au-dessus de la tête.",  -- 3835
+        "Les Défias ont fait d'une vieille mine un repaire, avec la place d'y loger un navire.",  -- 3836
+        "Tant creuser, pour finir par abriter les Défias.",  -- 3837
+        "Un druide est venu guérir la terre par le Rêve d'émeraude. Ces cavernes montrent ce qu'il en est advenu.",  -- 3838
+        "Toute cette eau sous les Tarides si sèches. Pas étonnant qu'on ait cru que la guérison pouvait partir d'ici.",  -- 3839
+        "Arugal a invoqué les worgens, et ils ont envahi ce donjon.",  -- 3840
+        "Tout un château dans les Pins-Argentés, et les worgens y règnent.",  -- 3841
+        "C'était jadis un temple d'Élune, avant que l'eau, et pire encore, ne le prennent.",  -- 3842
+        "Le Marteau du crépuscule a choisi un temple englouti pour se réunir. Jamais un endroit gai.",  -- 3843
+        "Une prison en plein Hurlevent, et les prisonniers s'en sont emparés.",  -- 3844
+        "Étrange de penser que des rues bien ordinaires passent juste au-dessus.",  -- 3845
+        "C'est ici que les gnomes ont perdu leur ville tout entière. Chaque machine brisée était l'ouvrage de quelqu'un.",  -- 3846
+        "Les troggs sont montés des profondeurs, et ce qui devait les arrêter a empoisonné la ville.",  -- 3847
+        "Ces ronces sont sacrées pour les hurans. De quoi avons-nous l'air, à entrer comme ça ?",  -- 3848
+        "On raconte que ces ronces ont poussé là où est tombé le demi-dieu Agamaggan.",  -- 3849
+        "Encore les ronces des hurans, et des morts qui remuent au milieu. Le Fléau est arrivé jusqu'ici.",  -- 3850
+        "Quelqu'un relève les morts sur une terre sacrée pour les hurans.",  -- 3851
+        "La Croisade écarlate s'est levée contre le Fléau. Quand s'est-elle mise à le voir en tout le monde ?",  -- 3852
+        "Ces salles ont la grandeur d'une chapelle. Qu'y prêche-t-on à présent ?",  -- 3853
+        "Les titans ont quitté ces lieux bien avant les royaumes d'aujourd'hui. Qui les a parcourus depuis ?",  -- 3854
+        "Les nains fouillent ici pour apprendre d'où ils viennent.",  -- 3855
+        "Les trolls Furie-des-sables ont tenu cette ville à travers plus de tempêtes de sable qu'on n'en a compté.",  -- 3856
+        "Une cité troll en plein Tanaris, et le désert ne l'a toujours pas avalée.",  -- 3857
+        "Ce lieu est sacré pour les centaures. Leur histoire a commencé là-dessous.",  -- 3858
+        "Si le vieux récit dit vrai, tout centaure descend de Zaetar et de Theradras.",  -- 3859
+        "Les Atal'ai ont élevé ce temple pour Hakkar. Ce n'est pas pour rien qu'il a sombré dans le marais.",  -- 3860
+        "Le Vol vert a englouti ces lieux, et veille toujours dessus.",  -- 3861
+        "Toute une cité sombrefer au cœur de la montagne. Combien de temps pour en apprendre tous les chemins ?",  -- 3862
+        "Ici-bas, les Sombrefers répondent à Ragnaros, que ça leur plaise ou non.",  -- 3863
+        "Des orcs et des dragons noirs, et tous veulent la même montagne.",  -- 3864
+        "Là-haut, Rend Main-Noire se dit chef de guerre. Tous les orcs ne seraient pas d'accord.",  -- 3865
+        "C'était jadis une cité des elfes de la nuit. Ogres et satyres squattent ce qu'il en reste.",  -- 3866
+        "Tout ce savoir ancien, et voilà que les ogres ont un roi dans les ruines.",  -- 3867
+        "Une école de nécromancie sous Caer Darrow. Qui s'inscrit à des leçons pareilles ?",  -- 3868
+        "Ces terres appartenaient à la famille Barov. Qu'en dirait-elle aujourd'hui ?",  -- 3869
+        "C'était une ville bien vivante. Arthas a fait en sorte qu'elle ne le soit plus jamais.",  -- 3870
+        "Des quartiers brûlent encore. Certaines histoires ne finissent pas : elles couvent.",  -- 3871
+        "Tout ce feu, et Ragnaros en son cœur.",  -- 3872
+        "Un dragon noir ne cède pas son antre poliment.",  -- 3873
+        "Une chose de moins tapie dans le noir.",  -- 3874
+        "Que gardait-il donc, et pour qui ?",  -- 3875
+        "Quelqu'un le regrettera-t-il ?",  -- 3876
+        "Voilà la fin de son histoire. Comment a-t-elle commencé ?",  -- 3877
+        "%s. Ça mérite qu'on regarde bien autour de soi.",  -- 3878
+        "%s. Qui peut bien vivre ici, et s'y plaît-on ?",  -- 3879
+        "%s. L'œil ouvert : chaque endroit a ses ennuis.",  -- 3880
+        "%s. Quelles histoires raconte-t-on sur un endroit pareil ?",  -- 3881
+        "« %s », c'est fait. Ce n'était pas une simple course.",  -- 3882
+        "« %s », c'est terminé. Est-ce que ça valait ce que ça a coûté ?",  -- 3883
+        "« %s », c'est fini. Quelqu'un passe une meilleure journée.",  -- 3884
+        "« %s », c'est fait. Que vont devenir ces gens, maintenant ?",  -- 3885
+        "Ça en fait %d comme celui-ci dans mon journal.",  -- 3886
+        "Le premier de ce genre dans mon journal venait d'ici : %s.",  -- 3887
+        "Mon plus lourd de ce genre reste celui de %s, pêché ici : %s.",  -- 3888
+        "Ça fait %d comme celui-ci depuis mon arrivée au bord de cette eau.",  -- 3889
+        "%d se sont échappés depuis que j'ai commencé ici. Pas celui-là.",  -- 3890
+        "Prise numéro %d pour le journal.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Un nouveau pour mon journal.",  -- 3894
+        "Mon meilleur jusqu'ici : %s.",  -- 3895
+        "Ça fait %d trouvailles comme celle-ci depuis que je tiens le compte.",  -- 3896
+        "%s est à terre.",  -- 3897
+        "Encore %s. Ça fait %d fois.",  -- 3898
+        "Ce combat, je le connais. Ça fait %d fois.",  -- 3899
+        "plus tôt aujourd'hui",  -- 3900
+        "il y a quelques jours",  -- 3901
+        "il y a une semaine environ",  -- 3902
+        "il y a quelques semaines",  -- 3903
+        "il y a des mois",  -- 3904
+        "De retour à %s. La dernière fois, c'était %s.",  -- 3905
+        "Encore %s. J'y étais pour la dernière fois %s.",  -- 3906
+        "Me revoilà : %s. Dernier passage %s.",  -- 3907
+        "De retour à %s. La dernière fois, c'était %s, et j'étais niveau %d.",  -- 3908
+        "Encore %s. J'y étais pour la dernière fois %s, au niveau %d.",  -- 3909
+        "J'ai beaucoup travaillé pour les gens d'ici.",  -- 3910
+        "J'ai fait quelques travaux pour les gens d'ici.",  -- 3911
+        "J'ai fait un travail pour les gens d'ici.",  -- 3912
+        "Et j'ai pêché un bon moment, aussi.",  -- 3913
+        "%s. Prises d'ici dans mon journal : %d.",  -- 3914
+        "%s : %d tâches accomplies ici depuis que je tiens le compte.",  -- 3915
+        "Commentaires de votre personnage",  -- 3916
+        "de temps à autre, votre personnage a un mot sur une prise, un coffre, un boss de donjon, un lieu nouveau, un changement de temps ou une quête terminée : à voix haute avec le parler de son peuple, ou une pensée discrète en mots simples. À l'écran uniquement, jamais dans la discussion ni en combat. La narration doit être activée",  -- 3917
+        "%d absorbés",  -- 3918
+        "Liste à droite",  -- 3919
+        "Un au centre",  -- 3920
+        "%d soins critiques",  -- 3921
+        "%d critiques",  -- 3922
+        "Jugement",  -- 3923
+        "Grands moments : où",  -- 3924
+        "un bloc juste au-dessus des annonces de temps de recharge à droite de votre personnage, le plus récent au plus près et les précédents montant au-dessus en s'effaçant, ou un seul à la fois au centre",  -- 3925
+        "montre l'aspect et la sensation d'un grand moment",  -- 3926
+        "Les histoires ne sont écrites qu'en anglais pour l'instant.",  -- 3927
+        "Les histoires sont désactivées : /cchud stories on (la narration doit aussi être activée).",  -- 3928
+        "Les histoires attendent que vous soyez hors combat.",  -- 3929
+        "Aucune histoire ne lui revient pour l'instant.",  -- 3930
+        "Les histoires sont remises à dans une demi-heure. /cchud story en raconte une plus tôt.",  -- 3931
+        "Histoire : pause, reprise, ou en raconter une maintenant",  -- 3932
+        "Histoire : pas maintenant",  -- 3933
+        "Rien n'a encore été montré à marquer.",  -- 3934
+        "Marqué : %s",  -- 3935
+        "Plus rien à penser de cet endroit pour l'instant.",  -- 3936
+        "Ce personnage n'a plus entendu aucune des histoires.",  -- 3937
+        "Répétition des histoires : activée. Les histoires viennent bien plus tôt, à pied aussi, et chacune est notée pour être relue. /cchud storytest flag <une note> marque la dernière ; /cchud storytest off y met fin.",  -- 3938
+        "Répétition des histoires : désactivée. Les histoires reprennent leur rythme habituel.",  -- 3939
+        "La répétition des histoires est activée : /cchud storytest off y met fin.",  -- 3940
+        "met en pause l'histoire en cours ou la reprend ; s'il n'y en a pas, en raconte une maintenant",  -- 3941
+        "arrête l'histoire en cours et remet les histoires à dans une demi-heure",  -- 3942
+        "essayer les histoires : bien plus tôt, à pied aussi, chacune notée. here : une pensée sur cet endroit maintenant ; flag <une note> : marquer la dernière ; reset : les réentendre toutes",  -- 3943
+        "Honneur",  -- 3944
+        "Choisissez une de ces récompenses :",  -- 3945
+        "Récompenses",  -- 3946
+        "Au revoir",  -- 3947
+        "D'accord",  -- 3948
+        "Accepter",  -- 3949
+        "Refuser",  -- 3950
+        "Objets requis :",  -- 3951
+        "Terminer la quête",  -- 3952
+        "Choisissez d'abord votre récompense.",  -- 3953
+        "Actuellement équipé",  -- 3954
+        "Pause",  -- 3955
+        "Passer",  -- 3956
+        "%d points d'expérience",  -- 3957
+        "Objectifs de la quête",  -- 3958
+        "Suite plus bas : stick droit",  -- 3959
+        "Suite plus bas : molette de la souris",  -- 3960
+        "Reprendre",  -- 3961
+        "Maintenir %s pour passer",  -- 3962
+        "La manette est sur une autre fenêtre, donc vous ne pouvez pas choisir une réponse avec la croix directionnelle. Appuyez sur %s pour la ramener ici.",  -- 3963
+        "Appuie de nouveau sur %s pour terminer la quête.",  -- 3964
+        "Clique de nouveau pour terminer la quête.",  -- 3965
+        "Appuie sur %s pour choisir cette récompense.",  -- 3966
+        "Clique pour choisir cette récompense.",  -- 3967
+        "collectée",  -- 3968
+        "collectée via un autre objet",  -- 3969
+        "pas encore collectée",  -- 3970
+        "Apparence",  -- 3971
+        "Choisissez un ensemble pour mettre ses pièces sur votre tenue. Appuyez sur %s pour la garder ; rien n'est payé avant.",  -- 3972
+        "Examen de votre collection...",  -- 3973
+        "Votre tenue est revenue telle qu'elle était.",  -- 3974
+        "%s : %d pièces sur %d mises en place.",  -- 3975
+        "%d n'ont pas pu aller sur cette tenue.",  -- 3976
+        "Un ensemble complet",  -- 3977
+        "Un ensemble dont vous avez des pièces",  -- 3978
+        "%d ensembles complets",  -- 3979
+        "%d ensembles dont vous avez des pièces",  -- 3980
+        "vous ne pouvez pas le porter",  -- 3981
+        "manquant",  -- 3982
+        "Les %d pièces",  -- 3983
+        "%d pièces sur %d",  -- 3984
+        "Manque : %s",  -- 3985
+        "Pas encore d'ensemble complet. Appuyez sur %s pour voir tous vos ensembles.",  -- 3986
+        "Tous les ensembles",  -- 3987
+        "Pas encore d'ensemble. Les objets qui partagent un nom, comme Heaume en fer vert et Gantelets en fer vert, apparaissent ici dès que vous en avez un.",  -- 3988
+        "Annuler",  -- 3989
+        "Ensembles complets",  -- 3990
+        "Supprimer l'ensemble personnalisé %s ? Il ne pourra pas être récupéré.",  -- 3991
+        "Supprimer",  -- 3992
+        "Visez d'abord un ensemble personnalisé.",  -- 3993
+        "%s  Supprimer l'ensemble personnalisé",  -- 3994
     },
     itIT = {
         "errore:",  -- 1
@@ -19448,7 +19440,7 @@ local TRANSLATIONS = {
         "Dà ancora un punto ogni tanto, quindi crealo ora: %s lo usa.",  -- 3445
         "Per te ormai è grigia, quindi non dà punti abilità. Creala per %s.",  -- 3446
         "Le guide salgono questo tratto raccogliendo %s.",  -- 3447
-        "%s: al massimo %d per arrivare a %d. Ne hai %d, quindi ne mancano al massimo %d.",  -- 3448
+        "altri %d",  -- 3448
         "per %s",  -- 3449
         "Costa meno comprarlo che produrlo con %s",  -- 3450
         "Prodotto con %s",  -- 3451
@@ -19465,538 +19457,536 @@ local TRANSLATIONS = {
         "fino a x%d",  -- 3462
         "tienili, più altri %d, per %s (%d)",  -- 3463
         "tienili per %s (%d)",  -- 3464
-        "fino a %d",  -- 3465
-        "Fai clic su una voce per farmarla.",  -- 3466
-        "Farma tutto",  -- 3467
-        "Il piano",  -- 3468
-        "Farma questo",  -- 3469
-        "Con la banca",  -- 3470
-        "Nascondi",  -- 3471
-        "Usa il piano",  -- 3472
-        "due volte per nascondere",  -- 3473
-        "Niente da provare qui.",  -- 3474
-        "%d aggiunti alla lista da farmare.",  -- 3475
-        "Non manca niente: hai quello che serve.",  -- 3476
-        "Apri la finestra di una professione per fare un piano.",  -- 3477
-        "Il Mentore (piano di avanzamento): mostra / nascondi",  -- 3478
-        "mostra il piano di avanzamento dell'ultima finestra di professione aperta, con i pulsanti del controller",  -- 3479
-        "A sinistra delle missioni",  -- 3480
-        "A destra delle missioni",  -- 3481
-        "Sotto le missioni",  -- 3482
-        "La lista da farmare è piena.",  -- 3483
-        "Lista da farmare: %s, %d voluti.",  -- 3484
-        "Da farmare",  -- 3485
-        "altri %d",  -- 3486
-        "Ancora niente da farmare.",  -- 3487
-        "Fai clic su una voce per sceglierla.",  -- 3488
-        "Una pila in più",  -- 3489
-        "Togli",  -- 3490
-        "Svuota",  -- 3491
-        "Togliere tutto dalla lista da farmare?",  -- 3492
-        "Lista da farmare: scegli / fatto",  -- 3493
-        "Lista da farmare: aggiungi l'oggetto indicato",  -- 3494
-        "Non è nella lista da farmare.",  -- 3495
-        "La lista da farmare è vuota.",  -- 3496
-        "Lista da farmare: dove si trova",  -- 3497
-        "la lista da farmare a sinistra dell'elenco delle missioni, alla sua destra o sotto le sue missioni",  -- 3498
-        "la lista da farmare accanto all'elenco delle missioni: scegli col controller; add <oggetto> [quanti], remove <oggetto>, clear, o left / right / bottom per la posizione",  -- 3499
-        "Percentuale di minaccia",  -- 3500
-        "la tua parte di minaccia come numero accanto all'icona della minaccia, sul riquadro del bersaglio e sulle barre del nome",  -- 3501
-        "Numero della salute",  -- 3502
-        "la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte, dove basta la percentuale)",  -- 3503
-        "I tuoi debuff",  -- 3504
-        "i tuoi debuff sull'unità, sopra il suo nome, con il loro tempo",  -- 3505
-        "Malus di tutti",  -- 3506
-        "i malus che il gioco segna per le barre dei nomi di tutti, non solo i tuoi",  -- 3507
-        "Bonus del nemico",  -- 3508
-        "i benefici di un nemico accanto alle sue penalità: quelli che contano (importanti, infuriato o che puoi dissolvere o rubare), o tutti se Solo gli effetti che contano è disattivato",  -- 3509
-        "Icona di controllo di massa",  -- 3510
-        "una grande icona con il tempo quando l'unità è stordita, immobilizzata, impaurita...",  -- 3511
-        "Bagliore di aggro",  -- 3512
-        "un'icona a scudo e un bagliore dietro il nome: rosso mentre ti attacca, rosso e giallo quando stai per attirarlo, giallo e blu quando lo stai perdendo, blu quando non è su di te",  -- 3513
-        "Indicatore missione",  -- 3514
-        "un indicatore dorato sulle unità di cui le tue missioni hanno ancora bisogno",  -- 3515
-        "Animazioni delle targhette",  -- 3516
-        "le targhette appaiono in dissolvenza, la salute bassa respira, il controllo delle masse brilla",  -- 3517
-        "Piccola",  -- 3518
-        "Normale",  -- 3519
-        "Grande",  -- 3520
-        "Nome intero",  -- 3521
-        "Nome breve",  -- 3522
-        "Nessun nome",  -- 3523
-        "Minimale mini",  -- 3524
-        "Dimensione delle targhette",  -- 3525
-        "quanto sono grandi le barre delle targhette: piccole e sottili, normali o grandi (più larghe e più alte)",  -- 3526
-        "Nomi sulle targhette",  -- 3527
-        "il nome su una targhetta con barra della salute: intero, accorciato o nascosto (il riquadro del bersaglio ha il nome intero; livello e icona di classe restano). Le targhette senza barra, come quella di un PNG amichevole, mantengono sempre il nome",  -- 3528
-        "Aspetto delle targhette",  -- 3529
-        "tutte le impostazioni delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre",  -- 3530
-        "Titoli dei giocatori",  -- 3531
-        "mostra il titolo di un giocatore insieme al suo nome",  -- 3532
-        "Gilde e mestieri dei PNG",  -- 3533
-        "una riga sotto il nome: la gilda del giocatore, o cosa fa il PNG",  -- 3534
-        "Barre per gli amici in combattimento",  -- 3535
-        "le targhette amichevoli mostrano salute, risorsa e lanci finché quell'unità è in combattimento",  -- 3536
-        "Targhette amiche del gioco",  -- 3537
-        "le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) mantengono l'aspetto del gioco; le nostre solo sui nemici",  -- 3538
-        "Barre delle risorse",  -- 3539
-        "una sottile barra di mana, rabbia o energia sotto la barra della salute",  -- 3540
-        "Bersaglio del lancio",  -- 3541
-        "a chi è diretto un lancio, accanto al nome dell'incantesimo",  -- 3542
-        "Percentuale di salute",  -- 3543
-        "la percentuale di salute sulla barra",  -- 3544
-        "Nome sulla barra del bersaglio",  -- 3545
-        "disattivato: niente nome né livello sulla targhetta del tuo bersaglio (sono nel riquadro del bersaglio)",  -- 3546
-        "Livelli sulle barre del nome",  -- 3547
-        "il livello davanti al nome di un nemico, colorato in base alla difficoltà",  -- 3548
-        "Targhette compatte",  -- 3549
-        "targhette larghe circa la metà",  -- 3550
-        "Lanci nemici vistosi",  -- 3551
-        "il lancio di un nemico lampeggia, si ingrandisce e pulsa sempre più veloce finché non va a segno, così da poterlo interrompere in tempo",  -- 3552
-        "Icone di classe sulle targhette",  -- 3553
-        "l'icona di classe di un giocatore davanti al nome, amico o nemico",  -- 3554
-        "Cosa fanno i PNG, come icone",  -- 3555
-        "un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; compaiono anche mentre la targhetta stessa è nascosta finché non la indichi)",  -- 3556
-        "PNG amichevoli solo se puntati",  -- 3557
-        "le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip",  -- 3558
-        "Nomi sulle cose con cui puoi interagire",  -- 3559
-        "un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: nessun nome, il messaggio del gioco li nomina già)",  -- 3560
-        "Targhette dei giocatori compatte nella folla",  -- 3561
-        "in una capitale, o dove molti giocatori si radunano nel mondo, le targhette degli altri giocatori mostrano solo livello, icona della classe e nome, con una barra sottile mentre combattono, così una piazza affollata resta leggibile; chi hai come bersaglio o indichi appare per intero (nelle spedizioni e nelle incursioni il gioco disegna da sé le targhette amichevoli)",  -- 3562
-        "Evidenzia gruppo e gilda",  -- 3563
-        "un tenue bagliore dietro il nome di un giocatore del tuo gruppo o della tua gilda, nel colore della chat di gruppo (o di incursione) e di gilda, così li riconosci di passaggio; anche la riga della gilda di un compagno di gilda prende quel colore, e nella folla il tuo gruppo mantiene le barre complete",  -- 3564
-        "Mini targhette",  -- 3565
-        "servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; se hanno targhette è un'opzione del gioco)",  -- 3566
-        "Barre del nome del gruppo nelle spedizioni: solo nomi",  -- 3567
-        "dentro una spedizione o un'incursione il gioco disegna le barre del nome dei giocatori amici e gli addon non possono cambiarle, quindi lì le opzioni del gioco vengono impostate per mostrare nomi nel colore della classe senza barre, come le nostre, con le barre del gioco di nuovo visibili mentre combatti (se le barre per gli amici in combattimento sono attive); le tue opzioni vengono ripristinate quando esci",  -- 3568
-        "Barre del nome del gruppo nelle spedizioni: nascoste",  -- 3569
-        "dentro una spedizione o un'incursione, spegni del tutto le barre del nome del gioco per i giocatori amici (e rimettile come le avevi quando esci)",  -- 3570
-        "mostra cosa fornisce il gioco per il nome del tuo bersaglio (per la risoluzione dei problemi)",  -- 3571
-        "elenca le targhette sullo schermo e se hanno il nostro aspetto (per la risoluzione dei problemi)",  -- 3572
-        "Bene, allora.",  -- 3573
-        "Ah, che mucchio.",  -- 3574
-        "Vediamo, vediamo...",  -- 3575
-        "Elune, dammi pazienza.",  -- 3576
-        "Per i naaru, che confusione.",  -- 3577
-        "Maledetto zaino.",  -- 3578
-        "Zaino in ordine, zaino leggero.",  -- 3579
-        "Bah. Troppa roba.",  -- 3580
-        "Peso morto, tutto quanto.",  -- 3581
-        "Pazienza. La Madre Terra provvede.",  -- 3582
-        "Ehi, cosa abbiamo qui, amico?",  -- 3583
-        "Che disordine. Sconveniente.",  -- 3584
-        "Il tempo è denaro. Contiamo.",  -- 3585
-        "Che disordine. Così non va.",  -- 3586
-        "Troppo pesante. Al vento piace chi viaggia leggero.",  -- 3587
-        "Sì, può andare.",  -- 3588
-        "Sia ringraziata Elune.",  -- 3589
-        "La Luce provvede.",  -- 3590
-        "Hrm. Abbastanza.",  -- 3591
-        "Hm. Basta per combattere.",  -- 3592
-        "Viaggio leggero. Bene.",  -- 3593
-        "Accettabile. A malapena.",  -- 3594
-        "Tutto catalogato. Bene.",  -- 3595
-        "Abbastanza leggero per il vento. Bene.",  -- 3596
-        "Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.",  -- 3597
-        "Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.",  -- 3598
-        "Robaccia: %d, vale %s qui. X per vendere quella che ho scelto, o Vendita furba per tutto.",  -- 3599
-        "%d di questi vanno in banca: lì ne tengo altri uguali, o li ho segnati. Deposita, e ci finiscono.",  -- 3600
-        "Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.",  -- 3601
-        "Solo %d posti liberi. È ora di vendere o depositare qualcosa.",  -- 3602
-        "Nuovi dall'ultima occhiata: %d. Il punto dorato segna ciascuno.",  -- 3603
-        "Da vendere: %d. Sono tutti sotto il filtro Vendi, e ogni descrizione dice dove rende di più.",  -- 3604
-        "Robaccia: %d, vale %s. Al prossimo mercante.",  -- 3605
-        "Solo l'essenziale. Niente che valga la pena vendere.",  -- 3606
-        "Tutto in ordine, e %d posti liberi.",  -- 3607
-        "Il tuo equipaggiamento è riparato: %s.",  -- 3608
-        "Posso riparare il tuo equipaggiamento per %s; un pezzo rotto non ti dà né armatura né statistiche.",  -- 3609
-        "Le tue borse sono piene. Prendo %d cose per %s: Vendita furba, e hai di nuovo spazio.",  -- 3610
-        "Ti do %s per %d cose: la robaccia e ciò che la casa d'aste non pagherebbe di più. Vendita furba, ed è fatta.",  -- 3611
-        "Tieni i %d che vuole la casa d'aste: paga %s più di me.",  -- 3612
-        "Le tue borse sono piene. Vendimi qualcosa prima di comprare.",  -- 3613
-        "Niente nelle tue borse per cui pagherei bene. Dai un'occhiata alla mia merce.",  -- 3614
-        "%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Premi Deposita e le metto via.",  -- 3615
-        "Custodisco altre scorte di %d cose che porti. Premi Preleva e ti riempio le borse prima di partire.",  -- 3616
-        "Le tue borse sono quasi piene. Lascia a me ciò che non ti serve in viaggio.",  -- 3617
-        "Tutto al sicuro con me, e le tue borse hanno %d posti liberi.",  -- 3618
-        "Oggi niente per te. Ho controllato due volte.",  -- 3619
-        "Lettere per te: %d, niente allegato. Leggile quando vuoi.",  -- 3620
-        "Lettere per te: %d. Dentro: %s.",  -- 3621
-        "Premi Prendi tutto per svuotarle in un colpo.",  -- 3622
-        "Contrassegno: %d. Quelle le apri e paghi tu.",  -- 3623
-        "Le tue borse sono piene: gli oggetti aspettano nelle loro lettere.",  -- 3624
-        "Dove si va? Indica un luogo e ti dirò quanto dura il volo.",  -- 3625
-        "%s: circa %s secondo la mappa. Quella rotta non l'hai ancora volata.",  -- 3626
-        "%s: circa %s, secondo il tuo ultimo volo lì.",  -- 3627
-        "%s: non so ancora dirti quanto. Volalo una volta e lo saprò.",  -- 3628
-        "Ne sono scappati %d. Quest'acqua chiede più abilità di quanta ne ho: l'esca aiuta, e anche una canna migliore.",  -- 3629
-        "Niente esca sull'amo. Aumenta la mia abilità, così ne scappano meno.",  -- 3630
-        "L'esca è quasi finita. Un'altra sull'amo tiene alta la mia abilità.",  -- 3631
-        "Ogni cattura finisce nella mia Guida da campo, con il suo peso e le sue stelle. Posso aprirla con %s tra un lancio e l'altro.",  -- 3632
-        "Pesci di qui che non ho ancora preso: %d. Continuo a lanciare.",  -- 3633
-        "Ho preso ogni pesce di quest'acqua. Altrove, allora.",  -- 3634
-        "Ancora niente preso. Il primo pesce di ogni acqua va qui.",  -- 3635
-        "Specie prese: %d. Ogni acqua ne nasconde altre: sul pannello di pesca c'è un ? per ciascuna che non ho preso lì.",  -- 3636
-        "Specie prese: %d. Ogni acqua ha i suoi pesci.",  -- 3637
-        "Riposato accanto al fuoco: i prossimi %d punti esperienza dalle uccisioni valgono doppio.",  -- 3638
-        "Nessun riposo accumulato. Una notte in una locanda o in città, e le uccisioni danno esperienza doppia per un po'.",  -- 3639
-        "«%s»",  -- 3640
-        "Toh, e qui cosa abbiamo?",  -- 3641
-        "Per la Luce, eccone uno nuovo!",  -- 3642
-        "Och, e tu che sei?",  -- 3643
-        "Eh già, un ritrovamento nuovo!",  -- 3644
-        "Uuh! Un nuovo esemplare!",  -- 3645
-        "Affascinante! C'è anche il manuale?",  -- 3646
-        "Per la luce di Elune, che cosa sei?",  -- 3647
-        "Il profondo ha ancora qualcosa da mostrarmi.",  -- 3648
-        "La Luce mi mostra qualcosa di nuovo!",  -- 3649
-        "Ah! Non ci conoscevamo, piccolino.",  -- 3650
-        "Hrm. Questo non lo conosco.",  -- 3651
-        "Bene, bene. Un nuovo arrivato.",  -- 3652
-        "Ah, un nuovo amico! Benvenuto, benvenuto.",  -- 3653
-        "Ogni stagno ha la sua sorpresa.",  -- 3654
-        "Ah! Un nuovo nemico. Uno scontro breve.",  -- 3655
-        "Spiriti, che roba è questa?",  -- 3656
-        "Trascinato su dal profondo. Conosco la sensazione.",  -- 3657
-        "Uno nuovo. Calma, essere morti non è poi così male.",  -- 3658
-        "Un volto nuovo uscito dall'acqua. Salve, piccolino.",  -- 3659
-        "La Madre Terra ha ancora cose da mostrarmi.",  -- 3660
-        "Mai visto uno come te sul mio amo, mon!",  -- 3661
-        "Che mi mandano adesso i loa?",  -- 3662
-        "Oh? Qualcosa che non avevo mai visto.",  -- 3663
-        "Che cosa esotica. E che bagnata.",  -- 3664
-        "Merce nuova! Chissà quanto rende.",  -- 3665
-        "Mai visto uno così. Non c'è bisogno che si sappia.",  -- 3666
-        "Mai registrato, finora. Vi porrò rimedio.",  -- 3667
-        "Un nuovo esemplare. Gli archivi lo vorranno.",  -- 3668
-        "Qualcosa che ancora non conosco. I venti insegnano ancora.",  -- 3669
-        "Il vento mi ha portato all'acqua giusta.",  -- 3670
-        "Ci mangerebbe tutto il villaggio!",  -- 3671
-        "Questo è degno della tavola del re!",  -- 3672
-        "Och, ma guarda quant'è grosso!",  -- 3673
-        "Per la forgia, questo va al museo!",  -- 3674
-        "Straordinario! La mia bilancia non è fatta per questo!",  -- 3675
-        "Nuovo primato! Mi servirà una rete più grande!",  -- 3676
-        "La luce di Elune mi sorride.",  -- 3677
-        "Una creatura magnifica. È ovvio che sia venuta da me.",  -- 3678
-        "Per i naaru, è magnifico!",  -- 3679
-        "Un grande dono. Rendo grazie.",  -- 3680
-        "Accidenti, che mostro!",  -- 3681
-        "Questa sì che è una bella preda.",  -- 3682
-        "Oh oh! Questo è un banchetto da solo!",  -- 3683
-        "Abbi pazienza, e guarda cosa arriva!",  -- 3684
-        "Un avversario degno!",  -- 3685
-        "Ha lottato con onore. Ci sfamerà bene.",  -- 3686
-        "Be'. Stavo quasi per provare qualcosa.",  -- 3687
-        "Guarda un po'. Laggiù qualcosa se la passava benone.",  -- 3688
-        "La Madre Terra oggi è generosa.",  -- 3689
-        "Questo merita una pipata tranquilla di fiordipace.",  -- 3690
-        "Uoh, mon! Quant'è grosso!",  -- 3691
-        "I loa sono generosi. Mo' vorranno qualcosa in cambio.",  -- 3692
-        "Questo sì che è degno di me.",  -- 3693
-        "Magnifico. Naturalmente.",  -- 3694
-        "Ca-ching! Guardate che stazza!",  -- 3695
-        "E quando lo racconterò, sarà grosso il doppio!",  -- 3696
-        "Eccezionale. E nessuno spirito ha dovuto darmelo.",  -- 3697
-        "Straordinario. I nostri eruditi ne sarebbero invidiosi.",  -- 3698
-        "Un grande dono! Per questo ho un debito col vento.",  -- 3699
-        "Guardate qua! Un debito che pagherò volentieri.",  -- 3700
-        "E con questo è finita!",  -- 3701
-        "La Luce è con noi!",  -- 3702
-        "Ah! Giù, e restaci!",  -- 3703
-        "Questo vale un giro di birra!",  -- 3704
-        "Ipotesi confermata: vinciamo noi!",  -- 3705
-        "Collaudo concluso! Quasi nessuna esplosione!",  -- 3706
-        "La luce di Elune ti ha giudicato.",  -- 3707
-        "È fatta. Non c'è mai stato vero dubbio.",  -- 3708
-        "La Luce prevale!",  -- 3709
-        "È finita. Che non tormenti più nessuno.",  -- 3710
-        "Stavolta resta giù.",  -- 3711
-        "La caccia è finita.",  -- 3712
-        "Bella lotta! Allora, chi ha fame?",  -- 3713
-        "Tirate il fiato. È finita.",  -- 3714
-        "Vittoria! Lok'tar!",  -- 3715
-        "Hai combattuto bene. Muori con onore.",  -- 3716
-        "Resta morto. Ad alcuni di noi non è stato concesso.",  -- 3717
-        "Benvenuto dall'altra parte. All'odore ci si abitua.",  -- 3718
-        "Cammina ora con gli antenati.",  -- 3719
-        "È fatta. Lasciamo riposare la terra.",  -- 3720
-        "Resta giù, mon, e portati via il tuo juju cattivo!",  -- 3721
-        "I loa hanno visto tutto. Spero gli sia piaciuto.",  -- 3722
-        "Impeccabile. Come previsto.",  -- 3723
-        "Che noia. Il prossimo?",  -- 3724
-        "Ah! Avete VISTO che roba?",  -- 3725
-        "Taglia piccola, gran finale!",  -- 3726
-        "Abilità e studio. Non ci serviva altro.",  -- 3727
-        "Un'altra prova di cosa sappiamo fare da soli.",  -- 3728
-        "I venti erano con noi. Glielo dobbiamo.",  -- 3729
-        "È fatta. Date al vento ciò che gli spetta.",  -- 3730
-        "Per la Luce, guardate qua!",  -- 3731
-        "Con questo ci passiamo l'inverno!",  -- 3732
-        "Och, questo sì che è un tesoretto!",  -- 3733
-        "Eh già, valeva la pena scavare!",  -- 3734
-        "Uuh, cosa c'è dentro? Cosa c'è dentro?",  -- 3735
-        "Una scatola a sorpresa! Le mie preferite!",  -- 3736
-        "Ciò che altri perdono, Elune lo rivela.",  -- 3737
-        "Ben nascosto. Non abbastanza.",  -- 3738
-        "Una benedizione insperata!",  -- 3739
-        "La perdita di qualcuno. Che se ne faccia buon uso.",  -- 3740
-        "Hrm. Questo l'avevo fiutato.",  -- 3741
-        "Vediamo cosa valeva la pena nascondere.",  -- 3742
-        "Oh, un regalo! Per me?",  -- 3743
-        "Ogni scatola custodisce una storia. Certe, anche dolcetti.",  -- 3744
-        "Bottino! Bene.",  -- 3745
-        "Prendilo. Chi l'ha lasciato non ha saputo tenerselo.",  -- 3746
-        "Il vecchio proprietario non si lamenta.",  -- 3747
-        "Un dono dei cari estinti. Non dico di no.",  -- 3748
-        "Prendiamo solo quello che ci serve.",  -- 3749
-        "Che chi ha lasciato questo riposi in pace.",  -- 3750
-        "Uuh, come brilla! Speriamo non sia maledetto, mon.",  -- 3751
-        "Nessuno lascia bottino gratis. Guardati le spalle.",  -- 3752
-        "Finalmente qualcosa di buon gusto.",  -- 3753
-        "Impolverato. Lo prendo lo stesso.",  -- 3754
-        "Il colpo grosso! Cioè... un ritrovamento modestissimo.",  -- 3755
-        "Percentuale per il ritrovamento: tutto!",  -- 3756
-        "Perduto da altri. Recuperato da chi sa guardare.",  -- 3757
-        "Vediamo cosa è sfuggito a cercatori da meno.",  -- 3758
-        "Il vento guida, e guardate cosa c'è!",  -- 3759
-        "Un dono lungo la via. Ricorda di ridare qualcosa.",  -- 3760
-        "Meglio ricordare da dove viene.",  -- 3761
-        "Un'altra pagina per il diario.",  -- 3762
-        "Pesante per la sua specie. Questo ha mangiato bene.",  -- 3763
-        "Uno grosso. Ha detto la sua fino in fondo.",  -- 3764
-        "Non se ne vedono molti di quella taglia.",  -- 3765
-        "Le braccia l'hanno sentito.",  -- 3766
-        "Valeva a malapena l'esca. Agli amici potrà dire che era più grosso.",  -- 3767
-        "Uno piccolo. Ancora una stagione e sarebbe stata una bella preda.",  -- 3768
-        "Piccolo, ma conta.",  -- 3769
-        "Più promessa che pesce.",  -- 3770
-        "I lutiani hanno mascelle da rispettare. Occhio alle dita sull'amo.",  -- 3771
-        "I pesci gatto tastano il fondo coi baffi. L'acqua torbida non li disturba.",  -- 3772
-        "Le anguille sono tutte muscoli e viscidume. Staccarle dall'amo è un'altra lotta.",  -- 3773
-        "Il salmone nuota controcorrente. Testardaggine, o sa la strada di casa?",  -- 3774
-        "Alla trota piace l'acqua fredda, limpida e corrente, e un'ombra basta a farla scappare.",  -- 3775
-        "Il merluzzo è cibo onesto: semplice, sazia, e sotto sale dura a lungo.",  -- 3776
-        "Dove c'è uno sgombro, di solito c'è tutto il branco.",  -- 3777
-        "I tonni sono fatti per la velocità. Questo non ha mai smesso di tirare.",  -- 3778
-        "Pesciolini. Una padella piena fa comunque un pasto.",  -- 3779
-        "Le aragoste, più che abboccare, si aggrappano e non mollano.",  -- 3780
-        "Un calamaro. Attenzione all'inchiostro.",  -- 3781
-        "I persici lottano duro e saltano appena possono.",  -- 3782
-        "Questi stanno nelle acque quiete. Sapranno qualcosa che gli altri non sanno?",  -- 3783
-        "La sua forza si misura in fondo alla lenza.",  -- 3784
-        "Finché la lenza è in acqua, non c'è altro da decidere.",  -- 3785
-        "Da quanto sto qui in piedi?",  -- 3786
-        "Acqua quieta. Tempo per pensare.",  -- 3787
-        "Chissà che altro c'è là sotto.",  -- 3788
-        "Chi altro avrà gettato la lenza da questo punto?",  -- 3789
-        "Ancora un lancio, o di nuovo in strada?",  -- 3790
-        "Non è un pesce. Forse qualcuno lo sta cercando.",  -- 3791
-        "L'acqua restituisce di tutto.",  -- 3792
-        "Stava là sotto da un bel pezzo.",  -- 3793
-        "Non è quello che cercavo. Come ci sarà finito laggiù?",  -- 3794
-        "Qualcuno ha lasciato qui questa roba. Pensava di tornare?",  -- 3795
-        "Chi avrà messo via tutto questo, e che fine avrà fatto?",  -- 3796
-        "Da quanto tempo starà qui?",  -- 3797
-        "Apparterrà ancora a qualcuno?",  -- 3798
-        "Ogni coperchio chiuso è una domanda.",  -- 3799
-        "Valeva la pena fermarsi.",  -- 3800
-        "Perché mai lasciare indietro una cosa così?",  -- 3801
-        "Qualcuno l'avrà pur cercata.",  -- 3802
-        "È venuta su dal fondo. A chi sarà caduta?",  -- 3803
-        "Una cassa appesa alla lenza. Che ci sarà dentro?",  -- 3804
-        "Arriva la pioggia. Entro un'ora la strada sarà fango.",  -- 3805
-        "Le prime gocce. Da qualche parte un contadino ne è contento.",  -- 3806
-        "Pioggia. D'un tratto tutto odora di terra bagnata.",  -- 3807
-        "Ha cominciato a piovere. Chi ha un tetto sotto cui ripararsi, qui fuori?",  -- 3808
-        "Pioggia sulle foglie, poi su tutto il resto.",  -- 3809
-        "Che acquazzone. Non si sente quasi nient'altro.",  -- 3810
-        "Piove a catinelle. Ogni sentiero adesso è un ruscello.",  -- 3811
-        "Tutto fradicio in un minuto. Ci sarà qualcosa di asciutto in queste borse stanotte?",  -- 3812
-        "Un vero temporale. Gli animali si sono zittiti tutti.",  -- 3813
-        "Neve che cade lieve. Il mondo tace sotto di lei.",  -- 3814
-        "Fiocchi di neve sulla manica. Dicono che non ce ne siano due uguali.",  -- 3815
-        "Nevica. Ora sarà facile seguire le tracce, e farsi seguire.",  -- 3816
-        "Neve nel vento. Quanto fa freddo qui di notte?",  -- 3817
-        "Scende la neve. Sotto, tutto sembra più nuovo.",  -- 3818
-        "Una vera bufera di neve. Si vede a stento a pochi passi.",  -- 3819
-        "La neve arriva di traverso. Dove ci si ripara, qui fuori?",  -- 3820
-        "Bianco da ogni parte. Da che parte era la strada?",  -- 3821
-        "Sabbia nel vento. Si infila dappertutto.",  -- 3822
-        "Arriva una tempesta di sabbia. Occhi bassi, bocca chiusa.",  -- 3823
-        "Già sabbia tra i denti. Come fa la gente di qui a sopportarlo?",  -- 3824
-        "L'orizzonte si è fatto marrone. Arriva la sabbia.",  -- 3825
-        "Ha smesso di piovere. Tutto gocciola e luccica.",  -- 3826
-        "Si rasserena. L'aria sa di pulito.",  -- 3827
-        "La pioggia è finita. Ora le pozzanghere hanno dentro il cielo.",  -- 3828
-        "Le nuvole si aprono. Che bella lavata.",  -- 3829
-        "Ha smesso di nevicare. Non un suono da nessuna parte.",  -- 3830
-        "La neve si è calmata. Ora si vedrà ogni impronta.",  -- 3831
-        "Non nevica più. Il freddo però resta.",  -- 3832
-        "La sabbia si è posata. L'orizzonte è tornato.",  -- 3833
-        "Il vento è calato. Mezzo deserto è venuto con me negli stivali.",  -- 3834
-        "La tempesta di sabbia è passata. Tutto è di una sfumatura più gialla.",  -- 3835
-        "Una caverna di fuoco proprio sotto Orgrimmar. Chi sta sopra ci pensa mai?",  -- 3836
-        "La Lama Ardente si è sistemata quaggiù, con un'intera città sopra la testa.",  -- 3837
-        "I Defias hanno fatto di una vecchia miniera un covo, con spazio per una nave.",  -- 3838
-        "Tanto scavare, e alla fine dà riparo ai Defias.",  -- 3839
-        "Un druido venne a guarire la terra attraverso il Sogno di Smeraldo. Queste caverne mostrano com'è andata.",  -- 3840
-        "Tutta quest'acqua sotto le aride Savane. Non stupisce che qualcuno credesse di poter partire da qui.",  -- 3841
-        "Arugal evocò i worgen, e loro invasero questa rocca.",  -- 3842
-        "Un'intera fortezza nella Selva Pinargento, e a comandare sono i worgen.",  -- 3843
-        "Un tempo questo era un tempio di Elune, prima che se lo prendessero l'acqua e cose peggiori.",  -- 3844
-        "Il Martello del Crepuscolo ha scelto un tempio sommerso per radunarsi. Mai un posto allegro.",  -- 3845
-        "Una prigione in mezzo a Roccavento, e i prigionieri se ne sono impadroniti.",  -- 3846
-        "Strano pensare che lì sopra ci siano strade del tutto normali.",  -- 3847
-        "Qui gli gnomi persero la loro intera città. Ogni macchina rotta era il lavoro di qualcuno.",  -- 3848
-        "I trogg salirono dal basso, e ciò che doveva fermarli avvelenò la città.",  -- 3849
-        "Per i verrospini queste spine sono sacre. Che impressione faremo, entrando così?",  -- 3850
-        "Si narra che queste spine crebbero dove cadde il semidio Agamaggan.",  -- 3851
-        "Ancora spine dei verrospini, e morti che si agitano in mezzo. Il Flagello è arrivato fin qui.",  -- 3852
-        "Qualcuno ha rianimato i morti su una terra sacra ai verrospini.",  -- 3853
-        "La Crociata Scarlatta nacque per combattere il Flagello. Quando ha cominciato a vederlo in chiunque?",  -- 3854
-        "Queste sale sono maestose come una cappella. Che cosa vi si predica ora?",  -- 3855
-        "I titani lasciarono questo luogo ben prima dei regni di oggi. Chi l'ha attraversato da allora?",  -- 3856
-        "I nani scavano qui in cerca di risposte sulle loro origini.",  -- 3857
-        "I troll Sabbiafuria tengono questa città da più tempeste di sabbia di quante se ne siano contate.",  -- 3858
-        "Una città troll in pieno Tanaris, e il deserto non l'ha ancora inghiottita.",  -- 3859
-        "Per i centauri questo luogo è sacro. La loro storia cominciò quaggiù.",  -- 3860
-        "Se l'antico racconto dice il vero, ogni centauro discende da Zaetar e Theradras.",  -- 3861
-        "Gli Atal'ai eressero questo tempio per Hakkar. Se è sprofondato nella palude, un motivo c'era.",  -- 3862
-        "Lo stormo verde ha fatto sprofondare questo luogo, e ancora lo sorveglia.",  -- 3863
-        "Un'intera città dei Ferroscuro dentro la montagna. Quanto ci vorrà a impararne tutte le vie?",  -- 3864
-        "Quaggiù i Ferroscuro rispondono a Ragnaros, che gli piaccia o no.",  -- 3865
-        "Orchi e draghi neri, e tutti vogliono la stessa montagna.",  -- 3866
-        "Quassù Rend Manonera si fa chiamare Capoguerra. Non tutti gli orchi sarebbero d'accordo.",  -- 3867
-        "Un tempo era una città degli elfi della notte. In ciò che resta bivaccano ogre e satiri.",  -- 3868
-        "Tutto quel sapere antico, e ora gli ogre hanno un re tra le rovine.",  -- 3869
-        "Una scuola di negromanzia sotto Caer Darrow. Chi si iscrive a lezioni del genere?",  -- 3870
-        "Questa terra era della famiglia Barov. Che cosa ne direbbe adesso?",  -- 3871
-        "Era una città viva. Arthas fece in modo che non lo fosse mai più.",  -- 3872
-        "Parte della città brucia ancora. Certe storie non finiscono: covano.",  -- 3873
-        "Tutto questo fuoco, e Ragnaros nel suo cuore.",  -- 3874
-        "Un drago nero non cede la tana con le buone.",  -- 3875
-        "Una cosa in meno in agguato nel buio.",  -- 3876
-        "A cosa faceva la guardia, e per chi?",  -- 3877
-        "Mancherà a qualcuno?",  -- 3878
-        "La sua storia finisce qui. Come sarà cominciata?",  -- 3879
-        "%s. Vale la pena guardarsi bene attorno.",  -- 3880
-        "%s. Chi chiamerà casa questo posto, e come ci si troverà?",  -- 3881
-        "%s. Occhi aperti: ogni luogo ha i suoi guai.",  -- 3882
-        "%s. Che storie si raccontano di un posto così?",  -- 3883
-        "«%s», fatto. Non era una semplice commissione.",  -- 3884
-        "«%s» è conclusa. Sarà valsa quel che è costata?",  -- 3885
-        "«%s», finita. Per qualcuno la giornata è migliorata.",  -- 3886
-        "«%s», fatto. Chissà che ne sarà di loro, adesso.",  -- 3887
-        "E fanno %d così nel mio diario.",  -- 3888
-        "Il primo così nel mio diario veniva da qui: %s.",  -- 3889
-        "Il mio più pesante così resta quello da %s, pescato qui: %s.",  -- 3890
-        "E sono %d così da quando sono arrivato a quest'acqua.",  -- 3891
-        "Ne sono scappati %d da quando ho iniziato qui. Questo no.",  -- 3892
-        "Cattura numero %d per il diario.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Uno nuovo per il mio diario.",  -- 3896
-        "Finora il mio migliore era %s.",  -- 3897
-        "E fanno %d ritrovamenti così da quando tengo il conto.",  -- 3898
-        "%s è a terra.",  -- 3899
-        "Di nuovo %s. E fanno %d volte.",  -- 3900
-        "Questo scontro lo conosco. E fanno %d volte.",  -- 3901
-        "oggi stesso, poco fa",  -- 3902
-        "qualche giorno fa",  -- 3903
-        "circa una settimana fa",  -- 3904
-        "qualche settimana fa",  -- 3905
-        "mesi fa",  -- 3906
-        "Di nuovo a %s. L'ultima volta è stata %s.",  -- 3907
-        "Ancora %s. L'ultima volta qui: %s.",  -- 3908
-        "Eccomi di nuovo: %s. Ultimo passaggio: %s.",  -- 3909
-        "Di nuovo a %s. L'ultima volta è stata %s, ed ero di livello %d.",  -- 3910
-        "Ancora %s. L'ultima volta qui: %s, al livello %d.",  -- 3911
-        "Ho lavorato parecchio per la gente di qui.",  -- 3912
-        "Ho fatto qualche lavoro per la gente di qui.",  -- 3913
-        "Ho fatto un lavoro per la gente di qui.",  -- 3914
-        "E ho passato un bel po' a pescare.",  -- 3915
-        "%s. Catture da qui nel mio diario: %d.",  -- 3916
-        "%s: %d incarichi fatti qui da quando tengo il conto.",  -- 3917
-        "Commenti del tuo personaggio",  -- 3918
-        "ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo, un cambio del tempo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva",  -- 3919
-        "%d assorbiti",  -- 3920
-        "Elenco a destra",  -- 3921
-        "Uno al centro",  -- 3922
-        "%d cure critiche",  -- 3923
-        "%d critici",  -- 3924
-        "Giudizio",  -- 3925
-        "Grandi momenti: dove",  -- 3926
-        "un blocco appena sopra gli avvisi di ricarica a destra del tuo personaggio, il più recente vicino a loro e i precedenti che salgono sopra mentre svaniscono, o uno alla volta al centro",  -- 3927
-        "mostra come appare e si sente un grande momento",  -- 3928
-        "Per ora le storie sono scritte solo in inglese.",  -- 3929
-        "Le storie sono disattivate: /cchud stories on (serve anche la narrazione attiva).",  -- 3930
-        "Le storie restano in attesa finché non sei fuori dal combattimento.",  -- 3931
-        "In questo momento non gli viene in mente nessuna storia.",  -- 3932
-        "Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.",  -- 3933
-        "Storia: pausa, riprendi o raccontane una ora",  -- 3934
-        "Storia: non ora",  -- 3935
-        "Non è ancora stato mostrato nulla da segnare.",  -- 3936
-        "Segnato: %s",  -- 3937
-        "Per ora non c'è altro da pensare su questo posto.",  -- 3938
-        "Questo personaggio ora non ha ascoltato nessuna delle storie.",  -- 3939
-        "Prova delle storie: attiva. Le storie arrivano molto prima, anche a piedi, e ognuna viene annotata per rileggerla. /cchud storytest flag <una nota> segna l'ultima; /cchud storytest off la termina.",  -- 3940
-        "Prova delle storie: disattivata. Le storie tornano al loro ritmo solito.",  -- 3941
-        "La prova delle storie è attiva: /cchud storytest off la termina.",  -- 3942
-        "mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora",  -- 3943
-        "ferma la storia in corso e rimanda le storie di mezz'ora",  -- 3944
-        "provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte",  -- 3945
-        "Onore",  -- 3946
-        "Scegli una di queste ricompense:",  -- 3947
-        "Ricompense",  -- 3948
-        "Arrivederci",  -- 3949
-        "Va bene",  -- 3950
-        "Accetta",  -- 3951
-        "Rifiuta",  -- 3952
-        "Oggetti richiesti:",  -- 3953
-        "Completa la missione",  -- 3954
-        "Scegli prima la tua ricompensa.",  -- 3955
-        "Attualmente equipaggiato",  -- 3956
-        "Pausa",  -- 3957
-        "Salta",  -- 3958
-        "%d esperienza",  -- 3959
-        "Obiettivi della missione",  -- 3960
-        "Altro sotto: levetta destra",  -- 3961
-        "Altro sotto: rotella del mouse",  -- 3962
-        "Riprendi",  -- 3963
-        "Tieni premuto %s per saltare",  -- 3964
-        "Il controller è su un'altra finestra, quindi non puoi scegliere una risposta con la croce direzionale. Premi %s per riportarlo qui.",  -- 3965
-        "Premi di nuovo %s per completare la missione.",  -- 3966
-        "Fai di nuovo clic per completare la missione.",  -- 3967
-        "Premi %s per scegliere questa ricompensa.",  -- 3968
-        "Fai clic per scegliere questa ricompensa.",  -- 3969
-        "ottenuto",  -- 3970
-        "ottenuto da un altro oggetto",  -- 3971
-        "non ancora ottenuto",  -- 3972
-        "Aspetto",  -- 3973
-        "Scegli un set per mettere i suoi pezzi sul tuo completo. Premi %s per conservarlo; prima non si paga nulla.",  -- 3974
-        "Sto guardando la tua collezione...",  -- 3975
-        "Il tuo completo è tornato com'era.",  -- 3976
-        "%s: %d pezzi su %d indossati.",  -- 3977
-        "%d non si sono potuti mettere su questo completo.",  -- 3978
-        "Un set completo",  -- 3979
-        "Un set di cui hai dei pezzi",  -- 3980
-        "%d set completi",  -- 3981
-        "%d set di cui hai dei pezzi",  -- 3982
-        "non puoi indossarlo",  -- 3983
-        "mancante",  -- 3984
-        "Tutti i %d pezzi",  -- 3985
-        "%d pezzi su %d",  -- 3986
-        "Manca: %s",  -- 3987
-        "Ancora nessun set completo. Premi %s per vedere tutti i tuoi set.",  -- 3988
-        "Mostra tutti i set",  -- 3989
-        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 3990
-        "Annulla",  -- 3991
-        "Solo set completi",  -- 3992
-        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 3993
-        "Elimina",  -- 3994
-        "Punta prima un set personalizzato.",  -- 3995
-        "%s  Elimina set personalizzato",  -- 3996
+        "Fai clic su una voce per farmarla.",  -- 3465
+        "Farma tutto",  -- 3466
+        "Il piano",  -- 3467
+        "Farma questo",  -- 3468
+        "Con la banca",  -- 3469
+        "Nascondi",  -- 3470
+        "Usa il piano",  -- 3471
+        "due volte per nascondere",  -- 3472
+        "Niente da provare qui.",  -- 3473
+        "%d aggiunti alla lista da farmare.",  -- 3474
+        "Non manca niente: hai quello che serve.",  -- 3475
+        "Apri la finestra di una professione per fare un piano.",  -- 3476
+        "Il Mentore (piano di avanzamento): mostra / nascondi",  -- 3477
+        "mostra il piano di avanzamento dell'ultima finestra di professione aperta, con i pulsanti del controller",  -- 3478
+        "A sinistra delle missioni",  -- 3479
+        "A destra delle missioni",  -- 3480
+        "Sotto le missioni",  -- 3481
+        "La lista da farmare è piena.",  -- 3482
+        "Lista da farmare: %s, %d voluti.",  -- 3483
+        "Da farmare",  -- 3484
+        "Ancora niente da farmare.",  -- 3485
+        "Fai clic su una voce per sceglierla.",  -- 3486
+        "Una pila in più",  -- 3487
+        "Togli",  -- 3488
+        "Svuota",  -- 3489
+        "Togliere tutto dalla lista da farmare?",  -- 3490
+        "Lista da farmare: scegli / fatto",  -- 3491
+        "Lista da farmare: aggiungi l'oggetto indicato",  -- 3492
+        "Non è nella lista da farmare.",  -- 3493
+        "La lista da farmare è vuota.",  -- 3494
+        "Lista da farmare: dove si trova",  -- 3495
+        "la lista da farmare a sinistra dell'elenco delle missioni, alla sua destra o sotto le sue missioni",  -- 3496
+        "la lista da farmare accanto all'elenco delle missioni: scegli col controller; add <oggetto> [quanti], remove <oggetto>, clear, o left / right / bottom per la posizione",  -- 3497
+        "Percentuale di minaccia",  -- 3498
+        "la tua parte di minaccia come numero accanto all'icona della minaccia, sul riquadro del bersaglio e sulle barre del nome",  -- 3499
+        "Numero della salute",  -- 3500
+        "la salute rimasta, abbreviata (12.3k), sulla barra (non sulle targhette compatte, dove basta la percentuale)",  -- 3501
+        "I tuoi debuff",  -- 3502
+        "i tuoi debuff sull'unità, sopra il suo nome, con il loro tempo",  -- 3503
+        "Malus di tutti",  -- 3504
+        "i malus che il gioco segna per le barre dei nomi di tutti, non solo i tuoi",  -- 3505
+        "Bonus del nemico",  -- 3506
+        "i benefici di un nemico accanto alle sue penalità: quelli che contano (importanti, infuriato o che puoi dissolvere o rubare), o tutti se Solo gli effetti che contano è disattivato",  -- 3507
+        "Icona di controllo di massa",  -- 3508
+        "una grande icona con il tempo quando l'unità è stordita, immobilizzata, impaurita...",  -- 3509
+        "Bagliore di aggro",  -- 3510
+        "un'icona a scudo e un bagliore dietro il nome: rosso mentre ti attacca, rosso e giallo quando stai per attirarlo, giallo e blu quando lo stai perdendo, blu quando non è su di te",  -- 3511
+        "Indicatore missione",  -- 3512
+        "un indicatore dorato sulle unità di cui le tue missioni hanno ancora bisogno",  -- 3513
+        "Animazioni delle targhette",  -- 3514
+        "le targhette appaiono in dissolvenza, la salute bassa respira, il controllo delle masse brilla",  -- 3515
+        "Piccola",  -- 3516
+        "Normale",  -- 3517
+        "Grande",  -- 3518
+        "Nome intero",  -- 3519
+        "Nome breve",  -- 3520
+        "Nessun nome",  -- 3521
+        "Minimale mini",  -- 3522
+        "Dimensione delle targhette",  -- 3523
+        "quanto sono grandi le barre delle targhette: piccole e sottili, normali o grandi (più larghe e più alte)",  -- 3524
+        "Nomi sulle targhette",  -- 3525
+        "il nome su una targhetta con barra della salute: intero, accorciato o nascosto (il riquadro del bersaglio ha il nome intero; livello e icona di classe restano). Le targhette senza barra, come quella di un PNG amichevole, mantengono sempre il nome",  -- 3526
+        "Aspetto delle targhette",  -- 3527
+        "tutte le impostazioni delle targhette in un colpo. Completo: tutto. Minimale: niente barra della risorsa, gilda o titolo, nomi brevi. Minimale mini: barre piccole con la salute, i tuoi indebolimenti e i potenziamenti che contano, livello e classe, nessun nome (lo ha il riquadro del bersaglio). Minaccia, controllo e lanci vistosi restano sempre",  -- 3528
+        "Titoli dei giocatori",  -- 3529
+        "mostra il titolo di un giocatore insieme al suo nome",  -- 3530
+        "Gilde e mestieri dei PNG",  -- 3531
+        "una riga sotto il nome: la gilda del giocatore, o cosa fa il PNG",  -- 3532
+        "Barre per gli amici in combattimento",  -- 3533
+        "le targhette amichevoli mostrano salute, risorsa e lanci finché quell'unità è in combattimento",  -- 3534
+        "Targhette amiche del gioco",  -- 3535
+        "le targhette amiche (il tuo gruppo, altri giocatori, PNG amici) mantengono l'aspetto del gioco; le nostre solo sui nemici",  -- 3536
+        "Barre delle risorse",  -- 3537
+        "una sottile barra di mana, rabbia o energia sotto la barra della salute",  -- 3538
+        "Bersaglio del lancio",  -- 3539
+        "a chi è diretto un lancio, accanto al nome dell'incantesimo",  -- 3540
+        "Percentuale di salute",  -- 3541
+        "la percentuale di salute sulla barra",  -- 3542
+        "Nome sulla barra del bersaglio",  -- 3543
+        "disattivato: niente nome né livello sulla targhetta del tuo bersaglio (sono nel riquadro del bersaglio)",  -- 3544
+        "Livelli sulle barre del nome",  -- 3545
+        "il livello davanti al nome di un nemico, colorato in base alla difficoltà",  -- 3546
+        "Targhette compatte",  -- 3547
+        "targhette larghe circa la metà",  -- 3548
+        "Lanci nemici vistosi",  -- 3549
+        "il lancio di un nemico lampeggia, si ingrandisce e pulsa sempre più veloce finché non va a segno, così da poterlo interrompere in tempo",  -- 3550
+        "Icone di classe sulle targhette",  -- 3551
+        "l'icona di classe di un giocatore davanti al nome, amico o nemico",  -- 3552
+        "Cosa fanno i PNG, come icone",  -- 3553
+        "un'icona sopra i PNG amichevoli che offrono qualcosa: una borsa sui mercanti, un'incudine sui fabbri che riparano, un libro sugli istruttori... (le icone del gioco; compaiono anche mentre la targhetta stessa è nascosta finché non la indichi)",  -- 3554
+        "PNG amichevoli solo se puntati",  -- 3555
+        "le targhette dei PNG amichevoli (venditori, assegnatori di missioni, cittadini) compaiono solo mentre li punti, come il loro tooltip",  -- 3556
+        "Nomi sulle cose con cui puoi interagire",  -- 3557
+        "un nome sopra minerali, forzieri, targhe e simili mentre li hai di fronte (disattivato: nessun nome, il messaggio del gioco li nomina già)",  -- 3558
+        "Targhette dei giocatori compatte nella folla",  -- 3559
+        "in una capitale, o dove molti giocatori si radunano nel mondo, le targhette degli altri giocatori mostrano solo livello, icona della classe e nome, con una barra sottile mentre combattono, così una piazza affollata resta leggibile; chi hai come bersaglio o indichi appare per intero (nelle spedizioni e nelle incursioni il gioco disegna da sé le targhette amichevoli)",  -- 3560
+        "Evidenzia gruppo e gilda",  -- 3561
+        "un tenue bagliore dietro il nome di un giocatore del tuo gruppo o della tua gilda, nel colore della chat di gruppo (o di incursione) e di gilda, così li riconosci di passaggio; anche la riga della gilda di un compagno di gilda prende quel colore, e nella folla il tuo gruppo mantiene le barre complete",  -- 3562
+        "Mini targhette",  -- 3563
+        "servitori, animaletti e nemici grigi che non danno esperienza hanno una piccola targhetta: una barra sottile con i tuoi effetti negativi sopra e senza nome (un animaletto, senza barra, mantiene il nome; se hanno targhette è un'opzione del gioco)",  -- 3564
+        "Barre del nome del gruppo nelle spedizioni: solo nomi",  -- 3565
+        "dentro una spedizione o un'incursione il gioco disegna le barre del nome dei giocatori amici e gli addon non possono cambiarle, quindi lì le opzioni del gioco vengono impostate per mostrare nomi nel colore della classe senza barre, come le nostre, con le barre del gioco di nuovo visibili mentre combatti (se le barre per gli amici in combattimento sono attive); le tue opzioni vengono ripristinate quando esci",  -- 3566
+        "Barre del nome del gruppo nelle spedizioni: nascoste",  -- 3567
+        "dentro una spedizione o un'incursione, spegni del tutto le barre del nome del gioco per i giocatori amici (e rimettile come le avevi quando esci)",  -- 3568
+        "mostra cosa fornisce il gioco per il nome del tuo bersaglio (per la risoluzione dei problemi)",  -- 3569
+        "elenca le targhette sullo schermo e se hanno il nostro aspetto (per la risoluzione dei problemi)",  -- 3570
+        "Bene, allora.",  -- 3571
+        "Ah, che mucchio.",  -- 3572
+        "Vediamo, vediamo...",  -- 3573
+        "Elune, dammi pazienza.",  -- 3574
+        "Per i naaru, che confusione.",  -- 3575
+        "Maledetto zaino.",  -- 3576
+        "Zaino in ordine, zaino leggero.",  -- 3577
+        "Bah. Troppa roba.",  -- 3578
+        "Peso morto, tutto quanto.",  -- 3579
+        "Pazienza. La Madre Terra provvede.",  -- 3580
+        "Ehi, cosa abbiamo qui, amico?",  -- 3581
+        "Che disordine. Sconveniente.",  -- 3582
+        "Il tempo è denaro. Contiamo.",  -- 3583
+        "Che disordine. Così non va.",  -- 3584
+        "Troppo pesante. Al vento piace chi viaggia leggero.",  -- 3585
+        "Sì, può andare.",  -- 3586
+        "Sia ringraziata Elune.",  -- 3587
+        "La Luce provvede.",  -- 3588
+        "Hrm. Abbastanza.",  -- 3589
+        "Hm. Basta per combattere.",  -- 3590
+        "Viaggio leggero. Bene.",  -- 3591
+        "Accettabile. A malapena.",  -- 3592
+        "Tutto catalogato. Bene.",  -- 3593
+        "Abbastanza leggero per il vento. Bene.",  -- 3594
+        "Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.",  -- 3595
+        "Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.",  -- 3596
+        "Robaccia: %d, vale %s qui. X per vendere quella che ho scelto, o Vendita furba per tutto.",  -- 3597
+        "%d di questi vanno in banca: lì ne tengo altri uguali, o li ho segnati. Deposita, e ci finiscono.",  -- 3598
+        "Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.",  -- 3599
+        "Solo %d posti liberi. È ora di vendere o depositare qualcosa.",  -- 3600
+        "Nuovi dall'ultima occhiata: %d. Il punto dorato segna ciascuno.",  -- 3601
+        "Da vendere: %d. Sono tutti sotto il filtro Vendi, e ogni descrizione dice dove rende di più.",  -- 3602
+        "Robaccia: %d, vale %s. Al prossimo mercante.",  -- 3603
+        "Solo l'essenziale. Niente che valga la pena vendere.",  -- 3604
+        "Tutto in ordine, e %d posti liberi.",  -- 3605
+        "Il tuo equipaggiamento è riparato: %s.",  -- 3606
+        "Posso riparare il tuo equipaggiamento per %s; un pezzo rotto non ti dà né armatura né statistiche.",  -- 3607
+        "Le tue borse sono piene. Prendo %d cose per %s: Vendita furba, e hai di nuovo spazio.",  -- 3608
+        "Ti do %s per %d cose: la robaccia e ciò che la casa d'aste non pagherebbe di più. Vendita furba, ed è fatta.",  -- 3609
+        "Tieni i %d che vuole la casa d'aste: paga %s più di me.",  -- 3610
+        "Le tue borse sono piene. Vendimi qualcosa prima di comprare.",  -- 3611
+        "Niente nelle tue borse per cui pagherei bene. Dai un'occhiata alla mia merce.",  -- 3612
+        "%d delle cose che porti vanno qui: ne custodisco altre uguali, o le hai segnate. Premi Deposita e le metto via.",  -- 3613
+        "Custodisco altre scorte di %d cose che porti. Premi Preleva e ti riempio le borse prima di partire.",  -- 3614
+        "Le tue borse sono quasi piene. Lascia a me ciò che non ti serve in viaggio.",  -- 3615
+        "Tutto al sicuro con me, e le tue borse hanno %d posti liberi.",  -- 3616
+        "Oggi niente per te. Ho controllato due volte.",  -- 3617
+        "Lettere per te: %d, niente allegato. Leggile quando vuoi.",  -- 3618
+        "Lettere per te: %d. Dentro: %s.",  -- 3619
+        "Premi Prendi tutto per svuotarle in un colpo.",  -- 3620
+        "Contrassegno: %d. Quelle le apri e paghi tu.",  -- 3621
+        "Le tue borse sono piene: gli oggetti aspettano nelle loro lettere.",  -- 3622
+        "Dove si va? Indica un luogo e ti dirò quanto dura il volo.",  -- 3623
+        "%s: circa %s secondo la mappa. Quella rotta non l'hai ancora volata.",  -- 3624
+        "%s: circa %s, secondo il tuo ultimo volo lì.",  -- 3625
+        "%s: non so ancora dirti quanto. Volalo una volta e lo saprò.",  -- 3626
+        "Ne sono scappati %d. Quest'acqua chiede più abilità di quanta ne ho: l'esca aiuta, e anche una canna migliore.",  -- 3627
+        "Niente esca sull'amo. Aumenta la mia abilità, così ne scappano meno.",  -- 3628
+        "L'esca è quasi finita. Un'altra sull'amo tiene alta la mia abilità.",  -- 3629
+        "Ogni cattura finisce nella mia Guida da campo, con il suo peso e le sue stelle. Posso aprirla con %s tra un lancio e l'altro.",  -- 3630
+        "Pesci di qui che non ho ancora preso: %d. Continuo a lanciare.",  -- 3631
+        "Ho preso ogni pesce di quest'acqua. Altrove, allora.",  -- 3632
+        "Ancora niente preso. Il primo pesce di ogni acqua va qui.",  -- 3633
+        "Specie prese: %d. Ogni acqua ne nasconde altre: sul pannello di pesca c'è un ? per ciascuna che non ho preso lì.",  -- 3634
+        "Specie prese: %d. Ogni acqua ha i suoi pesci.",  -- 3635
+        "Riposato accanto al fuoco: i prossimi %d punti esperienza dalle uccisioni valgono doppio.",  -- 3636
+        "Nessun riposo accumulato. Una notte in una locanda o in città, e le uccisioni danno esperienza doppia per un po'.",  -- 3637
+        "«%s»",  -- 3638
+        "Toh, e qui cosa abbiamo?",  -- 3639
+        "Per la Luce, eccone uno nuovo!",  -- 3640
+        "Och, e tu che sei?",  -- 3641
+        "Eh già, un ritrovamento nuovo!",  -- 3642
+        "Uuh! Un nuovo esemplare!",  -- 3643
+        "Affascinante! C'è anche il manuale?",  -- 3644
+        "Per la luce di Elune, che cosa sei?",  -- 3645
+        "Il profondo ha ancora qualcosa da mostrarmi.",  -- 3646
+        "La Luce mi mostra qualcosa di nuovo!",  -- 3647
+        "Ah! Non ci conoscevamo, piccolino.",  -- 3648
+        "Hrm. Questo non lo conosco.",  -- 3649
+        "Bene, bene. Un nuovo arrivato.",  -- 3650
+        "Ah, un nuovo amico! Benvenuto, benvenuto.",  -- 3651
+        "Ogni stagno ha la sua sorpresa.",  -- 3652
+        "Ah! Un nuovo nemico. Uno scontro breve.",  -- 3653
+        "Spiriti, che roba è questa?",  -- 3654
+        "Trascinato su dal profondo. Conosco la sensazione.",  -- 3655
+        "Uno nuovo. Calma, essere morti non è poi così male.",  -- 3656
+        "Un volto nuovo uscito dall'acqua. Salve, piccolino.",  -- 3657
+        "La Madre Terra ha ancora cose da mostrarmi.",  -- 3658
+        "Mai visto uno come te sul mio amo, mon!",  -- 3659
+        "Che mi mandano adesso i loa?",  -- 3660
+        "Oh? Qualcosa che non avevo mai visto.",  -- 3661
+        "Che cosa esotica. E che bagnata.",  -- 3662
+        "Merce nuova! Chissà quanto rende.",  -- 3663
+        "Mai visto uno così. Non c'è bisogno che si sappia.",  -- 3664
+        "Mai registrato, finora. Vi porrò rimedio.",  -- 3665
+        "Un nuovo esemplare. Gli archivi lo vorranno.",  -- 3666
+        "Qualcosa che ancora non conosco. I venti insegnano ancora.",  -- 3667
+        "Il vento mi ha portato all'acqua giusta.",  -- 3668
+        "Ci mangerebbe tutto il villaggio!",  -- 3669
+        "Questo è degno della tavola del re!",  -- 3670
+        "Och, ma guarda quant'è grosso!",  -- 3671
+        "Per la forgia, questo va al museo!",  -- 3672
+        "Straordinario! La mia bilancia non è fatta per questo!",  -- 3673
+        "Nuovo primato! Mi servirà una rete più grande!",  -- 3674
+        "La luce di Elune mi sorride.",  -- 3675
+        "Una creatura magnifica. È ovvio che sia venuta da me.",  -- 3676
+        "Per i naaru, è magnifico!",  -- 3677
+        "Un grande dono. Rendo grazie.",  -- 3678
+        "Accidenti, che mostro!",  -- 3679
+        "Questa sì che è una bella preda.",  -- 3680
+        "Oh oh! Questo è un banchetto da solo!",  -- 3681
+        "Abbi pazienza, e guarda cosa arriva!",  -- 3682
+        "Un avversario degno!",  -- 3683
+        "Ha lottato con onore. Ci sfamerà bene.",  -- 3684
+        "Be'. Stavo quasi per provare qualcosa.",  -- 3685
+        "Guarda un po'. Laggiù qualcosa se la passava benone.",  -- 3686
+        "La Madre Terra oggi è generosa.",  -- 3687
+        "Questo merita una pipata tranquilla di fiordipace.",  -- 3688
+        "Uoh, mon! Quant'è grosso!",  -- 3689
+        "I loa sono generosi. Mo' vorranno qualcosa in cambio.",  -- 3690
+        "Questo sì che è degno di me.",  -- 3691
+        "Magnifico. Naturalmente.",  -- 3692
+        "Ca-ching! Guardate che stazza!",  -- 3693
+        "E quando lo racconterò, sarà grosso il doppio!",  -- 3694
+        "Eccezionale. E nessuno spirito ha dovuto darmelo.",  -- 3695
+        "Straordinario. I nostri eruditi ne sarebbero invidiosi.",  -- 3696
+        "Un grande dono! Per questo ho un debito col vento.",  -- 3697
+        "Guardate qua! Un debito che pagherò volentieri.",  -- 3698
+        "E con questo è finita!",  -- 3699
+        "La Luce è con noi!",  -- 3700
+        "Ah! Giù, e restaci!",  -- 3701
+        "Questo vale un giro di birra!",  -- 3702
+        "Ipotesi confermata: vinciamo noi!",  -- 3703
+        "Collaudo concluso! Quasi nessuna esplosione!",  -- 3704
+        "La luce di Elune ti ha giudicato.",  -- 3705
+        "È fatta. Non c'è mai stato vero dubbio.",  -- 3706
+        "La Luce prevale!",  -- 3707
+        "È finita. Che non tormenti più nessuno.",  -- 3708
+        "Stavolta resta giù.",  -- 3709
+        "La caccia è finita.",  -- 3710
+        "Bella lotta! Allora, chi ha fame?",  -- 3711
+        "Tirate il fiato. È finita.",  -- 3712
+        "Vittoria! Lok'tar!",  -- 3713
+        "Hai combattuto bene. Muori con onore.",  -- 3714
+        "Resta morto. Ad alcuni di noi non è stato concesso.",  -- 3715
+        "Benvenuto dall'altra parte. All'odore ci si abitua.",  -- 3716
+        "Cammina ora con gli antenati.",  -- 3717
+        "È fatta. Lasciamo riposare la terra.",  -- 3718
+        "Resta giù, mon, e portati via il tuo juju cattivo!",  -- 3719
+        "I loa hanno visto tutto. Spero gli sia piaciuto.",  -- 3720
+        "Impeccabile. Come previsto.",  -- 3721
+        "Che noia. Il prossimo?",  -- 3722
+        "Ah! Avete VISTO che roba?",  -- 3723
+        "Taglia piccola, gran finale!",  -- 3724
+        "Abilità e studio. Non ci serviva altro.",  -- 3725
+        "Un'altra prova di cosa sappiamo fare da soli.",  -- 3726
+        "I venti erano con noi. Glielo dobbiamo.",  -- 3727
+        "È fatta. Date al vento ciò che gli spetta.",  -- 3728
+        "Per la Luce, guardate qua!",  -- 3729
+        "Con questo ci passiamo l'inverno!",  -- 3730
+        "Och, questo sì che è un tesoretto!",  -- 3731
+        "Eh già, valeva la pena scavare!",  -- 3732
+        "Uuh, cosa c'è dentro? Cosa c'è dentro?",  -- 3733
+        "Una scatola a sorpresa! Le mie preferite!",  -- 3734
+        "Ciò che altri perdono, Elune lo rivela.",  -- 3735
+        "Ben nascosto. Non abbastanza.",  -- 3736
+        "Una benedizione insperata!",  -- 3737
+        "La perdita di qualcuno. Che se ne faccia buon uso.",  -- 3738
+        "Hrm. Questo l'avevo fiutato.",  -- 3739
+        "Vediamo cosa valeva la pena nascondere.",  -- 3740
+        "Oh, un regalo! Per me?",  -- 3741
+        "Ogni scatola custodisce una storia. Certe, anche dolcetti.",  -- 3742
+        "Bottino! Bene.",  -- 3743
+        "Prendilo. Chi l'ha lasciato non ha saputo tenerselo.",  -- 3744
+        "Il vecchio proprietario non si lamenta.",  -- 3745
+        "Un dono dei cari estinti. Non dico di no.",  -- 3746
+        "Prendiamo solo quello che ci serve.",  -- 3747
+        "Che chi ha lasciato questo riposi in pace.",  -- 3748
+        "Uuh, come brilla! Speriamo non sia maledetto, mon.",  -- 3749
+        "Nessuno lascia bottino gratis. Guardati le spalle.",  -- 3750
+        "Finalmente qualcosa di buon gusto.",  -- 3751
+        "Impolverato. Lo prendo lo stesso.",  -- 3752
+        "Il colpo grosso! Cioè... un ritrovamento modestissimo.",  -- 3753
+        "Percentuale per il ritrovamento: tutto!",  -- 3754
+        "Perduto da altri. Recuperato da chi sa guardare.",  -- 3755
+        "Vediamo cosa è sfuggito a cercatori da meno.",  -- 3756
+        "Il vento guida, e guardate cosa c'è!",  -- 3757
+        "Un dono lungo la via. Ricorda di ridare qualcosa.",  -- 3758
+        "Meglio ricordare da dove viene.",  -- 3759
+        "Un'altra pagina per il diario.",  -- 3760
+        "Pesante per la sua specie. Questo ha mangiato bene.",  -- 3761
+        "Uno grosso. Ha detto la sua fino in fondo.",  -- 3762
+        "Non se ne vedono molti di quella taglia.",  -- 3763
+        "Le braccia l'hanno sentito.",  -- 3764
+        "Valeva a malapena l'esca. Agli amici potrà dire che era più grosso.",  -- 3765
+        "Uno piccolo. Ancora una stagione e sarebbe stata una bella preda.",  -- 3766
+        "Piccolo, ma conta.",  -- 3767
+        "Più promessa che pesce.",  -- 3768
+        "I lutiani hanno mascelle da rispettare. Occhio alle dita sull'amo.",  -- 3769
+        "I pesci gatto tastano il fondo coi baffi. L'acqua torbida non li disturba.",  -- 3770
+        "Le anguille sono tutte muscoli e viscidume. Staccarle dall'amo è un'altra lotta.",  -- 3771
+        "Il salmone nuota controcorrente. Testardaggine, o sa la strada di casa?",  -- 3772
+        "Alla trota piace l'acqua fredda, limpida e corrente, e un'ombra basta a farla scappare.",  -- 3773
+        "Il merluzzo è cibo onesto: semplice, sazia, e sotto sale dura a lungo.",  -- 3774
+        "Dove c'è uno sgombro, di solito c'è tutto il branco.",  -- 3775
+        "I tonni sono fatti per la velocità. Questo non ha mai smesso di tirare.",  -- 3776
+        "Pesciolini. Una padella piena fa comunque un pasto.",  -- 3777
+        "Le aragoste, più che abboccare, si aggrappano e non mollano.",  -- 3778
+        "Un calamaro. Attenzione all'inchiostro.",  -- 3779
+        "I persici lottano duro e saltano appena possono.",  -- 3780
+        "Questi stanno nelle acque quiete. Sapranno qualcosa che gli altri non sanno?",  -- 3781
+        "La sua forza si misura in fondo alla lenza.",  -- 3782
+        "Finché la lenza è in acqua, non c'è altro da decidere.",  -- 3783
+        "Da quanto sto qui in piedi?",  -- 3784
+        "Acqua quieta. Tempo per pensare.",  -- 3785
+        "Chissà che altro c'è là sotto.",  -- 3786
+        "Chi altro avrà gettato la lenza da questo punto?",  -- 3787
+        "Ancora un lancio, o di nuovo in strada?",  -- 3788
+        "Non è un pesce. Forse qualcuno lo sta cercando.",  -- 3789
+        "L'acqua restituisce di tutto.",  -- 3790
+        "Stava là sotto da un bel pezzo.",  -- 3791
+        "Non è quello che cercavo. Come ci sarà finito laggiù?",  -- 3792
+        "Qualcuno ha lasciato qui questa roba. Pensava di tornare?",  -- 3793
+        "Chi avrà messo via tutto questo, e che fine avrà fatto?",  -- 3794
+        "Da quanto tempo starà qui?",  -- 3795
+        "Apparterrà ancora a qualcuno?",  -- 3796
+        "Ogni coperchio chiuso è una domanda.",  -- 3797
+        "Valeva la pena fermarsi.",  -- 3798
+        "Perché mai lasciare indietro una cosa così?",  -- 3799
+        "Qualcuno l'avrà pur cercata.",  -- 3800
+        "È venuta su dal fondo. A chi sarà caduta?",  -- 3801
+        "Una cassa appesa alla lenza. Che ci sarà dentro?",  -- 3802
+        "Arriva la pioggia. Entro un'ora la strada sarà fango.",  -- 3803
+        "Le prime gocce. Da qualche parte un contadino ne è contento.",  -- 3804
+        "Pioggia. D'un tratto tutto odora di terra bagnata.",  -- 3805
+        "Ha cominciato a piovere. Chi ha un tetto sotto cui ripararsi, qui fuori?",  -- 3806
+        "Pioggia sulle foglie, poi su tutto il resto.",  -- 3807
+        "Che acquazzone. Non si sente quasi nient'altro.",  -- 3808
+        "Piove a catinelle. Ogni sentiero adesso è un ruscello.",  -- 3809
+        "Tutto fradicio in un minuto. Ci sarà qualcosa di asciutto in queste borse stanotte?",  -- 3810
+        "Un vero temporale. Gli animali si sono zittiti tutti.",  -- 3811
+        "Neve che cade lieve. Il mondo tace sotto di lei.",  -- 3812
+        "Fiocchi di neve sulla manica. Dicono che non ce ne siano due uguali.",  -- 3813
+        "Nevica. Ora sarà facile seguire le tracce, e farsi seguire.",  -- 3814
+        "Neve nel vento. Quanto fa freddo qui di notte?",  -- 3815
+        "Scende la neve. Sotto, tutto sembra più nuovo.",  -- 3816
+        "Una vera bufera di neve. Si vede a stento a pochi passi.",  -- 3817
+        "La neve arriva di traverso. Dove ci si ripara, qui fuori?",  -- 3818
+        "Bianco da ogni parte. Da che parte era la strada?",  -- 3819
+        "Sabbia nel vento. Si infila dappertutto.",  -- 3820
+        "Arriva una tempesta di sabbia. Occhi bassi, bocca chiusa.",  -- 3821
+        "Già sabbia tra i denti. Come fa la gente di qui a sopportarlo?",  -- 3822
+        "L'orizzonte si è fatto marrone. Arriva la sabbia.",  -- 3823
+        "Ha smesso di piovere. Tutto gocciola e luccica.",  -- 3824
+        "Si rasserena. L'aria sa di pulito.",  -- 3825
+        "La pioggia è finita. Ora le pozzanghere hanno dentro il cielo.",  -- 3826
+        "Le nuvole si aprono. Che bella lavata.",  -- 3827
+        "Ha smesso di nevicare. Non un suono da nessuna parte.",  -- 3828
+        "La neve si è calmata. Ora si vedrà ogni impronta.",  -- 3829
+        "Non nevica più. Il freddo però resta.",  -- 3830
+        "La sabbia si è posata. L'orizzonte è tornato.",  -- 3831
+        "Il vento è calato. Mezzo deserto è venuto con me negli stivali.",  -- 3832
+        "La tempesta di sabbia è passata. Tutto è di una sfumatura più gialla.",  -- 3833
+        "Una caverna di fuoco proprio sotto Orgrimmar. Chi sta sopra ci pensa mai?",  -- 3834
+        "La Lama Ardente si è sistemata quaggiù, con un'intera città sopra la testa.",  -- 3835
+        "I Defias hanno fatto di una vecchia miniera un covo, con spazio per una nave.",  -- 3836
+        "Tanto scavare, e alla fine dà riparo ai Defias.",  -- 3837
+        "Un druido venne a guarire la terra attraverso il Sogno di Smeraldo. Queste caverne mostrano com'è andata.",  -- 3838
+        "Tutta quest'acqua sotto le aride Savane. Non stupisce che qualcuno credesse di poter partire da qui.",  -- 3839
+        "Arugal evocò i worgen, e loro invasero questa rocca.",  -- 3840
+        "Un'intera fortezza nella Selva Pinargento, e a comandare sono i worgen.",  -- 3841
+        "Un tempo questo era un tempio di Elune, prima che se lo prendessero l'acqua e cose peggiori.",  -- 3842
+        "Il Martello del Crepuscolo ha scelto un tempio sommerso per radunarsi. Mai un posto allegro.",  -- 3843
+        "Una prigione in mezzo a Roccavento, e i prigionieri se ne sono impadroniti.",  -- 3844
+        "Strano pensare che lì sopra ci siano strade del tutto normali.",  -- 3845
+        "Qui gli gnomi persero la loro intera città. Ogni macchina rotta era il lavoro di qualcuno.",  -- 3846
+        "I trogg salirono dal basso, e ciò che doveva fermarli avvelenò la città.",  -- 3847
+        "Per i verrospini queste spine sono sacre. Che impressione faremo, entrando così?",  -- 3848
+        "Si narra che queste spine crebbero dove cadde il semidio Agamaggan.",  -- 3849
+        "Ancora spine dei verrospini, e morti che si agitano in mezzo. Il Flagello è arrivato fin qui.",  -- 3850
+        "Qualcuno ha rianimato i morti su una terra sacra ai verrospini.",  -- 3851
+        "La Crociata Scarlatta nacque per combattere il Flagello. Quando ha cominciato a vederlo in chiunque?",  -- 3852
+        "Queste sale sono maestose come una cappella. Che cosa vi si predica ora?",  -- 3853
+        "I titani lasciarono questo luogo ben prima dei regni di oggi. Chi l'ha attraversato da allora?",  -- 3854
+        "I nani scavano qui in cerca di risposte sulle loro origini.",  -- 3855
+        "I troll Sabbiafuria tengono questa città da più tempeste di sabbia di quante se ne siano contate.",  -- 3856
+        "Una città troll in pieno Tanaris, e il deserto non l'ha ancora inghiottita.",  -- 3857
+        "Per i centauri questo luogo è sacro. La loro storia cominciò quaggiù.",  -- 3858
+        "Se l'antico racconto dice il vero, ogni centauro discende da Zaetar e Theradras.",  -- 3859
+        "Gli Atal'ai eressero questo tempio per Hakkar. Se è sprofondato nella palude, un motivo c'era.",  -- 3860
+        "Lo stormo verde ha fatto sprofondare questo luogo, e ancora lo sorveglia.",  -- 3861
+        "Un'intera città dei Ferroscuro dentro la montagna. Quanto ci vorrà a impararne tutte le vie?",  -- 3862
+        "Quaggiù i Ferroscuro rispondono a Ragnaros, che gli piaccia o no.",  -- 3863
+        "Orchi e draghi neri, e tutti vogliono la stessa montagna.",  -- 3864
+        "Quassù Rend Manonera si fa chiamare Capoguerra. Non tutti gli orchi sarebbero d'accordo.",  -- 3865
+        "Un tempo era una città degli elfi della notte. In ciò che resta bivaccano ogre e satiri.",  -- 3866
+        "Tutto quel sapere antico, e ora gli ogre hanno un re tra le rovine.",  -- 3867
+        "Una scuola di negromanzia sotto Caer Darrow. Chi si iscrive a lezioni del genere?",  -- 3868
+        "Questa terra era della famiglia Barov. Che cosa ne direbbe adesso?",  -- 3869
+        "Era una città viva. Arthas fece in modo che non lo fosse mai più.",  -- 3870
+        "Parte della città brucia ancora. Certe storie non finiscono: covano.",  -- 3871
+        "Tutto questo fuoco, e Ragnaros nel suo cuore.",  -- 3872
+        "Un drago nero non cede la tana con le buone.",  -- 3873
+        "Una cosa in meno in agguato nel buio.",  -- 3874
+        "A cosa faceva la guardia, e per chi?",  -- 3875
+        "Mancherà a qualcuno?",  -- 3876
+        "La sua storia finisce qui. Come sarà cominciata?",  -- 3877
+        "%s. Vale la pena guardarsi bene attorno.",  -- 3878
+        "%s. Chi chiamerà casa questo posto, e come ci si troverà?",  -- 3879
+        "%s. Occhi aperti: ogni luogo ha i suoi guai.",  -- 3880
+        "%s. Che storie si raccontano di un posto così?",  -- 3881
+        "«%s», fatto. Non era una semplice commissione.",  -- 3882
+        "«%s» è conclusa. Sarà valsa quel che è costata?",  -- 3883
+        "«%s», finita. Per qualcuno la giornata è migliorata.",  -- 3884
+        "«%s», fatto. Chissà che ne sarà di loro, adesso.",  -- 3885
+        "E fanno %d così nel mio diario.",  -- 3886
+        "Il primo così nel mio diario veniva da qui: %s.",  -- 3887
+        "Il mio più pesante così resta quello da %s, pescato qui: %s.",  -- 3888
+        "E sono %d così da quando sono arrivato a quest'acqua.",  -- 3889
+        "Ne sono scappati %d da quando ho iniziato qui. Questo no.",  -- 3890
+        "Cattura numero %d per il diario.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Uno nuovo per il mio diario.",  -- 3894
+        "Finora il mio migliore era %s.",  -- 3895
+        "E fanno %d ritrovamenti così da quando tengo il conto.",  -- 3896
+        "%s è a terra.",  -- 3897
+        "Di nuovo %s. E fanno %d volte.",  -- 3898
+        "Questo scontro lo conosco. E fanno %d volte.",  -- 3899
+        "oggi stesso, poco fa",  -- 3900
+        "qualche giorno fa",  -- 3901
+        "circa una settimana fa",  -- 3902
+        "qualche settimana fa",  -- 3903
+        "mesi fa",  -- 3904
+        "Di nuovo a %s. L'ultima volta è stata %s.",  -- 3905
+        "Ancora %s. L'ultima volta qui: %s.",  -- 3906
+        "Eccomi di nuovo: %s. Ultimo passaggio: %s.",  -- 3907
+        "Di nuovo a %s. L'ultima volta è stata %s, ed ero di livello %d.",  -- 3908
+        "Ancora %s. L'ultima volta qui: %s, al livello %d.",  -- 3909
+        "Ho lavorato parecchio per la gente di qui.",  -- 3910
+        "Ho fatto qualche lavoro per la gente di qui.",  -- 3911
+        "Ho fatto un lavoro per la gente di qui.",  -- 3912
+        "E ho passato un bel po' a pescare.",  -- 3913
+        "%s. Catture da qui nel mio diario: %d.",  -- 3914
+        "%s: %d incarichi fatti qui da quando tengo il conto.",  -- 3915
+        "Commenti del tuo personaggio",  -- 3916
+        "ogni tanto il tuo personaggio ha qualcosa da dire su una cattura, un forziere, un boss di spedizione, un luogo nuovo, un cambio del tempo o una missione conclusa: ad alta voce con la parlata del suo popolo, o in un pensiero a parole semplici. Solo sullo schermo, mai in chat e mai in combattimento. Richiede la narrazione attiva",  -- 3917
+        "%d assorbiti",  -- 3918
+        "Elenco a destra",  -- 3919
+        "Uno al centro",  -- 3920
+        "%d cure critiche",  -- 3921
+        "%d critici",  -- 3922
+        "Giudizio",  -- 3923
+        "Grandi momenti: dove",  -- 3924
+        "un blocco appena sopra gli avvisi di ricarica a destra del tuo personaggio, il più recente vicino a loro e i precedenti che salgono sopra mentre svaniscono, o uno alla volta al centro",  -- 3925
+        "mostra come appare e si sente un grande momento",  -- 3926
+        "Per ora le storie sono scritte solo in inglese.",  -- 3927
+        "Le storie sono disattivate: /cchud stories on (serve anche la narrazione attiva).",  -- 3928
+        "Le storie restano in attesa finché non sei fuori dal combattimento.",  -- 3929
+        "In questo momento non gli viene in mente nessuna storia.",  -- 3930
+        "Le storie sono rimandate di mezz'ora. /cchud story ne racconta una prima.",  -- 3931
+        "Storia: pausa, riprendi o raccontane una ora",  -- 3932
+        "Storia: non ora",  -- 3933
+        "Non è ancora stato mostrato nulla da segnare.",  -- 3934
+        "Segnato: %s",  -- 3935
+        "Per ora non c'è altro da pensare su questo posto.",  -- 3936
+        "Questo personaggio ora non ha ascoltato nessuna delle storie.",  -- 3937
+        "Prova delle storie: attiva. Le storie arrivano molto prima, anche a piedi, e ognuna viene annotata per rileggerla. /cchud storytest flag <una nota> segna l'ultima; /cchud storytest off la termina.",  -- 3938
+        "Prova delle storie: disattivata. Le storie tornano al loro ritmo solito.",  -- 3939
+        "La prova delle storie è attiva: /cchud storytest off la termina.",  -- 3940
+        "mette in pausa la storia in corso o la riprende; se non ce n'è, ne racconta una ora",  -- 3941
+        "ferma la storia in corso e rimanda le storie di mezz'ora",  -- 3942
+        "provare le storie: molto prima, anche a piedi, ognuna annotata. here: un pensiero su questo posto ora; flag <una nota>: segna l'ultima; reset: riascoltarle tutte",  -- 3943
+        "Onore",  -- 3944
+        "Scegli una di queste ricompense:",  -- 3945
+        "Ricompense",  -- 3946
+        "Arrivederci",  -- 3947
+        "Va bene",  -- 3948
+        "Accetta",  -- 3949
+        "Rifiuta",  -- 3950
+        "Oggetti richiesti:",  -- 3951
+        "Completa la missione",  -- 3952
+        "Scegli prima la tua ricompensa.",  -- 3953
+        "Attualmente equipaggiato",  -- 3954
+        "Pausa",  -- 3955
+        "Salta",  -- 3956
+        "%d esperienza",  -- 3957
+        "Obiettivi della missione",  -- 3958
+        "Altro sotto: levetta destra",  -- 3959
+        "Altro sotto: rotella del mouse",  -- 3960
+        "Riprendi",  -- 3961
+        "Tieni premuto %s per saltare",  -- 3962
+        "Il controller è su un'altra finestra, quindi non puoi scegliere una risposta con la croce direzionale. Premi %s per riportarlo qui.",  -- 3963
+        "Premi di nuovo %s per completare la missione.",  -- 3964
+        "Fai di nuovo clic per completare la missione.",  -- 3965
+        "Premi %s per scegliere questa ricompensa.",  -- 3966
+        "Fai clic per scegliere questa ricompensa.",  -- 3967
+        "ottenuto",  -- 3968
+        "ottenuto da un altro oggetto",  -- 3969
+        "non ancora ottenuto",  -- 3970
+        "Aspetto",  -- 3971
+        "Scegli un set per mettere i suoi pezzi sul tuo completo. Premi %s per conservarlo; prima non si paga nulla.",  -- 3972
+        "Sto guardando la tua collezione...",  -- 3973
+        "Il tuo completo è tornato com'era.",  -- 3974
+        "%s: %d pezzi su %d indossati.",  -- 3975
+        "%d non si sono potuti mettere su questo completo.",  -- 3976
+        "Un set completo",  -- 3977
+        "Un set di cui hai dei pezzi",  -- 3978
+        "%d set completi",  -- 3979
+        "%d set di cui hai dei pezzi",  -- 3980
+        "non puoi indossarlo",  -- 3981
+        "mancante",  -- 3982
+        "Tutti i %d pezzi",  -- 3983
+        "%d pezzi su %d",  -- 3984
+        "Manca: %s",  -- 3985
+        "Ancora nessun set completo. Premi %s per vedere tutti i tuoi set.",  -- 3986
+        "Mostra tutti i set",  -- 3987
+        "Ancora nessun set. Gli oggetti che condividono un nome, come Elmo di Ferro Verde e Guanti d'Arme di Ferro Verde, compaiono qui appena ne hai uno.",  -- 3988
+        "Annulla",  -- 3989
+        "Solo set completi",  -- 3990
+        "Eliminare il set personalizzato %s? Non può essere recuperato.",  -- 3991
+        "Elimina",  -- 3992
+        "Punta prima un set personalizzato.",  -- 3993
+        "%s  Elimina set personalizzato",  -- 3994
     },
     koKR = {
         "오류:",  -- 1
@@ -23446,7 +23436,7 @@ local TRANSLATIONS = {
         "아직 가끔 숙련도가 오르니 지금 만드세요: %s에 필요합니다.",  -- 3445
         "이제 회색이라 숙련도가 오르지 않습니다. %s 재료로 만드세요.",  -- 3446
         "가이드는 이 구간을 %s 채집으로 올립니다.",  -- 3447
-        "%s: 최대 %d개면 %d에 도달합니다. 보유 %d개, 최대 %d개 더 필요합니다.",  -- 3448
+        "%d개 더",  -- 3448
         "용도: %s",  -- 3449
         "%s(으)로 만드는 것보다 사는 편이 쌉니다",  -- 3450
         "%s(으)로 제작",  -- 3451
@@ -23463,538 +23453,536 @@ local TRANSLATIONS = {
         "최대 x%d",  -- 3462
         "보관, %d개 더 만들기, %s용 (%d)",  -- 3463
         "%s용으로 보관 (%d)",  -- 3464
-        "최대 %d",  -- 3465
-        "항목을 클릭하면 파밍 목록에 넣습니다.",  -- 3466
-        "모두 파밍",  -- 3467
-        "계획",  -- 3468
-        "이것 파밍",  -- 3469
-        "은행 포함",  -- 3470
-        "숨기기",  -- 3471
-        "계획 사용",  -- 3472
-        "두 번 누르면 숨김",  -- 3473
-        "입어 볼 것이 없습니다.",  -- 3474
-        "파밍 목록에 %d개 추가했습니다.",  -- 3475
-        "부족한 것이 없습니다: 필요한 것을 모두 가지고 있습니다.",  -- 3476
-        "전문 기술 창을 열면 계획을 세웁니다.",  -- 3477
-        "멘토 (숙련 계획): 표시 / 숨기기",  -- 3478
-        "마지막으로 연 전문 기술 창의 숙련 계획을 컨트롤러 버튼과 함께 표시합니다",  -- 3479
-        "퀘스트 왼쪽",  -- 3480
-        "퀘스트 오른쪽",  -- 3481
-        "퀘스트 아래",  -- 3482
-        "파밍 목록이 가득 찼습니다.",  -- 3483
-        "파밍 목록: %s, %d개 원함.",  -- 3484
-        "파밍",  -- 3485
-        "%d개 더",  -- 3486
-        "아직 파밍할 것이 없습니다.",  -- 3487
-        "항목을 클릭하여 선택하세요.",  -- 3488
-        "한 묶음 더",  -- 3489
-        "빼기",  -- 3490
-        "비우기",  -- 3491
-        "파밍 목록을 모두 비울까요?",  -- 3492
-        "파밍 목록: 선택 / 완료",  -- 3493
-        "파밍 목록: 가리킨 아이템 추가",  -- 3494
-        "파밍 목록에 없습니다.",  -- 3495
-        "파밍 목록이 비었습니다.",  -- 3496
-        "파밍 목록: 위치",  -- 3497
-        "파밍 목록을 퀘스트 목록의 왼쪽, 오른쪽 또는 퀘스트 아래에 둡니다",  -- 3498
-        "퀘스트 목록 옆의 파밍 목록: 컨트롤러로 선택; add <아이템> [수량], remove <아이템>, clear, 또는 위치는 left / right / bottom",  -- 3499
-        "위협 수준 백분율",  -- 3500
-        "대상 프레임과 이름표의 위협 아이콘 옆에 내 위협 비율을 숫자로 표시",  -- 3501
-        "체력 수치",  -- 3502
-        "남은 생명력을 줄여서(12.3k) 바에 표시 (소형 이름표에는 표시 안 함: 백분율로 충분)",  -- 3503
-        "내 약화 효과",  -- 3504
-        "대상 이름 위에 내 약화 효과와 남은 시간 표시",  -- 3505
-        "모두의 디버프",  -- 3506
-        "내 것만이 아니라 모두의 디버프 중 게임이 이름표용으로 표시하는 것",  -- 3507
-        "적 버프",  -- 3508
-        "적의 약화 효과 옆에 강화 효과: 중요한 것(중요, 격노, 또는 내가 해제하거나 훔칠 수 있는 것)만, 또는 중요한 효과만 표시가 꺼져 있으면 전부",  -- 3509
-        "군중 제어 아이콘",  -- 3510
-        "유닛이 기절, 이동 불가, 공포 상태일 때 남은 시간과 함께 표시되는 큰 아이콘...",  -- 3511
-        "어그로 광채",  -- 3512
-        "이름 뒤의 방패 아이콘과 빛: 나를 공격하는 동안 빨강, 곧 끌어올 때 빨강과 노랑, 잃고 있을 때 노랑과 파랑, 나를 노리지 않을 때 파랑",  -- 3513
-        "퀘스트 표시",  -- 3514
-        "진행 중인 퀘스트에 아직 필요한 대상에 금색 표시를 띄웁니다",  -- 3515
-        "이름표 애니메이션",  -- 3516
-        "이름표가 서서히 나타나고, 체력이 낮으면 숨쉬듯 깜박이고, 군중 제어는 반짝임",  -- 3517
-        "작게",  -- 3518
-        "보통",  -- 3519
-        "크게",  -- 3520
-        "전체 이름",  -- 3521
-        "짧은 이름",  -- 3522
-        "이름 없음",  -- 3523
-        "최소 미니",  -- 3524
-        "이름표 크기",  -- 3525
-        "이름표 막대의 크기: 작고 가늘게, 보통, 또는 크게 (더 넓고 높게)",  -- 3526
-        "이름표의 이름",  -- 3527
-        "생명력 막대가 있는 이름표의 이름: 전체, 줄임, 또는 숨김 (대상 프레임에 전체 이름이 있으며 레벨과 직업 아이콘은 유지됩니다). 우호적인 NPC처럼 막대가 없는 이름표는 항상 이름을 유지합니다",  -- 3528
-        "이름표 모양",  -- 3529
-        "이름표 설정을 한 번에. 전체: 모두. 최소: 자원 막대, 길드, 칭호 없음, 짧은 이름. 최소 미니: 생명력이 있는 작은 막대, 내 약화 효과와 중요한 강화 효과, 레벨과 직업, 이름 없음 (대상 프레임에 표시). 위협, 군중 제어, 눈에 띄는 시전은 항상 유지됩니다",  -- 3530
-        "플레이어 칭호",  -- 3531
-        "플레이어의 칭호를 이름과 함께 표시",  -- 3532
-        "길드와 NPC 직업",  -- 3533
-        "이름 아래 한 줄: 플레이어의 길드 또는 NPC가 하는 일",  -- 3534
-        "전투 중인 아군 바",  -- 3535
-        "아군 이름표가 해당 대상이 전투 중인 동안 체력, 자원, 시전을 표시",  -- 3536
-        "게임의 우호 이름표",  -- 3537
-        "우호 이름표(파티, 다른 플레이어, 우호 NPC)는 게임의 모양을 유지하고, 우리 이름표는 적에게만",  -- 3538
-        "자원 바",  -- 3539
-        "체력 바 아래의 얇은 마나, 분노 또는 기력 바",  -- 3540
-        "시전 대상",  -- 3541
-        "주문 이름 옆에 표시되는 시전의 대상",  -- 3542
-        "체력 퍼센트",  -- 3543
-        "바에 표시되는 체력 퍼센트",  -- 3544
-        "대상 이름표에 이름 표시",  -- 3545
-        "끄면: 대상의 이름표에 이름과 레벨 없음 (대상 프레임에 표시됨)",  -- 3546
-        "이름표에 레벨 표시",  -- 3547
-        "적 이름 앞의 레벨, 난이도에 따라 색상 표시",  -- 3548
-        "간략한 이름표",  -- 3549
-        "이름표 너비를 약 절반으로",  -- 3550
-        "강조된 적 시전",  -- 3551
-        "적의 시전이 깜박이고 커지며 완료될 때까지 점점 빠르게 맥동하므로 제때 차단할 수 있습니다",  -- 3552
-        "이름표 직업 아이콘",  -- 3553
-        "아군이든 적이든 플레이어 이름 앞에 직업 아이콘 표시",  -- 3554
-        "NPC 역할 아이콘",  -- 3555
-        "무언가를 제공하는 우호적인 NPC 위에 아이콘 표시: 상인 위에는 가방, 수리하는 대장장이 위에는 모루, 전문기술 상급자 위에는 책... (게임의 아이콘이며, 가리킬 때까지 이름표가 숨겨져 있는 동안에도 보입니다)",  -- 3556
-        "가리킬 때만 우호적 NPC 표시",  -- 3557
-        "우호적 NPC(상인, 퀘스트 제공자, 마을 주민)의 이름표를 툴팁처럼 가리키고 있을 때만 표시",  -- 3558
-        "상호작용할 수 있는 사물의 이름",  -- 3559
-        "광석, 상자, 명판 등을 마주보는 동안 그 위에 이름 표시 (끄면: 이름 없음, 게임의 안내에 이미 이름이 나옵니다)",  -- 3560
-        "붐비는 곳에서 간결한 플레이어 이름표",  -- 3561
-        "수도나 바깥 세상에서 많은 플레이어가 모인 곳에서는 다른 플레이어의 이름표에 레벨, 직업 아이콘, 이름만 표시하고 전투 중에는 얇은 바를 보여 붐비는 광장도 읽기 쉽게 함; 대상으로 잡거나 가리킨 플레이어는 전부 표시 (던전과 공격대에서는 게임이 우호적 이름표를 직접 그림)",  -- 3562
-        "파티와 길드 표시",  -- 3563
-        "파티나 길드에 속한 플레이어의 이름 뒤에 파티(또는 공격대) 대화와 길드 대화 색으로 은은한 빛을 띄워 지나가며 바로 알아볼 수 있게 합니다. 길드원의 길드 줄도 그 색이 되고, 붐비는 곳에서도 파티원은 전체 이름표를 유지합니다",  -- 3564
-        "미니 이름표",  -- 3565
-        "하수인, 동물, 경험치를 주지 않는 회색 적은 작은 이름표: 내 약화 효과가 표시된 가는 바, 이름 없음 (바가 없는 동물은 이름 유지; 이름표 표시 여부는 게임의 옵션)",  -- 3566
-        "던전의 파티 이름표: 이름만",  -- 3567
-        "던전이나 공격대 안에서는 게임이 아군 플레이어의 이름표를 그리며 애드온이 바꿀 수 없습니다. 그래서 그 안에서는 게임의 옵션을 설정해 우리 이름표처럼 바 없이 직업 색상의 이름으로 표시하고, 전투 중에는 게임의 바가 다시 나타납니다 (전투 중 아군 바가 켜져 있을 때). 나가면 옵션이 원래대로 복원됩니다",  -- 3568
-        "던전의 파티 이름표: 숨김",  -- 3569
-        "던전이나 공격대 안에서 게임의 아군 플레이어 이름표를 완전히 끕니다 (나갈 때 원래 설정대로 되돌립니다)",  -- 3570
-        "대상의 이름에 대해 게임이 제공하는 정보 표시 (문제 해결용)",  -- 3571
-        "화면의 이름표와 우리 모양을 쓰고 있는지 표시 (문제 해결용)",  -- 3572
-        "자, 그럼.",  -- 3573
-        "어이쿠, 이게 다 뭐야.",  -- 3574
-        "어디 보자, 어디 보자...",  -- 3575
-        "엘룬이시여, 인내심을 주소서.",  -- 3576
-        "나루의 이름으로, 이게 무슨 뒤죽박죽이람.",  -- 3577
-        "망할 배낭.",  -- 3578
-        "잘 정돈된 배낭이 가벼운 배낭이지.",  -- 3579
-        "흥. 잡동사니가 너무 많아.",  -- 3580
-        "전부 쓸모없는 짐이군.",  -- 3581
-        "인내하라. 대지모신께서 베푸시리라.",  -- 3582
-        "어이, 뭐가 있나 볼까, 친구?",  -- 3583
-        "이런 어수선함이라니. 품위 없군.",  -- 3584
-        "시간은 금이지. 세어 보자고.",  -- 3585
-        "어수선해. 이래선 안 되지.",  -- 3586
-        "너무 무거워. 바람은 가벼운 길손을 좋아해.",  -- 3587
-        "그래, 이 정도면 됐어.",  -- 3588
-        "엘룬께 감사를.",  -- 3589
-        "빛이 베푸시리라.",  -- 3590
-        "흠. 이 정도면 충분해.",  -- 3591
-        "흠. 싸우기엔 충분해.",  -- 3592
-        "가볍게 다니니 좋군.",  -- 3593
-        "봐줄 만하군. 겨우.",  -- 3594
-        "전부 목록에 올렸군. 좋아.",  -- 3595
-        "바람이 좋아할 만큼 가볍군. 좋아.",  -- 3596
-        "빈칸이 하나도 없어. 잡동사니를 팔면 %s: 팔아야 자리가 생기지.",  -- 3597
-        "빈칸이 하나도 없어. 길에서 안 쓸 건 은행에 맡겨 두자.",  -- 3598
-        "잡동사니 %d개, 여기선 %s. X로 내가 고른 걸 팔거나, 똑똑한 판매로 전부 팔자.",  -- 3599
-        "이 중 %d개는 은행에 둘 것: 은행에 같은 게 더 있거나 내가 표시해 뒀지. 보관을 누르면 넣어 둬.",  -- 3600
-        "빈칸이 %d개뿐이야. 잡동사니는 어느 상인한테든 %s는 받겠어.",  -- 3601
-        "빈칸이 %d개뿐이야. 몇 개는 팔거나 은행에 맡길 때야.",  -- 3602
-        "지난번 이후 새로 생긴 것: %d개. 금색 점이 표시돼 있어.",  -- 3603
-        "팔 만한 것: %d개. 판매 필터에 모여 있고, 툴팁마다 어디서 제일 비싸게 팔리는지 나와.",  -- 3604
-        "잡동사니 %d개, %s 가치. 다음 상인한테 넘기자.",  -- 3605
-        "꼭 필요한 것만 있어. 팔 만한 건 없어.",  -- 3606
-        "다 정리됐고, 빈칸은 %d개.",  -- 3607
-        "장비 수리 끝났소: %s.",  -- 3608
-        "%s면 장비를 고쳐 주겠소. 부서진 장비는 방어도도 능력치도 주지 않소.",  -- 3609
-        "가방이 꽉 찼구려. 물건 %d개를 %s에 사겠소: 똑똑한 판매를 누르면 다시 자리가 생기오.",  -- 3610
-        "%s 주겠소, 물건 %d개에: 잡동사니와 경매장에서 더 받지 못할 것들이오. 똑똑한 판매면 끝이오.",  -- 3611
-        "경매장이 원하는 %d개는 가지고 있으시오: 나보다 %s 더 쳐 주니까.",  -- 3612
-        "가방이 꽉 찼구려. 사기 전에 뭐라도 파시오.",  -- 3613
-        "가방에 내가 후하게 쳐 줄 물건은 없구려. 내 물건이나 구경하시오.",  -- 3614
-        "가지고 계신 것 중 %d개는 여기 둘 물건입니다: 같은 게 더 보관돼 있거나 표시해 두셨지요. 보관을 누르시면 제가 넣어 드리겠습니다.",  -- 3615
-        "지니신 물건 %d종을 더 보관하고 있습니다. 꺼내기를 누르시면 떠나시기 전에 가방을 채워 드리겠습니다.",  -- 3616
-        "가방이 거의 찼습니다. 길에서 안 쓰실 건 제게 맡기세요.",  -- 3617
-        "모두 안전하게 맡아 두었습니다. 가방엔 빈칸이 %d개 있습니다.",  -- 3618
-        "오늘은 온 게 없네요. 두 번이나 확인했어요.",  -- 3619
-        "편지 %d통이 왔어요. 첨부물은 없으니 편할 때 읽으세요.",  -- 3620
-        "편지 %d통이 왔어요. 안에 든 것: %s.",  -- 3621
-        "모두 받기를 누르면 한 번에 비울 수 있어요.",  -- 3622
-        "착불 편지: %d통. 그건 직접 열고 값을 치르세요.",  -- 3623
-        "가방이 꽉 찼어요: 물건은 편지 안에서 기다립니다.",  -- 3624
-        "어디로 가시겠소? 장소를 가리키면 얼마나 걸리는지 알려 주겠소.",  -- 3625
-        "%s: 지도로 보면 약 %s. 아직 그 길은 날아 본 적이 없소.",  -- 3626
-        "%s: 지난번 비행으로 보면 약 %s.",  -- 3627
-        "%s: 아직은 얼마나 걸릴지 모르겠소. 한 번 날아 보면 알게 될 거요.",  -- 3628
-        "%d마리나 놓쳤군. 이 물엔 내 실력이 모자라: 미끼도 좋고, 더 좋은 낚싯대도 도움이 돼.",  -- 3629
-        "바늘에 미끼가 없네. 미끼는 기술을 올려 줘서 덜 놓치게 돼.",  -- 3630
-        "미끼가 거의 다 됐어. 새로 달면 기술이 유지되지.",  -- 3631
-        "낚은 것은 모두 무게와 별과 함께 내 야외 도감에 적힌다. 던지는 사이에 %s 버튼으로 열 수 있다.",  -- 3632
-        "여기서 아직 못 낚은 물고기: %d종. 계속 던지자.",  -- 3633
-        "이 물의 물고기는 다 낚았어. 그럼 새로운 곳으로.",  -- 3634
-        "아직 낚은 게 없어. 물마다 첫 물고기는 여기 적히지.",  -- 3635
-        "낚은 종류: %d. 물마다 몇 종이 더 숨어 있어: 낚시 패널에 거기서 못 낚은 건 ?로 나와.",  -- 3636
-        "낚은 종류: %d. 물마다 사는 물고기가 따로 있어.",  -- 3637
-        "불가에서 푹 쉬었어: 처치로 얻는 다음 경험치 %d은 두 배야.",  -- 3638
-        "쌓아 둔 휴식이 없어. 여관이나 도시에서 하룻밤 자면 한동안 처치 경험치가 두 배야.",  -- 3639
-        "“%s”",  -- 3640
-        "어이쿠, 이게 뭐람?",  -- 3641
-        "빛이여, 처음 보는 녀석이네!",  -- 3642
-        "어이쿠, 넌 또 뭐냐?",  -- 3643
-        "그렇지, 새 발견이야!",  -- 3644
-        "우와! 새 표본이다!",  -- 3645
-        "흥미진진한데! 설명서도 딸려 오나?",  -- 3646
-        "엘룬의 빛이여, 너는 무엇이냐?",  -- 3647
-        "깊은 물은 아직도 내게 보여 줄 것이 있구나.",  -- 3648
-        "빛이 내게 새로운 것을 보여 주시는군요!",  -- 3649
-        "아! 우린 초면이구나, 꼬마야.",  -- 3650
-        "흐음. 이건 모르는 놈인데.",  -- 3651
-        "이런, 이런. 새 손님이군.",  -- 3652
-        "아, 새 친구로군! 어서 와, 어서 와.",  -- 3653
-        "연못마다 놀랄 거리가 하나씩 있지.",  -- 3654
-        "하! 새 적수군. 싸움은 짧겠어.",  -- 3655
-        "정령이여, 이게 대체 뭐요?",  -- 3656
-        "깊은 곳에서 끌려 나왔군. 그 기분 알지.",  -- 3657
-        "새 얼굴이네. 진정해, 죽어 있는 것도 그리 나쁘지 않아.",  -- 3658
-        "물에서 온 새 얼굴이구나. 반갑다, 꼬마야.",  -- 3659
-        "대지모신께서는 아직도 내게 보여 주실 것이 있군.",  -- 3660
-        "내 바늘에 너 같은 놈은 첨이여, 몬!",  -- 3661
-        "로아가 이번엔 뭘 보내시는 겨?",  -- 3662
-        "오? 처음 보는 거로군.",  -- 3663
-        "참 이국적이야. 그리고 참 축축해.",  -- 3664
-        "새 상품이다! 얼마나 받을 수 있으려나?",  -- 3665
-        "처음 보는 거야. 남들이 알 필요는 없지.",  -- 3666
-        "지금까지는 기록에 없었지. 내가 바로잡아야겠어.",  -- 3667
-        "새 표본이로군. 기록 보관소에서 탐낼 거야.",  -- 3668
-        "아직 모르는 것이군. 바람은 지금도 가르쳐 주는구나.",  -- 3669
-        "바람이 알맞은 물가로 이끌어 줬어.",  -- 3670
-        "이거면 온 마을이 배불리 먹겠네!",  -- 3671
-        "이건 임금님 밥상에 올려도 되겠어!",  -- 3672
-        "어이쿠, 저 크기 좀 보게!",  -- 3673
-        "모루를 걸고, 이건 박물관감이야!",  -- 3674
-        "놀라워! 내 저울은 이런 걸 재라고 만든 게 아닌데!",  -- 3675
-        "신기록이다! 더 큰 그물이 필요하겠어!",  -- 3676
-        "엘룬의 빛이 내게 미소 짓는군.",  -- 3677
-        "훌륭한 생명체야. 당연히 내게 올 수밖에.",  -- 3678
-        "나루의 이름으로, 장엄하군요!",  -- 3679
-        "큰 선물이로군요. 감사드립니다.",  -- 3680
-        "맙소사, 괴물이잖아!",  -- 3681
-        "이런 게 제대로 된 수확이지.",  -- 3682
-        "허허! 이 한 마리로도 잔치가 되겠어!",  -- 3683
-        "참고 기다리면 뭐가 오는지 보라고!",  -- 3684
-        "상대할 만한 놈이었다!",  -- 3685
-        "명예롭게 싸웠다. 우릴 든든히 먹여 줄 거다.",  -- 3686
-        "이런. 하마터면 뭔가 느낄 뻔했네.",  -- 3687
-        "이것 봐. 저 아래서 아주 잘 지냈던 모양이야.",  -- 3688
-        "오늘은 대지모신께서 너그러우시군.",  -- 3689
-        "이럴 땐 조용히 평온초 한 대 피워야지.",  -- 3690
-        "우와, 몬! 겁나게 크구먼!",  -- 3691
-        "로아가 인심 썼어. 대신 뭘 달라 할 겨.",  -- 3692
-        "이 정도는 돼야 내게 어울리지.",  -- 3693
-        "훌륭해. 당연히.",  -- 3694
-        "짤랑! 저 크기 좀 봐!",  -- 3695
-        "내가 얘기할 땐 두 배는 더 커져 있을걸!",  -- 3696
-        "비범하군. 정령이 건네줄 필요도 없었어.",  -- 3697
-        "놀랍군. 우리 학자들이 부러워하겠어.",  -- 3698
-        "큰 선물이야! 이번엔 바람에게 빚을 졌어.",  -- 3699
-        "저것 좀 봐! 이런 빚은 기꺼이 갚지.",  -- 3700
-        "이걸로 끝이다!",  -- 3701
-        "빛께서 우리와 함께하신다!",  -- 3702
-        "하! 쓰러져서 일어나지 마!",  -- 3703
-        "이건 맥주 한 순배 돌릴 일이지!",  -- 3704
-        "가설 입증: 우리가 이긴다!",  -- 3705
-        "실험 끝! 폭발은 거의 없었어!",  -- 3706
-        "엘룬의 빛이 너를 심판했다.",  -- 3707
-        "끝났다. 의심할 여지는 애초에 없었지.",  -- 3708
-        "빛이 승리합니다!",  -- 3709
-        "끝났습니다. 다시는 누구도 괴롭히지 않기를.",  -- 3710
-        "이번엔 일어나지 마.",  -- 3711
-        "사냥 끝.",  -- 3712
-        "좋은 싸움이었어! 자, 배고픈 사람?",  -- 3713
-        "숨을 내쉬어. 끝났어.",  -- 3714
-        "승리다! 록타르!",  -- 3715
-        "잘 싸웠다. 명예롭게 죽어라.",  -- 3716
-        "그대로 죽어 있어. 우리 중엔 그러지도 못한 이들이 있어.",  -- 3717
-        "저세상에 온 걸 환영해. 냄새는 곧 익숙해져.",  -- 3718
-        "이제 선조들과 함께 걸으라.",  -- 3719
-        "끝났다. 이 땅을 쉬게 하자.",  -- 3720
-        "누워 있어, 몬! 네 나쁜 주주도 가져가!",  -- 3721
-        "로아가 다 보셨어. 맘에 드셨길 비네.",  -- 3722
-        "완벽해. 예상대로야.",  -- 3723
-        "지루하긴. 다음은?",  -- 3724
-        "하! 방금 그거 봤어?",  -- 3725
-        "몸집은 작아도 마무리는 크게!",  -- 3726
-        "실력과 학문. 그 밖엔 아무것도 필요 없었어.",  -- 3727
-        "우리 힘만으로 해낼 수 있다는 또 하나의 증거야.",  -- 3728
-        "바람이 우리와 함께했어. 빚을 진 거야.",  -- 3729
-        "끝났어. 바람의 몫은 바람에게 줘.",  -- 3730
-        "빛이여, 이것 좀 보게!",  -- 3731
-        "이거면 겨울은 거뜬히 나겠어!",  -- 3732
-        "어이쿠, 이건 제법 보물이구먼!",  -- 3733
-        "그렇지, 파 본 보람이 있어!",  -- 3734
-        "우와, 안에 뭐가 있지? 뭐가 있지?",  -- 3735
-        "수수께끼 상자다! 내가 제일 좋아하는 거!",  -- 3736
-        "남들이 잃은 것을 엘룬께서 드러내시는군.",  -- 3737
-        "잘 숨겼어. 충분하진 않았지만.",  -- 3738
-        "뜻밖의 축복이군요!",  -- 3739
-        "누군가의 상실이지요. 좋은 데 쓰이기를.",  -- 3740
-        "흐음. 냄새로 알아챘지.",  -- 3741
-        "숨길 만한 게 뭐였는지 보자고.",  -- 3742
-        "와, 선물이다! 내 거야?",  -- 3743
-        "상자마다 이야기가 하나씩 있지. 간식이 든 것도 있고.",  -- 3744
-        "전리품! 좋다.",  -- 3745
-        "가져라. 두고 간 놈은 지키지 못한 거다.",  -- 3746
-        "전 주인은 불평이 없네.",  -- 3747
-        "고인께서 주신 선물이군. 사양하진 않겠어.",  -- 3748
-        "필요한 만큼만 가져가자.",  -- 3749
-        "이걸 두고 간 이에게 평안이 있기를.",  -- 3750
-        "우와, 번쩍이네! 저주만 안 걸렸으면 좋겠구먼, 몬.",  -- 3751
-        "공짜로 보물 두고 가는 놈은 없어. 뒤 조심혀.",  -- 3752
-        "드디어 안목 있는 물건이군.",  -- 3753
-        "먼지투성이네. 그래도 가져가지.",  -- 3754
-        "대박! 아니... 아주 소박한 발견이야.",  -- 3755
-        "발견 수수료는 전부 다!",  -- 3756
-        "남들은 잃었고, 눈 밝은 이는 되찾지.",  -- 3757
-        "덜떨어진 탐색자들이 뭘 놓쳤는지 보자고.",  -- 3758
-        "바람이 이끄니, 저것 좀 봐!",  -- 3759
-        "길에서 만난 선물이야. 잊지 말고 보답해야지.",  -- 3760
-        "어디서 났는지 기억해 둬야지.",  -- 3761
-        "일지에 한 쪽이 더 늘었군.",  -- 3762
-        "제 종치고는 묵직해. 잘 먹고 지냈나 봐.",  -- 3763
-        "큰 놈이야. 제대로 버티더라.",  -- 3764
-        "저만한 크기는 흔치 않지.",  -- 3765
-        "팔이 먼저 알아차렸어.",  -- 3766
-        "미끼값도 겨우 하겠네. 친구들한텐 더 컸다고 해도 돼.",  -- 3767
-        "작은 놈이야. 한 철만 더 있었으면 제법이었을 텐데.",  -- 3768
-        "작아도 한 마리는 한 마리지.",  -- 3769
-        "물고기라기보단 가능성이야.",  -- 3770
-        "도미는 턱이 대단해. 바늘 뺄 때 손가락 조심해야지.",  -- 3771
-        "메기는 수염으로 바닥을 더듬어. 흙탕물쯤은 문제도 아니지.",  -- 3772
-        "장어는 온통 근육과 점액이야. 바늘에서 빼는 것도 한바탕 싸움이지.",  -- 3773
-        "연어는 물살을 거슬러 헤엄쳐. 고집일까, 집 가는 길을 아는 걸까?",  -- 3774
-        "송어는 차고 맑고 흐르는 물을 좋아하고, 그림자에도 놀라.",  -- 3775
-        "대구는 정직한 먹거리야. 담백하고 든든하고, 절이면 오래 가.",  -- 3776
-        "고등어가 한 마리 있으면 대개 떼가 있지.",  -- 3777
-        "다랑어는 빠르라고 생긴 놈이야. 끝까지 당기더라.",  -- 3778
-        "잔챙이지. 그래도 한 팬 가득이면 한 끼는 돼.",  -- 3779
-        "가재는 미끼를 문다기보다 붙들고 안 놓는 거야.",  -- 3780
-        "오징어네. 먹물 조심.",  -- 3781
-        "농어는 거세게 버티고 틈만 나면 뛰어올라.",  -- 3782
-        "이 녀석들은 잔잔한 물에만 있어. 남들이 모르는 걸 아는 걸까?",  -- 3783
-        "이런 놈의 힘은 낚싯줄 끝에서 알게 되지.",  -- 3784
-        "낚싯줄이 물에 있는 동안은 달리 정할 게 없어.",  -- 3785
-        "여기 얼마나 서 있었지?",  -- 3786
-        "잔잔한 물. 생각할 시간이야.",  -- 3787
-        "저 아래엔 또 뭐가 있을까.",  -- 3788
-        "이 자리에서 또 누가 낚싯줄을 드리웠을까?",  -- 3789
-        "한 번 더 던질까, 다시 길을 갈까?",  -- 3790
-        "물고기는 아니네. 누가 찾고 있을지도 몰라.",  -- 3791
-        "물은 별걸 다 돌려주는군.",  -- 3792
-        "저 아래 꽤 오래 있었나 봐.",  -- 3793
-        "노리던 건 아닌데. 어쩌다 저 아래까지 갔을까?",  -- 3794
-        "누군가 두고 갔네. 다시 올 생각이었을까?",  -- 3795
-        "누가 챙겨 둔 걸까, 그 사람은 어떻게 됐을까?",  -- 3796
-        "이건 여기 얼마나 있었을까?",  -- 3797
-        "아직 주인이 있는 물건일까?",  -- 3798
-        "닫힌 뚜껑은 하나하나가 다 물음이지.",  -- 3799
-        "멈춰 설 만했어.",  -- 3800
-        "왜 이런 걸 두고 갔을까?",  -- 3801
-        "분명 누군가 애타게 찾았을 거야.",  -- 3802
-        "바닥에서 올라온 거네. 누가 떨어뜨렸을까?",  -- 3803
-        "낚싯줄에 상자라니. 안에 뭐가 들었을까?",  -- 3804
-        "비가 오려나 봐. 한 시간 안에 길이 진창이 되겠어.",  -- 3805
-        "첫 빗방울이다. 어디선가 농부 하나는 반기겠지.",  -- 3806
-        "비다. 갑자기 온통 젖은 흙냄새야.",  -- 3807
-        "비가 오기 시작했네. 이런 데서 비 피할 지붕이 있는 사람이 있을까?",  -- 3808
-        "나뭇잎 위로 비가 떨어지고, 이내 다른 모든 것 위로도.",  -- 3809
-        "폭우네. 빗소리에 아무것도 안 들려.",  -- 3810
-        "비가 억수같이 쏟아져. 길마다 개울이 됐어.",  -- 3811
-        "금세 흠뻑 젖었어. 오늘 밤 이 가방 속에 마른 게 남아 있을까?",  -- 3812
-        "제대로 된 폭풍이야. 짐승들도 다 조용해졌어.",  -- 3813
-        "눈이 사뿐히 내려. 세상이 그 아래서 고요해져.",  -- 3814
-        "소매에 눈송이가. 하나하나 모양이 다 다르다던데.",  -- 3815
-        "눈이 온다. 이제 발자국 쫓기가 쉽겠어. 내 발자국도 마찬가지고.",  -- 3816
-        "바람에 눈이 섞였어. 여긴 밤에 얼마나 추워질까?",  -- 3817
-        "눈이 내려. 눈에 덮이니 모든 게 새것 같아.",  -- 3818
-        "진짜 눈보라야. 몇 걸음 앞도 안 보여.",  -- 3819
-        "눈이 옆으로 몰아쳐. 여기선 다들 어디서 피하지?",  -- 3820
-        "사방이 하얘. 길이 어느 쪽이었더라?",  -- 3821
-        "바람에 모래가 섞였어. 어디든 다 파고들어.",  -- 3822
-        "모래폭풍이 몰려와. 눈은 내리깔고, 입은 다물고.",  -- 3823
-        "벌써 이 사이에 모래가 씹혀. 여기 사람들은 어떻게 견디지?",  -- 3824
-        "지평선이 갈색이 됐어. 모래가 온다.",  -- 3825
-        "비가 그쳤어. 온통 물방울이 맺혀 반짝여.",  -- 3826
-        "날이 갠다. 공기에서 씻긴 냄새가 나.",  -- 3827
-        "비가 끝났어. 이제 웅덩이마다 하늘이 담겼네.",  -- 3828
-        "구름이 걷히고 있어. 실컷 젖었네.",  -- 3829
-        "눈이 그쳤어. 어디에서도 소리 하나 안 나.",  -- 3830
-        "눈이 잦아들었어. 이제 발자국이 다 드러나겠지.",  -- 3831
-        "눈은 더 안 내려. 추위는 그대로지만.",  -- 3832
-        "모래가 가라앉았어. 지평선이 돌아왔네.",  -- 3833
-        "바람이 잦아들었어. 사막 절반이 내 장화에 따라 들어왔네.",  -- 3834
-        "모래폭풍이 지나갔어. 모든 게 한층 더 누레졌어.",  -- 3835
-        "오그리마 바로 밑에 불의 동굴이라니. 위에 사는 이들은 생각이나 해 봤을까?",  -- 3836
-        "불타는 칼날단이 이 아래 자리를 잡았어. 머리 위엔 도시가 통째로 있는데.",  -- 3837
-        "데피아즈단이 낡은 광산을 은신처로 만들었어. 배 한 척 들어갈 자리까지.",  -- 3838
-        "그렇게 파 내려간 곳이 결국 데피아즈단의 소굴이 됐군.",  -- 3839
-        "한 드루이드가 에메랄드의 꿈으로 이 땅을 치유하러 왔었지. 어떻게 됐는지는 이 동굴이 말해 줘.",  -- 3840
-        "메마른 불모의 땅 밑에 이렇게 물이 많다니. 여기서 치유를 시작하려 한 것도 무리는 아니야.",  -- 3841
-        "아루갈이 늑대인간을 소환했고, 놈들이 이 성채를 덮쳤지.",  -- 3842
-        "은빛소나무 숲의 성 하나가 통째로 늑대인간 차지라니.",  -- 3843
-        "한때는 엘룬의 신전이었지. 물과 더 나쁜 것들이 차지하기 전까지는.",  -- 3844
-        "황혼의 망치단은 모일 곳으로 가라앉은 신전을 골랐어. 밝은 데는 절대 안 고르지.",  -- 3845
-        "스톰윈드 한복판의 감옥을 죄수들이 차지하다니.",  -- 3846
-        "바로 위에 평범한 거리가 있다고 생각하면 묘해.",  -- 3847
-        "노움들은 여기서 도시를 통째로 잃었어. 부서진 기계 하나하나가 누군가의 작품이었지.",  -- 3848
-        "트로그가 아래에서 올라왔고, 그들을 막으려던 것이 도시를 오염시켰어.",  -- 3849
-        "가시멧돼지에게 이 가시덤불은 성지야. 이렇게 들어서는 우리가 어떻게 보일까?",  -- 3850
-        "반신 아가마간이 쓰러진 자리에서 이 가시가 자랐다고 하지.",  -- 3851
-        "또 가시멧돼지의 가시덤불이군. 그 사이에서 죽은 자들이 꿈틀대. 스컬지가 여기까지 왔어.",  -- 3852
-        "누군가 가시멧돼지의 성지에서 죽은 자를 일으켜 왔어.",  -- 3853
-        "붉은십자군은 스컬지와 싸우려고 일어섰지. 언제부터 모두에게서 스컬지를 보게 됐을까?",  -- 3854
-        "이 전당은 어느 예배당 못지않게 웅장해. 지금은 여기서 무슨 설교를 할까?",  -- 3855
-        "티탄은 지금의 어느 왕국보다도 훨씬 전에 이곳을 떠났어. 그 뒤로 누가 이곳을 지나갔을까?",  -- 3856
-        "드워프들은 자기들이 어디서 왔는지 알아내려고 여길 파 왔어.",  -- 3857
-        "성난모래부족은 셀 수도 없는 모래 폭풍을 견디며 이 도시를 지켜 왔어.",  -- 3858
-        "타나리스 한복판의 트롤 도시인데, 사막은 아직도 이곳을 삼키지 못했어.",  -- 3859
-        "켄타우로스에게 이곳은 성지야. 그들의 이야기가 이 아래에서 시작됐지.",  -- 3860
-        "옛이야기가 맞다면 모든 켄타우로스는 재타르와 테라드라스의 후손이야.",  -- 3861
-        "아탈라이는 학카르를 위해 이 신전을 세웠어. 늪에 가라앉은 데는 까닭이 있지.",  -- 3862
-        "녹색용군단이 이곳을 가라앉혔고, 지금도 지켜보고 있어.",  -- 3863
-        "산속에 검은무쇠의 도시가 통째로 있다니. 길을 다 익히려면 얼마나 걸릴까?",  -- 3864
-        "이 아래에서 검은무쇠는 좋든 싫든 라그나로스를 따라야 해.",  -- 3865
-        "오크와 검은용이 모두 같은 산을 원하는군.",  -- 3866
-        "이 위에선 렌드 블랙핸드가 대족장을 자처해. 모든 오크가 동의하진 않겠지.",  -- 3867
-        "한때는 나이트 엘프의 도시였지. 남은 자리엔 오우거와 사티로스가 눌러앉았어.",  -- 3868
-        "그 옛 학문의 터에 이제는 오우거가 왕을 세웠군.",  -- 3869
-        "카엘 다로우 아래의 강령술 학교라. 이런 수업엔 누가 지원할까?",  -- 3870
-        "이 땅은 한때 바로브 가문의 것이었어. 지금 모습을 보면 뭐라고 할까?",  -- 3871
-        "한때는 살아 있는 도시였어. 아서스가 다시는 그럴 수 없게 만들었지.",  -- 3872
-        "도시 일부는 아직도 불타고 있어. 어떤 이야기는 끝나지 않고 잦아든 채 타오르지.",  -- 3873
-        "온통 불길이고, 그 한가운데에 라그나로스가 있어.",  -- 3874
-        "검은용이 둥지를 점잖게 내줄 리 없지.",  -- 3875
-        "어둠 속에서 기다리는 것이 하나 줄었군.",  -- 3876
-        "무엇을, 누구를 위해 지키고 있었을까?",  -- 3877
-        "그리워할 누군가가 있을까?",  -- 3878
-        "저 이야기는 여기서 끝이군. 어떻게 시작됐을까?",  -- 3879
-        "%s. 찬찬히 둘러볼 만한 곳이야.",  -- 3880
-        "%s. 누가 여길 집이라 부를까, 살기는 어떨까?",  -- 3881
-        "%s. 눈을 크게 떠야지. 어느 곳이나 나름의 골칫거리가 있으니.",  -- 3882
-        "%s. 이런 곳엔 어떤 이야기가 전해질까?",  -- 3883
-        "“%s”, 끝냈어. 단순한 심부름은 아니었지.",  -- 3884
-        "“%s”, 마무리했어. 치른 값만큼의 일이었을까?",  -- 3885
-        "“%s”, 마쳤어. 누군가의 하루가 나아졌겠지.",  -- 3886
-        "“%s”, 끝냈어. 이제 그들은 어떻게 될까.",  -- 3887
-        "이걸로 내 일지에 같은 게 %d개야.",  -- 3888
-        "내 일지에 같은 게 처음 오른 곳은 여기였지: %s.",  -- 3889
-        "같은 것 중 가장 무거운 건 아직도 %s짜리야. 낚은 곳: %s.",  -- 3890
-        "이 물가에 온 뒤로 같은 게 벌써 %d개째야.",  -- 3891
-        "여기서 시작한 뒤로 %d마리를 놓쳤어. 이번 건 안 놓쳤지.",  -- 3892
-        "일지의 %d번째 수확이야.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "내 일지에 새로 올릴 거야.",  -- 3896
-        "지금까지 최고는 %s였어.",  -- 3897
-        "세기 시작한 뒤로 이런 발견이 %d번째야.",  -- 3898
-        "%s, 쓰러졌다.",  -- 3899
-        "또 %s. 이걸로 %d번째야.",  -- 3900
-        "아는 싸움이야. 이걸로 %d번째야.",  -- 3901
-        "오늘 아까",  -- 3902
-        "며칠 전",  -- 3903
-        "일주일쯤 전",  -- 3904
-        "몇 주 전",  -- 3905
-        "몇 달 전",  -- 3906
-        "다시 %s. 마지막으로 온 건 %s였다.",  -- 3907
-        "또 %s. 마지막으로 여기 있었던 건 %s.",  -- 3908
-        "다시 여기, %s. 마지막으로 지나간 건 %s.",  -- 3909
-        "다시 %s. 마지막으로 온 건 %s였고, 그때는 %d레벨이었다.",  -- 3910
-        "또 %s. 마지막으로 여기 있었던 건 %s, %d레벨 때였다.",  -- 3911
-        "그때 여기 사람들 일을 꽤 많이 해 줬다.",  -- 3912
-        "그때 여기 사람들 일을 몇 가지 해 줬다.",  -- 3913
-        "그때 여기 사람들 일을 하나 해 줬다.",  -- 3914
-        "낚시도 한참 했었다.",  -- 3915
-        "%s. 내 일지에 여기서 낚은 기록: %d개.",  -- 3916
-        "%s: 세기 시작한 뒤로 여기서 끝낸 일이 %d건.",  -- 3917
-        "내 캐릭터의 한마디",  -- 3918
-        "가끔 캐릭터가 낚은 것, 상자, 던전 우두머리, 새로운 장소, 날씨 변화, 끝낸 퀘스트에 대해 한마디 해요. 종족 말투로 소리 내어 말하거나, 담담한 말로 속으로 생각해요. 화면에만 보이고 대화창에는 절대 올라가지 않으며 전투 중에는 나오지 않아요. 내레이션이 켜져 있어야 해요",  -- 3919
-        "%d 흡수",  -- 3920
-        "오른쪽 목록",  -- 3921
-        "가운데에 하나씩",  -- 3922
-        "치명타 치유 %d회",  -- 3923
-        "치명타 %d회",  -- 3924
-        "심판",  -- 3925
-        "큰 순간: 위치",  -- 3926
-        "캐릭터 오른쪽 재사용 대기시간 알림 바로 위의 블록(최신이 알림에 가장 가깝고, 이전 것은 흐려지며 위로 올라감) 또는 가운데에 하나씩",  -- 3927
-        "큰 순간이 어떻게 보이고 느껴지는지 보여줌",  -- 3928
-        "이야기는 지금은 영어로만 쓰여 있습니다.",  -- 3929
-        "이야기가 꺼져 있습니다: /cchud stories on (내레이션도 켜져 있어야 합니다).",  -- 3930
-        "이야기는 전투에서 벗어날 때까지 미뤄집니다.",  -- 3931
-        "지금은 떠오르는 이야기가 없습니다.",  -- 3932
-        "이야기를 30분 미뤘습니다. /cchud story 로 더 일찍 들을 수 있습니다.",  -- 3933
-        "이야기: 멈춤, 계속, 또는 지금 하나 듣기",  -- 3934
-        "이야기: 지금은 말고",  -- 3935
-        "아직 표시할 만한 것이 나오지 않았습니다.",  -- 3936
-        "표시함: %s",  -- 3937
-        "지금은 이곳에 대해 더 떠오르는 생각이 없습니다.",  -- 3938
-        "이제 이 캐릭터는 어떤 이야기도 들은 적이 없습니다.",  -- 3939
-        "이야기 리허설: 켜짐. 이야기가 훨씬 빨리, 걸어 다닐 때도 나오며, 나중에 다시 읽을 수 있게 하나하나 기록됩니다. /cchud storytest flag <메모> 로 마지막 것을 표시하고, /cchud storytest off 로 끝냅니다.",  -- 3940
-        "이야기 리허설: 꺼짐. 이야기가 평소 속도로 돌아갑니다.",  -- 3941
-        "이야기 리허설이 켜져 있습니다: /cchud storytest off 로 끝냅니다.",  -- 3942
-        "듣고 있는 이야기를 멈추거나 이어 갑니다. 없으면 지금 하나를 들려줍니다",  -- 3943
-        "듣고 있는 이야기를 멈추고 이야기를 30분 미룹니다",  -- 3944
-        "이야기 시험해 보기: 훨씬 빨리, 걸어 다닐 때도, 하나하나 기록. here: 지금 이곳에 대한 생각; flag <메모>: 마지막 것 표시; reset: 모두 다시 듣기",  -- 3945
-        "명예",  -- 3946
-        "다음 보상 중 하나를 선택하세요:",  -- 3947
-        "보상",  -- 3948
-        "작별 인사",  -- 3949
-        "확인",  -- 3950
-        "수락",  -- 3951
-        "거절",  -- 3952
-        "필요한 아이템:",  -- 3953
-        "퀘스트 완료",  -- 3954
-        "먼저 보상을 선택하세요.",  -- 3955
-        "현재 착용 중",  -- 3956
-        "일시 정지",  -- 3957
-        "건너뛰기",  -- 3958
-        "경험치 %d",  -- 3959
-        "퀘스트 목표",  -- 3960
-        "아래에 더 있음: 오른쪽 스틱",  -- 3961
-        "아래에 더 있음: 마우스 휠",  -- 3962
-        "재개",  -- 3963
-        "%s 길게 눌러 건너뛰기",  -- 3964
-        "컨트롤러가 다른 창에 있어서 방향 패드로 대답을 고를 수 없습니다. %s 버튼을 눌러 이쪽으로 가져오세요.",  -- 3965
-        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 3966
-        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 3967
-        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 3968
-        "클릭하여 이 보상을 선택하세요.",  -- 3969
-        "수집함",  -- 3970
-        "다른 아이템으로 수집함",  -- 3971
-        "아직 수집하지 않음",  -- 3972
-        "외형",  -- 3973
-        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러 유지하세요. 그 전에는 비용이 들지 않습니다.",  -- 3974
-        "수집품을 살펴보는 중...",  -- 3975
-        "의상이 원래대로 돌아왔습니다.",  -- 3976
-        "%s: %d/%d개 조각 적용.",  -- 3977
-        "%d개는 이 의상에 적용할 수 없었습니다.",  -- 3978
-        "완성한 세트 1개",  -- 3979
-        "조각을 가진 세트 1개",  -- 3980
-        "완성한 세트 %d개",  -- 3981
-        "조각을 가진 세트 %d개",  -- 3982
-        "착용할 수 없음",  -- 3983
-        "없음",  -- 3984
-        "조각 %d개 모두",  -- 3985
-        "%d/%d개 조각",  -- 3986
-        "없음: %s",  -- 3987
-        "아직 완성한 세트가 없습니다. %s 버튼을 눌러 모든 세트를 보세요.",  -- 3988
-        "모든 세트 보기",  -- 3989
-        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 3990
-        "되돌리기",  -- 3991
-        "완성한 세트만",  -- 3992
-        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 3993
-        "삭제",  -- 3994
-        "먼저 사용자 세트에 커서를 올리세요.",  -- 3995
-        "%s  사용자 세트 삭제",  -- 3996
+        "항목을 클릭하면 파밍 목록에 넣습니다.",  -- 3465
+        "모두 파밍",  -- 3466
+        "계획",  -- 3467
+        "이것 파밍",  -- 3468
+        "은행 포함",  -- 3469
+        "숨기기",  -- 3470
+        "계획 사용",  -- 3471
+        "두 번 누르면 숨김",  -- 3472
+        "입어 볼 것이 없습니다.",  -- 3473
+        "파밍 목록에 %d개 추가했습니다.",  -- 3474
+        "부족한 것이 없습니다: 필요한 것을 모두 가지고 있습니다.",  -- 3475
+        "전문 기술 창을 열면 계획을 세웁니다.",  -- 3476
+        "멘토 (숙련 계획): 표시 / 숨기기",  -- 3477
+        "마지막으로 연 전문 기술 창의 숙련 계획을 컨트롤러 버튼과 함께 표시합니다",  -- 3478
+        "퀘스트 왼쪽",  -- 3479
+        "퀘스트 오른쪽",  -- 3480
+        "퀘스트 아래",  -- 3481
+        "파밍 목록이 가득 찼습니다.",  -- 3482
+        "파밍 목록: %s, %d개 원함.",  -- 3483
+        "파밍",  -- 3484
+        "아직 파밍할 것이 없습니다.",  -- 3485
+        "항목을 클릭하여 선택하세요.",  -- 3486
+        "한 묶음 더",  -- 3487
+        "빼기",  -- 3488
+        "비우기",  -- 3489
+        "파밍 목록을 모두 비울까요?",  -- 3490
+        "파밍 목록: 선택 / 완료",  -- 3491
+        "파밍 목록: 가리킨 아이템 추가",  -- 3492
+        "파밍 목록에 없습니다.",  -- 3493
+        "파밍 목록이 비었습니다.",  -- 3494
+        "파밍 목록: 위치",  -- 3495
+        "파밍 목록을 퀘스트 목록의 왼쪽, 오른쪽 또는 퀘스트 아래에 둡니다",  -- 3496
+        "퀘스트 목록 옆의 파밍 목록: 컨트롤러로 선택; add <아이템> [수량], remove <아이템>, clear, 또는 위치는 left / right / bottom",  -- 3497
+        "위협 수준 백분율",  -- 3498
+        "대상 프레임과 이름표의 위협 아이콘 옆에 내 위협 비율을 숫자로 표시",  -- 3499
+        "체력 수치",  -- 3500
+        "남은 생명력을 줄여서(12.3k) 바에 표시 (소형 이름표에는 표시 안 함: 백분율로 충분)",  -- 3501
+        "내 약화 효과",  -- 3502
+        "대상 이름 위에 내 약화 효과와 남은 시간 표시",  -- 3503
+        "모두의 디버프",  -- 3504
+        "내 것만이 아니라 모두의 디버프 중 게임이 이름표용으로 표시하는 것",  -- 3505
+        "적 버프",  -- 3506
+        "적의 약화 효과 옆에 강화 효과: 중요한 것(중요, 격노, 또는 내가 해제하거나 훔칠 수 있는 것)만, 또는 중요한 효과만 표시가 꺼져 있으면 전부",  -- 3507
+        "군중 제어 아이콘",  -- 3508
+        "유닛이 기절, 이동 불가, 공포 상태일 때 남은 시간과 함께 표시되는 큰 아이콘...",  -- 3509
+        "어그로 광채",  -- 3510
+        "이름 뒤의 방패 아이콘과 빛: 나를 공격하는 동안 빨강, 곧 끌어올 때 빨강과 노랑, 잃고 있을 때 노랑과 파랑, 나를 노리지 않을 때 파랑",  -- 3511
+        "퀘스트 표시",  -- 3512
+        "진행 중인 퀘스트에 아직 필요한 대상에 금색 표시를 띄웁니다",  -- 3513
+        "이름표 애니메이션",  -- 3514
+        "이름표가 서서히 나타나고, 체력이 낮으면 숨쉬듯 깜박이고, 군중 제어는 반짝임",  -- 3515
+        "작게",  -- 3516
+        "보통",  -- 3517
+        "크게",  -- 3518
+        "전체 이름",  -- 3519
+        "짧은 이름",  -- 3520
+        "이름 없음",  -- 3521
+        "최소 미니",  -- 3522
+        "이름표 크기",  -- 3523
+        "이름표 막대의 크기: 작고 가늘게, 보통, 또는 크게 (더 넓고 높게)",  -- 3524
+        "이름표의 이름",  -- 3525
+        "생명력 막대가 있는 이름표의 이름: 전체, 줄임, 또는 숨김 (대상 프레임에 전체 이름이 있으며 레벨과 직업 아이콘은 유지됩니다). 우호적인 NPC처럼 막대가 없는 이름표는 항상 이름을 유지합니다",  -- 3526
+        "이름표 모양",  -- 3527
+        "이름표 설정을 한 번에. 전체: 모두. 최소: 자원 막대, 길드, 칭호 없음, 짧은 이름. 최소 미니: 생명력이 있는 작은 막대, 내 약화 효과와 중요한 강화 효과, 레벨과 직업, 이름 없음 (대상 프레임에 표시). 위협, 군중 제어, 눈에 띄는 시전은 항상 유지됩니다",  -- 3528
+        "플레이어 칭호",  -- 3529
+        "플레이어의 칭호를 이름과 함께 표시",  -- 3530
+        "길드와 NPC 직업",  -- 3531
+        "이름 아래 한 줄: 플레이어의 길드 또는 NPC가 하는 일",  -- 3532
+        "전투 중인 아군 바",  -- 3533
+        "아군 이름표가 해당 대상이 전투 중인 동안 체력, 자원, 시전을 표시",  -- 3534
+        "게임의 우호 이름표",  -- 3535
+        "우호 이름표(파티, 다른 플레이어, 우호 NPC)는 게임의 모양을 유지하고, 우리 이름표는 적에게만",  -- 3536
+        "자원 바",  -- 3537
+        "체력 바 아래의 얇은 마나, 분노 또는 기력 바",  -- 3538
+        "시전 대상",  -- 3539
+        "주문 이름 옆에 표시되는 시전의 대상",  -- 3540
+        "체력 퍼센트",  -- 3541
+        "바에 표시되는 체력 퍼센트",  -- 3542
+        "대상 이름표에 이름 표시",  -- 3543
+        "끄면: 대상의 이름표에 이름과 레벨 없음 (대상 프레임에 표시됨)",  -- 3544
+        "이름표에 레벨 표시",  -- 3545
+        "적 이름 앞의 레벨, 난이도에 따라 색상 표시",  -- 3546
+        "간략한 이름표",  -- 3547
+        "이름표 너비를 약 절반으로",  -- 3548
+        "강조된 적 시전",  -- 3549
+        "적의 시전이 깜박이고 커지며 완료될 때까지 점점 빠르게 맥동하므로 제때 차단할 수 있습니다",  -- 3550
+        "이름표 직업 아이콘",  -- 3551
+        "아군이든 적이든 플레이어 이름 앞에 직업 아이콘 표시",  -- 3552
+        "NPC 역할 아이콘",  -- 3553
+        "무언가를 제공하는 우호적인 NPC 위에 아이콘 표시: 상인 위에는 가방, 수리하는 대장장이 위에는 모루, 전문기술 상급자 위에는 책... (게임의 아이콘이며, 가리킬 때까지 이름표가 숨겨져 있는 동안에도 보입니다)",  -- 3554
+        "가리킬 때만 우호적 NPC 표시",  -- 3555
+        "우호적 NPC(상인, 퀘스트 제공자, 마을 주민)의 이름표를 툴팁처럼 가리키고 있을 때만 표시",  -- 3556
+        "상호작용할 수 있는 사물의 이름",  -- 3557
+        "광석, 상자, 명판 등을 마주보는 동안 그 위에 이름 표시 (끄면: 이름 없음, 게임의 안내에 이미 이름이 나옵니다)",  -- 3558
+        "붐비는 곳에서 간결한 플레이어 이름표",  -- 3559
+        "수도나 바깥 세상에서 많은 플레이어가 모인 곳에서는 다른 플레이어의 이름표에 레벨, 직업 아이콘, 이름만 표시하고 전투 중에는 얇은 바를 보여 붐비는 광장도 읽기 쉽게 함; 대상으로 잡거나 가리킨 플레이어는 전부 표시 (던전과 공격대에서는 게임이 우호적 이름표를 직접 그림)",  -- 3560
+        "파티와 길드 표시",  -- 3561
+        "파티나 길드에 속한 플레이어의 이름 뒤에 파티(또는 공격대) 대화와 길드 대화 색으로 은은한 빛을 띄워 지나가며 바로 알아볼 수 있게 합니다. 길드원의 길드 줄도 그 색이 되고, 붐비는 곳에서도 파티원은 전체 이름표를 유지합니다",  -- 3562
+        "미니 이름표",  -- 3563
+        "하수인, 동물, 경험치를 주지 않는 회색 적은 작은 이름표: 내 약화 효과가 표시된 가는 바, 이름 없음 (바가 없는 동물은 이름 유지; 이름표 표시 여부는 게임의 옵션)",  -- 3564
+        "던전의 파티 이름표: 이름만",  -- 3565
+        "던전이나 공격대 안에서는 게임이 아군 플레이어의 이름표를 그리며 애드온이 바꿀 수 없습니다. 그래서 그 안에서는 게임의 옵션을 설정해 우리 이름표처럼 바 없이 직업 색상의 이름으로 표시하고, 전투 중에는 게임의 바가 다시 나타납니다 (전투 중 아군 바가 켜져 있을 때). 나가면 옵션이 원래대로 복원됩니다",  -- 3566
+        "던전의 파티 이름표: 숨김",  -- 3567
+        "던전이나 공격대 안에서 게임의 아군 플레이어 이름표를 완전히 끕니다 (나갈 때 원래 설정대로 되돌립니다)",  -- 3568
+        "대상의 이름에 대해 게임이 제공하는 정보 표시 (문제 해결용)",  -- 3569
+        "화면의 이름표와 우리 모양을 쓰고 있는지 표시 (문제 해결용)",  -- 3570
+        "자, 그럼.",  -- 3571
+        "어이쿠, 이게 다 뭐야.",  -- 3572
+        "어디 보자, 어디 보자...",  -- 3573
+        "엘룬이시여, 인내심을 주소서.",  -- 3574
+        "나루의 이름으로, 이게 무슨 뒤죽박죽이람.",  -- 3575
+        "망할 배낭.",  -- 3576
+        "잘 정돈된 배낭이 가벼운 배낭이지.",  -- 3577
+        "흥. 잡동사니가 너무 많아.",  -- 3578
+        "전부 쓸모없는 짐이군.",  -- 3579
+        "인내하라. 대지모신께서 베푸시리라.",  -- 3580
+        "어이, 뭐가 있나 볼까, 친구?",  -- 3581
+        "이런 어수선함이라니. 품위 없군.",  -- 3582
+        "시간은 금이지. 세어 보자고.",  -- 3583
+        "어수선해. 이래선 안 되지.",  -- 3584
+        "너무 무거워. 바람은 가벼운 길손을 좋아해.",  -- 3585
+        "그래, 이 정도면 됐어.",  -- 3586
+        "엘룬께 감사를.",  -- 3587
+        "빛이 베푸시리라.",  -- 3588
+        "흠. 이 정도면 충분해.",  -- 3589
+        "흠. 싸우기엔 충분해.",  -- 3590
+        "가볍게 다니니 좋군.",  -- 3591
+        "봐줄 만하군. 겨우.",  -- 3592
+        "전부 목록에 올렸군. 좋아.",  -- 3593
+        "바람이 좋아할 만큼 가볍군. 좋아.",  -- 3594
+        "빈칸이 하나도 없어. 잡동사니를 팔면 %s: 팔아야 자리가 생기지.",  -- 3595
+        "빈칸이 하나도 없어. 길에서 안 쓸 건 은행에 맡겨 두자.",  -- 3596
+        "잡동사니 %d개, 여기선 %s. X로 내가 고른 걸 팔거나, 똑똑한 판매로 전부 팔자.",  -- 3597
+        "이 중 %d개는 은행에 둘 것: 은행에 같은 게 더 있거나 내가 표시해 뒀지. 보관을 누르면 넣어 둬.",  -- 3598
+        "빈칸이 %d개뿐이야. 잡동사니는 어느 상인한테든 %s는 받겠어.",  -- 3599
+        "빈칸이 %d개뿐이야. 몇 개는 팔거나 은행에 맡길 때야.",  -- 3600
+        "지난번 이후 새로 생긴 것: %d개. 금색 점이 표시돼 있어.",  -- 3601
+        "팔 만한 것: %d개. 판매 필터에 모여 있고, 툴팁마다 어디서 제일 비싸게 팔리는지 나와.",  -- 3602
+        "잡동사니 %d개, %s 가치. 다음 상인한테 넘기자.",  -- 3603
+        "꼭 필요한 것만 있어. 팔 만한 건 없어.",  -- 3604
+        "다 정리됐고, 빈칸은 %d개.",  -- 3605
+        "장비 수리 끝났소: %s.",  -- 3606
+        "%s면 장비를 고쳐 주겠소. 부서진 장비는 방어도도 능력치도 주지 않소.",  -- 3607
+        "가방이 꽉 찼구려. 물건 %d개를 %s에 사겠소: 똑똑한 판매를 누르면 다시 자리가 생기오.",  -- 3608
+        "%s 주겠소, 물건 %d개에: 잡동사니와 경매장에서 더 받지 못할 것들이오. 똑똑한 판매면 끝이오.",  -- 3609
+        "경매장이 원하는 %d개는 가지고 있으시오: 나보다 %s 더 쳐 주니까.",  -- 3610
+        "가방이 꽉 찼구려. 사기 전에 뭐라도 파시오.",  -- 3611
+        "가방에 내가 후하게 쳐 줄 물건은 없구려. 내 물건이나 구경하시오.",  -- 3612
+        "가지고 계신 것 중 %d개는 여기 둘 물건입니다: 같은 게 더 보관돼 있거나 표시해 두셨지요. 보관을 누르시면 제가 넣어 드리겠습니다.",  -- 3613
+        "지니신 물건 %d종을 더 보관하고 있습니다. 꺼내기를 누르시면 떠나시기 전에 가방을 채워 드리겠습니다.",  -- 3614
+        "가방이 거의 찼습니다. 길에서 안 쓰실 건 제게 맡기세요.",  -- 3615
+        "모두 안전하게 맡아 두었습니다. 가방엔 빈칸이 %d개 있습니다.",  -- 3616
+        "오늘은 온 게 없네요. 두 번이나 확인했어요.",  -- 3617
+        "편지 %d통이 왔어요. 첨부물은 없으니 편할 때 읽으세요.",  -- 3618
+        "편지 %d통이 왔어요. 안에 든 것: %s.",  -- 3619
+        "모두 받기를 누르면 한 번에 비울 수 있어요.",  -- 3620
+        "착불 편지: %d통. 그건 직접 열고 값을 치르세요.",  -- 3621
+        "가방이 꽉 찼어요: 물건은 편지 안에서 기다립니다.",  -- 3622
+        "어디로 가시겠소? 장소를 가리키면 얼마나 걸리는지 알려 주겠소.",  -- 3623
+        "%s: 지도로 보면 약 %s. 아직 그 길은 날아 본 적이 없소.",  -- 3624
+        "%s: 지난번 비행으로 보면 약 %s.",  -- 3625
+        "%s: 아직은 얼마나 걸릴지 모르겠소. 한 번 날아 보면 알게 될 거요.",  -- 3626
+        "%d마리나 놓쳤군. 이 물엔 내 실력이 모자라: 미끼도 좋고, 더 좋은 낚싯대도 도움이 돼.",  -- 3627
+        "바늘에 미끼가 없네. 미끼는 기술을 올려 줘서 덜 놓치게 돼.",  -- 3628
+        "미끼가 거의 다 됐어. 새로 달면 기술이 유지되지.",  -- 3629
+        "낚은 것은 모두 무게와 별과 함께 내 야외 도감에 적힌다. 던지는 사이에 %s 버튼으로 열 수 있다.",  -- 3630
+        "여기서 아직 못 낚은 물고기: %d종. 계속 던지자.",  -- 3631
+        "이 물의 물고기는 다 낚았어. 그럼 새로운 곳으로.",  -- 3632
+        "아직 낚은 게 없어. 물마다 첫 물고기는 여기 적히지.",  -- 3633
+        "낚은 종류: %d. 물마다 몇 종이 더 숨어 있어: 낚시 패널에 거기서 못 낚은 건 ?로 나와.",  -- 3634
+        "낚은 종류: %d. 물마다 사는 물고기가 따로 있어.",  -- 3635
+        "불가에서 푹 쉬었어: 처치로 얻는 다음 경험치 %d은 두 배야.",  -- 3636
+        "쌓아 둔 휴식이 없어. 여관이나 도시에서 하룻밤 자면 한동안 처치 경험치가 두 배야.",  -- 3637
+        "“%s”",  -- 3638
+        "어이쿠, 이게 뭐람?",  -- 3639
+        "빛이여, 처음 보는 녀석이네!",  -- 3640
+        "어이쿠, 넌 또 뭐냐?",  -- 3641
+        "그렇지, 새 발견이야!",  -- 3642
+        "우와! 새 표본이다!",  -- 3643
+        "흥미진진한데! 설명서도 딸려 오나?",  -- 3644
+        "엘룬의 빛이여, 너는 무엇이냐?",  -- 3645
+        "깊은 물은 아직도 내게 보여 줄 것이 있구나.",  -- 3646
+        "빛이 내게 새로운 것을 보여 주시는군요!",  -- 3647
+        "아! 우린 초면이구나, 꼬마야.",  -- 3648
+        "흐음. 이건 모르는 놈인데.",  -- 3649
+        "이런, 이런. 새 손님이군.",  -- 3650
+        "아, 새 친구로군! 어서 와, 어서 와.",  -- 3651
+        "연못마다 놀랄 거리가 하나씩 있지.",  -- 3652
+        "하! 새 적수군. 싸움은 짧겠어.",  -- 3653
+        "정령이여, 이게 대체 뭐요?",  -- 3654
+        "깊은 곳에서 끌려 나왔군. 그 기분 알지.",  -- 3655
+        "새 얼굴이네. 진정해, 죽어 있는 것도 그리 나쁘지 않아.",  -- 3656
+        "물에서 온 새 얼굴이구나. 반갑다, 꼬마야.",  -- 3657
+        "대지모신께서는 아직도 내게 보여 주실 것이 있군.",  -- 3658
+        "내 바늘에 너 같은 놈은 첨이여, 몬!",  -- 3659
+        "로아가 이번엔 뭘 보내시는 겨?",  -- 3660
+        "오? 처음 보는 거로군.",  -- 3661
+        "참 이국적이야. 그리고 참 축축해.",  -- 3662
+        "새 상품이다! 얼마나 받을 수 있으려나?",  -- 3663
+        "처음 보는 거야. 남들이 알 필요는 없지.",  -- 3664
+        "지금까지는 기록에 없었지. 내가 바로잡아야겠어.",  -- 3665
+        "새 표본이로군. 기록 보관소에서 탐낼 거야.",  -- 3666
+        "아직 모르는 것이군. 바람은 지금도 가르쳐 주는구나.",  -- 3667
+        "바람이 알맞은 물가로 이끌어 줬어.",  -- 3668
+        "이거면 온 마을이 배불리 먹겠네!",  -- 3669
+        "이건 임금님 밥상에 올려도 되겠어!",  -- 3670
+        "어이쿠, 저 크기 좀 보게!",  -- 3671
+        "모루를 걸고, 이건 박물관감이야!",  -- 3672
+        "놀라워! 내 저울은 이런 걸 재라고 만든 게 아닌데!",  -- 3673
+        "신기록이다! 더 큰 그물이 필요하겠어!",  -- 3674
+        "엘룬의 빛이 내게 미소 짓는군.",  -- 3675
+        "훌륭한 생명체야. 당연히 내게 올 수밖에.",  -- 3676
+        "나루의 이름으로, 장엄하군요!",  -- 3677
+        "큰 선물이로군요. 감사드립니다.",  -- 3678
+        "맙소사, 괴물이잖아!",  -- 3679
+        "이런 게 제대로 된 수확이지.",  -- 3680
+        "허허! 이 한 마리로도 잔치가 되겠어!",  -- 3681
+        "참고 기다리면 뭐가 오는지 보라고!",  -- 3682
+        "상대할 만한 놈이었다!",  -- 3683
+        "명예롭게 싸웠다. 우릴 든든히 먹여 줄 거다.",  -- 3684
+        "이런. 하마터면 뭔가 느낄 뻔했네.",  -- 3685
+        "이것 봐. 저 아래서 아주 잘 지냈던 모양이야.",  -- 3686
+        "오늘은 대지모신께서 너그러우시군.",  -- 3687
+        "이럴 땐 조용히 평온초 한 대 피워야지.",  -- 3688
+        "우와, 몬! 겁나게 크구먼!",  -- 3689
+        "로아가 인심 썼어. 대신 뭘 달라 할 겨.",  -- 3690
+        "이 정도는 돼야 내게 어울리지.",  -- 3691
+        "훌륭해. 당연히.",  -- 3692
+        "짤랑! 저 크기 좀 봐!",  -- 3693
+        "내가 얘기할 땐 두 배는 더 커져 있을걸!",  -- 3694
+        "비범하군. 정령이 건네줄 필요도 없었어.",  -- 3695
+        "놀랍군. 우리 학자들이 부러워하겠어.",  -- 3696
+        "큰 선물이야! 이번엔 바람에게 빚을 졌어.",  -- 3697
+        "저것 좀 봐! 이런 빚은 기꺼이 갚지.",  -- 3698
+        "이걸로 끝이다!",  -- 3699
+        "빛께서 우리와 함께하신다!",  -- 3700
+        "하! 쓰러져서 일어나지 마!",  -- 3701
+        "이건 맥주 한 순배 돌릴 일이지!",  -- 3702
+        "가설 입증: 우리가 이긴다!",  -- 3703
+        "실험 끝! 폭발은 거의 없었어!",  -- 3704
+        "엘룬의 빛이 너를 심판했다.",  -- 3705
+        "끝났다. 의심할 여지는 애초에 없었지.",  -- 3706
+        "빛이 승리합니다!",  -- 3707
+        "끝났습니다. 다시는 누구도 괴롭히지 않기를.",  -- 3708
+        "이번엔 일어나지 마.",  -- 3709
+        "사냥 끝.",  -- 3710
+        "좋은 싸움이었어! 자, 배고픈 사람?",  -- 3711
+        "숨을 내쉬어. 끝났어.",  -- 3712
+        "승리다! 록타르!",  -- 3713
+        "잘 싸웠다. 명예롭게 죽어라.",  -- 3714
+        "그대로 죽어 있어. 우리 중엔 그러지도 못한 이들이 있어.",  -- 3715
+        "저세상에 온 걸 환영해. 냄새는 곧 익숙해져.",  -- 3716
+        "이제 선조들과 함께 걸으라.",  -- 3717
+        "끝났다. 이 땅을 쉬게 하자.",  -- 3718
+        "누워 있어, 몬! 네 나쁜 주주도 가져가!",  -- 3719
+        "로아가 다 보셨어. 맘에 드셨길 비네.",  -- 3720
+        "완벽해. 예상대로야.",  -- 3721
+        "지루하긴. 다음은?",  -- 3722
+        "하! 방금 그거 봤어?",  -- 3723
+        "몸집은 작아도 마무리는 크게!",  -- 3724
+        "실력과 학문. 그 밖엔 아무것도 필요 없었어.",  -- 3725
+        "우리 힘만으로 해낼 수 있다는 또 하나의 증거야.",  -- 3726
+        "바람이 우리와 함께했어. 빚을 진 거야.",  -- 3727
+        "끝났어. 바람의 몫은 바람에게 줘.",  -- 3728
+        "빛이여, 이것 좀 보게!",  -- 3729
+        "이거면 겨울은 거뜬히 나겠어!",  -- 3730
+        "어이쿠, 이건 제법 보물이구먼!",  -- 3731
+        "그렇지, 파 본 보람이 있어!",  -- 3732
+        "우와, 안에 뭐가 있지? 뭐가 있지?",  -- 3733
+        "수수께끼 상자다! 내가 제일 좋아하는 거!",  -- 3734
+        "남들이 잃은 것을 엘룬께서 드러내시는군.",  -- 3735
+        "잘 숨겼어. 충분하진 않았지만.",  -- 3736
+        "뜻밖의 축복이군요!",  -- 3737
+        "누군가의 상실이지요. 좋은 데 쓰이기를.",  -- 3738
+        "흐음. 냄새로 알아챘지.",  -- 3739
+        "숨길 만한 게 뭐였는지 보자고.",  -- 3740
+        "와, 선물이다! 내 거야?",  -- 3741
+        "상자마다 이야기가 하나씩 있지. 간식이 든 것도 있고.",  -- 3742
+        "전리품! 좋다.",  -- 3743
+        "가져라. 두고 간 놈은 지키지 못한 거다.",  -- 3744
+        "전 주인은 불평이 없네.",  -- 3745
+        "고인께서 주신 선물이군. 사양하진 않겠어.",  -- 3746
+        "필요한 만큼만 가져가자.",  -- 3747
+        "이걸 두고 간 이에게 평안이 있기를.",  -- 3748
+        "우와, 번쩍이네! 저주만 안 걸렸으면 좋겠구먼, 몬.",  -- 3749
+        "공짜로 보물 두고 가는 놈은 없어. 뒤 조심혀.",  -- 3750
+        "드디어 안목 있는 물건이군.",  -- 3751
+        "먼지투성이네. 그래도 가져가지.",  -- 3752
+        "대박! 아니... 아주 소박한 발견이야.",  -- 3753
+        "발견 수수료는 전부 다!",  -- 3754
+        "남들은 잃었고, 눈 밝은 이는 되찾지.",  -- 3755
+        "덜떨어진 탐색자들이 뭘 놓쳤는지 보자고.",  -- 3756
+        "바람이 이끄니, 저것 좀 봐!",  -- 3757
+        "길에서 만난 선물이야. 잊지 말고 보답해야지.",  -- 3758
+        "어디서 났는지 기억해 둬야지.",  -- 3759
+        "일지에 한 쪽이 더 늘었군.",  -- 3760
+        "제 종치고는 묵직해. 잘 먹고 지냈나 봐.",  -- 3761
+        "큰 놈이야. 제대로 버티더라.",  -- 3762
+        "저만한 크기는 흔치 않지.",  -- 3763
+        "팔이 먼저 알아차렸어.",  -- 3764
+        "미끼값도 겨우 하겠네. 친구들한텐 더 컸다고 해도 돼.",  -- 3765
+        "작은 놈이야. 한 철만 더 있었으면 제법이었을 텐데.",  -- 3766
+        "작아도 한 마리는 한 마리지.",  -- 3767
+        "물고기라기보단 가능성이야.",  -- 3768
+        "도미는 턱이 대단해. 바늘 뺄 때 손가락 조심해야지.",  -- 3769
+        "메기는 수염으로 바닥을 더듬어. 흙탕물쯤은 문제도 아니지.",  -- 3770
+        "장어는 온통 근육과 점액이야. 바늘에서 빼는 것도 한바탕 싸움이지.",  -- 3771
+        "연어는 물살을 거슬러 헤엄쳐. 고집일까, 집 가는 길을 아는 걸까?",  -- 3772
+        "송어는 차고 맑고 흐르는 물을 좋아하고, 그림자에도 놀라.",  -- 3773
+        "대구는 정직한 먹거리야. 담백하고 든든하고, 절이면 오래 가.",  -- 3774
+        "고등어가 한 마리 있으면 대개 떼가 있지.",  -- 3775
+        "다랑어는 빠르라고 생긴 놈이야. 끝까지 당기더라.",  -- 3776
+        "잔챙이지. 그래도 한 팬 가득이면 한 끼는 돼.",  -- 3777
+        "가재는 미끼를 문다기보다 붙들고 안 놓는 거야.",  -- 3778
+        "오징어네. 먹물 조심.",  -- 3779
+        "농어는 거세게 버티고 틈만 나면 뛰어올라.",  -- 3780
+        "이 녀석들은 잔잔한 물에만 있어. 남들이 모르는 걸 아는 걸까?",  -- 3781
+        "이런 놈의 힘은 낚싯줄 끝에서 알게 되지.",  -- 3782
+        "낚싯줄이 물에 있는 동안은 달리 정할 게 없어.",  -- 3783
+        "여기 얼마나 서 있었지?",  -- 3784
+        "잔잔한 물. 생각할 시간이야.",  -- 3785
+        "저 아래엔 또 뭐가 있을까.",  -- 3786
+        "이 자리에서 또 누가 낚싯줄을 드리웠을까?",  -- 3787
+        "한 번 더 던질까, 다시 길을 갈까?",  -- 3788
+        "물고기는 아니네. 누가 찾고 있을지도 몰라.",  -- 3789
+        "물은 별걸 다 돌려주는군.",  -- 3790
+        "저 아래 꽤 오래 있었나 봐.",  -- 3791
+        "노리던 건 아닌데. 어쩌다 저 아래까지 갔을까?",  -- 3792
+        "누군가 두고 갔네. 다시 올 생각이었을까?",  -- 3793
+        "누가 챙겨 둔 걸까, 그 사람은 어떻게 됐을까?",  -- 3794
+        "이건 여기 얼마나 있었을까?",  -- 3795
+        "아직 주인이 있는 물건일까?",  -- 3796
+        "닫힌 뚜껑은 하나하나가 다 물음이지.",  -- 3797
+        "멈춰 설 만했어.",  -- 3798
+        "왜 이런 걸 두고 갔을까?",  -- 3799
+        "분명 누군가 애타게 찾았을 거야.",  -- 3800
+        "바닥에서 올라온 거네. 누가 떨어뜨렸을까?",  -- 3801
+        "낚싯줄에 상자라니. 안에 뭐가 들었을까?",  -- 3802
+        "비가 오려나 봐. 한 시간 안에 길이 진창이 되겠어.",  -- 3803
+        "첫 빗방울이다. 어디선가 농부 하나는 반기겠지.",  -- 3804
+        "비다. 갑자기 온통 젖은 흙냄새야.",  -- 3805
+        "비가 오기 시작했네. 이런 데서 비 피할 지붕이 있는 사람이 있을까?",  -- 3806
+        "나뭇잎 위로 비가 떨어지고, 이내 다른 모든 것 위로도.",  -- 3807
+        "폭우네. 빗소리에 아무것도 안 들려.",  -- 3808
+        "비가 억수같이 쏟아져. 길마다 개울이 됐어.",  -- 3809
+        "금세 흠뻑 젖었어. 오늘 밤 이 가방 속에 마른 게 남아 있을까?",  -- 3810
+        "제대로 된 폭풍이야. 짐승들도 다 조용해졌어.",  -- 3811
+        "눈이 사뿐히 내려. 세상이 그 아래서 고요해져.",  -- 3812
+        "소매에 눈송이가. 하나하나 모양이 다 다르다던데.",  -- 3813
+        "눈이 온다. 이제 발자국 쫓기가 쉽겠어. 내 발자국도 마찬가지고.",  -- 3814
+        "바람에 눈이 섞였어. 여긴 밤에 얼마나 추워질까?",  -- 3815
+        "눈이 내려. 눈에 덮이니 모든 게 새것 같아.",  -- 3816
+        "진짜 눈보라야. 몇 걸음 앞도 안 보여.",  -- 3817
+        "눈이 옆으로 몰아쳐. 여기선 다들 어디서 피하지?",  -- 3818
+        "사방이 하얘. 길이 어느 쪽이었더라?",  -- 3819
+        "바람에 모래가 섞였어. 어디든 다 파고들어.",  -- 3820
+        "모래폭풍이 몰려와. 눈은 내리깔고, 입은 다물고.",  -- 3821
+        "벌써 이 사이에 모래가 씹혀. 여기 사람들은 어떻게 견디지?",  -- 3822
+        "지평선이 갈색이 됐어. 모래가 온다.",  -- 3823
+        "비가 그쳤어. 온통 물방울이 맺혀 반짝여.",  -- 3824
+        "날이 갠다. 공기에서 씻긴 냄새가 나.",  -- 3825
+        "비가 끝났어. 이제 웅덩이마다 하늘이 담겼네.",  -- 3826
+        "구름이 걷히고 있어. 실컷 젖었네.",  -- 3827
+        "눈이 그쳤어. 어디에서도 소리 하나 안 나.",  -- 3828
+        "눈이 잦아들었어. 이제 발자국이 다 드러나겠지.",  -- 3829
+        "눈은 더 안 내려. 추위는 그대로지만.",  -- 3830
+        "모래가 가라앉았어. 지평선이 돌아왔네.",  -- 3831
+        "바람이 잦아들었어. 사막 절반이 내 장화에 따라 들어왔네.",  -- 3832
+        "모래폭풍이 지나갔어. 모든 게 한층 더 누레졌어.",  -- 3833
+        "오그리마 바로 밑에 불의 동굴이라니. 위에 사는 이들은 생각이나 해 봤을까?",  -- 3834
+        "불타는 칼날단이 이 아래 자리를 잡았어. 머리 위엔 도시가 통째로 있는데.",  -- 3835
+        "데피아즈단이 낡은 광산을 은신처로 만들었어. 배 한 척 들어갈 자리까지.",  -- 3836
+        "그렇게 파 내려간 곳이 결국 데피아즈단의 소굴이 됐군.",  -- 3837
+        "한 드루이드가 에메랄드의 꿈으로 이 땅을 치유하러 왔었지. 어떻게 됐는지는 이 동굴이 말해 줘.",  -- 3838
+        "메마른 불모의 땅 밑에 이렇게 물이 많다니. 여기서 치유를 시작하려 한 것도 무리는 아니야.",  -- 3839
+        "아루갈이 늑대인간을 소환했고, 놈들이 이 성채를 덮쳤지.",  -- 3840
+        "은빛소나무 숲의 성 하나가 통째로 늑대인간 차지라니.",  -- 3841
+        "한때는 엘룬의 신전이었지. 물과 더 나쁜 것들이 차지하기 전까지는.",  -- 3842
+        "황혼의 망치단은 모일 곳으로 가라앉은 신전을 골랐어. 밝은 데는 절대 안 고르지.",  -- 3843
+        "스톰윈드 한복판의 감옥을 죄수들이 차지하다니.",  -- 3844
+        "바로 위에 평범한 거리가 있다고 생각하면 묘해.",  -- 3845
+        "노움들은 여기서 도시를 통째로 잃었어. 부서진 기계 하나하나가 누군가의 작품이었지.",  -- 3846
+        "트로그가 아래에서 올라왔고, 그들을 막으려던 것이 도시를 오염시켰어.",  -- 3847
+        "가시멧돼지에게 이 가시덤불은 성지야. 이렇게 들어서는 우리가 어떻게 보일까?",  -- 3848
+        "반신 아가마간이 쓰러진 자리에서 이 가시가 자랐다고 하지.",  -- 3849
+        "또 가시멧돼지의 가시덤불이군. 그 사이에서 죽은 자들이 꿈틀대. 스컬지가 여기까지 왔어.",  -- 3850
+        "누군가 가시멧돼지의 성지에서 죽은 자를 일으켜 왔어.",  -- 3851
+        "붉은십자군은 스컬지와 싸우려고 일어섰지. 언제부터 모두에게서 스컬지를 보게 됐을까?",  -- 3852
+        "이 전당은 어느 예배당 못지않게 웅장해. 지금은 여기서 무슨 설교를 할까?",  -- 3853
+        "티탄은 지금의 어느 왕국보다도 훨씬 전에 이곳을 떠났어. 그 뒤로 누가 이곳을 지나갔을까?",  -- 3854
+        "드워프들은 자기들이 어디서 왔는지 알아내려고 여길 파 왔어.",  -- 3855
+        "성난모래부족은 셀 수도 없는 모래 폭풍을 견디며 이 도시를 지켜 왔어.",  -- 3856
+        "타나리스 한복판의 트롤 도시인데, 사막은 아직도 이곳을 삼키지 못했어.",  -- 3857
+        "켄타우로스에게 이곳은 성지야. 그들의 이야기가 이 아래에서 시작됐지.",  -- 3858
+        "옛이야기가 맞다면 모든 켄타우로스는 재타르와 테라드라스의 후손이야.",  -- 3859
+        "아탈라이는 학카르를 위해 이 신전을 세웠어. 늪에 가라앉은 데는 까닭이 있지.",  -- 3860
+        "녹색용군단이 이곳을 가라앉혔고, 지금도 지켜보고 있어.",  -- 3861
+        "산속에 검은무쇠의 도시가 통째로 있다니. 길을 다 익히려면 얼마나 걸릴까?",  -- 3862
+        "이 아래에서 검은무쇠는 좋든 싫든 라그나로스를 따라야 해.",  -- 3863
+        "오크와 검은용이 모두 같은 산을 원하는군.",  -- 3864
+        "이 위에선 렌드 블랙핸드가 대족장을 자처해. 모든 오크가 동의하진 않겠지.",  -- 3865
+        "한때는 나이트 엘프의 도시였지. 남은 자리엔 오우거와 사티로스가 눌러앉았어.",  -- 3866
+        "그 옛 학문의 터에 이제는 오우거가 왕을 세웠군.",  -- 3867
+        "카엘 다로우 아래의 강령술 학교라. 이런 수업엔 누가 지원할까?",  -- 3868
+        "이 땅은 한때 바로브 가문의 것이었어. 지금 모습을 보면 뭐라고 할까?",  -- 3869
+        "한때는 살아 있는 도시였어. 아서스가 다시는 그럴 수 없게 만들었지.",  -- 3870
+        "도시 일부는 아직도 불타고 있어. 어떤 이야기는 끝나지 않고 잦아든 채 타오르지.",  -- 3871
+        "온통 불길이고, 그 한가운데에 라그나로스가 있어.",  -- 3872
+        "검은용이 둥지를 점잖게 내줄 리 없지.",  -- 3873
+        "어둠 속에서 기다리는 것이 하나 줄었군.",  -- 3874
+        "무엇을, 누구를 위해 지키고 있었을까?",  -- 3875
+        "그리워할 누군가가 있을까?",  -- 3876
+        "저 이야기는 여기서 끝이군. 어떻게 시작됐을까?",  -- 3877
+        "%s. 찬찬히 둘러볼 만한 곳이야.",  -- 3878
+        "%s. 누가 여길 집이라 부를까, 살기는 어떨까?",  -- 3879
+        "%s. 눈을 크게 떠야지. 어느 곳이나 나름의 골칫거리가 있으니.",  -- 3880
+        "%s. 이런 곳엔 어떤 이야기가 전해질까?",  -- 3881
+        "“%s”, 끝냈어. 단순한 심부름은 아니었지.",  -- 3882
+        "“%s”, 마무리했어. 치른 값만큼의 일이었을까?",  -- 3883
+        "“%s”, 마쳤어. 누군가의 하루가 나아졌겠지.",  -- 3884
+        "“%s”, 끝냈어. 이제 그들은 어떻게 될까.",  -- 3885
+        "이걸로 내 일지에 같은 게 %d개야.",  -- 3886
+        "내 일지에 같은 게 처음 오른 곳은 여기였지: %s.",  -- 3887
+        "같은 것 중 가장 무거운 건 아직도 %s짜리야. 낚은 곳: %s.",  -- 3888
+        "이 물가에 온 뒤로 같은 게 벌써 %d개째야.",  -- 3889
+        "여기서 시작한 뒤로 %d마리를 놓쳤어. 이번 건 안 놓쳤지.",  -- 3890
+        "일지의 %d번째 수확이야.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "내 일지에 새로 올릴 거야.",  -- 3894
+        "지금까지 최고는 %s였어.",  -- 3895
+        "세기 시작한 뒤로 이런 발견이 %d번째야.",  -- 3896
+        "%s, 쓰러졌다.",  -- 3897
+        "또 %s. 이걸로 %d번째야.",  -- 3898
+        "아는 싸움이야. 이걸로 %d번째야.",  -- 3899
+        "오늘 아까",  -- 3900
+        "며칠 전",  -- 3901
+        "일주일쯤 전",  -- 3902
+        "몇 주 전",  -- 3903
+        "몇 달 전",  -- 3904
+        "다시 %s. 마지막으로 온 건 %s였다.",  -- 3905
+        "또 %s. 마지막으로 여기 있었던 건 %s.",  -- 3906
+        "다시 여기, %s. 마지막으로 지나간 건 %s.",  -- 3907
+        "다시 %s. 마지막으로 온 건 %s였고, 그때는 %d레벨이었다.",  -- 3908
+        "또 %s. 마지막으로 여기 있었던 건 %s, %d레벨 때였다.",  -- 3909
+        "그때 여기 사람들 일을 꽤 많이 해 줬다.",  -- 3910
+        "그때 여기 사람들 일을 몇 가지 해 줬다.",  -- 3911
+        "그때 여기 사람들 일을 하나 해 줬다.",  -- 3912
+        "낚시도 한참 했었다.",  -- 3913
+        "%s. 내 일지에 여기서 낚은 기록: %d개.",  -- 3914
+        "%s: 세기 시작한 뒤로 여기서 끝낸 일이 %d건.",  -- 3915
+        "내 캐릭터의 한마디",  -- 3916
+        "가끔 캐릭터가 낚은 것, 상자, 던전 우두머리, 새로운 장소, 날씨 변화, 끝낸 퀘스트에 대해 한마디 해요. 종족 말투로 소리 내어 말하거나, 담담한 말로 속으로 생각해요. 화면에만 보이고 대화창에는 절대 올라가지 않으며 전투 중에는 나오지 않아요. 내레이션이 켜져 있어야 해요",  -- 3917
+        "%d 흡수",  -- 3918
+        "오른쪽 목록",  -- 3919
+        "가운데에 하나씩",  -- 3920
+        "치명타 치유 %d회",  -- 3921
+        "치명타 %d회",  -- 3922
+        "심판",  -- 3923
+        "큰 순간: 위치",  -- 3924
+        "캐릭터 오른쪽 재사용 대기시간 알림 바로 위의 블록(최신이 알림에 가장 가깝고, 이전 것은 흐려지며 위로 올라감) 또는 가운데에 하나씩",  -- 3925
+        "큰 순간이 어떻게 보이고 느껴지는지 보여줌",  -- 3926
+        "이야기는 지금은 영어로만 쓰여 있습니다.",  -- 3927
+        "이야기가 꺼져 있습니다: /cchud stories on (내레이션도 켜져 있어야 합니다).",  -- 3928
+        "이야기는 전투에서 벗어날 때까지 미뤄집니다.",  -- 3929
+        "지금은 떠오르는 이야기가 없습니다.",  -- 3930
+        "이야기를 30분 미뤘습니다. /cchud story 로 더 일찍 들을 수 있습니다.",  -- 3931
+        "이야기: 멈춤, 계속, 또는 지금 하나 듣기",  -- 3932
+        "이야기: 지금은 말고",  -- 3933
+        "아직 표시할 만한 것이 나오지 않았습니다.",  -- 3934
+        "표시함: %s",  -- 3935
+        "지금은 이곳에 대해 더 떠오르는 생각이 없습니다.",  -- 3936
+        "이제 이 캐릭터는 어떤 이야기도 들은 적이 없습니다.",  -- 3937
+        "이야기 리허설: 켜짐. 이야기가 훨씬 빨리, 걸어 다닐 때도 나오며, 나중에 다시 읽을 수 있게 하나하나 기록됩니다. /cchud storytest flag <메모> 로 마지막 것을 표시하고, /cchud storytest off 로 끝냅니다.",  -- 3938
+        "이야기 리허설: 꺼짐. 이야기가 평소 속도로 돌아갑니다.",  -- 3939
+        "이야기 리허설이 켜져 있습니다: /cchud storytest off 로 끝냅니다.",  -- 3940
+        "듣고 있는 이야기를 멈추거나 이어 갑니다. 없으면 지금 하나를 들려줍니다",  -- 3941
+        "듣고 있는 이야기를 멈추고 이야기를 30분 미룹니다",  -- 3942
+        "이야기 시험해 보기: 훨씬 빨리, 걸어 다닐 때도, 하나하나 기록. here: 지금 이곳에 대한 생각; flag <메모>: 마지막 것 표시; reset: 모두 다시 듣기",  -- 3943
+        "명예",  -- 3944
+        "다음 보상 중 하나를 선택하세요:",  -- 3945
+        "보상",  -- 3946
+        "작별 인사",  -- 3947
+        "확인",  -- 3948
+        "수락",  -- 3949
+        "거절",  -- 3950
+        "필요한 아이템:",  -- 3951
+        "퀘스트 완료",  -- 3952
+        "먼저 보상을 선택하세요.",  -- 3953
+        "현재 착용 중",  -- 3954
+        "일시 정지",  -- 3955
+        "건너뛰기",  -- 3956
+        "경험치 %d",  -- 3957
+        "퀘스트 목표",  -- 3958
+        "아래에 더 있음: 오른쪽 스틱",  -- 3959
+        "아래에 더 있음: 마우스 휠",  -- 3960
+        "재개",  -- 3961
+        "%s 길게 눌러 건너뛰기",  -- 3962
+        "컨트롤러가 다른 창에 있어서 방향 패드로 대답을 고를 수 없습니다. %s 버튼을 눌러 이쪽으로 가져오세요.",  -- 3963
+        "%s 버튼을 한 번 더 눌러 퀘스트를 완료하세요.",  -- 3964
+        "한 번 더 클릭하여 퀘스트를 완료하세요.",  -- 3965
+        "%s 버튼을 눌러 이 보상을 선택하세요.",  -- 3966
+        "클릭하여 이 보상을 선택하세요.",  -- 3967
+        "수집함",  -- 3968
+        "다른 아이템으로 수집함",  -- 3969
+        "아직 수집하지 않음",  -- 3970
+        "외형",  -- 3971
+        "세트를 고르면 그 조각들이 의상에 적용됩니다. %s 버튼을 눌러 유지하세요. 그 전에는 비용이 들지 않습니다.",  -- 3972
+        "수집품을 살펴보는 중...",  -- 3973
+        "의상이 원래대로 돌아왔습니다.",  -- 3974
+        "%s: %d/%d개 조각 적용.",  -- 3975
+        "%d개는 이 의상에 적용할 수 없었습니다.",  -- 3976
+        "완성한 세트 1개",  -- 3977
+        "조각을 가진 세트 1개",  -- 3978
+        "완성한 세트 %d개",  -- 3979
+        "조각을 가진 세트 %d개",  -- 3980
+        "착용할 수 없음",  -- 3981
+        "없음",  -- 3982
+        "조각 %d개 모두",  -- 3983
+        "%d/%d개 조각",  -- 3984
+        "없음: %s",  -- 3985
+        "아직 완성한 세트가 없습니다. %s 버튼을 눌러 모든 세트를 보세요.",  -- 3986
+        "모든 세트 보기",  -- 3987
+        "아직 세트가 없습니다. 녹색 철 투구와 녹색 철 건틀릿처럼 이름이 같은 아이템은 하나라도 가지면 여기에 나타납니다.",  -- 3988
+        "되돌리기",  -- 3989
+        "완성한 세트만",  -- 3990
+        "사용자 세트 %s을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.",  -- 3991
+        "삭제",  -- 3992
+        "먼저 사용자 세트에 커서를 올리세요.",  -- 3993
+        "%s  사용자 세트 삭제",  -- 3994
     },
     ptBR = {
         "erro:",  -- 1
@@ -27444,7 +27432,7 @@ local TRANSLATIONS = {
         "Ainda dá um ponto de vez em quando, então faça agora: %s usa.",  -- 3445
         "Agora está cinza para você, então não dá perícia. Fabrique para %s.",  -- 3446
         "Os guias sobem este trecho coletando %s.",  -- 3447
-        "%s: no máximo %d para chegar a %d. Você tem %d, faltam no máximo %d.",  -- 3448
+        "mais %d",  -- 3448
         "para %s",  -- 3449
         "É mais barato comprar do que fabricar com %s",  -- 3450
         "Feito com %s",  -- 3451
@@ -27461,538 +27449,536 @@ local TRANSLATIONS = {
         "até x%d",  -- 3462
         "guarde, e mais %d, para %s (%d)",  -- 3463
         "guarde para %s (%d)",  -- 3464
-        "até %d",  -- 3465
-        "Clique em uma entrada para farmá-la.",  -- 3466
-        "Farmar tudo",  -- 3467
-        "O plano",  -- 3468
-        "Farmar isto",  -- 3469
-        "Com o banco",  -- 3470
-        "Ocultar",  -- 3471
-        "Usar o plano",  -- 3472
-        "duas vezes para ocultar",  -- 3473
-        "Nada aqui para experimentar.",  -- 3474
-        "%d adicionado(s) à lista de farm.",  -- 3475
-        "Nada faltando: você tem o necessário.",  -- 3476
-        "Abra a janela de uma profissão para fazer um plano.",  -- 3477
-        "O Mentor (plano de evolução): mostrar / ocultar",  -- 3478
-        "mostra o plano de evolução da última janela de profissão aberta, com os botões do controle nele",  -- 3479
-        "À esquerda das missões",  -- 3480
-        "À direita das missões",  -- 3481
-        "Abaixo das missões",  -- 3482
-        "A lista de farm está cheia.",  -- 3483
-        "Lista de farm: %s, %d desejados.",  -- 3484
-        "Farm",  -- 3485
-        "mais %d",  -- 3486
-        "Nada para farmar ainda.",  -- 3487
-        "Clique em uma entrada para escolhê-la.",  -- 3488
-        "Uma pilha a mais",  -- 3489
-        "Tirar",  -- 3490
-        "Limpar",  -- 3491
-        "Tirar tudo da lista de farm?",  -- 3492
-        "Lista de farm: escolher / pronto",  -- 3493
-        "Lista de farm: adicionar o item que você aponta",  -- 3494
-        "Isso não está na lista de farm.",  -- 3495
-        "A lista de farm está vazia.",  -- 3496
-        "Lista de farm: onde fica",  -- 3497
-        "a lista de farm à esquerda da lista de missões, à direita dela ou abaixo das missões",  -- 3498
-        "a lista de farm ao lado da lista de missões: escolha com o controle; add <item> [quantos], remove <item>, clear, ou left / right / bottom para o lugar",  -- 3499
-        "Porcentagem de ameaça",  -- 3500
-        "sua parte da ameaça como número ao lado do ícone de ameaça, no quadro do alvo e nas placas de nome",  -- 3501
-        "Número de vida",  -- 3502
-        "a vida restante, abreviada (12.3k), na barra (não nas placas compactas, onde a porcentagem basta)",  -- 3503
-        "Seus debuffs",  -- 3504
-        "seus debuffs na unidade, acima do nome dela, com o tempo",  -- 3505
-        "Debuffs de todos",  -- 3506
-        "os debuffs que o jogo marca para as placas de nome de todos, não só os seus",  -- 3507
-        "Buffs do inimigo",  -- 3508
-        "os bônus de um inimigo ao lado das penalidades: os que importam (importantes, enfurecido ou que você pode dissipar ou roubar), ou todos quando Só os efeitos que importam está desligado",  -- 3509
-        "Ícone de controle de grupo",  -- 3510
-        "um ícone grande com o tempo quando a unidade está atordoada, imobilizada, amedrontada...",  -- 3511
-        "Brilho de aggro",  -- 3512
-        "um ícone de escudo e um brilho atrás do nome: vermelho enquanto ataca você, vermelho e amarelo quando você está prestes a puxá-lo, amarelo e azul quando você está perdendo, azul quando não está em você",  -- 3513
-        "Marcador de missão",  -- 3514
-        "uma marca dourada nas unidades de que suas missões ainda precisam",  -- 3515
-        "Animações das placas de identificação",  -- 3516
-        "as placas surgem aos poucos, vida baixa respira, controle de grupo cintila",  -- 3517
-        "Pequena",  -- 3518
-        "Normal",  -- 3519
-        "Grande",  -- 3520
-        "Nome completo",  -- 3521
-        "Nome curto",  -- 3522
-        "Sem nome",  -- 3523
-        "Mínimo mini",  -- 3524
-        "Tamanho das placas",  -- 3525
-        "o tamanho das barras nas placas de nome: pequenas e finas, normais ou grandes (mais largas e mais altas)",  -- 3526
-        "Nomes nas placas",  -- 3527
-        "o nome numa placa com barra de vida: completo, encurtado ou oculto (o quadro do alvo tem o nome completo; o nível e o ícone de classe ficam). Placas sem barra, como a de um PNJ amigável, sempre mantêm o nome",  -- 3528
-        "Visual das placas",  -- 3529
-        "todas as configurações das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam",  -- 3530
-        "Títulos de jogadores",  -- 3531
-        "mostra o título de um jogador junto ao nome dele",  -- 3532
-        "Guildas e funções de NPCs",  -- 3533
-        "uma linha abaixo do nome: a guilda do jogador ou o que o NPC faz",  -- 3534
-        "Barras de aliados em combate",  -- 3535
-        "as placas de identificação amigas mostram vida, recurso e lançamentos enquanto a unidade estiver em combate",  -- 3536
-        "Placas de nome amigáveis do jogo",  -- 3537
-        "as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) mantêm a aparência do jogo; as nossas só em inimigos",  -- 3538
-        "Barras de recurso",  -- 3539
-        "uma barra fina de mana, fúria ou energia abaixo da barra de vida",  -- 3540
-        "Alvo do lançamento",  -- 3541
-        "quem é o alvo de um lançamento, ao lado do nome da magia",  -- 3542
-        "Porcentagem de vida",  -- 3543
-        "a porcentagem de vida na barra",  -- 3544
-        "Nome na placa do seu alvo",  -- 3545
-        "desligado: sem nome nem nível na placa do seu alvo (eles estão no quadro do alvo)",  -- 3546
-        "Níveis nas placas de nome",  -- 3547
-        "o nível antes do nome de um inimigo, colorido pela dificuldade",  -- 3548
-        "Placas de nome compactas",  -- 3549
-        "placas de nome com cerca de metade da largura",  -- 3550
-        "Lançamentos inimigos chamativos",  -- 3551
-        "o lançamento de um inimigo pisca, incha e pulsa cada vez mais rápido até concluir, para que possa ser interrompido a tempo",  -- 3552
-        "Ícones de classe nas placas",  -- 3553
-        "o ícone de classe de um jogador antes do nome, amigo ou inimigo",  -- 3554
-        "O que os PNJs fazem, como ícones",  -- 3555
-        "um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do jogo; aparecem mesmo enquanto a própria placa está oculta até você apontar para ela)",  -- 3556
-        "NPCs amigos só ao apontar",  -- 3557
-        "as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles",  -- 3558
-        "Nomes nas coisas com que você pode interagir",  -- 3559
-        "um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: sem nome, pois o aviso do jogo já diz o que são)",  -- 3560
-        "Placas de jogadores compactas em multidões",  -- 3561
-        "numa capital, ou onde muitos jogadores se reúnem pelo mundo, as placas de outros jogadores mostram só nível, ícone de classe e primeiro nome, com uma barra fina enquanto lutam, para que uma praça cheia continue legível; quem você tem como alvo ou aponta aparece completo (em masmorras e raides o jogo desenha as placas amigas por conta própria)",  -- 3562
-        "Destacar seu grupo e guilda",  -- 3563
-        "um brilho suave atrás do nome de um jogador do seu grupo ou guilda, na cor do seu bate-papo de grupo (ou de raide) e de guilda, para reconhecê-los de passagem; a linha de guilda de um colega de guilda também ganha essa cor, e numa multidão seu grupo mantém as placas completas",  -- 3564
-        "Mini placas",  -- 3565
-        "lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; se eles têm placas ou não é uma opção do jogo)",  -- 3566
-        "Placas de nome do grupo em masmorras: só nomes",  -- 3567
-        "dentro de uma masmorra ou raide o jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las, então lá as opções do jogo são ajustadas para mostrar nomes na cor da classe, sem barras, como as nossas, com as barras do jogo de volta enquanto você luta (se as barras de aliados em combate estiverem ligadas); suas opções são restauradas quando você sai",  -- 3568
-        "Placas de nome do grupo em masmorras: ocultas",  -- 3569
-        "dentro de uma masmorra ou raide, desligar de vez as placas de nome do jogo para jogadores aliados (e deixá-las como estavam quando você sai)",  -- 3570
-        "mostra o que o jogo fornece para o nome do seu alvo (para solucionar problemas)",  -- 3571
-        "lista as placas de nome na tela e se usam nossa aparência (para solução de problemas)",  -- 3572
-        "Muito bem, então.",  -- 3573
-        "Ora, que monte.",  -- 3574
-        "Vejamos, vejamos...",  -- 3575
-        "Elune, me dê paciência.",  -- 3576
-        "Pelos naaru, que bagunça.",  -- 3577
-        "Mochila maldita.",  -- 3578
-        "Mochila arrumada é mochila leve.",  -- 3579
-        "Bah. Tralha demais.",  -- 3580
-        "Peso morto, tudo isso.",  -- 3581
-        "Paciência. A Mãe Terra provê.",  -- 3582
-        "Ei, o que temos aqui, mano?",  -- 3583
-        "Que bagunça. Indigno.",  -- 3584
-        "Tempo é dinheiro. Vamos contar.",  -- 3585
-        "Que desordem. Assim não dá.",  -- 3586
-        "Pesado demais. O vento gosta de quem viaja leve.",  -- 3587
-        "É, isso serve.",  -- 3588
-        "Graças a Elune.",  -- 3589
-        "A Luz provê.",  -- 3590
-        "Hrm. Bom o bastante.",  -- 3591
-        "Hm. Dá para lutar.",  -- 3592
-        "Viajando leve. Bom.",  -- 3593
-        "Aceitável. Por pouco.",  -- 3594
-        "Tudo catalogado. Bom.",  -- 3595
-        "Leve o bastante para o vento. Bom.",  -- 3596
-        "Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.",  -- 3597
-        "Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.",  -- 3598
-        "Lixo: %d, vale %s aqui. X para vender o que escolhi, ou Venda esperta para tudo.",  -- 3599
-        "%d destes são do banco: guardo mais iguais lá, ou eu os marquei. Depositar, e lá vão eles.",  -- 3600
-        "Só restam %d espaços. O lixo renderia %s em qualquer vendedor.",  -- 3601
-        "Só restam %d espaços. Hora de vender ou guardar algumas coisas.",  -- 3602
-        "Novos desde a última olhada: %d. O ponto dourado marca cada um.",  -- 3603
-        "Vale vender: %d. Estão todos no filtro Vender, e cada dica diz onde rende mais.",  -- 3604
-        "Lixo: %d, vale %s. O próximo vendedor pode ficar com ele.",  -- 3605
-        "Só o essencial. Nada que valha a pena vender.",  -- 3606
-        "Tudo em ordem, e %d espaços livres.",  -- 3607
-        "Seu equipamento está consertado: %s.",  -- 3608
-        "Posso consertar seu equipamento por %s; uma peça quebrada não dá armadura nem atributos.",  -- 3609
-        "Suas bolsas estão cheias. Fico com %d coisas por %s: Venda esperta, e você tem espaço de novo.",  -- 3610
-        "Dou %s por %d coisas: o lixo e o que a casa de leilões não pagaria mais. Venda esperta, e pronto.",  -- 3611
-        "Fique com os %d que a casa de leilões quer: ela paga %s a mais que eu.",  -- 3612
-        "Suas bolsas estão cheias. Venda algo antes de comprar.",  -- 3613
-        "Nada nas suas bolsas pelo que eu pagaria bem. Dê uma olhada nas minhas mercadorias.",  -- 3614
-        "%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Aperte Depositar e eu guardo tudo.",  -- 3615
-        "Guardo mais de %d coisas que você carrega. Aperte Retirar e eu completo suas bolsas antes de você partir.",  -- 3616
-        "Suas bolsas estão quase cheias. Deixe comigo o que não vai precisar na estrada.",  -- 3617
-        "Tudo seguro comigo, e suas bolsas têm %d espaços livres.",  -- 3618
-        "Nada para você hoje. Conferi duas vezes.",  -- 3619
-        "Cartas para você: %d, nada anexado. Leia quando quiser.",  -- 3620
-        "Cartas para você: %d. Dentro: %s.",  -- 3621
-        "Aperte Pegar tudo para esvaziar todas de uma vez.",  -- 3622
-        "Pagamento na entrega: %d. Essas você abre e paga por conta própria.",  -- 3623
-        "Suas bolsas estão cheias: os itens esperam nas cartas.",  -- 3624
-        "Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.",  -- 3625
-        "%s: cerca de %s pelo mapa. Você ainda não voou essa rota.",  -- 3626
-        "%s: cerca de %s, pelo seu último voo até lá.",  -- 3627
-        "%s: ainda não sei dizer quanto tempo. Voe uma vez e eu saberei.",  -- 3628
-        "%d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.",  -- 3629
-        "Sem isca no anzol. Ela soma à minha perícia, e menos escapam.",  -- 3630
-        "A isca está quase no fim. Outra no anzol mantém minha perícia.",  -- 3631
-        "Toda captura vai para o meu Guia de campo, com o peso e as estrelas. Posso abri-lo com %s entre os lances.",  -- 3632
-        "Peixes daqui que ainda não pesquei: %d. Continue lançando.",  -- 3633
-        "Já pesquei todo peixe desta água. Para outro lugar, então.",  -- 3634
-        "Nada pescado ainda. O primeiro peixe de cada água vai aqui.",  -- 3635
-        "Espécies pescadas: %d. Cada água esconde mais algumas: há um ? no painel de pesca para cada uma que não peguei lá.",  -- 3636
-        "Espécies pescadas: %d. Cada água tem os seus próprios peixes.",  -- 3637
-        "Descansado junto ao fogo: os próximos %d de experiência de abates valem o dobro.",  -- 3638
-        "Nenhum descanso acumulado. Uma noite numa estalagem ou numa cidade, e os abates dão o dobro de experiência por um tempo.",  -- 3639
-        "“%s”",  -- 3640
-        "Ora, ora, o que temos aqui?",  -- 3641
-        "Pela Luz, mais um novo!",  -- 3642
-        "Och, e tu, o que és?",  -- 3643
-        "Opa, um achado novo!",  -- 3644
-        "Uuh! Um espécime novo!",  -- 3645
-        "Fascinante! Vem com manual?",  -- 3646
-        "Pela luz de Eluna, o que é você?",  -- 3647
-        "As profundezas ainda têm o que me mostrar.",  -- 3648
-        "A Luz me mostra algo novo!",  -- 3649
-        "Ah! Ainda não nos conhecíamos, pequenino.",  -- 3650
-        "Hrm. Esse eu não conheço.",  -- 3651
-        "Ora, ora. Um recém-chegado.",  -- 3652
-        "Ah, um novo amigo! Bem-vindo, bem-vindo.",  -- 3653
-        "Todo lago guarda uma surpresa.",  -- 3654
-        "Rá! Um inimigo novo. Uma luta curta.",  -- 3655
-        "Espíritos, que bicho é esse?",  -- 3656
-        "Arrancado das profundezas. Conheço a sensação.",  -- 3657
-        "Mais um novo. Calma, estar morto não é tão ruim.",  -- 3658
-        "Um rosto novo saído da água. Saudações, pequenino.",  -- 3659
-        "A Mãe Terra ainda tem coisas para me mostrar.",  -- 3660
-        "Nunca vi um igual a tu no meu anzol, mon!",  -- 3661
-        "O que os loa tão me mandando agora?",  -- 3662
-        "Oh? Algo que eu nunca tinha visto.",  -- 3663
-        "Que exótico. E que molhado.",  -- 3664
-        "Mercadoria nova! Quanto será que rende?",  -- 3665
-        "Nunca vi um desses. Ninguém precisa saber.",  -- 3666
-        "Sem registro, até agora. Vou corrigir isso.",  -- 3667
-        "Um espécime novo. Os arquivos vão querer.",  -- 3668
-        "Algo que ainda não conheço. Os ventos continuam ensinando.",  -- 3669
-        "O vento me guiou até a água certa.",  -- 3670
-        "Isso alimentava a aldeia inteira!",  -- 3671
-        "Isso é digno da mesa do rei!",  -- 3672
-        "Och, olha só o tamanho disso!",  -- 3673
-        "Pela forja, essa é peça de museu!",  -- 3674
-        "Notável! Minha balança não foi feita para isso!",  -- 3675
-        "Novo recorde! Vou precisar de uma rede maior!",  -- 3676
-        "A luz de Eluna me sorri.",  -- 3677
-        "Uma criatura magnífica. Claro que veio até mim.",  -- 3678
-        "Pelos naarus, é magnífico!",  -- 3679
-        "Um grande presente. Dou graças.",  -- 3680
-        "Caramba, que monstro!",  -- 3681
-        "Isso sim é uma pescaria.",  -- 3682
-        "Ho ho! Esse sozinho já é um banquete!",  -- 3683
-        "Tenha paciência e veja o que vem!",  -- 3684
-        "Um adversário à altura!",  -- 3685
-        "Lutou com honra. Vai nos alimentar bem.",  -- 3686
-        "Bem. Quase senti alguma coisa.",  -- 3687
-        "Olha só. Alguma coisa estava prosperando lá embaixo.",  -- 3688
-        "A Mãe Terra está generosa hoje.",  -- 3689
-        "Isso merece um cachimbo sossegado de botão-da-paz.",  -- 3690
-        "Uou, mon! É grandão demais!",  -- 3691
-        "Os loa tão generosos. Vão querer algo de volta.",  -- 3692
-        "Isso sim está à minha altura.",  -- 3693
-        "Magnífico. Naturalmente.",  -- 3694
-        "Tchi-tchim! Olha o tamanho disso!",  -- 3695
-        "E quando eu contar, vai ser o dobro do tamanho!",  -- 3696
-        "Excepcional. E nenhum espírito precisou me dar.",  -- 3697
-        "Notável. Nossos eruditos teriam inveja.",  -- 3698
-        "Um grande presente! Por este fico devendo ao vento.",  -- 3699
-        "Vejam só! Uma dívida que pago com gosto.",  -- 3700
-        "E assim se acaba!",  -- 3701
-        "A Luz está conosco!",  -- 3702
-        "Rá! Pro chão, e fica aí!",  -- 3703
-        "Isso vale uma rodada de cerveja!",  -- 3704
-        "Hipótese confirmada: nós vencemos!",  -- 3705
-        "Teste concluído! Quase sem explosões!",  -- 3706
-        "A luz de Eluna te julgou.",  -- 3707
-        "Está feito. Nunca houve dúvida de verdade.",  -- 3708
-        "A Luz prevalece!",  -- 3709
-        "Acabou. Que não incomode mais ninguém.",  -- 3710
-        "Desta vez, fica no chão.",  -- 3711
-        "Fim da caçada.",  -- 3712
-        "Boa luta! E então, quem está com fome?",  -- 3713
-        "Solte o ar. Acabou.",  -- 3714
-        "Vitória! Lok'tar!",  -- 3715
-        "Você lutou bem. Morra com honra.",  -- 3716
-        "Fique morto. Alguns de nós não puderam.",  -- 3717
-        "Bem-vindo ao outro lado. Com o cheiro a gente se acostuma.",  -- 3718
-        "Agora caminhe com os ancestrais.",  -- 3719
-        "Está feito. Que a terra descanse.",  -- 3720
-        "Fica aí, mon, e leva teu juju ruim contigo!",  -- 3721
-        "Os loa viram tudo. Tomara que tenham gostado.",  -- 3722
-        "Impecável. Como esperado.",  -- 3723
-        "Que cansativo. O próximo?",  -- 3724
-        "Rá! Vocês VIRAM isso?",  -- 3725
-        "Pacote pequeno, final grandioso!",  -- 3726
-        "Perícia e estudo. Não precisamos de mais nada.",  -- 3727
-        "Mais uma prova do que podemos fazer por conta própria.",  -- 3728
-        "Os ventos estavam conosco. Devemos isso a eles.",  -- 3729
-        "Está feito. Deem ao vento o que lhe é devido.",  -- 3730
-        "Pela Luz, olha só isso!",  -- 3731
-        "Com isso a gente atravessa o inverno!",  -- 3732
-        "Och, isso sim é um tesourinho!",  -- 3733
-        "Opa, valeu a pena cavar!",  -- 3734
-        "Uuh, o que tem dentro? O que tem dentro?",  -- 3735
-        "Uma caixa surpresa! Minhas favoritas!",  -- 3736
-        "O que outros perdem, Eluna revela.",  -- 3737
-        "Bem escondido. Mas não o bastante.",  -- 3738
-        "Uma bênção inesperada!",  -- 3739
-        "A perda de alguém. Que tenha bom uso.",  -- 3740
-        "Hrm. Esse eu farejei de longe.",  -- 3741
-        "Vamos ver o que valia a pena esconder.",  -- 3742
-        "Uh, um presente! Para mim?",  -- 3743
-        "Toda caixa guarda uma história. Algumas guardam petiscos.",  -- 3744
-        "Espólio! Bom.",  -- 3745
-        "Pegue. Quem deixou não soube guardar.",  -- 3746
-        "O antigo dono não está reclamando.",  -- 3747
-        "Um presente dos queridos falecidos. Não vou recusar.",  -- 3748
-        "Levemos só o que precisamos.",  -- 3749
-        "Que quem deixou isto esteja em paz.",  -- 3750
-        "Uuh, que brilho! Tomara que não teja amaldiçoado, mon.",  -- 3751
-        "Ninguém larga tesouro de graça. Fica de olho nas costas.",  -- 3752
-        "Enfim, algo de bom gosto.",  -- 3753
-        "Empoeirado. Mesmo assim, fico com ele.",  -- 3754
-        "Bolada! Quer dizer... um achado bem modesto.",  -- 3755
-        "Taxa de quem achou: tudo!",  -- 3756
-        "Perdido por outros. Recuperado por quem sabe olhar.",  -- 3757
-        "Vejamos o que buscadores menores deixaram passar.",  -- 3758
-        "O vento guia, e vejam o que há ali!",  -- 3759
-        "Um presente do caminho. Lembre-se de dar algo em troca.",  -- 3760
-        "Bom lembrar de onde veio.",  -- 3761
-        "Mais uma página para o diário.",  -- 3762
-        "Pesado para a espécie. Esse andou comendo bem.",  -- 3763
-        "Um grandão. Discutiu como se deve.",  -- 3764
-        "Não se vê muito desse tamanho.",  -- 3765
-        "Meus braços sentiram esse.",  -- 3766
-        "Mal valeu a isca. Para os amigos, pode dizer que era maior.",  -- 3767
-        "Um pequeno. Mais uma temporada e seria uma bela pesca.",  -- 3768
-        "Pequeno, mas conta.",  -- 3769
-        "Mais promessa que peixe.",  -- 3770
-        "Os pargos têm mandíbulas de respeito. Cuidado com os dedos no anzol.",  -- 3771
-        "Os bagres tateiam o fundo com os bigodes. Água barrenta não atrapalha.",  -- 3772
-        "Enguias são só músculo e gosma. Tirar uma do anzol é outra luta.",  -- 3773
-        "O salmão nada contra a correnteza. É teimosia, ou ele sabe o caminho de casa?",  -- 3774
-        "A truta gosta de água fria, limpa e corrente, e se assusta com uma sombra.",  -- 3775
-        "Bacalhau é comida honesta: simples, sustenta e salgado dura muito.",  -- 3776
-        "Onde há uma cavala, geralmente há um cardume.",  -- 3777
-        "Os atuns são feitos para a velocidade. Esse não parou de puxar.",  -- 3778
-        "Peixe miúdo. Uma frigideira cheia ainda dá uma refeição.",  -- 3779
-        "Lagostas, mais do que morder a isca, se agarram e não soltam.",  -- 3780
-        "Uma lula. Cuidado com a tinta.",  -- 3781
-        "Os robalos brigam duro e saltam quando podem.",  -- 3782
-        "Esses ficam em água calma. Será que sabem algo que os outros não sabem?",  -- 3783
-        "A força dele se mede na ponta da linha.",  -- 3784
-        "Enquanto a linha está na água, não há mais nada a decidir.",  -- 3785
-        "Há quanto tempo estou aqui de pé?",  -- 3786
-        "Água calma. Tempo para pensar.",  -- 3787
-        "O que mais será que há lá embaixo?",  -- 3788
-        "Quem mais já lançou a linha deste mesmo lugar?",  -- 3789
-        "Mais um arremesso, ou de volta à estrada?",  -- 3790
-        "Não é peixe. Alguém pode estar sentindo falta.",  -- 3791
-        "A água devolve de tudo.",  -- 3792
-        "Isso estava lá embaixo havia um tempo.",  -- 3793
-        "Não era o que eu procurava. Como foi parar lá embaixo?",  -- 3794
-        "Alguém deixou isto para trás. Pretendia voltar?",  -- 3795
-        "Quem guardou isto, e o que foi feito dessa pessoa?",  -- 3796
-        "Há quanto tempo isto está aqui?",  -- 3797
-        "Será que ainda pertence a alguém?",  -- 3798
-        "Toda tampa fechada é uma pergunta.",  -- 3799
-        "Valeu a parada.",  -- 3800
-        "Por que alguém largaria uma coisa dessas?",  -- 3801
-        "Alguém deve ter sentido falta disto.",  -- 3802
-        "Isso subiu lá do fundo. Quem terá deixado cair?",  -- 3803
-        "Uma caixa na linha. O que será que tem dentro?",  -- 3804
-        "Vem chuva aí. Em uma hora a estrada vira lama.",  -- 3805
-        "As primeiras gotas. Em algum lugar um fazendeiro está contente.",  -- 3806
-        "Chuva. De repente tudo cheira a terra molhada.",  -- 3807
-        "Começou a chover. Quem por aqui tem um teto pra se abrigar?",  -- 3808
-        "Chuva nas folhas, depois em todo o resto.",  -- 3809
-        "Que aguaceiro. Mal dá pra ouvir outra coisa.",  -- 3810
-        "Chove a cântaros. Cada trilha virou um riacho.",  -- 3811
-        "Tudo encharcado em um minuto. Vai sobrar algo seco nessas bolsas esta noite?",  -- 3812
-        "Uma tempestade de verdade. Os bichos ficaram todos quietos.",  -- 3813
-        "Neve caindo de leve. O mundo silencia debaixo dela.",  -- 3814
-        "Flocos de neve na manga. Dizem que não há dois iguais.",  -- 3815
-        "Está nevando. Vai ser fácil seguir rastros agora, e alguém seguir os meus também.",  -- 3816
-        "Neve no vento. Quanto frio faz aqui à noite?",  -- 3817
-        "A neve está caindo. Tudo parece mais novo debaixo dela.",  -- 3818
-        "Uma nevasca de verdade. Mal se vê a alguns passos.",  -- 3819
-        "A neve vem de lado. Onde é que alguém se abriga por aqui?",  -- 3820
-        "Branco por todo lado. Para que lado era a estrada?",  -- 3821
-        "Areia no vento. Entra em tudo.",  -- 3822
-        "Lá vem uma tempestade de areia. Olhos baixos, boca fechada.",  -- 3823
-        "Já tem areia nos meus dentes. Como o povo daqui aguenta?",  -- 3824
-        "O horizonte ficou marrom. Vem areia.",  -- 3825
-        "A chuva parou. Tudo pinga e brilha.",  -- 3826
-        "Está abrindo. O ar tem cheiro de lavado.",  -- 3827
-        "Acabou a chuva. Agora as poças têm o céu dentro delas.",  -- 3828
-        "As nuvens estão se abrindo. Que belo banho.",  -- 3829
-        "A neve parou. Nem um som em lugar nenhum.",  -- 3830
-        "A neve diminuiu. Agora toda pegada vai aparecer.",  -- 3831
-        "Não cai mais neve. Mas o frio fica.",  -- 3832
-        "A areia assentou. O horizonte voltou.",  -- 3833
-        "O vento baixou. Metade do deserto veio junto nas minhas botas.",  -- 3834
-        "A tempestade de areia passou. Tudo ficou um tom mais amarelo.",  -- 3835
-        "Uma caverna de fogo bem debaixo de Orgrimmar. Será que quem vive em cima pensa nisso?",  -- 3836
-        "A Lâmina Ardente se instalou aqui embaixo, com uma cidade inteira sobre a cabeça.",  -- 3837
-        "Os Défias fizeram de uma mina velha um esconderijo, com espaço para um navio.",  -- 3838
-        "Tanta escavação, para acabar abrigando os Défias.",  -- 3839
-        "Um druida veio curar a terra por meio do Sonho Esmeralda. Estas cavernas mostram no que deu.",  -- 3840
-        "Toda esta água sob os secos Sertões. Não admira que alguém achasse que a cura podia começar aqui.",  -- 3841
-        "Arugal invocou os worgens, e eles tomaram esta fortaleza.",  -- 3842
-        "Uma fortaleza inteira em Pinhaprata, e quem manda são os worgens.",  -- 3843
-        "Isto já foi um templo de Eluna, antes que a água e coisas piores o tomassem.",  -- 3844
-        "O Martelo do Crepúsculo escolheu um templo afundado para se reunir. Nunca é um lugar alegre.",  -- 3845
-        "Uma prisão no meio de Ventobravo, e os presos tomaram conta dela.",  -- 3846
-        "Estranho pensar que logo acima há ruas bem comuns.",  -- 3847
-        "Aqui os gnomos perderam a cidade inteira. Cada máquina quebrada foi o trabalho de alguém.",  -- 3848
-        "Os troggs subiram das profundezas, e o que devia detê-los envenenou a cidade.",  -- 3849
-        "Para os javatuscos, estes espinhos são sagrados. O que devem pensar de nós, entrando assim?",  -- 3850
-        "Contam que estes espinhos cresceram onde o semideus Agamaggan caiu.",  -- 3851
-        "Outra vez espinhos dos javatuscos, e mortos se mexendo entre eles. O Flagelo chegou até aqui.",  -- 3852
-        "Alguém andou erguendo os mortos em chão sagrado para os javatuscos.",  -- 3853
-        "A Cruzada Escarlate surgiu para combater o Flagelo. Quando passou a vê-lo em todo mundo?",  -- 3854
-        "Estes salões são grandiosos como qualquer capela. O que se prega neles agora?",  -- 3855
-        "Os titãs deixaram este lugar muito antes dos reinos de hoje. Quem passou por aqui desde então?",  -- 3856
-        "Os anões escavam aqui em busca de respostas sobre sua origem.",  -- 3857
-        "Os trolls Fúria da Areia mantêm esta cidade há mais tempestades de areia do que se pode contar.",  -- 3858
-        "Uma cidade troll em pleno Tanaris, e o deserto ainda não a engoliu.",  -- 3859
-        "Para os centauros, este lugar é sagrado. A história deles começou aqui embaixo.",  -- 3860
-        "Se a velha lenda for verdadeira, todo centauro descende de Zaetar e Theradras.",  -- 3861
-        "Os Atal'ai ergueram este templo para Hakkar. Não foi à toa que afundou no pântano.",  -- 3862
-        "A revoada verde afundou este lugar e ainda o vigia.",  -- 3863
-        "Uma cidade Ferro Negro inteira dentro da montanha. Quanto tempo leva para aprender todos os caminhos?",  -- 3864
-        "Aqui embaixo os Ferro Negro respondem a Ragnaros, gostem ou não.",  -- 3865
-        "Orcs e dragões negros, todos querendo a mesma montanha.",  -- 3866
-        "Aqui em cima, Rend Mão Negra se diz Chefe Guerreiro. Nem todo orc concordaria.",  -- 3867
-        "Isto já foi uma cidade dos elfos noturnos. No que sobrou, se amontoam ogros e sátiros.",  -- 3868
-        "Tanto saber antigo, e agora os ogros têm um rei nas ruínas.",  -- 3869
-        "Uma escola de necromancia sob Caer Darrow. Quem se matricula em aulas assim?",  -- 3870
-        "Estas terras foram da família Barov. O que ela diria delas agora?",  -- 3871
-        "Isto já foi uma cidade viva. Arthas cuidou para que nunca mais fosse.",  -- 3872
-        "Partes da cidade ainda ardem. Há histórias que não acabam: ficam em brasa.",  -- 3873
-        "Todo este fogo, e Ragnaros no coração dele.",  -- 3874
-        "Um dragão negro não entrega o covil por gentileza.",  -- 3875
-        "Uma coisa a menos à espreita no escuro.",  -- 3876
-        "O que será que guardava, e para quem?",  -- 3877
-        "Alguém vai sentir falta?",  -- 3878
-        "Aqui termina a história dele. Como será que começou?",  -- 3879
-        "%s. Vale a pena olhar bem em volta.",  -- 3880
-        "%s. Quem será que chama isto de lar, e o que acha daqui?",  -- 3881
-        "%s. Olho vivo: cada lugar tem seus problemas.",  -- 3882
-        "%s. Que histórias contam de um lugar assim?",  -- 3883
-        "“%s”, feito. Esse não foi um simples recado.",  -- 3884
-        "“%s” está concluída. Valeu o que custou?",  -- 3885
-        "“%s”, terminada. O dia de alguém ficou melhor.",  -- 3886
-        "“%s”, feito. O que será deles agora?",  -- 3887
-        "Com este são %d iguais no meu diário.",  -- 3888
-        "O primeiro destes no meu diário veio daqui: %s.",  -- 3889
-        "O mais pesado destes que tenho ainda é o de %s, pescado aqui: %s.",  -- 3890
-        "Já são %d destes desde que cheguei a estas águas.",  -- 3891
-        "%d escaparam desde que comecei aqui. Este não.",  -- 3892
-        "Captura número %d para o diário.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Um novo para o meu diário.",  -- 3896
-        "Meu melhor até agora era %s.",  -- 3897
-        "Já são %d achados assim desde que comecei a contar.",  -- 3898
-        "%s caiu.",  -- 3899
-        "%s outra vez. Com esta são %d vezes.",  -- 3900
-        "Essa luta eu conheço. Com esta são %d vezes.",  -- 3901
-        "hoje mais cedo",  -- 3902
-        "há alguns dias",  -- 3903
-        "há coisa de uma semana",  -- 3904
-        "há algumas semanas",  -- 3905
-        "há meses",  -- 3906
-        "De volta a %s. A última vez foi %s.",  -- 3907
-        "%s de novo. Estive aqui pela última vez %s.",  -- 3908
-        "Aqui de novo: %s. Passei por último %s.",  -- 3909
-        "De volta a %s. A última vez foi %s, e eu era nível %d.",  -- 3910
-        "%s de novo. Estive aqui pela última vez %s, no nível %d.",  -- 3911
-        "Trabalhei bastante para o pessoal daqui.",  -- 3912
-        "Fiz alguns serviços para o pessoal daqui.",  -- 3913
-        "Fiz um serviço para o pessoal daqui.",  -- 3914
-        "E passei um bom tempo pescando.",  -- 3915
-        "%s. Capturas daqui no meu diário: %d.",  -- 3916
-        "%s: %d tarefas feitas aqui desde que comecei a contar.",  -- 3917
-        "Comentários do seu personagem",  -- 3918
-        "de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo, uma mudança no tempo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada",  -- 3919
-        "%d absorvido",  -- 3920
-        "Lista à direita",  -- 3921
-        "Um no centro",  -- 3922
-        "%d curas críticas",  -- 3923
-        "%d críticos",  -- 3924
-        "Julgamento",  -- 3925
-        "Grandes momentos: onde",  -- 3926
-        "um bloco logo acima dos avisos de recarga à direita do seu personagem, o mais recente junto a eles e os anteriores subindo enquanto somem, ou um de cada vez no centro",  -- 3927
-        "mostra como é ver e sentir um grande momento",  -- 3928
-        "Por enquanto as histórias estão escritas só em inglês.",  -- 3929
-        "As histórias estão desligadas: /cchud stories on (a narrativa também precisa estar ligada).",  -- 3930
-        "As histórias ficam guardadas até você sair de combate.",  -- 3931
-        "Nenhuma história vem à lembrança agora.",  -- 3932
-        "As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.",  -- 3933
-        "História: pausar, continuar ou contar uma agora",  -- 3934
-        "História: agora não",  -- 3935
-        "Nada foi mostrado ainda para marcar.",  -- 3936
-        "Marcado: %s",  -- 3937
-        "Por enquanto, nada mais a pensar sobre este lugar.",  -- 3938
-        "Este personagem agora não ouviu nenhuma das histórias.",  -- 3939
-        "Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.",  -- 3940
-        "Ensaio de histórias: desligado. As histórias voltaram ao ritmo de sempre.",  -- 3941
-        "O ensaio de histórias está ligado: /cchud storytest off encerra.",  -- 3942
-        "pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora",  -- 3943
-        "para a história que está sendo contada e adia as histórias por meia hora",  -- 3944
-        "experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo",  -- 3945
-        "Honra",  -- 3946
-        "Escolha uma destas recompensas:",  -- 3947
-        "Recompensas",  -- 3948
-        "Adeus",  -- 3949
-        "Certo",  -- 3950
-        "Aceitar",  -- 3951
-        "Recusar",  -- 3952
-        "Itens necessários:",  -- 3953
-        "Concluir missão",  -- 3954
-        "Escolha sua recompensa primeiro.",  -- 3955
-        "Equipado no momento",  -- 3956
-        "Pausar",  -- 3957
-        "Pular",  -- 3958
-        "%d de experiência",  -- 3959
-        "Objetivos da missão",  -- 3960
-        "Mais abaixo: analógico direito",  -- 3961
-        "Mais abaixo: roda do mouse",  -- 3962
-        "Retomar",  -- 3963
-        "Segure %s para pular",  -- 3964
-        "O controle está em outra janela, então você não consegue escolher uma resposta com o direcional. Pressione %s para trazê-lo para cá.",  -- 3965
-        "Pressione %s de novo para concluir a missão.",  -- 3966
-        "Clique de novo para concluir a missão.",  -- 3967
-        "Pressione %s para escolher esta recompensa.",  -- 3968
-        "Clique para escolher esta recompensa.",  -- 3969
-        "coletada",  -- 3970
-        "coletada por outro item",  -- 3971
-        "ainda não coletada",  -- 3972
-        "Aparência",  -- 3973
-        "Escolha um conjunto para colocar as peças no seu traje. Aperte %s para mantê-lo; nada é pago antes disso.",  -- 3974
-        "Examinando sua coleção...",  -- 3975
-        "Seu traje voltou a ser como era.",  -- 3976
-        "%s: %d de %d peças colocadas.",  -- 3977
-        "%d não puderam ir para este traje.",  -- 3978
-        "Um conjunto completo",  -- 3979
-        "Um conjunto do qual você tem peças",  -- 3980
-        "%d conjuntos completos",  -- 3981
-        "%d conjuntos dos quais você tem peças",  -- 3982
-        "você não pode usar isto",  -- 3983
-        "faltando",  -- 3984
-        "Todas as %d peças",  -- 3985
-        "%d de %d peças",  -- 3986
-        "Faltando: %s",  -- 3987
-        "Nenhum conjunto completo ainda. Aperte %s para ver todos os seus conjuntos.",  -- 3988
-        "Ver todos os conjuntos",  -- 3989
-        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 3990
-        "Desfazer",  -- 3991
-        "Só conjuntos completos",  -- 3992
-        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 3993
-        "Excluir",  -- 3994
-        "Aponte primeiro para um conjunto personalizado.",  -- 3995
-        "%s  Excluir conjunto personalizado",  -- 3996
+        "Clique em uma entrada para farmá-la.",  -- 3465
+        "Farmar tudo",  -- 3466
+        "O plano",  -- 3467
+        "Farmar isto",  -- 3468
+        "Com o banco",  -- 3469
+        "Ocultar",  -- 3470
+        "Usar o plano",  -- 3471
+        "duas vezes para ocultar",  -- 3472
+        "Nada aqui para experimentar.",  -- 3473
+        "%d adicionado(s) à lista de farm.",  -- 3474
+        "Nada faltando: você tem o necessário.",  -- 3475
+        "Abra a janela de uma profissão para fazer um plano.",  -- 3476
+        "O Mentor (plano de evolução): mostrar / ocultar",  -- 3477
+        "mostra o plano de evolução da última janela de profissão aberta, com os botões do controle nele",  -- 3478
+        "À esquerda das missões",  -- 3479
+        "À direita das missões",  -- 3480
+        "Abaixo das missões",  -- 3481
+        "A lista de farm está cheia.",  -- 3482
+        "Lista de farm: %s, %d desejados.",  -- 3483
+        "Farm",  -- 3484
+        "Nada para farmar ainda.",  -- 3485
+        "Clique em uma entrada para escolhê-la.",  -- 3486
+        "Uma pilha a mais",  -- 3487
+        "Tirar",  -- 3488
+        "Limpar",  -- 3489
+        "Tirar tudo da lista de farm?",  -- 3490
+        "Lista de farm: escolher / pronto",  -- 3491
+        "Lista de farm: adicionar o item que você aponta",  -- 3492
+        "Isso não está na lista de farm.",  -- 3493
+        "A lista de farm está vazia.",  -- 3494
+        "Lista de farm: onde fica",  -- 3495
+        "a lista de farm à esquerda da lista de missões, à direita dela ou abaixo das missões",  -- 3496
+        "a lista de farm ao lado da lista de missões: escolha com o controle; add <item> [quantos], remove <item>, clear, ou left / right / bottom para o lugar",  -- 3497
+        "Porcentagem de ameaça",  -- 3498
+        "sua parte da ameaça como número ao lado do ícone de ameaça, no quadro do alvo e nas placas de nome",  -- 3499
+        "Número de vida",  -- 3500
+        "a vida restante, abreviada (12.3k), na barra (não nas placas compactas, onde a porcentagem basta)",  -- 3501
+        "Seus debuffs",  -- 3502
+        "seus debuffs na unidade, acima do nome dela, com o tempo",  -- 3503
+        "Debuffs de todos",  -- 3504
+        "os debuffs que o jogo marca para as placas de nome de todos, não só os seus",  -- 3505
+        "Buffs do inimigo",  -- 3506
+        "os bônus de um inimigo ao lado das penalidades: os que importam (importantes, enfurecido ou que você pode dissipar ou roubar), ou todos quando Só os efeitos que importam está desligado",  -- 3507
+        "Ícone de controle de grupo",  -- 3508
+        "um ícone grande com o tempo quando a unidade está atordoada, imobilizada, amedrontada...",  -- 3509
+        "Brilho de aggro",  -- 3510
+        "um ícone de escudo e um brilho atrás do nome: vermelho enquanto ataca você, vermelho e amarelo quando você está prestes a puxá-lo, amarelo e azul quando você está perdendo, azul quando não está em você",  -- 3511
+        "Marcador de missão",  -- 3512
+        "uma marca dourada nas unidades de que suas missões ainda precisam",  -- 3513
+        "Animações das placas de identificação",  -- 3514
+        "as placas surgem aos poucos, vida baixa respira, controle de grupo cintila",  -- 3515
+        "Pequena",  -- 3516
+        "Normal",  -- 3517
+        "Grande",  -- 3518
+        "Nome completo",  -- 3519
+        "Nome curto",  -- 3520
+        "Sem nome",  -- 3521
+        "Mínimo mini",  -- 3522
+        "Tamanho das placas",  -- 3523
+        "o tamanho das barras nas placas de nome: pequenas e finas, normais ou grandes (mais largas e mais altas)",  -- 3524
+        "Nomes nas placas",  -- 3525
+        "o nome numa placa com barra de vida: completo, encurtado ou oculto (o quadro do alvo tem o nome completo; o nível e o ícone de classe ficam). Placas sem barra, como a de um PNJ amigável, sempre mantêm o nome",  -- 3526
+        "Visual das placas",  -- 3527
+        "todas as configurações das placas de uma vez. Completo: tudo. Mínimo: sem barra de poder, guilda ou título, nomes curtos. Mínimo mini: barras pequenas com vida, seus efeitos negativos e os positivos que importam, nível e classe, sem nome (o quadro do alvo mostra). Ameaça, controle e lançamentos chamativos sempre ficam",  -- 3528
+        "Títulos de jogadores",  -- 3529
+        "mostra o título de um jogador junto ao nome dele",  -- 3530
+        "Guildas e funções de NPCs",  -- 3531
+        "uma linha abaixo do nome: a guilda do jogador ou o que o NPC faz",  -- 3532
+        "Barras de aliados em combate",  -- 3533
+        "as placas de identificação amigas mostram vida, recurso e lançamentos enquanto a unidade estiver em combate",  -- 3534
+        "Placas de nome amigáveis do jogo",  -- 3535
+        "as placas amigáveis (seu grupo, outros jogadores, PNJs amigáveis) mantêm a aparência do jogo; as nossas só em inimigos",  -- 3536
+        "Barras de recurso",  -- 3537
+        "uma barra fina de mana, fúria ou energia abaixo da barra de vida",  -- 3538
+        "Alvo do lançamento",  -- 3539
+        "quem é o alvo de um lançamento, ao lado do nome da magia",  -- 3540
+        "Porcentagem de vida",  -- 3541
+        "a porcentagem de vida na barra",  -- 3542
+        "Nome na placa do seu alvo",  -- 3543
+        "desligado: sem nome nem nível na placa do seu alvo (eles estão no quadro do alvo)",  -- 3544
+        "Níveis nas placas de nome",  -- 3545
+        "o nível antes do nome de um inimigo, colorido pela dificuldade",  -- 3546
+        "Placas de nome compactas",  -- 3547
+        "placas de nome com cerca de metade da largura",  -- 3548
+        "Lançamentos inimigos chamativos",  -- 3549
+        "o lançamento de um inimigo pisca, incha e pulsa cada vez mais rápido até concluir, para que possa ser interrompido a tempo",  -- 3550
+        "Ícones de classe nas placas",  -- 3551
+        "o ícone de classe de um jogador antes do nome, amigo ou inimigo",  -- 3552
+        "O que os PNJs fazem, como ícones",  -- 3553
+        "um ícone sobre PNJs amigáveis que oferecem algo: uma bolsa sobre vendedores, uma bigorna sobre ferreiros que consertam, um livro sobre instrutores... (os ícones do jogo; aparecem mesmo enquanto a própria placa está oculta até você apontar para ela)",  -- 3554
+        "NPCs amigos só ao apontar",  -- 3555
+        "as placas dos NPCs amigos (vendedores, doadores de missões, moradores) só aparecem enquanto você aponta para eles, como a dica deles",  -- 3556
+        "Nomes nas coisas com que você pode interagir",  -- 3557
+        "um nome sobre minérios, baús, placas e afins enquanto você está de frente para eles (desligado: sem nome, pois o aviso do jogo já diz o que são)",  -- 3558
+        "Placas de jogadores compactas em multidões",  -- 3559
+        "numa capital, ou onde muitos jogadores se reúnem pelo mundo, as placas de outros jogadores mostram só nível, ícone de classe e primeiro nome, com uma barra fina enquanto lutam, para que uma praça cheia continue legível; quem você tem como alvo ou aponta aparece completo (em masmorras e raides o jogo desenha as placas amigas por conta própria)",  -- 3560
+        "Destacar seu grupo e guilda",  -- 3561
+        "um brilho suave atrás do nome de um jogador do seu grupo ou guilda, na cor do seu bate-papo de grupo (ou de raide) e de guilda, para reconhecê-los de passagem; a linha de guilda de um colega de guilda também ganha essa cor, e numa multidão seu grupo mantém as placas completas",  -- 3562
+        "Mini placas",  -- 3563
+        "lacaios, bichos e inimigos cinzentos que não dão experiência ganham uma placa pequena: uma barra fina com seus efeitos negativos e sem nome (um bicho, sem barra, mantém o nome; se eles têm placas ou não é uma opção do jogo)",  -- 3564
+        "Placas de nome do grupo em masmorras: só nomes",  -- 3565
+        "dentro de uma masmorra ou raide o jogo desenha as placas de nome dos jogadores aliados e os addons não podem mudá-las, então lá as opções do jogo são ajustadas para mostrar nomes na cor da classe, sem barras, como as nossas, com as barras do jogo de volta enquanto você luta (se as barras de aliados em combate estiverem ligadas); suas opções são restauradas quando você sai",  -- 3566
+        "Placas de nome do grupo em masmorras: ocultas",  -- 3567
+        "dentro de uma masmorra ou raide, desligar de vez as placas de nome do jogo para jogadores aliados (e deixá-las como estavam quando você sai)",  -- 3568
+        "mostra o que o jogo fornece para o nome do seu alvo (para solucionar problemas)",  -- 3569
+        "lista as placas de nome na tela e se usam nossa aparência (para solução de problemas)",  -- 3570
+        "Muito bem, então.",  -- 3571
+        "Ora, que monte.",  -- 3572
+        "Vejamos, vejamos...",  -- 3573
+        "Elune, me dê paciência.",  -- 3574
+        "Pelos naaru, que bagunça.",  -- 3575
+        "Mochila maldita.",  -- 3576
+        "Mochila arrumada é mochila leve.",  -- 3577
+        "Bah. Tralha demais.",  -- 3578
+        "Peso morto, tudo isso.",  -- 3579
+        "Paciência. A Mãe Terra provê.",  -- 3580
+        "Ei, o que temos aqui, mano?",  -- 3581
+        "Que bagunça. Indigno.",  -- 3582
+        "Tempo é dinheiro. Vamos contar.",  -- 3583
+        "Que desordem. Assim não dá.",  -- 3584
+        "Pesado demais. O vento gosta de quem viaja leve.",  -- 3585
+        "É, isso serve.",  -- 3586
+        "Graças a Elune.",  -- 3587
+        "A Luz provê.",  -- 3588
+        "Hrm. Bom o bastante.",  -- 3589
+        "Hm. Dá para lutar.",  -- 3590
+        "Viajando leve. Bom.",  -- 3591
+        "Aceitável. Por pouco.",  -- 3592
+        "Tudo catalogado. Bom.",  -- 3593
+        "Leve o bastante para o vento. Bom.",  -- 3594
+        "Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.",  -- 3595
+        "Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.",  -- 3596
+        "Lixo: %d, vale %s aqui. X para vender o que escolhi, ou Venda esperta para tudo.",  -- 3597
+        "%d destes são do banco: guardo mais iguais lá, ou eu os marquei. Depositar, e lá vão eles.",  -- 3598
+        "Só restam %d espaços. O lixo renderia %s em qualquer vendedor.",  -- 3599
+        "Só restam %d espaços. Hora de vender ou guardar algumas coisas.",  -- 3600
+        "Novos desde a última olhada: %d. O ponto dourado marca cada um.",  -- 3601
+        "Vale vender: %d. Estão todos no filtro Vender, e cada dica diz onde rende mais.",  -- 3602
+        "Lixo: %d, vale %s. O próximo vendedor pode ficar com ele.",  -- 3603
+        "Só o essencial. Nada que valha a pena vender.",  -- 3604
+        "Tudo em ordem, e %d espaços livres.",  -- 3605
+        "Seu equipamento está consertado: %s.",  -- 3606
+        "Posso consertar seu equipamento por %s; uma peça quebrada não dá armadura nem atributos.",  -- 3607
+        "Suas bolsas estão cheias. Fico com %d coisas por %s: Venda esperta, e você tem espaço de novo.",  -- 3608
+        "Dou %s por %d coisas: o lixo e o que a casa de leilões não pagaria mais. Venda esperta, e pronto.",  -- 3609
+        "Fique com os %d que a casa de leilões quer: ela paga %s a mais que eu.",  -- 3610
+        "Suas bolsas estão cheias. Venda algo antes de comprar.",  -- 3611
+        "Nada nas suas bolsas pelo que eu pagaria bem. Dê uma olhada nas minhas mercadorias.",  -- 3612
+        "%d do que você carrega são daqui: guardo mais iguais, ou você os marcou. Aperte Depositar e eu guardo tudo.",  -- 3613
+        "Guardo mais de %d coisas que você carrega. Aperte Retirar e eu completo suas bolsas antes de você partir.",  -- 3614
+        "Suas bolsas estão quase cheias. Deixe comigo o que não vai precisar na estrada.",  -- 3615
+        "Tudo seguro comigo, e suas bolsas têm %d espaços livres.",  -- 3616
+        "Nada para você hoje. Conferi duas vezes.",  -- 3617
+        "Cartas para você: %d, nada anexado. Leia quando quiser.",  -- 3618
+        "Cartas para você: %d. Dentro: %s.",  -- 3619
+        "Aperte Pegar tudo para esvaziar todas de uma vez.",  -- 3620
+        "Pagamento na entrega: %d. Essas você abre e paga por conta própria.",  -- 3621
+        "Suas bolsas estão cheias: os itens esperam nas cartas.",  -- 3622
+        "Para onde? Aponte um lugar e eu digo quanto tempo leva a viagem.",  -- 3623
+        "%s: cerca de %s pelo mapa. Você ainda não voou essa rota.",  -- 3624
+        "%s: cerca de %s, pelo seu último voo até lá.",  -- 3625
+        "%s: ainda não sei dizer quanto tempo. Voe uma vez e eu saberei.",  -- 3626
+        "%d escaparam. Esta água pede mais perícia do que tenho: isca ajuda, e uma vara melhor também.",  -- 3627
+        "Sem isca no anzol. Ela soma à minha perícia, e menos escapam.",  -- 3628
+        "A isca está quase no fim. Outra no anzol mantém minha perícia.",  -- 3629
+        "Toda captura vai para o meu Guia de campo, com o peso e as estrelas. Posso abri-lo com %s entre os lances.",  -- 3630
+        "Peixes daqui que ainda não pesquei: %d. Continue lançando.",  -- 3631
+        "Já pesquei todo peixe desta água. Para outro lugar, então.",  -- 3632
+        "Nada pescado ainda. O primeiro peixe de cada água vai aqui.",  -- 3633
+        "Espécies pescadas: %d. Cada água esconde mais algumas: há um ? no painel de pesca para cada uma que não peguei lá.",  -- 3634
+        "Espécies pescadas: %d. Cada água tem os seus próprios peixes.",  -- 3635
+        "Descansado junto ao fogo: os próximos %d de experiência de abates valem o dobro.",  -- 3636
+        "Nenhum descanso acumulado. Uma noite numa estalagem ou numa cidade, e os abates dão o dobro de experiência por um tempo.",  -- 3637
+        "“%s”",  -- 3638
+        "Ora, ora, o que temos aqui?",  -- 3639
+        "Pela Luz, mais um novo!",  -- 3640
+        "Och, e tu, o que és?",  -- 3641
+        "Opa, um achado novo!",  -- 3642
+        "Uuh! Um espécime novo!",  -- 3643
+        "Fascinante! Vem com manual?",  -- 3644
+        "Pela luz de Eluna, o que é você?",  -- 3645
+        "As profundezas ainda têm o que me mostrar.",  -- 3646
+        "A Luz me mostra algo novo!",  -- 3647
+        "Ah! Ainda não nos conhecíamos, pequenino.",  -- 3648
+        "Hrm. Esse eu não conheço.",  -- 3649
+        "Ora, ora. Um recém-chegado.",  -- 3650
+        "Ah, um novo amigo! Bem-vindo, bem-vindo.",  -- 3651
+        "Todo lago guarda uma surpresa.",  -- 3652
+        "Rá! Um inimigo novo. Uma luta curta.",  -- 3653
+        "Espíritos, que bicho é esse?",  -- 3654
+        "Arrancado das profundezas. Conheço a sensação.",  -- 3655
+        "Mais um novo. Calma, estar morto não é tão ruim.",  -- 3656
+        "Um rosto novo saído da água. Saudações, pequenino.",  -- 3657
+        "A Mãe Terra ainda tem coisas para me mostrar.",  -- 3658
+        "Nunca vi um igual a tu no meu anzol, mon!",  -- 3659
+        "O que os loa tão me mandando agora?",  -- 3660
+        "Oh? Algo que eu nunca tinha visto.",  -- 3661
+        "Que exótico. E que molhado.",  -- 3662
+        "Mercadoria nova! Quanto será que rende?",  -- 3663
+        "Nunca vi um desses. Ninguém precisa saber.",  -- 3664
+        "Sem registro, até agora. Vou corrigir isso.",  -- 3665
+        "Um espécime novo. Os arquivos vão querer.",  -- 3666
+        "Algo que ainda não conheço. Os ventos continuam ensinando.",  -- 3667
+        "O vento me guiou até a água certa.",  -- 3668
+        "Isso alimentava a aldeia inteira!",  -- 3669
+        "Isso é digno da mesa do rei!",  -- 3670
+        "Och, olha só o tamanho disso!",  -- 3671
+        "Pela forja, essa é peça de museu!",  -- 3672
+        "Notável! Minha balança não foi feita para isso!",  -- 3673
+        "Novo recorde! Vou precisar de uma rede maior!",  -- 3674
+        "A luz de Eluna me sorri.",  -- 3675
+        "Uma criatura magnífica. Claro que veio até mim.",  -- 3676
+        "Pelos naarus, é magnífico!",  -- 3677
+        "Um grande presente. Dou graças.",  -- 3678
+        "Caramba, que monstro!",  -- 3679
+        "Isso sim é uma pescaria.",  -- 3680
+        "Ho ho! Esse sozinho já é um banquete!",  -- 3681
+        "Tenha paciência e veja o que vem!",  -- 3682
+        "Um adversário à altura!",  -- 3683
+        "Lutou com honra. Vai nos alimentar bem.",  -- 3684
+        "Bem. Quase senti alguma coisa.",  -- 3685
+        "Olha só. Alguma coisa estava prosperando lá embaixo.",  -- 3686
+        "A Mãe Terra está generosa hoje.",  -- 3687
+        "Isso merece um cachimbo sossegado de botão-da-paz.",  -- 3688
+        "Uou, mon! É grandão demais!",  -- 3689
+        "Os loa tão generosos. Vão querer algo de volta.",  -- 3690
+        "Isso sim está à minha altura.",  -- 3691
+        "Magnífico. Naturalmente.",  -- 3692
+        "Tchi-tchim! Olha o tamanho disso!",  -- 3693
+        "E quando eu contar, vai ser o dobro do tamanho!",  -- 3694
+        "Excepcional. E nenhum espírito precisou me dar.",  -- 3695
+        "Notável. Nossos eruditos teriam inveja.",  -- 3696
+        "Um grande presente! Por este fico devendo ao vento.",  -- 3697
+        "Vejam só! Uma dívida que pago com gosto.",  -- 3698
+        "E assim se acaba!",  -- 3699
+        "A Luz está conosco!",  -- 3700
+        "Rá! Pro chão, e fica aí!",  -- 3701
+        "Isso vale uma rodada de cerveja!",  -- 3702
+        "Hipótese confirmada: nós vencemos!",  -- 3703
+        "Teste concluído! Quase sem explosões!",  -- 3704
+        "A luz de Eluna te julgou.",  -- 3705
+        "Está feito. Nunca houve dúvida de verdade.",  -- 3706
+        "A Luz prevalece!",  -- 3707
+        "Acabou. Que não incomode mais ninguém.",  -- 3708
+        "Desta vez, fica no chão.",  -- 3709
+        "Fim da caçada.",  -- 3710
+        "Boa luta! E então, quem está com fome?",  -- 3711
+        "Solte o ar. Acabou.",  -- 3712
+        "Vitória! Lok'tar!",  -- 3713
+        "Você lutou bem. Morra com honra.",  -- 3714
+        "Fique morto. Alguns de nós não puderam.",  -- 3715
+        "Bem-vindo ao outro lado. Com o cheiro a gente se acostuma.",  -- 3716
+        "Agora caminhe com os ancestrais.",  -- 3717
+        "Está feito. Que a terra descanse.",  -- 3718
+        "Fica aí, mon, e leva teu juju ruim contigo!",  -- 3719
+        "Os loa viram tudo. Tomara que tenham gostado.",  -- 3720
+        "Impecável. Como esperado.",  -- 3721
+        "Que cansativo. O próximo?",  -- 3722
+        "Rá! Vocês VIRAM isso?",  -- 3723
+        "Pacote pequeno, final grandioso!",  -- 3724
+        "Perícia e estudo. Não precisamos de mais nada.",  -- 3725
+        "Mais uma prova do que podemos fazer por conta própria.",  -- 3726
+        "Os ventos estavam conosco. Devemos isso a eles.",  -- 3727
+        "Está feito. Deem ao vento o que lhe é devido.",  -- 3728
+        "Pela Luz, olha só isso!",  -- 3729
+        "Com isso a gente atravessa o inverno!",  -- 3730
+        "Och, isso sim é um tesourinho!",  -- 3731
+        "Opa, valeu a pena cavar!",  -- 3732
+        "Uuh, o que tem dentro? O que tem dentro?",  -- 3733
+        "Uma caixa surpresa! Minhas favoritas!",  -- 3734
+        "O que outros perdem, Eluna revela.",  -- 3735
+        "Bem escondido. Mas não o bastante.",  -- 3736
+        "Uma bênção inesperada!",  -- 3737
+        "A perda de alguém. Que tenha bom uso.",  -- 3738
+        "Hrm. Esse eu farejei de longe.",  -- 3739
+        "Vamos ver o que valia a pena esconder.",  -- 3740
+        "Uh, um presente! Para mim?",  -- 3741
+        "Toda caixa guarda uma história. Algumas guardam petiscos.",  -- 3742
+        "Espólio! Bom.",  -- 3743
+        "Pegue. Quem deixou não soube guardar.",  -- 3744
+        "O antigo dono não está reclamando.",  -- 3745
+        "Um presente dos queridos falecidos. Não vou recusar.",  -- 3746
+        "Levemos só o que precisamos.",  -- 3747
+        "Que quem deixou isto esteja em paz.",  -- 3748
+        "Uuh, que brilho! Tomara que não teja amaldiçoado, mon.",  -- 3749
+        "Ninguém larga tesouro de graça. Fica de olho nas costas.",  -- 3750
+        "Enfim, algo de bom gosto.",  -- 3751
+        "Empoeirado. Mesmo assim, fico com ele.",  -- 3752
+        "Bolada! Quer dizer... um achado bem modesto.",  -- 3753
+        "Taxa de quem achou: tudo!",  -- 3754
+        "Perdido por outros. Recuperado por quem sabe olhar.",  -- 3755
+        "Vejamos o que buscadores menores deixaram passar.",  -- 3756
+        "O vento guia, e vejam o que há ali!",  -- 3757
+        "Um presente do caminho. Lembre-se de dar algo em troca.",  -- 3758
+        "Bom lembrar de onde veio.",  -- 3759
+        "Mais uma página para o diário.",  -- 3760
+        "Pesado para a espécie. Esse andou comendo bem.",  -- 3761
+        "Um grandão. Discutiu como se deve.",  -- 3762
+        "Não se vê muito desse tamanho.",  -- 3763
+        "Meus braços sentiram esse.",  -- 3764
+        "Mal valeu a isca. Para os amigos, pode dizer que era maior.",  -- 3765
+        "Um pequeno. Mais uma temporada e seria uma bela pesca.",  -- 3766
+        "Pequeno, mas conta.",  -- 3767
+        "Mais promessa que peixe.",  -- 3768
+        "Os pargos têm mandíbulas de respeito. Cuidado com os dedos no anzol.",  -- 3769
+        "Os bagres tateiam o fundo com os bigodes. Água barrenta não atrapalha.",  -- 3770
+        "Enguias são só músculo e gosma. Tirar uma do anzol é outra luta.",  -- 3771
+        "O salmão nada contra a correnteza. É teimosia, ou ele sabe o caminho de casa?",  -- 3772
+        "A truta gosta de água fria, limpa e corrente, e se assusta com uma sombra.",  -- 3773
+        "Bacalhau é comida honesta: simples, sustenta e salgado dura muito.",  -- 3774
+        "Onde há uma cavala, geralmente há um cardume.",  -- 3775
+        "Os atuns são feitos para a velocidade. Esse não parou de puxar.",  -- 3776
+        "Peixe miúdo. Uma frigideira cheia ainda dá uma refeição.",  -- 3777
+        "Lagostas, mais do que morder a isca, se agarram e não soltam.",  -- 3778
+        "Uma lula. Cuidado com a tinta.",  -- 3779
+        "Os robalos brigam duro e saltam quando podem.",  -- 3780
+        "Esses ficam em água calma. Será que sabem algo que os outros não sabem?",  -- 3781
+        "A força dele se mede na ponta da linha.",  -- 3782
+        "Enquanto a linha está na água, não há mais nada a decidir.",  -- 3783
+        "Há quanto tempo estou aqui de pé?",  -- 3784
+        "Água calma. Tempo para pensar.",  -- 3785
+        "O que mais será que há lá embaixo?",  -- 3786
+        "Quem mais já lançou a linha deste mesmo lugar?",  -- 3787
+        "Mais um arremesso, ou de volta à estrada?",  -- 3788
+        "Não é peixe. Alguém pode estar sentindo falta.",  -- 3789
+        "A água devolve de tudo.",  -- 3790
+        "Isso estava lá embaixo havia um tempo.",  -- 3791
+        "Não era o que eu procurava. Como foi parar lá embaixo?",  -- 3792
+        "Alguém deixou isto para trás. Pretendia voltar?",  -- 3793
+        "Quem guardou isto, e o que foi feito dessa pessoa?",  -- 3794
+        "Há quanto tempo isto está aqui?",  -- 3795
+        "Será que ainda pertence a alguém?",  -- 3796
+        "Toda tampa fechada é uma pergunta.",  -- 3797
+        "Valeu a parada.",  -- 3798
+        "Por que alguém largaria uma coisa dessas?",  -- 3799
+        "Alguém deve ter sentido falta disto.",  -- 3800
+        "Isso subiu lá do fundo. Quem terá deixado cair?",  -- 3801
+        "Uma caixa na linha. O que será que tem dentro?",  -- 3802
+        "Vem chuva aí. Em uma hora a estrada vira lama.",  -- 3803
+        "As primeiras gotas. Em algum lugar um fazendeiro está contente.",  -- 3804
+        "Chuva. De repente tudo cheira a terra molhada.",  -- 3805
+        "Começou a chover. Quem por aqui tem um teto pra se abrigar?",  -- 3806
+        "Chuva nas folhas, depois em todo o resto.",  -- 3807
+        "Que aguaceiro. Mal dá pra ouvir outra coisa.",  -- 3808
+        "Chove a cântaros. Cada trilha virou um riacho.",  -- 3809
+        "Tudo encharcado em um minuto. Vai sobrar algo seco nessas bolsas esta noite?",  -- 3810
+        "Uma tempestade de verdade. Os bichos ficaram todos quietos.",  -- 3811
+        "Neve caindo de leve. O mundo silencia debaixo dela.",  -- 3812
+        "Flocos de neve na manga. Dizem que não há dois iguais.",  -- 3813
+        "Está nevando. Vai ser fácil seguir rastros agora, e alguém seguir os meus também.",  -- 3814
+        "Neve no vento. Quanto frio faz aqui à noite?",  -- 3815
+        "A neve está caindo. Tudo parece mais novo debaixo dela.",  -- 3816
+        "Uma nevasca de verdade. Mal se vê a alguns passos.",  -- 3817
+        "A neve vem de lado. Onde é que alguém se abriga por aqui?",  -- 3818
+        "Branco por todo lado. Para que lado era a estrada?",  -- 3819
+        "Areia no vento. Entra em tudo.",  -- 3820
+        "Lá vem uma tempestade de areia. Olhos baixos, boca fechada.",  -- 3821
+        "Já tem areia nos meus dentes. Como o povo daqui aguenta?",  -- 3822
+        "O horizonte ficou marrom. Vem areia.",  -- 3823
+        "A chuva parou. Tudo pinga e brilha.",  -- 3824
+        "Está abrindo. O ar tem cheiro de lavado.",  -- 3825
+        "Acabou a chuva. Agora as poças têm o céu dentro delas.",  -- 3826
+        "As nuvens estão se abrindo. Que belo banho.",  -- 3827
+        "A neve parou. Nem um som em lugar nenhum.",  -- 3828
+        "A neve diminuiu. Agora toda pegada vai aparecer.",  -- 3829
+        "Não cai mais neve. Mas o frio fica.",  -- 3830
+        "A areia assentou. O horizonte voltou.",  -- 3831
+        "O vento baixou. Metade do deserto veio junto nas minhas botas.",  -- 3832
+        "A tempestade de areia passou. Tudo ficou um tom mais amarelo.",  -- 3833
+        "Uma caverna de fogo bem debaixo de Orgrimmar. Será que quem vive em cima pensa nisso?",  -- 3834
+        "A Lâmina Ardente se instalou aqui embaixo, com uma cidade inteira sobre a cabeça.",  -- 3835
+        "Os Défias fizeram de uma mina velha um esconderijo, com espaço para um navio.",  -- 3836
+        "Tanta escavação, para acabar abrigando os Défias.",  -- 3837
+        "Um druida veio curar a terra por meio do Sonho Esmeralda. Estas cavernas mostram no que deu.",  -- 3838
+        "Toda esta água sob os secos Sertões. Não admira que alguém achasse que a cura podia começar aqui.",  -- 3839
+        "Arugal invocou os worgens, e eles tomaram esta fortaleza.",  -- 3840
+        "Uma fortaleza inteira em Pinhaprata, e quem manda são os worgens.",  -- 3841
+        "Isto já foi um templo de Eluna, antes que a água e coisas piores o tomassem.",  -- 3842
+        "O Martelo do Crepúsculo escolheu um templo afundado para se reunir. Nunca é um lugar alegre.",  -- 3843
+        "Uma prisão no meio de Ventobravo, e os presos tomaram conta dela.",  -- 3844
+        "Estranho pensar que logo acima há ruas bem comuns.",  -- 3845
+        "Aqui os gnomos perderam a cidade inteira. Cada máquina quebrada foi o trabalho de alguém.",  -- 3846
+        "Os troggs subiram das profundezas, e o que devia detê-los envenenou a cidade.",  -- 3847
+        "Para os javatuscos, estes espinhos são sagrados. O que devem pensar de nós, entrando assim?",  -- 3848
+        "Contam que estes espinhos cresceram onde o semideus Agamaggan caiu.",  -- 3849
+        "Outra vez espinhos dos javatuscos, e mortos se mexendo entre eles. O Flagelo chegou até aqui.",  -- 3850
+        "Alguém andou erguendo os mortos em chão sagrado para os javatuscos.",  -- 3851
+        "A Cruzada Escarlate surgiu para combater o Flagelo. Quando passou a vê-lo em todo mundo?",  -- 3852
+        "Estes salões são grandiosos como qualquer capela. O que se prega neles agora?",  -- 3853
+        "Os titãs deixaram este lugar muito antes dos reinos de hoje. Quem passou por aqui desde então?",  -- 3854
+        "Os anões escavam aqui em busca de respostas sobre sua origem.",  -- 3855
+        "Os trolls Fúria da Areia mantêm esta cidade há mais tempestades de areia do que se pode contar.",  -- 3856
+        "Uma cidade troll em pleno Tanaris, e o deserto ainda não a engoliu.",  -- 3857
+        "Para os centauros, este lugar é sagrado. A história deles começou aqui embaixo.",  -- 3858
+        "Se a velha lenda for verdadeira, todo centauro descende de Zaetar e Theradras.",  -- 3859
+        "Os Atal'ai ergueram este templo para Hakkar. Não foi à toa que afundou no pântano.",  -- 3860
+        "A revoada verde afundou este lugar e ainda o vigia.",  -- 3861
+        "Uma cidade Ferro Negro inteira dentro da montanha. Quanto tempo leva para aprender todos os caminhos?",  -- 3862
+        "Aqui embaixo os Ferro Negro respondem a Ragnaros, gostem ou não.",  -- 3863
+        "Orcs e dragões negros, todos querendo a mesma montanha.",  -- 3864
+        "Aqui em cima, Rend Mão Negra se diz Chefe Guerreiro. Nem todo orc concordaria.",  -- 3865
+        "Isto já foi uma cidade dos elfos noturnos. No que sobrou, se amontoam ogros e sátiros.",  -- 3866
+        "Tanto saber antigo, e agora os ogros têm um rei nas ruínas.",  -- 3867
+        "Uma escola de necromancia sob Caer Darrow. Quem se matricula em aulas assim?",  -- 3868
+        "Estas terras foram da família Barov. O que ela diria delas agora?",  -- 3869
+        "Isto já foi uma cidade viva. Arthas cuidou para que nunca mais fosse.",  -- 3870
+        "Partes da cidade ainda ardem. Há histórias que não acabam: ficam em brasa.",  -- 3871
+        "Todo este fogo, e Ragnaros no coração dele.",  -- 3872
+        "Um dragão negro não entrega o covil por gentileza.",  -- 3873
+        "Uma coisa a menos à espreita no escuro.",  -- 3874
+        "O que será que guardava, e para quem?",  -- 3875
+        "Alguém vai sentir falta?",  -- 3876
+        "Aqui termina a história dele. Como será que começou?",  -- 3877
+        "%s. Vale a pena olhar bem em volta.",  -- 3878
+        "%s. Quem será que chama isto de lar, e o que acha daqui?",  -- 3879
+        "%s. Olho vivo: cada lugar tem seus problemas.",  -- 3880
+        "%s. Que histórias contam de um lugar assim?",  -- 3881
+        "“%s”, feito. Esse não foi um simples recado.",  -- 3882
+        "“%s” está concluída. Valeu o que custou?",  -- 3883
+        "“%s”, terminada. O dia de alguém ficou melhor.",  -- 3884
+        "“%s”, feito. O que será deles agora?",  -- 3885
+        "Com este são %d iguais no meu diário.",  -- 3886
+        "O primeiro destes no meu diário veio daqui: %s.",  -- 3887
+        "O mais pesado destes que tenho ainda é o de %s, pescado aqui: %s.",  -- 3888
+        "Já são %d destes desde que cheguei a estas águas.",  -- 3889
+        "%d escaparam desde que comecei aqui. Este não.",  -- 3890
+        "Captura número %d para o diário.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Um novo para o meu diário.",  -- 3894
+        "Meu melhor até agora era %s.",  -- 3895
+        "Já são %d achados assim desde que comecei a contar.",  -- 3896
+        "%s caiu.",  -- 3897
+        "%s outra vez. Com esta são %d vezes.",  -- 3898
+        "Essa luta eu conheço. Com esta são %d vezes.",  -- 3899
+        "hoje mais cedo",  -- 3900
+        "há alguns dias",  -- 3901
+        "há coisa de uma semana",  -- 3902
+        "há algumas semanas",  -- 3903
+        "há meses",  -- 3904
+        "De volta a %s. A última vez foi %s.",  -- 3905
+        "%s de novo. Estive aqui pela última vez %s.",  -- 3906
+        "Aqui de novo: %s. Passei por último %s.",  -- 3907
+        "De volta a %s. A última vez foi %s, e eu era nível %d.",  -- 3908
+        "%s de novo. Estive aqui pela última vez %s, no nível %d.",  -- 3909
+        "Trabalhei bastante para o pessoal daqui.",  -- 3910
+        "Fiz alguns serviços para o pessoal daqui.",  -- 3911
+        "Fiz um serviço para o pessoal daqui.",  -- 3912
+        "E passei um bom tempo pescando.",  -- 3913
+        "%s. Capturas daqui no meu diário: %d.",  -- 3914
+        "%s: %d tarefas feitas aqui desde que comecei a contar.",  -- 3915
+        "Comentários do seu personagem",  -- 3916
+        "de vez em quando seu personagem tem algo a dizer sobre uma captura, um baú, um chefe de masmorra, um lugar novo, uma mudança no tempo ou uma missão concluída: em voz alta no jeito de falar do seu povo, ou num pensamento quieto em palavras simples. Só na tela, nunca no bate-papo e nunca em combate. Precisa da narrativa ligada",  -- 3917
+        "%d absorvido",  -- 3918
+        "Lista à direita",  -- 3919
+        "Um no centro",  -- 3920
+        "%d curas críticas",  -- 3921
+        "%d críticos",  -- 3922
+        "Julgamento",  -- 3923
+        "Grandes momentos: onde",  -- 3924
+        "um bloco logo acima dos avisos de recarga à direita do seu personagem, o mais recente junto a eles e os anteriores subindo enquanto somem, ou um de cada vez no centro",  -- 3925
+        "mostra como é ver e sentir um grande momento",  -- 3926
+        "Por enquanto as histórias estão escritas só em inglês.",  -- 3927
+        "As histórias estão desligadas: /cchud stories on (a narrativa também precisa estar ligada).",  -- 3928
+        "As histórias ficam guardadas até você sair de combate.",  -- 3929
+        "Nenhuma história vem à lembrança agora.",  -- 3930
+        "As histórias foram adiadas por meia hora. /cchud story conta uma antes disso.",  -- 3931
+        "História: pausar, continuar ou contar uma agora",  -- 3932
+        "História: agora não",  -- 3933
+        "Nada foi mostrado ainda para marcar.",  -- 3934
+        "Marcado: %s",  -- 3935
+        "Por enquanto, nada mais a pensar sobre este lugar.",  -- 3936
+        "Este personagem agora não ouviu nenhuma das histórias.",  -- 3937
+        "Ensaio de histórias: ligado. As histórias vêm muito antes, a pé também, e cada uma é anotada para reler. /cchud storytest flag <uma nota> marca a última; /cchud storytest off encerra.",  -- 3938
+        "Ensaio de histórias: desligado. As histórias voltaram ao ritmo de sempre.",  -- 3939
+        "O ensaio de histórias está ligado: /cchud storytest off encerra.",  -- 3940
+        "pausa a história que está sendo contada ou continua; se não houver nenhuma, conta uma agora",  -- 3941
+        "para a história que está sendo contada e adia as histórias por meia hora",  -- 3942
+        "experimentar as histórias: muito antes, a pé também, cada uma anotada. here: um pensamento sobre este lugar agora; flag <uma nota>: marcar a última; reset: ouvir todas de novo",  -- 3943
+        "Honra",  -- 3944
+        "Escolha uma destas recompensas:",  -- 3945
+        "Recompensas",  -- 3946
+        "Adeus",  -- 3947
+        "Certo",  -- 3948
+        "Aceitar",  -- 3949
+        "Recusar",  -- 3950
+        "Itens necessários:",  -- 3951
+        "Concluir missão",  -- 3952
+        "Escolha sua recompensa primeiro.",  -- 3953
+        "Equipado no momento",  -- 3954
+        "Pausar",  -- 3955
+        "Pular",  -- 3956
+        "%d de experiência",  -- 3957
+        "Objetivos da missão",  -- 3958
+        "Mais abaixo: analógico direito",  -- 3959
+        "Mais abaixo: roda do mouse",  -- 3960
+        "Retomar",  -- 3961
+        "Segure %s para pular",  -- 3962
+        "O controle está em outra janela, então você não consegue escolher uma resposta com o direcional. Pressione %s para trazê-lo para cá.",  -- 3963
+        "Pressione %s de novo para concluir a missão.",  -- 3964
+        "Clique de novo para concluir a missão.",  -- 3965
+        "Pressione %s para escolher esta recompensa.",  -- 3966
+        "Clique para escolher esta recompensa.",  -- 3967
+        "coletada",  -- 3968
+        "coletada por outro item",  -- 3969
+        "ainda não coletada",  -- 3970
+        "Aparência",  -- 3971
+        "Escolha um conjunto para colocar as peças no seu traje. Aperte %s para mantê-lo; nada é pago antes disso.",  -- 3972
+        "Examinando sua coleção...",  -- 3973
+        "Seu traje voltou a ser como era.",  -- 3974
+        "%s: %d de %d peças colocadas.",  -- 3975
+        "%d não puderam ir para este traje.",  -- 3976
+        "Um conjunto completo",  -- 3977
+        "Um conjunto do qual você tem peças",  -- 3978
+        "%d conjuntos completos",  -- 3979
+        "%d conjuntos dos quais você tem peças",  -- 3980
+        "você não pode usar isto",  -- 3981
+        "faltando",  -- 3982
+        "Todas as %d peças",  -- 3983
+        "%d de %d peças",  -- 3984
+        "Faltando: %s",  -- 3985
+        "Nenhum conjunto completo ainda. Aperte %s para ver todos os seus conjuntos.",  -- 3986
+        "Ver todos os conjuntos",  -- 3987
+        "Nenhum conjunto ainda. Itens que compartilham um nome, como Elmo de Ferro Verde e Manoplas de Ferro Verde, aparecem aqui assim que você tiver um deles.",  -- 3988
+        "Desfazer",  -- 3989
+        "Só conjuntos completos",  -- 3990
+        "Excluir o conjunto personalizado %s? Não dá para recuperá-lo.",  -- 3991
+        "Excluir",  -- 3992
+        "Aponte primeiro para um conjunto personalizado.",  -- 3993
+        "%s  Excluir conjunto personalizado",  -- 3994
     },
     ruRU = {
         "ошибка:",  -- 1
@@ -31442,7 +31428,7 @@ local TRANSLATIONS = {
         "Он ещё иногда даёт очко, так что сделайте его сейчас: он нужен для «%s».",  -- 3445
         "Для вас рецепт уже серый и навыка не даёт. Сделайте это для: %s.",  -- 3446
         "Гайды проходят этот отрезок, собирая %s.",  -- 3447
-        "%s: не больше %d до %d. У вас %d, значит нужно ещё не больше %d.",  -- 3448
+        "ещё %d",  -- 3448
         "для %s",  -- 3449
         "Купить дешевле, чем делать из: %s",  -- 3450
         "Делается из: %s",  -- 3451
@@ -31459,538 +31445,536 @@ local TRANSLATIONS = {
         "до x%d",  -- 3462
         "сохранить и ещё %d для «%s» (%d)",  -- 3463
         "сохранить для «%s» (%d)",  -- 3464
-        "до %d",  -- 3465
-        "Щелкните по записи, чтобы фармить её.",  -- 3466
-        "Фармить всё",  -- 3467
-        "План",  -- 3468
-        "Фармить это",  -- 3469
-        "С банком",  -- 3470
-        "Скрыть",  -- 3471
-        "Управлять планом",  -- 3472
-        "дважды — скрыть",  -- 3473
-        "Здесь нечего примерить.",  -- 3474
-        "Добавлено в список фарма: %d.",  -- 3475
-        "Всего хватает: у вас есть всё нужное.",  -- 3476
-        "Откройте окно профессии, чтобы составить план.",  -- 3477
-        "Наставник (план прокачки): показать / скрыть",  -- 3478
-        "показывает план прокачки последнего открытого окна профессии, с кнопками контроллера на нём",  -- 3479
-        "Слева от заданий",  -- 3480
-        "Справа от заданий",  -- 3481
-        "Под заданиями",  -- 3482
-        "Список фарма полон.",  -- 3483
-        "Список фарма: %s, нужно %d.",  -- 3484
-        "Фарм",  -- 3485
-        "ещё %d",  -- 3486
-        "Пока нечего фармить.",  -- 3487
-        "Щелкните по записи, чтобы выбрать её.",  -- 3488
-        "На стопку больше",  -- 3489
-        "Убрать",  -- 3490
-        "Очистить",  -- 3491
-        "Убрать всё из списка фарма?",  -- 3492
-        "Список фарма: выбрать / готово",  -- 3493
-        "Список фарма: добавить предмет под указателем",  -- 3494
-        "Этого нет в списке фарма.",  -- 3495
-        "Список фарма пуст.",  -- 3496
-        "Список фарма: где он стоит",  -- 3497
-        "список фарма слева от списка заданий, справа от него или под его заданиями",  -- 3498
-        "список фарма рядом со списком заданий: выбор контроллером; add <предмет> [сколько], remove <предмет>, clear, или left / right / bottom для его места",  -- 3499
-        "Процент угрозы",  -- 3500
-        "ваша доля угрозы числом рядом со значком угрозы, на рамке цели и на индикаторах здоровья",  -- 3501
-        "Число здоровья",  -- 3502
-        "оставшееся здоровье, сокращённо (12.3k), на полосе (не на компактных индикаторах, где хватает процента)",  -- 3503
-        "Ваши ослабления",  -- 3504
-        "ваши ослабления на цели, над её именем, с оставшимся временем",  -- 3505
-        "Дебаффы от всех",  -- 3506
-        "дебаффы, которые игра отмечает для индикаторов здоровья от всех, а не только ваши",  -- 3507
-        "Баффы врага",  -- 3508
-        "усиления врага рядом с его ослаблениями: только важные (важные, исступление или те, что вы можете рассеять или украсть), или все, если «Только важные эффекты» выключено",  -- 3509
-        "Значок контроля",  -- 3510
-        "большой значок с временем, когда цель оглушена, обездвижена, испугана...",  -- 3511
-        "Свечение угрозы",  -- 3512
-        "значок щита и свечение за именем: красное, пока он атакует вас, красное и жёлтое, когда вы вот-вот перетянете его, жёлтое и синее, когда вы его теряете, синее, когда он не на вас",  -- 3513
-        "Метка задания",  -- 3514
-        "золотая отметка на целях, которые еще нужны для ваших заданий",  -- 3515
-        "Анимация индикаторов здоровья",  -- 3516
-        "индикаторы плавно появляются, низкое здоровье «дышит», контроль толпы мерцает",  -- 3517
-        "Маленькие",  -- 3518
-        "Обычные",  -- 3519
-        "Большие",  -- 3520
-        "Полное имя",  -- 3521
-        "Короткое имя",  -- 3522
-        "Без имени",  -- 3523
-        "Минимальный мини",  -- 3524
-        "Размер индикаторов",  -- 3525
-        "размер полос на индикаторах здоровья: маленькие и тонкие, обычные или большие (шире и выше)",  -- 3526
-        "Имена на индикаторах",  -- 3527
-        "имя на индикаторе с полосой здоровья: полностью, сокращённо или скрыто (в рамке цели имя полностью; уровень и значок класса остаются). Индикаторы без полосы, например у дружественного НИП, всегда сохраняют имя",  -- 3528
-        "Вид индикаторов",  -- 3529
-        "все настройки индикаторов одним нажатием. Полный: всё. Минимальный: без полосы ресурса, гильдии и звания, короткие имена. Минимальный мини: маленькие полосы со здоровьем, ваши отрицательные эффекты и важные положительные, уровень и класс, без имени (оно в рамке цели). Угроза, контроль и заметные заклинания остаются всегда",  -- 3530
-        "Звания игроков",  -- 3531
-        "показывает звание игрока рядом с его именем",  -- 3532
-        "Гильдии и занятия NPC",  -- 3533
-        "строка под именем: гильдия игрока или чем занимается NPC",  -- 3534
-        "Полосы союзников в бою",  -- 3535
-        "индикаторы дружественных целей показывают здоровье, ресурс и заклинания, пока цель в бою",  -- 3536
-        "Дружественные индикаторы игры",  -- 3537
-        "дружественные индикаторы (ваша группа, другие игроки, дружественные NPC) сохраняют вид игры; наши — только на врагах",  -- 3538
-        "Полосы ресурса",  -- 3539
-        "тонкая полоса маны, ярости или энергии под полосой здоровья",  -- 3540
-        "Цель заклинания",  -- 3541
-        "на кого направлено заклинание, рядом с его названием",  -- 3542
-        "Здоровье в процентах",  -- 3543
-        "процент здоровья на полосе",  -- 3544
-        "Имя на табличке цели",  -- 3545
-        "выкл.: на индикаторе вашей цели нет имени и уровня (они в рамке цели)",  -- 3546
-        "Уровни на табличках",  -- 3547
-        "уровень перед именем противника, цвет по сложности",  -- 3548
-        "Компактные индикаторы здоровья",  -- 3549
-        "индикаторы здоровья примерно вдвое уже",  -- 3550
-        "Заметные заклинания врагов",  -- 3551
-        "заклинание врага мигает, раздувается и пульсирует все быстрее, пока не завершится, чтобы его можно было прервать вовремя",  -- 3552
-        "Значки классов на индикаторах",  -- 3553
-        "значок класса игрока перед его именем, друг это или враг",  -- 3554
-        "Чем заняты НИП, значками",  -- 3555
-        "значок над дружественными НИП, которые что-то предлагают: сумка над торговцами, наковальня над кузнецами, которые чинят, книга над учителями... (значки игры; они видны, даже пока сам индикатор скрыт, пока вы на него не укажете)",  -- 3556
-        "Дружественные NPC только при наведении",  -- 3557
-        "индикаторы дружественных NPC (торговцев, раздающих задания, горожан) показываются, только пока вы наводите на них курсор, как и их подсказка",  -- 3558
-        "Названия над предметами, с которыми можно взаимодействовать",  -- 3559
-        "название над рудой, сундуками, табличками и тому подобным, пока вы стоите к ним лицом (выкл.: без названия, так как подсказка игры уже называет их)",  -- 3560
-        "Компактные индикаторы игроков в толпе",  -- 3561
-        "в столице или там, где в мире собирается много игроков, индикаторы других игроков показывают только уровень, значок класса и имя, а в бою тонкую полосу, чтобы людная площадь оставалась читаемой; тот, кого вы выбрали целью или на кого указываете, показан полностью (в подземельях и рейдах игра сама рисует дружественные индикаторы)",  -- 3562
-        "Выделять группу и гильдию",  -- 3563
-        "мягкое свечение за именем игрока из вашей группы или гильдии, цвета чата группы (или рейда) и гильдии, чтобы узнавать их мимоходом; строка гильдии у согильдийца тоже окрашивается в этот цвет, а в толпе ваша группа сохраняет полные индикаторы",  -- 3564
-        "Мини-индикаторы",  -- 3565
-        "прислужники, зверьки и серые противники без опыта получают маленькую табличку: тонкая полоса с вашими отрицательными эффектами на ней и без имени (зверёк без полосы сохраняет имя; будут ли у них таблички вообще, решает настройка игры)",  -- 3566
-        "Индикаторы группы в подземельях: только имена",  -- 3567
-        "в подземелье или рейде игра сама рисует индикаторы здоровья дружественных игроков, и аддоны не могут их менять, поэтому там настройки игры выставляются так, чтобы показывать имена цвета класса без полос, как наши, а в бою полосы игры возвращаются (если включены полосы союзников в бою); при выходе ваши настройки восстанавливаются",  -- 3568
-        "Индикаторы группы в подземельях: скрыты",  -- 3569
-        "в подземелье или рейде полностью выключить индикаторы здоровья дружественных игроков (и вернуть как было, когда вы выходите)",  -- 3570
-        "показывает, что игра отдаёт для имени вашей цели (для поиска неполадок)",  -- 3571
-        "показать индикаторы на экране и в нашем ли они виде (для поиска проблем)",  -- 3572
-        "Так, ладно.",  -- 3573
-        "Ох, ну и куча.",  -- 3574
-        "Так, посмотрим, посмотрим...",  -- 3575
-        "Элуна, дай мне терпения.",  -- 3576
-        "Во имя наару, ну и мешанина.",  -- 3577
-        "Проклятый мешок.",  -- 3578
-        "Опрятный мешок - лёгкий мешок.",  -- 3579
-        "Ба. Слишком много барахла.",  -- 3580
-        "Мёртвый груз, всё до последнего.",  -- 3581
-        "Терпение. Мать-Земля даст.",  -- 3582
-        "Эй, что тут у нас, мон?",  -- 3583
-        "Какой беспорядок. Недостойно.",  -- 3584
-        "Время - деньги. Посчитаем.",  -- 3585
-        "Беспорядок. Так не годится.",  -- 3586
-        "Слишком тяжело. Ветер любит путников налегке.",  -- 3587
-        "Ага, сойдёт.",  -- 3588
-        "Хвала Элуне.",  -- 3589
-        "Свет даст.",  -- 3590
-        "Хрм. Сойдёт.",  -- 3591
-        "Хм. Хватит, чтобы сражаться.",  -- 3592
-        "Путешествую налегке. Хорошо.",  -- 3593
-        "Приемлемо. Едва.",  -- 3594
-        "Всё занесено в каталог. Отлично.",  -- 3595
-        "Достаточно легко для ветра. Хорошо.",  -- 3596
-        "Ни одного свободного места. Хлам принесёт %s: продав его, освобожу место.",  -- 3597
-        "Ни одного свободного места. Всё, что не нужно в пути, подождёт в банке.",  -- 3598
-        "Хлам: %d, здесь стоит %s. X — продать то, что я выбрал, или Умная продажа — всё сразу.",  -- 3599
-        "%d из этого место в банке: там у меня уже есть такое же, или я это пометил. «Положить» — и всё там.",  -- 3600
-        "Осталось всего %d мест. Хлам у любого торговца принесёт %s.",  -- 3601
-        "Осталось всего %d мест. Пора что-то продать или сдать в банк.",  -- 3602
-        "Нового с прошлого раза: %d. Каждое отмечено золотой точкой.",  -- 3603
-        "Стоит продать: %d. Все они под фильтром «Продать», а подсказка каждого говорит, где за него дадут больше всего.",  -- 3604
-        "Хлам: %d, стоит %s. Отдам ближайшему торговцу.",  -- 3605
-        "Только самое нужное. Продавать нечего.",  -- 3606
-        "Всё в порядке, свободно мест: %d.",  -- 3607
-        "Ваше снаряжение починено: %s.",  -- 3608
-        "Могу починить снаряжение за %s; сломанная вещь не даёт ни брони, ни характеристик.",  -- 3609
-        "Сумки полны. Возьму %d вещей за %s: «Умная продажа» - и снова есть место.",  -- 3610
-        "Дам %s за %d вещей: хлам и то, за что аукцион больше не даст. «Умная продажа» - и готово.",  -- 3611
-        "Оставьте %d вещей для аукциона: там дадут на %s больше, чем я.",  -- 3612
-        "Сумки полны. Продайте мне что-нибудь, прежде чем покупать.",  -- 3613
-        "В ваших сумках нет ничего, за что я хорошо заплачу. Взгляните на мой товар.",  -- 3614
-        "%d из того, что вы носите, место здесь: у меня есть такое же, или вы это пометили. Нажмите «Положить», и я всё уберу.",  -- 3615
-        "У меня есть ещё %d вещей из тех, что вы носите. Нажмите «Забрать», и я пополню ваши сумки перед дорогой.",  -- 3616
-        "Сумки почти полны. Оставьте у меня то, что не понадобится в пути.",  -- 3617
-        "У меня всё в сохранности, а в сумках свободно мест: %d.",  -- 3618
-        "Сегодня для вас ничего. Я проверил дважды.",  -- 3619
-        "Писем для вас: %d, без вложений. Читайте, когда захотите.",  -- 3620
-        "Писем для вас: %d. Внутри: %s.",  -- 3621
-        "Нажмите «Забрать всё», чтобы опустошить их за раз.",  -- 3622
-        "Наложенным платежом: %d. Их вы открываете и оплачиваете сами.",  -- 3623
-        "Сумки полны: предметы подождут в письмах.",  -- 3624
-        "Куда летим? Укажите место, и я скажу, сколько длится полёт.",  -- 3625
-        "%s: около %s по карте. Этот маршрут вы ещё не летали.",  -- 3626
-        "%s: около %s, судя по вашему прошлому полёту туда.",  -- 3627
-        "%s: пока не скажу, сколько. Слетайте разок, и я буду знать.",  -- 3628
-        "Сорвалось: %d. Этой воде нужно больше навыка, чем у меня: поможет наживка, и удочка получше тоже.",  -- 3629
-        "На крючке нет наживки. Она прибавляет к навыку, и срывается меньше.",  -- 3630
-        "Наживка почти кончилась. Новая на крючке сохранит навык.",  -- 3631
-        "Каждый улов попадает в мой Полевой справочник, с весом и звёздами. Между забросами я могу открыть его кнопкой %s.",  -- 3632
-        "Рыбы здесь, что я ещё не ловил: %d. Забрасываю дальше.",  -- 3633
-        "Я поймал всю рыбу этой воды. Значит, в новое место.",  -- 3634
-        "Ещё ничего не поймано. Первая рыба каждой воды записывается сюда.",  -- 3635
-        "Поймано видов: %d. В каждой воде прячется ещё несколько: на панели рыбалки стоит ? для каждого, которого я там не ловил.",  -- 3636
-        "Поймано видов: %d. В каждой воде свои рыбы.",  -- 3637
-        "Отдохнул у огня: следующие %d опыта за убийства идут вдвойне.",  -- 3638
-        "Отдыха не накоплено. Ночь в таверне или в городе - и какое-то время убийства дают двойной опыт.",  -- 3639
-        "«%s»",  -- 3640
-        "Так-так, и что это у нас?",  -- 3641
-        "Свет милостивый, что-то новенькое!",  -- 3642
-        "Ох, а ты ещё кто такой?",  -- 3643
-        "Ага, новая находка!",  -- 3644
-        "О! Новый экземпляр!",  -- 3645
-        "Поразительно! А инструкция прилагается?",  -- 3646
-        "Во имя света Элуны, что ты такое?",  -- 3647
-        "Глубинам всё ещё есть что мне показать.",  -- 3648
-        "Свет являет мне нечто новое!",  -- 3649
-        "Ах! Мы ещё не знакомы, малыш.",  -- 3650
-        "Хрм. Такого не знаю.",  -- 3651
-        "Ну и ну. Новичок.",  -- 3652
-        "Ах, новый друг! Добро пожаловать, добро пожаловать.",  -- 3653
-        "В каждом пруду свой сюрприз.",  -- 3654
-        "Ха! Новый враг. Бой будет коротким.",  -- 3655
-        "Духи, это ещё что такое?",  -- 3656
-        "Выдернут из глубин. Знакомое чувство.",  -- 3657
-        "Что-то новое. Спокойно, мёртвым быть не так уж плохо.",  -- 3658
-        "Новое лицо из воды. Приветствую, малыш.",  -- 3659
-        "Матери-Земле всё ещё есть что мне показать.",  -- 3660
-        "Такого на моём крючке ещё не бывало, мон!",  -- 3661
-        "И чё мне щас шлют лоа?",  -- 3662
-        "О? Такого мне видеть не доводилось.",  -- 3663
-        "Какая экзотика. И какая мокрая.",  -- 3664
-        "Новый товар! Интересно, почём пойдёт?",  -- 3665
-        "Первый раз такое вижу. Но знать об этом никому не надо.",  -- 3666
-        "Нигде не описано. Пока что. Это надо исправить.",  -- 3667
-        "Новый экземпляр. Архивам он пригодится.",  -- 3668
-        "Что-то мне ещё незнакомое. Ветра всё ещё учат.",  -- 3669
-        "Ветер привёл меня к нужной воде.",  -- 3670
-        "Этим всю деревню накормить можно!",  -- 3671
-        "Такое и к королевскому столу подать не стыдно!",  -- 3672
-        "Ох, ты глянь, какая здоровенная!",  -- 3673
-        "Клянусь горном, этому место в музее!",  -- 3674
-        "Невероятно! Мои весы на такое не рассчитаны!",  -- 3675
-        "Новый рекорд! Мне понадобится сеть побольше!",  -- 3676
-        "Свет Элуны благоволит мне.",  -- 3677
-        "Великолепное создание. Разумеется, оно пришло ко мне.",  -- 3678
-        "Во имя наару, какое великолепие!",  -- 3679
-        "Щедрый дар. Благодарю.",  -- 3680
-        "Вот это чудище, чтоб мне провалиться!",  -- 3681
-        "Вот это настоящий улов.",  -- 3682
-        "Хо-хо! Да это целый пир!",  -- 3683
-        "Имейте терпение и смотрите, что приходит!",  -- 3684
-        "Достойный противник!",  -- 3685
-        "Он бился с честью. Он хорошо нас накормит.",  -- 3686
-        "Надо же. Что-то во мне чуть не шевельнулось.",  -- 3687
-        "Ты погляди. Кому-то там внизу жилось прекрасно.",  -- 3688
-        "Мать-Земля сегодня щедра.",  -- 3689
-        "Это стоит тихой трубочки мироцвета.",  -- 3690
-        "Ого, мон! Вот это здоровяк!",  -- 3691
-        "Лоа щедрые. Щас захотят чё-нибудь взамен.",  -- 3692
-        "Вот это уже достойно меня.",  -- 3693
-        "Великолепно. Естественно.",  -- 3694
-        "Дзынь! Вы гляньте на размерчик!",  -- 3695
-        "А в моём пересказе будет вдвое больше!",  -- 3696
-        "Исключительно. И ни один дух мне это не подносил.",  -- 3697
-        "Замечательно. Наши учёные позавидовали бы.",  -- 3698
-        "Щедрый дар! За это я в долгу у ветра.",  -- 3699
-        "Вы только гляньте! Такой долг вернуть в радость.",  -- 3700
-        "Вот и всё!",  -- 3701
-        "Свет с нами!",  -- 3702
-        "Ха! Падай и не вставай!",  -- 3703
-        "За это надо по кружечке!",  -- 3704
-        "Гипотеза подтверждена: мы побеждаем!",  -- 3705
-        "Испытание окончено! Почти без взрывов!",  -- 3706
-        "Свет Элуны вынес тебе приговор.",  -- 3707
-        "Свершилось. Сомнений и не было.",  -- 3708
-        "Свет торжествует!",  -- 3709
-        "Всё кончено. Пусть это больше никого не тревожит.",  -- 3710
-        "На этот раз лежи.",  -- 3711
-        "Охота окончена.",  -- 3712
-        "Славный бой! Ну, кто голоден?",  -- 3713
-        "Выдохните. Всё позади.",  -- 3714
-        "Победа! Лок'тар!",  -- 3715
-        "Ты славно бился. Умри с честью.",  -- 3716
-        "Лежи мёртвым. Некоторым из нас этого не дали.",  -- 3717
-        "Добро пожаловать на ту сторону. К запаху привыкаешь.",  -- 3718
-        "Ступай теперь с предками.",  -- 3719
-        "Свершилось. Пусть земля отдохнёт.",  -- 3720
-        "Лежи, мон, и забирай своё дурное джуджу!",  -- 3721
-        "Лоа всё видели. Надеюсь, им понравилось.",  -- 3722
-        "Безупречно. Как и ожидалось.",  -- 3723
-        "Какая скука. Кто следующий?",  -- 3724
-        "Ха! Вы это ВИДЕЛИ?",  -- 3725
-        "Росточек маленький, а финал большой!",  -- 3726
-        "Мастерство и знания. Больше нам ничего не понадобилось.",  -- 3727
-        "Ещё одно доказательство того, на что мы способны сами.",  -- 3728
-        "Ветра были с нами. Мы им за это должны.",  -- 3729
-        "Свершилось. Отдайте ветру должное.",  -- 3730
-        "Свет милостивый, вы только гляньте!",  -- 3731
-        "С этим и зиму переживём!",  -- 3732
-        "Ох, вот это уже сокровище!",  -- 3733
-        "Ага, не зря копали!",  -- 3734
-        "Ой, а что внутри? Что внутри?",  -- 3735
-        "Коробка с загадкой! Самые лучшие!",  -- 3736
-        "Что другие теряют, то Элуна открывает.",  -- 3737
-        "Спрятано хорошо. Но недостаточно.",  -- 3738
-        "Нежданное благословение!",  -- 3739
-        "Чья-то утрата. Пусть послужит на благо.",  -- 3740
-        "Хрм. Это чуялось издалека.",  -- 3741
-        "Посмотрим, что тут стоило прятать.",  -- 3742
-        "Ой, подарок! Мне?",  -- 3743
-        "В каждой коробке своя история. А в некоторых ещё и вкусности.",  -- 3744
-        "Добыча! Хорошо.",  -- 3745
-        "Бери. Кто это оставил, тот не сумел удержать.",  -- 3746
-        "Прежний хозяин не жалуется.",  -- 3747
-        "Подарок от дорогих усопших. Не откажусь.",  -- 3748
-        "Возьмём лишь то, что нужно.",  -- 3749
-        "Пусть оставивший это покоится с миром.",  -- 3750
-        "У, блестит! Лишь бы без проклятья, мон.",  -- 3751
-        "Никто добычу задаром не бросает. Оглядывайся, мон.",  -- 3752
-        "Наконец-то что-то со вкусом.",  -- 3753
-        "Пыльно. Но я всё равно возьму.",  -- 3754
-        "Джекпот! То есть... очень скромная находка.",  -- 3755
-        "Плата за находку: всё целиком!",  -- 3756
-        "Утрачено другими. Найдено теми, кто умеет смотреть.",  -- 3757
-        "Посмотрим, что проглядели искатели поскромнее.",  -- 3758
-        "Ветер ведёт, и вот что тут нашлось!",  -- 3759
-        "Дар в пути. Не забудьте отдать что-то взамен.",  -- 3760
-        "Стоит запомнить, откуда это.",  -- 3761
-        "Ещё одна страница для журнала.",  -- 3762
-        "Тяжеловато для своей породы. Кормили тут неплохо.",  -- 3763
-        "Крупный экземпляр. Спорил на совесть.",  -- 3764
-        "Такие размеры нечасто встретишь.",  -- 3765
-        "Руки это почувствовали.",  -- 3766
-        "Наживки еле стоит. Друзьям может рассказывать, что размер был побольше.",  -- 3767
-        "Мелочь. Ещё бы сезон, и вышел бы настоящий улов.",  -- 3768
-        "Невелик, но в счёт идёт.",  -- 3769
-        "Больше надежда, чем рыба.",  -- 3770
-        "У луцианов челюсти что надо. Берегите пальцы у крючка.",  -- 3771
-        "Сомы шарят по дну усами. Мутная вода им не помеха.",  -- 3772
-        "Угорь — это одни мышцы и слизь. Снять его с крючка — отдельный бой.",  -- 3773
-        "Лосось плывёт против течения. Это упрямство или он знает дорогу домой?",  -- 3774
-        "Форель любит холодную, чистую, проточную воду и пугается тени.",  -- 3775
-        "Треска — честная еда: простая, сытная, а солёная долго хранится.",  -- 3776
-        "Где одна скумбрия, там обычно целый косяк.",  -- 3777
-        "Тунец создан для скорости. Этот тянул без передышки.",  -- 3778
-        "Мелюзга. Но полная сковорода — уже обед.",  -- 3779
-        "Омар не столько клюёт, сколько вцепляется и не отпускает.",  -- 3780
-        "Кальмар. Осторожно, чернила.",  -- 3781
-        "Окуни бьются отчаянно и выпрыгивают при любом случае.",  -- 3782
-        "Эти держатся тихой воды. Может, они знают то, чего не знают другие?",  -- 3783
-        "Силу такой рыбы чувствуешь на конце лески.",  -- 3784
-        "Пока леска в воде, ничего другого решать не нужно.",  -- 3785
-        "Сколько я уже тут стою?",  -- 3786
-        "Тихая вода. Есть время подумать.",  -- 3787
-        "Интересно, что там ещё внизу.",  -- 3788
-        "Кто ещё забрасывал здесь удочку?",  -- 3789
-        "Ещё один заброс или снова в дорогу?",  -- 3790
-        "Не рыба. Может, кто-то это ищет.",  -- 3791
-        "Вода возвращает всякое.",  -- 3792
-        "Это там пролежало немало.",  -- 3793
-        "Ловилось вовсе не это. Как оно туда попало?",  -- 3794
-        "Кто-то это здесь оставил. Собирались ли за этим вернуться?",  -- 3795
-        "Кто это сложил, и что стало с этим человеком?",  -- 3796
-        "Сколько это тут пролежало?",  -- 3797
-        "Принадлежит ли это ещё кому-нибудь?",  -- 3798
-        "Каждая закрытая крышка — это вопрос.",  -- 3799
-        "Остановиться стоило.",  -- 3800
-        "Зачем кому-то бросать такое?",  -- 3801
-        "Кто-то наверняка этого хватился.",  -- 3802
-        "Это поднялось со дна. Кто это обронил?",  -- 3803
-        "Ящик на леске. Что же там внутри?",  -- 3804
-        "Собирается дождь. Через час дорога превратится в грязь.",  -- 3805
-        "Первые капли. Где-то сейчас радуется фермер.",  -- 3806
-        "Дождь. Всё разом запахло мокрой землёй.",  -- 3807
-        "Пошёл дождь. Есть ли тут у кого-нибудь крыша, чтобы укрыться?",  -- 3808
-        "Дождь по листьям, а потом и по всему остальному.",  -- 3809
-        "Вот это ливень. Ничего за ним не слышно.",  -- 3810
-        "Льёт стеной. Каждая тропа теперь ручей.",  -- 3811
-        "Всё промокло за минуту. Останется ли к ночи в этих сумках хоть что-то сухое?",  -- 3812
-        "Настоящая буря. Звери все притихли.",  -- 3813
-        "Снег падает мягко. Мир под ним затихает.",  -- 3814
-        "Снежинки на рукаве. Говорят, двух одинаковых не бывает.",  -- 3815
-        "Идёт снег. Теперь легко идти по следу, и по моему тоже.",  -- 3816
-        "Ветер несёт снег. Насколько тут холодно ночью?",  -- 3817
-        "Падает снег. Под ним всё кажется новее.",  -- 3818
-        "Настоящая метель. Дальше пары шагов ничего не видно.",  -- 3819
-        "Снег метёт вбок. Где здесь вообще укрываются?",  -- 3820
-        "Кругом белым-бело. Где была дорога?",  -- 3821
-        "Ветер несёт песок. Он забивается во всё.",  -- 3822
-        "Надвигается песчаная буря. Глаза вниз, рот на замок.",  -- 3823
-        "Уже скрипит на зубах. Как здешние это терпят?",  -- 3824
-        "Горизонт побурел. Идёт песок.",  -- 3825
-        "Дождь кончился. Всё капает и блестит.",  -- 3826
-        "Проясняется. Воздух пахнет так, будто его вымыли.",  -- 3827
-        "Дождь прошёл. Теперь в лужах небо.",  -- 3828
-        "Тучи расходятся. Хорошо же вымочило.",  -- 3829
-        "Снег перестал. Ни звука вокруг.",  -- 3830
-        "Снег утих. Теперь будет виден каждый след.",  -- 3831
-        "Снег больше не идёт. А холод остаётся.",  -- 3832
-        "Песок улёгся. Горизонт вернулся.",  -- 3833
-        "Ветер стих. Полпустыни теперь у меня в сапогах.",  -- 3834
-        "Песчаная буря прошла. Всё стало на оттенок желтее.",  -- 3835
-        "Огненная пещера прямо под Оргриммаром. Думают ли об этом там, наверху?",  -- 3836
-        "Пылающий Клинок обжился здесь, а над головой — целый город.",  -- 3837
-        "Братство Справедливости устроило в старой шахте убежище, да такое, что и корабль поместился.",  -- 3838
-        "Столько копали, а в итоге это укрытие для Братства Справедливости.",  -- 3839
-        "Сюда пришёл друид, чтобы исцелить землю через Изумрудный Сон. Эти пещеры показывают, чем всё кончилось.",  -- 3840
-        "Столько воды под сухими Степями. Неудивительно, что кто-то думал начать исцеление отсюда.",  -- 3841
-        "Аругал призвал воргенов, и они захватили этот замок.",  -- 3842
-        "Целый замок в Серебряном бору, а хозяйничают в нём воргены.",  -- 3843
-        "Когда-то это был храм Элуны, пока его не забрали вода и кое-что похуже.",  -- 3844
-        "Сумеречный Молот выбрал для сборищ затонувший храм. Весёлых мест он не выбирает.",  -- 3845
-        "Тюрьма посреди Штормграда, и заключённые захватили её.",  -- 3846
-        "Странно думать, что прямо над этим — самые обычные улицы.",  -- 3847
-        "Здесь гномы потеряли целый город. Каждая сломанная машина была чьим-то трудом.",  -- 3848
-        "Трогги пришли снизу, а то, что должно было их остановить, отравило город.",  -- 3849
-        "Для свинобразов эти шипы священны. Каково им видеть, как мы вот так входим?",  -- 3850
-        "Говорят, эти шипы выросли там, где пал полубог Агамагган.",  -- 3851
-        "Снова шипы свинобразов, и среди них шевелятся мертвецы. Плеть добралась и сюда.",  -- 3852
-        "Кто-то поднимал мёртвых на земле, священной для свинобразов.",  -- 3853
-        "Алый орден поднялся на борьбу с Плетью. Когда же он начал видеть её в каждом?",  -- 3854
-        "Эти залы величественны, как настоящая часовня. Что в них проповедуют теперь?",  -- 3855
-        "Титаны покинули это место задолго до нынешних королевств. Кто побывал здесь с тех пор?",  -- 3856
-        "Дворфы копают здесь в поисках ответов о своём происхождении.",  -- 3857
-        "Тролли из племени Песчаной Бури удерживают этот город дольше, чем кто-либо считал песчаные бури.",  -- 3858
-        "Город троллей посреди Танариса, и пустыня всё ещё его не поглотила.",  -- 3859
-        "Для кентавров это место священно. Их история началась здесь, внизу.",  -- 3860
-        "Если старое предание не лжёт, все кентавры происходят от Зейтара и Терадрас.",  -- 3861
-        "Атал'ай воздвигли этот храм для Хаккара. Не зря он ушёл в болото.",  -- 3862
-        "Род зелёных драконов утопил это место и до сих пор стережёт его.",  -- 3863
-        "Целый город клана Черного Железа внутри горы. Сколько нужно времени, чтобы изучить все его дороги?",  -- 3864
-        "Здесь, внизу, Черное Железо держит ответ перед Рагнаросом, нравится им это или нет.",  -- 3865
-        "Орки и чёрные драконы, и всем нужна одна и та же гора.",  -- 3866
-        "Здесь, наверху, Ренд Чернорук зовёт себя вождём. Не всякий орк согласится.",  -- 3867
-        "Когда-то это был город ночных эльфов. В том, что осталось, ютятся огры и сатиры.",  -- 3868
-        "Столько древней учёности, а теперь у огров в руинах свой король.",  -- 3869
-        "Школа некромантии под Каэр Дарроу. Кто записывается на такие уроки?",  -- 3870
-        "Эта земля принадлежала семье Баровых. Что бы они сказали о ней теперь?",  -- 3871
-        "Когда-то это был живой город. Артас позаботился о том, чтобы он им больше не стал.",  -- 3872
-        "Часть города всё ещё горит. Некоторые истории не кончаются, а тлеют.",  -- 3873
-        "Столько огня, а в самом сердце — Рагнарос.",  -- 3874
-        "Чёрный дракон не уступает логово по-хорошему.",  -- 3875
-        "Одной угрозой в темноте меньше.",  -- 3876
-        "Что же оно стерегло и для кого?",  -- 3877
-        "Будет ли кто-то по нему скучать?",  -- 3878
-        "На этом его история окончена. А с чего она началась?",  -- 3879
-        "%s. Стоит как следует осмотреться.",  -- 3880
-        "%s. Интересно, кто зовёт это место домом и как им тут живётся?",  -- 3881
-        "%s. Смотреть в оба: у каждого места свои беды.",  -- 3882
-        "%s. Какие истории рассказывают о таком месте?",  -- 3883
-        "«%s» — сделано. Это было не просто поручение.",  -- 3884
-        "«%s» — позади. Стоило ли оно такой цены?",  -- 3885
-        "«%s» — выполнено. У кого-то сегодня день стал лучше.",  -- 3886
-        "«%s» — сделано. Что же с ними теперь будет?",  -- 3887
-        "Таких в моём журнале уже %d.",  -- 3888
-        "Первый такой улов в моём журнале — отсюда: %s.",  -- 3889
-        "Самый тяжёлый такой улов в моём журнале — всё ещё %s, место: %s.",  -- 3890
-        "С начала рыбалки здесь таких уже %d.",  -- 3891
-        "Сорвалось с начала рыбалки: %d. Эта не сорвалась.",  -- 3892
-        "Улов номер %d для журнала.",  -- 3893
-        "%s, %s.",  -- 3894
-        "%s.",  -- 3895
-        "Новая запись для моего журнала.",  -- 3896
-        "Прежний лучший вес: %s.",  -- 3897
-        "Таких находок с начала подсчёта: %d.",  -- 3898
-        "%s повержен.",  -- 3899
-        "Снова %s. Это уже %d-й раз.",  -- 3900
-        "Знакомый бой. Это уже %d-й раз.",  -- 3901
-        "сегодня же, раньше",  -- 3902
-        "несколько дней назад",  -- 3903
-        "около недели назад",  -- 3904
-        "несколько недель назад",  -- 3905
-        "много месяцев назад",  -- 3906
-        "Снова %s. В последний раз — %s.",  -- 3907
-        "Опять %s. Последний раз здесь — %s.",  -- 3908
-        "Снова здесь: %s. Последний раз — %s.",  -- 3909
-        "Снова %s. В последний раз — %s, тогда на уровне %d.",  -- 3910
-        "Опять %s. Последний раз здесь — %s, на уровне %d.",  -- 3911
-        "Тогда здесь нашлось для меня немало работы.",  -- 3912
-        "Тогда здесь нашлось для меня несколько дел.",  -- 3913
-        "Тогда здесь нашлось для меня одно дело.",  -- 3914
-        "И рыбалки тут было немало.",  -- 3915
-        "%s. Уловов отсюда в моём журнале: %d.",  -- 3916
-        "%s: выполнено дел здесь с начала подсчёта: %d.",  -- 3917
-        "Реплики вашего персонажа",  -- 3918
-        "время от времени вашему персонажу есть что сказать об улове, сундуке, боссе подземелья, новом месте, перемене погоды или выполненном задании: вслух на манер своего народа или тихой мыслью простыми словами. Только на экране, никогда в чате и никогда в бою. Требуется включённое повествование",  -- 3919
-        "%d поглощено",  -- 3920
-        "Лента справа",  -- 3921
-        "По одному в центре",  -- 3922
-        "Крит. исцелений: %d",  -- 3923
-        "Критов: %d",  -- 3924
-        "Правосудие",  -- 3925
-        "Яркие моменты: где",  -- 3926
-        "блок прямо над оповещениями о восстановлении справа от вашего персонажа: новый ближе к ним, а прежние поднимаются выше, угасая, или по одному в центре",  -- 3927
-        "показывает, как выглядит и ощущается большой момент",  -- 3928
-        "Истории пока написаны только по-английски.",  -- 3929
-        "Истории выключены: /cchud stories on (повествование тоже должно быть включено).",  -- 3930
-        "Истории откладываются, пока вы не выйдете из боя.",  -- 3931
-        "Сейчас на ум не приходит ни одной истории.",  -- 3932
-        "Истории отложены на полчаса. /cchud story расскажет одну раньше.",  -- 3933
-        "История: пауза, продолжить или рассказать сейчас",  -- 3934
-        "История: не сейчас",  -- 3935
-        "Пока нечего отметить: ещё ничего не было показано.",  -- 3936
-        "Отмечено: %s",  -- 3937
-        "Пока больше нечего подумать об этом месте.",  -- 3938
-        "Теперь этот персонаж не слышал ни одной истории.",  -- 3939
-        "Репетиция историй: вкл. Истории звучат гораздо чаще, и пешком тоже, и каждая записывается, чтобы её перечитать. /cchud storytest flag <заметка> отмечает последнюю; /cchud storytest off завершает репетицию.",  -- 3940
-        "Репетиция историй: выкл. Истории снова идут в обычном темпе.",  -- 3941
-        "Репетиция историй включена: /cchud storytest off завершает её.",  -- 3942
-        "поставить текущую историю на паузу или продолжить её; если её нет, рассказать одну сейчас",  -- 3943
-        "остановить текущую историю и отложить истории на полчаса",  -- 3944
-        "опробовать истории: гораздо чаще, и пешком тоже, каждая записывается. here: мысль об этом месте сейчас; flag <заметка>: отметить последнюю; reset: услышать все заново",  -- 3945
-        "Честь",  -- 3946
-        "Выберите одну из этих наград:",  -- 3947
-        "Награды",  -- 3948
-        "До свидания",  -- 3949
-        "Хорошо",  -- 3950
-        "Принять",  -- 3951
-        "Отказаться",  -- 3952
-        "Нужные предметы:",  -- 3953
-        "Завершить задание",  -- 3954
-        "Сначала выберите награду.",  -- 3955
-        "Надето сейчас",  -- 3956
-        "Пауза",  -- 3957
-        "Пропустить",  -- 3958
-        "Опыт: %d",  -- 3959
-        "Цели задания",  -- 3960
-        "Дальше ниже: правый стик",  -- 3961
-        "Дальше ниже: колесо мыши",  -- 3962
-        "Возобновить",  -- 3963
-        "Удерживайте %s, чтобы пропустить",  -- 3964
-        "Контроллер сейчас в другом окне, поэтому выбрать ответ крестовиной нельзя. Нажмите %s, чтобы вернуть его сюда.",  -- 3965
-        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 3966
-        "Щелкните ещё раз, чтобы завершить задание.",  -- 3967
-        "Нажмите %s, чтобы выбрать эту награду.",  -- 3968
-        "Щелкните, чтобы выбрать эту награду.",  -- 3969
-        "собрана",  -- 3970
-        "собрана через другой предмет",  -- 3971
-        "еще не собрана",  -- 3972
-        "Модель",  -- 3973
-        "Выберите комплект, чтобы надеть его предметы на образ. Нажмите %s, чтобы сохранить его; до этого ничего не оплачивается.",  -- 3974
-        "Просматриваем вашу коллекцию...",  -- 3975
-        "Образ снова такой, каким был.",  -- 3976
-        "%s: надето %d из %d предметов.",  -- 3977
-        "Не подошло к этому образу: %d.",  -- 3978
-        "Один полный комплект",  -- 3979
-        "Один комплект, от которого у вас есть предметы",  -- 3980
-        "Полных комплектов: %d",  -- 3981
-        "Комплектов, от которых у вас есть предметы: %d",  -- 3982
-        "вы не можете это носить",  -- 3983
-        "нет",  -- 3984
-        "Все предметы: %d",  -- 3985
-        "%d из %d предметов",  -- 3986
-        "Нет: %s",  -- 3987
-        "Полных комплектов пока нет. Нажмите %s, чтобы увидеть все ваши комплекты.",  -- 3988
-        "Все комплекты",  -- 3989
-        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 3990
-        "Отменить",  -- 3991
-        "Только полные",  -- 3992
-        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 3993
-        "Удалить",  -- 3994
-        "Сначала наведите курсор на собственный комплект.",  -- 3995
-        "%s  Удалить собственный комплект",  -- 3996
+        "Щелкните по записи, чтобы фармить её.",  -- 3465
+        "Фармить всё",  -- 3466
+        "План",  -- 3467
+        "Фармить это",  -- 3468
+        "С банком",  -- 3469
+        "Скрыть",  -- 3470
+        "Управлять планом",  -- 3471
+        "дважды — скрыть",  -- 3472
+        "Здесь нечего примерить.",  -- 3473
+        "Добавлено в список фарма: %d.",  -- 3474
+        "Всего хватает: у вас есть всё нужное.",  -- 3475
+        "Откройте окно профессии, чтобы составить план.",  -- 3476
+        "Наставник (план прокачки): показать / скрыть",  -- 3477
+        "показывает план прокачки последнего открытого окна профессии, с кнопками контроллера на нём",  -- 3478
+        "Слева от заданий",  -- 3479
+        "Справа от заданий",  -- 3480
+        "Под заданиями",  -- 3481
+        "Список фарма полон.",  -- 3482
+        "Список фарма: %s, нужно %d.",  -- 3483
+        "Фарм",  -- 3484
+        "Пока нечего фармить.",  -- 3485
+        "Щелкните по записи, чтобы выбрать её.",  -- 3486
+        "На стопку больше",  -- 3487
+        "Убрать",  -- 3488
+        "Очистить",  -- 3489
+        "Убрать всё из списка фарма?",  -- 3490
+        "Список фарма: выбрать / готово",  -- 3491
+        "Список фарма: добавить предмет под указателем",  -- 3492
+        "Этого нет в списке фарма.",  -- 3493
+        "Список фарма пуст.",  -- 3494
+        "Список фарма: где он стоит",  -- 3495
+        "список фарма слева от списка заданий, справа от него или под его заданиями",  -- 3496
+        "список фарма рядом со списком заданий: выбор контроллером; add <предмет> [сколько], remove <предмет>, clear, или left / right / bottom для его места",  -- 3497
+        "Процент угрозы",  -- 3498
+        "ваша доля угрозы числом рядом со значком угрозы, на рамке цели и на индикаторах здоровья",  -- 3499
+        "Число здоровья",  -- 3500
+        "оставшееся здоровье, сокращённо (12.3k), на полосе (не на компактных индикаторах, где хватает процента)",  -- 3501
+        "Ваши ослабления",  -- 3502
+        "ваши ослабления на цели, над её именем, с оставшимся временем",  -- 3503
+        "Дебаффы от всех",  -- 3504
+        "дебаффы, которые игра отмечает для индикаторов здоровья от всех, а не только ваши",  -- 3505
+        "Баффы врага",  -- 3506
+        "усиления врага рядом с его ослаблениями: только важные (важные, исступление или те, что вы можете рассеять или украсть), или все, если «Только важные эффекты» выключено",  -- 3507
+        "Значок контроля",  -- 3508
+        "большой значок с временем, когда цель оглушена, обездвижена, испугана...",  -- 3509
+        "Свечение угрозы",  -- 3510
+        "значок щита и свечение за именем: красное, пока он атакует вас, красное и жёлтое, когда вы вот-вот перетянете его, жёлтое и синее, когда вы его теряете, синее, когда он не на вас",  -- 3511
+        "Метка задания",  -- 3512
+        "золотая отметка на целях, которые еще нужны для ваших заданий",  -- 3513
+        "Анимация индикаторов здоровья",  -- 3514
+        "индикаторы плавно появляются, низкое здоровье «дышит», контроль толпы мерцает",  -- 3515
+        "Маленькие",  -- 3516
+        "Обычные",  -- 3517
+        "Большие",  -- 3518
+        "Полное имя",  -- 3519
+        "Короткое имя",  -- 3520
+        "Без имени",  -- 3521
+        "Минимальный мини",  -- 3522
+        "Размер индикаторов",  -- 3523
+        "размер полос на индикаторах здоровья: маленькие и тонкие, обычные или большие (шире и выше)",  -- 3524
+        "Имена на индикаторах",  -- 3525
+        "имя на индикаторе с полосой здоровья: полностью, сокращённо или скрыто (в рамке цели имя полностью; уровень и значок класса остаются). Индикаторы без полосы, например у дружественного НИП, всегда сохраняют имя",  -- 3526
+        "Вид индикаторов",  -- 3527
+        "все настройки индикаторов одним нажатием. Полный: всё. Минимальный: без полосы ресурса, гильдии и звания, короткие имена. Минимальный мини: маленькие полосы со здоровьем, ваши отрицательные эффекты и важные положительные, уровень и класс, без имени (оно в рамке цели). Угроза, контроль и заметные заклинания остаются всегда",  -- 3528
+        "Звания игроков",  -- 3529
+        "показывает звание игрока рядом с его именем",  -- 3530
+        "Гильдии и занятия NPC",  -- 3531
+        "строка под именем: гильдия игрока или чем занимается NPC",  -- 3532
+        "Полосы союзников в бою",  -- 3533
+        "индикаторы дружественных целей показывают здоровье, ресурс и заклинания, пока цель в бою",  -- 3534
+        "Дружественные индикаторы игры",  -- 3535
+        "дружественные индикаторы (ваша группа, другие игроки, дружественные NPC) сохраняют вид игры; наши — только на врагах",  -- 3536
+        "Полосы ресурса",  -- 3537
+        "тонкая полоса маны, ярости или энергии под полосой здоровья",  -- 3538
+        "Цель заклинания",  -- 3539
+        "на кого направлено заклинание, рядом с его названием",  -- 3540
+        "Здоровье в процентах",  -- 3541
+        "процент здоровья на полосе",  -- 3542
+        "Имя на табличке цели",  -- 3543
+        "выкл.: на индикаторе вашей цели нет имени и уровня (они в рамке цели)",  -- 3544
+        "Уровни на табличках",  -- 3545
+        "уровень перед именем противника, цвет по сложности",  -- 3546
+        "Компактные индикаторы здоровья",  -- 3547
+        "индикаторы здоровья примерно вдвое уже",  -- 3548
+        "Заметные заклинания врагов",  -- 3549
+        "заклинание врага мигает, раздувается и пульсирует все быстрее, пока не завершится, чтобы его можно было прервать вовремя",  -- 3550
+        "Значки классов на индикаторах",  -- 3551
+        "значок класса игрока перед его именем, друг это или враг",  -- 3552
+        "Чем заняты НИП, значками",  -- 3553
+        "значок над дружественными НИП, которые что-то предлагают: сумка над торговцами, наковальня над кузнецами, которые чинят, книга над учителями... (значки игры; они видны, даже пока сам индикатор скрыт, пока вы на него не укажете)",  -- 3554
+        "Дружественные NPC только при наведении",  -- 3555
+        "индикаторы дружественных NPC (торговцев, раздающих задания, горожан) показываются, только пока вы наводите на них курсор, как и их подсказка",  -- 3556
+        "Названия над предметами, с которыми можно взаимодействовать",  -- 3557
+        "название над рудой, сундуками, табличками и тому подобным, пока вы стоите к ним лицом (выкл.: без названия, так как подсказка игры уже называет их)",  -- 3558
+        "Компактные индикаторы игроков в толпе",  -- 3559
+        "в столице или там, где в мире собирается много игроков, индикаторы других игроков показывают только уровень, значок класса и имя, а в бою тонкую полосу, чтобы людная площадь оставалась читаемой; тот, кого вы выбрали целью или на кого указываете, показан полностью (в подземельях и рейдах игра сама рисует дружественные индикаторы)",  -- 3560
+        "Выделять группу и гильдию",  -- 3561
+        "мягкое свечение за именем игрока из вашей группы или гильдии, цвета чата группы (или рейда) и гильдии, чтобы узнавать их мимоходом; строка гильдии у согильдийца тоже окрашивается в этот цвет, а в толпе ваша группа сохраняет полные индикаторы",  -- 3562
+        "Мини-индикаторы",  -- 3563
+        "прислужники, зверьки и серые противники без опыта получают маленькую табличку: тонкая полоса с вашими отрицательными эффектами на ней и без имени (зверёк без полосы сохраняет имя; будут ли у них таблички вообще, решает настройка игры)",  -- 3564
+        "Индикаторы группы в подземельях: только имена",  -- 3565
+        "в подземелье или рейде игра сама рисует индикаторы здоровья дружественных игроков, и аддоны не могут их менять, поэтому там настройки игры выставляются так, чтобы показывать имена цвета класса без полос, как наши, а в бою полосы игры возвращаются (если включены полосы союзников в бою); при выходе ваши настройки восстанавливаются",  -- 3566
+        "Индикаторы группы в подземельях: скрыты",  -- 3567
+        "в подземелье или рейде полностью выключить индикаторы здоровья дружественных игроков (и вернуть как было, когда вы выходите)",  -- 3568
+        "показывает, что игра отдаёт для имени вашей цели (для поиска неполадок)",  -- 3569
+        "показать индикаторы на экране и в нашем ли они виде (для поиска проблем)",  -- 3570
+        "Так, ладно.",  -- 3571
+        "Ох, ну и куча.",  -- 3572
+        "Так, посмотрим, посмотрим...",  -- 3573
+        "Элуна, дай мне терпения.",  -- 3574
+        "Во имя наару, ну и мешанина.",  -- 3575
+        "Проклятый мешок.",  -- 3576
+        "Опрятный мешок - лёгкий мешок.",  -- 3577
+        "Ба. Слишком много барахла.",  -- 3578
+        "Мёртвый груз, всё до последнего.",  -- 3579
+        "Терпение. Мать-Земля даст.",  -- 3580
+        "Эй, что тут у нас, мон?",  -- 3581
+        "Какой беспорядок. Недостойно.",  -- 3582
+        "Время - деньги. Посчитаем.",  -- 3583
+        "Беспорядок. Так не годится.",  -- 3584
+        "Слишком тяжело. Ветер любит путников налегке.",  -- 3585
+        "Ага, сойдёт.",  -- 3586
+        "Хвала Элуне.",  -- 3587
+        "Свет даст.",  -- 3588
+        "Хрм. Сойдёт.",  -- 3589
+        "Хм. Хватит, чтобы сражаться.",  -- 3590
+        "Путешествую налегке. Хорошо.",  -- 3591
+        "Приемлемо. Едва.",  -- 3592
+        "Всё занесено в каталог. Отлично.",  -- 3593
+        "Достаточно легко для ветра. Хорошо.",  -- 3594
+        "Ни одного свободного места. Хлам принесёт %s: продав его, освобожу место.",  -- 3595
+        "Ни одного свободного места. Всё, что не нужно в пути, подождёт в банке.",  -- 3596
+        "Хлам: %d, здесь стоит %s. X — продать то, что я выбрал, или Умная продажа — всё сразу.",  -- 3597
+        "%d из этого место в банке: там у меня уже есть такое же, или я это пометил. «Положить» — и всё там.",  -- 3598
+        "Осталось всего %d мест. Хлам у любого торговца принесёт %s.",  -- 3599
+        "Осталось всего %d мест. Пора что-то продать или сдать в банк.",  -- 3600
+        "Нового с прошлого раза: %d. Каждое отмечено золотой точкой.",  -- 3601
+        "Стоит продать: %d. Все они под фильтром «Продать», а подсказка каждого говорит, где за него дадут больше всего.",  -- 3602
+        "Хлам: %d, стоит %s. Отдам ближайшему торговцу.",  -- 3603
+        "Только самое нужное. Продавать нечего.",  -- 3604
+        "Всё в порядке, свободно мест: %d.",  -- 3605
+        "Ваше снаряжение починено: %s.",  -- 3606
+        "Могу починить снаряжение за %s; сломанная вещь не даёт ни брони, ни характеристик.",  -- 3607
+        "Сумки полны. Возьму %d вещей за %s: «Умная продажа» - и снова есть место.",  -- 3608
+        "Дам %s за %d вещей: хлам и то, за что аукцион больше не даст. «Умная продажа» - и готово.",  -- 3609
+        "Оставьте %d вещей для аукциона: там дадут на %s больше, чем я.",  -- 3610
+        "Сумки полны. Продайте мне что-нибудь, прежде чем покупать.",  -- 3611
+        "В ваших сумках нет ничего, за что я хорошо заплачу. Взгляните на мой товар.",  -- 3612
+        "%d из того, что вы носите, место здесь: у меня есть такое же, или вы это пометили. Нажмите «Положить», и я всё уберу.",  -- 3613
+        "У меня есть ещё %d вещей из тех, что вы носите. Нажмите «Забрать», и я пополню ваши сумки перед дорогой.",  -- 3614
+        "Сумки почти полны. Оставьте у меня то, что не понадобится в пути.",  -- 3615
+        "У меня всё в сохранности, а в сумках свободно мест: %d.",  -- 3616
+        "Сегодня для вас ничего. Я проверил дважды.",  -- 3617
+        "Писем для вас: %d, без вложений. Читайте, когда захотите.",  -- 3618
+        "Писем для вас: %d. Внутри: %s.",  -- 3619
+        "Нажмите «Забрать всё», чтобы опустошить их за раз.",  -- 3620
+        "Наложенным платежом: %d. Их вы открываете и оплачиваете сами.",  -- 3621
+        "Сумки полны: предметы подождут в письмах.",  -- 3622
+        "Куда летим? Укажите место, и я скажу, сколько длится полёт.",  -- 3623
+        "%s: около %s по карте. Этот маршрут вы ещё не летали.",  -- 3624
+        "%s: около %s, судя по вашему прошлому полёту туда.",  -- 3625
+        "%s: пока не скажу, сколько. Слетайте разок, и я буду знать.",  -- 3626
+        "Сорвалось: %d. Этой воде нужно больше навыка, чем у меня: поможет наживка, и удочка получше тоже.",  -- 3627
+        "На крючке нет наживки. Она прибавляет к навыку, и срывается меньше.",  -- 3628
+        "Наживка почти кончилась. Новая на крючке сохранит навык.",  -- 3629
+        "Каждый улов попадает в мой Полевой справочник, с весом и звёздами. Между забросами я могу открыть его кнопкой %s.",  -- 3630
+        "Рыбы здесь, что я ещё не ловил: %d. Забрасываю дальше.",  -- 3631
+        "Я поймал всю рыбу этой воды. Значит, в новое место.",  -- 3632
+        "Ещё ничего не поймано. Первая рыба каждой воды записывается сюда.",  -- 3633
+        "Поймано видов: %d. В каждой воде прячется ещё несколько: на панели рыбалки стоит ? для каждого, которого я там не ловил.",  -- 3634
+        "Поймано видов: %d. В каждой воде свои рыбы.",  -- 3635
+        "Отдохнул у огня: следующие %d опыта за убийства идут вдвойне.",  -- 3636
+        "Отдыха не накоплено. Ночь в таверне или в городе - и какое-то время убийства дают двойной опыт.",  -- 3637
+        "«%s»",  -- 3638
+        "Так-так, и что это у нас?",  -- 3639
+        "Свет милостивый, что-то новенькое!",  -- 3640
+        "Ох, а ты ещё кто такой?",  -- 3641
+        "Ага, новая находка!",  -- 3642
+        "О! Новый экземпляр!",  -- 3643
+        "Поразительно! А инструкция прилагается?",  -- 3644
+        "Во имя света Элуны, что ты такое?",  -- 3645
+        "Глубинам всё ещё есть что мне показать.",  -- 3646
+        "Свет являет мне нечто новое!",  -- 3647
+        "Ах! Мы ещё не знакомы, малыш.",  -- 3648
+        "Хрм. Такого не знаю.",  -- 3649
+        "Ну и ну. Новичок.",  -- 3650
+        "Ах, новый друг! Добро пожаловать, добро пожаловать.",  -- 3651
+        "В каждом пруду свой сюрприз.",  -- 3652
+        "Ха! Новый враг. Бой будет коротким.",  -- 3653
+        "Духи, это ещё что такое?",  -- 3654
+        "Выдернут из глубин. Знакомое чувство.",  -- 3655
+        "Что-то новое. Спокойно, мёртвым быть не так уж плохо.",  -- 3656
+        "Новое лицо из воды. Приветствую, малыш.",  -- 3657
+        "Матери-Земле всё ещё есть что мне показать.",  -- 3658
+        "Такого на моём крючке ещё не бывало, мон!",  -- 3659
+        "И чё мне щас шлют лоа?",  -- 3660
+        "О? Такого мне видеть не доводилось.",  -- 3661
+        "Какая экзотика. И какая мокрая.",  -- 3662
+        "Новый товар! Интересно, почём пойдёт?",  -- 3663
+        "Первый раз такое вижу. Но знать об этом никому не надо.",  -- 3664
+        "Нигде не описано. Пока что. Это надо исправить.",  -- 3665
+        "Новый экземпляр. Архивам он пригодится.",  -- 3666
+        "Что-то мне ещё незнакомое. Ветра всё ещё учат.",  -- 3667
+        "Ветер привёл меня к нужной воде.",  -- 3668
+        "Этим всю деревню накормить можно!",  -- 3669
+        "Такое и к королевскому столу подать не стыдно!",  -- 3670
+        "Ох, ты глянь, какая здоровенная!",  -- 3671
+        "Клянусь горном, этому место в музее!",  -- 3672
+        "Невероятно! Мои весы на такое не рассчитаны!",  -- 3673
+        "Новый рекорд! Мне понадобится сеть побольше!",  -- 3674
+        "Свет Элуны благоволит мне.",  -- 3675
+        "Великолепное создание. Разумеется, оно пришло ко мне.",  -- 3676
+        "Во имя наару, какое великолепие!",  -- 3677
+        "Щедрый дар. Благодарю.",  -- 3678
+        "Вот это чудище, чтоб мне провалиться!",  -- 3679
+        "Вот это настоящий улов.",  -- 3680
+        "Хо-хо! Да это целый пир!",  -- 3681
+        "Имейте терпение и смотрите, что приходит!",  -- 3682
+        "Достойный противник!",  -- 3683
+        "Он бился с честью. Он хорошо нас накормит.",  -- 3684
+        "Надо же. Что-то во мне чуть не шевельнулось.",  -- 3685
+        "Ты погляди. Кому-то там внизу жилось прекрасно.",  -- 3686
+        "Мать-Земля сегодня щедра.",  -- 3687
+        "Это стоит тихой трубочки мироцвета.",  -- 3688
+        "Ого, мон! Вот это здоровяк!",  -- 3689
+        "Лоа щедрые. Щас захотят чё-нибудь взамен.",  -- 3690
+        "Вот это уже достойно меня.",  -- 3691
+        "Великолепно. Естественно.",  -- 3692
+        "Дзынь! Вы гляньте на размерчик!",  -- 3693
+        "А в моём пересказе будет вдвое больше!",  -- 3694
+        "Исключительно. И ни один дух мне это не подносил.",  -- 3695
+        "Замечательно. Наши учёные позавидовали бы.",  -- 3696
+        "Щедрый дар! За это я в долгу у ветра.",  -- 3697
+        "Вы только гляньте! Такой долг вернуть в радость.",  -- 3698
+        "Вот и всё!",  -- 3699
+        "Свет с нами!",  -- 3700
+        "Ха! Падай и не вставай!",  -- 3701
+        "За это надо по кружечке!",  -- 3702
+        "Гипотеза подтверждена: мы побеждаем!",  -- 3703
+        "Испытание окончено! Почти без взрывов!",  -- 3704
+        "Свет Элуны вынес тебе приговор.",  -- 3705
+        "Свершилось. Сомнений и не было.",  -- 3706
+        "Свет торжествует!",  -- 3707
+        "Всё кончено. Пусть это больше никого не тревожит.",  -- 3708
+        "На этот раз лежи.",  -- 3709
+        "Охота окончена.",  -- 3710
+        "Славный бой! Ну, кто голоден?",  -- 3711
+        "Выдохните. Всё позади.",  -- 3712
+        "Победа! Лок'тар!",  -- 3713
+        "Ты славно бился. Умри с честью.",  -- 3714
+        "Лежи мёртвым. Некоторым из нас этого не дали.",  -- 3715
+        "Добро пожаловать на ту сторону. К запаху привыкаешь.",  -- 3716
+        "Ступай теперь с предками.",  -- 3717
+        "Свершилось. Пусть земля отдохнёт.",  -- 3718
+        "Лежи, мон, и забирай своё дурное джуджу!",  -- 3719
+        "Лоа всё видели. Надеюсь, им понравилось.",  -- 3720
+        "Безупречно. Как и ожидалось.",  -- 3721
+        "Какая скука. Кто следующий?",  -- 3722
+        "Ха! Вы это ВИДЕЛИ?",  -- 3723
+        "Росточек маленький, а финал большой!",  -- 3724
+        "Мастерство и знания. Больше нам ничего не понадобилось.",  -- 3725
+        "Ещё одно доказательство того, на что мы способны сами.",  -- 3726
+        "Ветра были с нами. Мы им за это должны.",  -- 3727
+        "Свершилось. Отдайте ветру должное.",  -- 3728
+        "Свет милостивый, вы только гляньте!",  -- 3729
+        "С этим и зиму переживём!",  -- 3730
+        "Ох, вот это уже сокровище!",  -- 3731
+        "Ага, не зря копали!",  -- 3732
+        "Ой, а что внутри? Что внутри?",  -- 3733
+        "Коробка с загадкой! Самые лучшие!",  -- 3734
+        "Что другие теряют, то Элуна открывает.",  -- 3735
+        "Спрятано хорошо. Но недостаточно.",  -- 3736
+        "Нежданное благословение!",  -- 3737
+        "Чья-то утрата. Пусть послужит на благо.",  -- 3738
+        "Хрм. Это чуялось издалека.",  -- 3739
+        "Посмотрим, что тут стоило прятать.",  -- 3740
+        "Ой, подарок! Мне?",  -- 3741
+        "В каждой коробке своя история. А в некоторых ещё и вкусности.",  -- 3742
+        "Добыча! Хорошо.",  -- 3743
+        "Бери. Кто это оставил, тот не сумел удержать.",  -- 3744
+        "Прежний хозяин не жалуется.",  -- 3745
+        "Подарок от дорогих усопших. Не откажусь.",  -- 3746
+        "Возьмём лишь то, что нужно.",  -- 3747
+        "Пусть оставивший это покоится с миром.",  -- 3748
+        "У, блестит! Лишь бы без проклятья, мон.",  -- 3749
+        "Никто добычу задаром не бросает. Оглядывайся, мон.",  -- 3750
+        "Наконец-то что-то со вкусом.",  -- 3751
+        "Пыльно. Но я всё равно возьму.",  -- 3752
+        "Джекпот! То есть... очень скромная находка.",  -- 3753
+        "Плата за находку: всё целиком!",  -- 3754
+        "Утрачено другими. Найдено теми, кто умеет смотреть.",  -- 3755
+        "Посмотрим, что проглядели искатели поскромнее.",  -- 3756
+        "Ветер ведёт, и вот что тут нашлось!",  -- 3757
+        "Дар в пути. Не забудьте отдать что-то взамен.",  -- 3758
+        "Стоит запомнить, откуда это.",  -- 3759
+        "Ещё одна страница для журнала.",  -- 3760
+        "Тяжеловато для своей породы. Кормили тут неплохо.",  -- 3761
+        "Крупный экземпляр. Спорил на совесть.",  -- 3762
+        "Такие размеры нечасто встретишь.",  -- 3763
+        "Руки это почувствовали.",  -- 3764
+        "Наживки еле стоит. Друзьям может рассказывать, что размер был побольше.",  -- 3765
+        "Мелочь. Ещё бы сезон, и вышел бы настоящий улов.",  -- 3766
+        "Невелик, но в счёт идёт.",  -- 3767
+        "Больше надежда, чем рыба.",  -- 3768
+        "У луцианов челюсти что надо. Берегите пальцы у крючка.",  -- 3769
+        "Сомы шарят по дну усами. Мутная вода им не помеха.",  -- 3770
+        "Угорь — это одни мышцы и слизь. Снять его с крючка — отдельный бой.",  -- 3771
+        "Лосось плывёт против течения. Это упрямство или он знает дорогу домой?",  -- 3772
+        "Форель любит холодную, чистую, проточную воду и пугается тени.",  -- 3773
+        "Треска — честная еда: простая, сытная, а солёная долго хранится.",  -- 3774
+        "Где одна скумбрия, там обычно целый косяк.",  -- 3775
+        "Тунец создан для скорости. Этот тянул без передышки.",  -- 3776
+        "Мелюзга. Но полная сковорода — уже обед.",  -- 3777
+        "Омар не столько клюёт, сколько вцепляется и не отпускает.",  -- 3778
+        "Кальмар. Осторожно, чернила.",  -- 3779
+        "Окуни бьются отчаянно и выпрыгивают при любом случае.",  -- 3780
+        "Эти держатся тихой воды. Может, они знают то, чего не знают другие?",  -- 3781
+        "Силу такой рыбы чувствуешь на конце лески.",  -- 3782
+        "Пока леска в воде, ничего другого решать не нужно.",  -- 3783
+        "Сколько я уже тут стою?",  -- 3784
+        "Тихая вода. Есть время подумать.",  -- 3785
+        "Интересно, что там ещё внизу.",  -- 3786
+        "Кто ещё забрасывал здесь удочку?",  -- 3787
+        "Ещё один заброс или снова в дорогу?",  -- 3788
+        "Не рыба. Может, кто-то это ищет.",  -- 3789
+        "Вода возвращает всякое.",  -- 3790
+        "Это там пролежало немало.",  -- 3791
+        "Ловилось вовсе не это. Как оно туда попало?",  -- 3792
+        "Кто-то это здесь оставил. Собирались ли за этим вернуться?",  -- 3793
+        "Кто это сложил, и что стало с этим человеком?",  -- 3794
+        "Сколько это тут пролежало?",  -- 3795
+        "Принадлежит ли это ещё кому-нибудь?",  -- 3796
+        "Каждая закрытая крышка — это вопрос.",  -- 3797
+        "Остановиться стоило.",  -- 3798
+        "Зачем кому-то бросать такое?",  -- 3799
+        "Кто-то наверняка этого хватился.",  -- 3800
+        "Это поднялось со дна. Кто это обронил?",  -- 3801
+        "Ящик на леске. Что же там внутри?",  -- 3802
+        "Собирается дождь. Через час дорога превратится в грязь.",  -- 3803
+        "Первые капли. Где-то сейчас радуется фермер.",  -- 3804
+        "Дождь. Всё разом запахло мокрой землёй.",  -- 3805
+        "Пошёл дождь. Есть ли тут у кого-нибудь крыша, чтобы укрыться?",  -- 3806
+        "Дождь по листьям, а потом и по всему остальному.",  -- 3807
+        "Вот это ливень. Ничего за ним не слышно.",  -- 3808
+        "Льёт стеной. Каждая тропа теперь ручей.",  -- 3809
+        "Всё промокло за минуту. Останется ли к ночи в этих сумках хоть что-то сухое?",  -- 3810
+        "Настоящая буря. Звери все притихли.",  -- 3811
+        "Снег падает мягко. Мир под ним затихает.",  -- 3812
+        "Снежинки на рукаве. Говорят, двух одинаковых не бывает.",  -- 3813
+        "Идёт снег. Теперь легко идти по следу, и по моему тоже.",  -- 3814
+        "Ветер несёт снег. Насколько тут холодно ночью?",  -- 3815
+        "Падает снег. Под ним всё кажется новее.",  -- 3816
+        "Настоящая метель. Дальше пары шагов ничего не видно.",  -- 3817
+        "Снег метёт вбок. Где здесь вообще укрываются?",  -- 3818
+        "Кругом белым-бело. Где была дорога?",  -- 3819
+        "Ветер несёт песок. Он забивается во всё.",  -- 3820
+        "Надвигается песчаная буря. Глаза вниз, рот на замок.",  -- 3821
+        "Уже скрипит на зубах. Как здешние это терпят?",  -- 3822
+        "Горизонт побурел. Идёт песок.",  -- 3823
+        "Дождь кончился. Всё капает и блестит.",  -- 3824
+        "Проясняется. Воздух пахнет так, будто его вымыли.",  -- 3825
+        "Дождь прошёл. Теперь в лужах небо.",  -- 3826
+        "Тучи расходятся. Хорошо же вымочило.",  -- 3827
+        "Снег перестал. Ни звука вокруг.",  -- 3828
+        "Снег утих. Теперь будет виден каждый след.",  -- 3829
+        "Снег больше не идёт. А холод остаётся.",  -- 3830
+        "Песок улёгся. Горизонт вернулся.",  -- 3831
+        "Ветер стих. Полпустыни теперь у меня в сапогах.",  -- 3832
+        "Песчаная буря прошла. Всё стало на оттенок желтее.",  -- 3833
+        "Огненная пещера прямо под Оргриммаром. Думают ли об этом там, наверху?",  -- 3834
+        "Пылающий Клинок обжился здесь, а над головой — целый город.",  -- 3835
+        "Братство Справедливости устроило в старой шахте убежище, да такое, что и корабль поместился.",  -- 3836
+        "Столько копали, а в итоге это укрытие для Братства Справедливости.",  -- 3837
+        "Сюда пришёл друид, чтобы исцелить землю через Изумрудный Сон. Эти пещеры показывают, чем всё кончилось.",  -- 3838
+        "Столько воды под сухими Степями. Неудивительно, что кто-то думал начать исцеление отсюда.",  -- 3839
+        "Аругал призвал воргенов, и они захватили этот замок.",  -- 3840
+        "Целый замок в Серебряном бору, а хозяйничают в нём воргены.",  -- 3841
+        "Когда-то это был храм Элуны, пока его не забрали вода и кое-что похуже.",  -- 3842
+        "Сумеречный Молот выбрал для сборищ затонувший храм. Весёлых мест он не выбирает.",  -- 3843
+        "Тюрьма посреди Штормграда, и заключённые захватили её.",  -- 3844
+        "Странно думать, что прямо над этим — самые обычные улицы.",  -- 3845
+        "Здесь гномы потеряли целый город. Каждая сломанная машина была чьим-то трудом.",  -- 3846
+        "Трогги пришли снизу, а то, что должно было их остановить, отравило город.",  -- 3847
+        "Для свинобразов эти шипы священны. Каково им видеть, как мы вот так входим?",  -- 3848
+        "Говорят, эти шипы выросли там, где пал полубог Агамагган.",  -- 3849
+        "Снова шипы свинобразов, и среди них шевелятся мертвецы. Плеть добралась и сюда.",  -- 3850
+        "Кто-то поднимал мёртвых на земле, священной для свинобразов.",  -- 3851
+        "Алый орден поднялся на борьбу с Плетью. Когда же он начал видеть её в каждом?",  -- 3852
+        "Эти залы величественны, как настоящая часовня. Что в них проповедуют теперь?",  -- 3853
+        "Титаны покинули это место задолго до нынешних королевств. Кто побывал здесь с тех пор?",  -- 3854
+        "Дворфы копают здесь в поисках ответов о своём происхождении.",  -- 3855
+        "Тролли из племени Песчаной Бури удерживают этот город дольше, чем кто-либо считал песчаные бури.",  -- 3856
+        "Город троллей посреди Танариса, и пустыня всё ещё его не поглотила.",  -- 3857
+        "Для кентавров это место священно. Их история началась здесь, внизу.",  -- 3858
+        "Если старое предание не лжёт, все кентавры происходят от Зейтара и Терадрас.",  -- 3859
+        "Атал'ай воздвигли этот храм для Хаккара. Не зря он ушёл в болото.",  -- 3860
+        "Род зелёных драконов утопил это место и до сих пор стережёт его.",  -- 3861
+        "Целый город клана Черного Железа внутри горы. Сколько нужно времени, чтобы изучить все его дороги?",  -- 3862
+        "Здесь, внизу, Черное Железо держит ответ перед Рагнаросом, нравится им это или нет.",  -- 3863
+        "Орки и чёрные драконы, и всем нужна одна и та же гора.",  -- 3864
+        "Здесь, наверху, Ренд Чернорук зовёт себя вождём. Не всякий орк согласится.",  -- 3865
+        "Когда-то это был город ночных эльфов. В том, что осталось, ютятся огры и сатиры.",  -- 3866
+        "Столько древней учёности, а теперь у огров в руинах свой король.",  -- 3867
+        "Школа некромантии под Каэр Дарроу. Кто записывается на такие уроки?",  -- 3868
+        "Эта земля принадлежала семье Баровых. Что бы они сказали о ней теперь?",  -- 3869
+        "Когда-то это был живой город. Артас позаботился о том, чтобы он им больше не стал.",  -- 3870
+        "Часть города всё ещё горит. Некоторые истории не кончаются, а тлеют.",  -- 3871
+        "Столько огня, а в самом сердце — Рагнарос.",  -- 3872
+        "Чёрный дракон не уступает логово по-хорошему.",  -- 3873
+        "Одной угрозой в темноте меньше.",  -- 3874
+        "Что же оно стерегло и для кого?",  -- 3875
+        "Будет ли кто-то по нему скучать?",  -- 3876
+        "На этом его история окончена. А с чего она началась?",  -- 3877
+        "%s. Стоит как следует осмотреться.",  -- 3878
+        "%s. Интересно, кто зовёт это место домом и как им тут живётся?",  -- 3879
+        "%s. Смотреть в оба: у каждого места свои беды.",  -- 3880
+        "%s. Какие истории рассказывают о таком месте?",  -- 3881
+        "«%s» — сделано. Это было не просто поручение.",  -- 3882
+        "«%s» — позади. Стоило ли оно такой цены?",  -- 3883
+        "«%s» — выполнено. У кого-то сегодня день стал лучше.",  -- 3884
+        "«%s» — сделано. Что же с ними теперь будет?",  -- 3885
+        "Таких в моём журнале уже %d.",  -- 3886
+        "Первый такой улов в моём журнале — отсюда: %s.",  -- 3887
+        "Самый тяжёлый такой улов в моём журнале — всё ещё %s, место: %s.",  -- 3888
+        "С начала рыбалки здесь таких уже %d.",  -- 3889
+        "Сорвалось с начала рыбалки: %d. Эта не сорвалась.",  -- 3890
+        "Улов номер %d для журнала.",  -- 3891
+        "%s, %s.",  -- 3892
+        "%s.",  -- 3893
+        "Новая запись для моего журнала.",  -- 3894
+        "Прежний лучший вес: %s.",  -- 3895
+        "Таких находок с начала подсчёта: %d.",  -- 3896
+        "%s повержен.",  -- 3897
+        "Снова %s. Это уже %d-й раз.",  -- 3898
+        "Знакомый бой. Это уже %d-й раз.",  -- 3899
+        "сегодня же, раньше",  -- 3900
+        "несколько дней назад",  -- 3901
+        "около недели назад",  -- 3902
+        "несколько недель назад",  -- 3903
+        "много месяцев назад",  -- 3904
+        "Снова %s. В последний раз — %s.",  -- 3905
+        "Опять %s. Последний раз здесь — %s.",  -- 3906
+        "Снова здесь: %s. Последний раз — %s.",  -- 3907
+        "Снова %s. В последний раз — %s, тогда на уровне %d.",  -- 3908
+        "Опять %s. Последний раз здесь — %s, на уровне %d.",  -- 3909
+        "Тогда здесь нашлось для меня немало работы.",  -- 3910
+        "Тогда здесь нашлось для меня несколько дел.",  -- 3911
+        "Тогда здесь нашлось для меня одно дело.",  -- 3912
+        "И рыбалки тут было немало.",  -- 3913
+        "%s. Уловов отсюда в моём журнале: %d.",  -- 3914
+        "%s: выполнено дел здесь с начала подсчёта: %d.",  -- 3915
+        "Реплики вашего персонажа",  -- 3916
+        "время от времени вашему персонажу есть что сказать об улове, сундуке, боссе подземелья, новом месте, перемене погоды или выполненном задании: вслух на манер своего народа или тихой мыслью простыми словами. Только на экране, никогда в чате и никогда в бою. Требуется включённое повествование",  -- 3917
+        "%d поглощено",  -- 3918
+        "Лента справа",  -- 3919
+        "По одному в центре",  -- 3920
+        "Крит. исцелений: %d",  -- 3921
+        "Критов: %d",  -- 3922
+        "Правосудие",  -- 3923
+        "Яркие моменты: где",  -- 3924
+        "блок прямо над оповещениями о восстановлении справа от вашего персонажа: новый ближе к ним, а прежние поднимаются выше, угасая, или по одному в центре",  -- 3925
+        "показывает, как выглядит и ощущается большой момент",  -- 3926
+        "Истории пока написаны только по-английски.",  -- 3927
+        "Истории выключены: /cchud stories on (повествование тоже должно быть включено).",  -- 3928
+        "Истории откладываются, пока вы не выйдете из боя.",  -- 3929
+        "Сейчас на ум не приходит ни одной истории.",  -- 3930
+        "Истории отложены на полчаса. /cchud story расскажет одну раньше.",  -- 3931
+        "История: пауза, продолжить или рассказать сейчас",  -- 3932
+        "История: не сейчас",  -- 3933
+        "Пока нечего отметить: ещё ничего не было показано.",  -- 3934
+        "Отмечено: %s",  -- 3935
+        "Пока больше нечего подумать об этом месте.",  -- 3936
+        "Теперь этот персонаж не слышал ни одной истории.",  -- 3937
+        "Репетиция историй: вкл. Истории звучат гораздо чаще, и пешком тоже, и каждая записывается, чтобы её перечитать. /cchud storytest flag <заметка> отмечает последнюю; /cchud storytest off завершает репетицию.",  -- 3938
+        "Репетиция историй: выкл. Истории снова идут в обычном темпе.",  -- 3939
+        "Репетиция историй включена: /cchud storytest off завершает её.",  -- 3940
+        "поставить текущую историю на паузу или продолжить её; если её нет, рассказать одну сейчас",  -- 3941
+        "остановить текущую историю и отложить истории на полчаса",  -- 3942
+        "опробовать истории: гораздо чаще, и пешком тоже, каждая записывается. here: мысль об этом месте сейчас; flag <заметка>: отметить последнюю; reset: услышать все заново",  -- 3943
+        "Честь",  -- 3944
+        "Выберите одну из этих наград:",  -- 3945
+        "Награды",  -- 3946
+        "До свидания",  -- 3947
+        "Хорошо",  -- 3948
+        "Принять",  -- 3949
+        "Отказаться",  -- 3950
+        "Нужные предметы:",  -- 3951
+        "Завершить задание",  -- 3952
+        "Сначала выберите награду.",  -- 3953
+        "Надето сейчас",  -- 3954
+        "Пауза",  -- 3955
+        "Пропустить",  -- 3956
+        "Опыт: %d",  -- 3957
+        "Цели задания",  -- 3958
+        "Дальше ниже: правый стик",  -- 3959
+        "Дальше ниже: колесо мыши",  -- 3960
+        "Возобновить",  -- 3961
+        "Удерживайте %s, чтобы пропустить",  -- 3962
+        "Контроллер сейчас в другом окне, поэтому выбрать ответ крестовиной нельзя. Нажмите %s, чтобы вернуть его сюда.",  -- 3963
+        "Нажмите %s ещё раз, чтобы завершить задание.",  -- 3964
+        "Щелкните ещё раз, чтобы завершить задание.",  -- 3965
+        "Нажмите %s, чтобы выбрать эту награду.",  -- 3966
+        "Щелкните, чтобы выбрать эту награду.",  -- 3967
+        "собрана",  -- 3968
+        "собрана через другой предмет",  -- 3969
+        "еще не собрана",  -- 3970
+        "Модель",  -- 3971
+        "Выберите комплект, чтобы надеть его предметы на образ. Нажмите %s, чтобы сохранить его; до этого ничего не оплачивается.",  -- 3972
+        "Просматриваем вашу коллекцию...",  -- 3973
+        "Образ снова такой, каким был.",  -- 3974
+        "%s: надето %d из %d предметов.",  -- 3975
+        "Не подошло к этому образу: %d.",  -- 3976
+        "Один полный комплект",  -- 3977
+        "Один комплект, от которого у вас есть предметы",  -- 3978
+        "Полных комплектов: %d",  -- 3979
+        "Комплектов, от которых у вас есть предметы: %d",  -- 3980
+        "вы не можете это носить",  -- 3981
+        "нет",  -- 3982
+        "Все предметы: %d",  -- 3983
+        "%d из %d предметов",  -- 3984
+        "Нет: %s",  -- 3985
+        "Полных комплектов пока нет. Нажмите %s, чтобы увидеть все ваши комплекты.",  -- 3986
+        "Все комплекты",  -- 3987
+        "Комплектов пока нет. Предметы с общим названием, например Зеленый железный шлем и Зеленые железные рукавицы, появятся здесь, как только у вас будет хотя бы один.",  -- 3988
+        "Отменить",  -- 3989
+        "Только полные",  -- 3990
+        "Удалить собственный комплект %s? Вернуть его будет нельзя.",  -- 3991
+        "Удалить",  -- 3992
+        "Сначала наведите курсор на собственный комплект.",  -- 3993
+        "%s  Удалить собственный комплект",  -- 3994
     },
     zhCN = {
         "错误：",  -- 1
@@ -35440,7 +35424,7 @@ local TRANSLATIONS = {
         "它偶尔还能加点，现在就做：%s要用。",  -- 3445
         "对你已经是灰色，不再提升技能。请为%s制作。",  -- 3446
         "指南这一段靠采集 %s 来提升。",  -- 3447
-        "%s：最多需要%d个即可升到%d。你有%d个，最多还差%d个。",  -- 3448
+        "还有%d项",  -- 3448
         "用于%s",  -- 3449
         "购买比用%s制作更便宜",  -- 3450
         "用%s制作",  -- 3451
@@ -35457,538 +35441,536 @@ local TRANSLATIONS = {
         "最多x%d",  -- 3462
         "留着，再做%d个，给%s（%d）",  -- 3463
         "留给%s（%d）",  -- 3464
-        "最多%d",  -- 3465
-        "点击条目即可加入采集清单。",  -- 3466
-        "全部采集",  -- 3467
-        "计划",  -- 3468
-        "采集此项",  -- 3469
-        "算上银行",  -- 3470
-        "隐藏",  -- 3471
-        "使用计划",  -- 3472
-        "按两次隐藏",  -- 3473
-        "这里没有可以试穿的。",  -- 3474
-        "已将%d项加入采集清单。",  -- 3475
-        "什么都不缺：所需材料都已齐备。",  -- 3476
-        "打开专业技能窗口即可制定计划。",  -- 3477
-        "导师（升级计划）：显示 / 隐藏",  -- 3478
-        "显示你最后打开的专业技能窗口的升级计划，并启用手柄按键",  -- 3479
-        "任务左侧",  -- 3480
-        "任务右侧",  -- 3481
-        "任务下方",  -- 3482
-        "采集清单已满。",  -- 3483
-        "采集清单：%s，需要%d个。",  -- 3484
-        "采集",  -- 3485
-        "还有%d项",  -- 3486
-        "暂无需采集的物品。",  -- 3487
-        "点击条目进行选择。",  -- 3488
-        "再加一组",  -- 3489
-        "移除",  -- 3490
-        "清空",  -- 3491
-        "清空整个采集清单？",  -- 3492
-        "采集清单：选择 / 完成",  -- 3493
-        "采集清单：添加你指向的物品",  -- 3494
-        "它不在采集清单上。",  -- 3495
-        "采集清单为空。",  -- 3496
-        "采集清单：位置",  -- 3497
-        "采集清单放在任务列表左侧、右侧或其任务下方",  -- 3498
-        "任务列表旁的采集清单：用手柄选择；add <物品> [数量]，remove <物品>，clear，或用 left / right / bottom 设置位置",  -- 3499
-        "仇恨百分比",  -- 3500
-        "在目标框体和姓名板的仇恨图标旁以数字显示你的仇恨占比",  -- 3501
-        "生命值数字",  -- 3502
-        "在条上显示缩写的剩余生命值（12.3k）（紧凑姓名板不显示，那里百分比就够了）",  -- 3503
-        "你的减益",  -- 3504
-        "目标姓名上方显示你的减益效果及其剩余时间",  -- 3505
-        "所有人的减益",  -- 3506
-        "游戏为姓名板标记的所有人的减益，而不只是你的",  -- 3507
-        "敌方增益",  -- 3508
-        "敌人减益效果旁的增益效果：只显示重要的（重要、激怒或你能驱散或偷取的），关闭“只显示重要效果”时显示全部",  -- 3509
-        "群体控制图标",  -- 3510
-        "单位被击晕、定身、恐惧时显示带剩余时间的大图标...",  -- 3511
-        "仇恨光晕",  -- 3512
-        "名字后的盾牌图标和光晕：攻击你时为红色，即将拉到仇恨时红黄交替，正在失去仇恨时黄蓝交替，不在你身上时为蓝色",  -- 3513
-        "任务标记",  -- 3514
-        "在你的任务仍然需要的单位上显示金色标记",  -- 3515
-        "姓名板动画",  -- 3516
-        "姓名板淡入，低生命值时呼吸闪动，群体控制时闪烁",  -- 3517
-        "小",  -- 3518
-        "普通",  -- 3519
-        "大",  -- 3520
-        "完整名字",  -- 3521
-        "简短名字",  -- 3522
-        "不显示名字",  -- 3523
-        "极简迷你",  -- 3524
-        "姓名板大小",  -- 3525
-        "姓名板上条的大小：小而细、普通，或大（更宽更高）",  -- 3526
-        "姓名板上的名字",  -- 3527
-        "有生命条的姓名板上的名字：完整、缩短或隐藏（目标框体有完整名字；等级和职业图标保留）。没有生命条的姓名板，例如友方NPC的，始终保留名字",  -- 3528
-        "姓名板样式",  -- 3529
-        "一键设置所有姓名板选项。完整：全部。极简：无能量条、公会或头衔，名字缩短。极简迷你：带生命值的小条、你的减益和重要的增益、等级和职业，不显示名字（目标框体有）。仇恨、控制和醒目的施法始终保留",  -- 3530
-        "玩家头衔",  -- 3531
-        "在玩家姓名旁显示其头衔",  -- 3532
-        "公会与NPC职业",  -- 3533
-        "姓名下方的一行：玩家的公会，或NPC的职业",  -- 3534
-        "战斗中的友方血条",  -- 3535
-        "友方姓名板在该单位处于战斗状态时显示生命值、能量和施法",  -- 3536
-        "游戏的友方姓名板",  -- 3537
-        "友方姓名板（你的队伍、其他玩家、友方NPC）保持游戏的外观；我们的只用于敌人",  -- 3538
-        "能量条",  -- 3539
-        "生命条下方的细长法力、怒气或能量条",  -- 3540
-        "施法目标",  -- 3541
-        "施法所指向的目标，显示在法术名称旁",  -- 3542
-        "生命值百分比",  -- 3543
-        "血条上的生命值百分比",  -- 3544
-        "目标姓名板上显示名字",  -- 3545
-        "关闭：目标的姓名板上不显示名字和等级（目标框体上有）",  -- 3546
-        "姓名板显示等级",  -- 3547
-        "敌人名字前的等级，按难度着色",  -- 3548
-        "紧凑姓名板",  -- 3549
-        "姓名板宽度约为一半",  -- 3550
-        "醒目的敌方施法",  -- 3551
-        "敌人的施法会闪烁、膨胀并越来越快地脉动直到完成，让你能及时打断",  -- 3552
-        "姓名板职业图标",  -- 3553
-        "在玩家名字前显示职业图标，无论敌友",  -- 3554
-        "NPC职能图标",  -- 3555
-        "在提供服务的友方NPC上方显示图标：商人显示背包，可修理的铁匠显示铁砧，训练师显示书本……（游戏的图标；即使姓名板本身在你指向前是隐藏的，它们也会显示）",  -- 3556
-        "友方NPC仅在指向时显示",  -- 3557
-        "友方NPC（商人、任务发布者、市民）的姓名板只在你指向时显示，与其鼠标提示一样",  -- 3558
-        "可互动物体上的名称",  -- 3559
-        "面对矿石、宝箱、铭牌等物体时在其上方显示名称（关闭：不显示名称，因为游戏的提示已说明它们是什么）",  -- 3560
-        "人群中的紧凑玩家姓名板",  -- 3561
-        "在主城或野外许多玩家聚集之处，其他玩家的姓名板只显示等级、职业图标和名字，战斗时显示一条细血条，让拥挤的广场依然清晰可读；你选中或指向的玩家显示完整姓名板（在地下城和团队副本中，友方姓名板由游戏自己绘制）",  -- 3562
-        "标出你的队伍和公会",  -- 3563
-        "在你队伍或公会中玩家的名字后加一圈柔和的光，颜色与你的小队（或团队）和公会聊天相同，路过时一眼就能认出；公会成员的公会行也用这个颜色，在人群中你的队伍保留完整的姓名板",  -- 3564
-        "迷你姓名板",  -- 3565
-        "仆从、小动物和不给经验的灰色敌人显示小型姓名板：一条细条，上面显示你的减益效果，不显示名字（没有血条的小动物保留名字；是否显示姓名板由游戏的选项决定）",  -- 3566
-        "地下城中的队友姓名板：仅名字",  -- 3567
-        "在地下城或团队副本中，友方玩家的姓名板由游戏绘制，插件无法修改，所以在那里会调整游戏的选项，让它们像我们的一样只显示职业颜色的名字而没有血条，战斗时游戏的血条会回来（开启了战斗中显示友方血条时）；离开时恢复你的选项",  -- 3568
-        "地下城中的队友姓名板：隐藏",  -- 3569
-        "在地下城或团队副本中，完全关闭游戏的友方玩家姓名板（离开时恢复成你原来的设置）",  -- 3570
-        "显示游戏为你的目标名字提供的内容（用于排查问题）",  -- 3571
-        "列出屏幕上的姓名板及其是否使用我们的外观（用于排查问题）",  -- 3572
-        "好吧，看看。",  -- 3573
-        "哎哟，这一大堆。",  -- 3574
-        "嗯，让我看看，看看……",  -- 3575
-        "艾露恩啊，赐我耐心。",  -- 3576
-        "以纳鲁之名，真是一团乱。",  -- 3577
-        "该死的背包。",  -- 3578
-        "包袱整齐，包袱就轻。",  -- 3579
-        "哼。破烂太多了。",  -- 3580
-        "全是累赘。",  -- 3581
-        "耐心。大地母亲自会赐予。",  -- 3582
-        "嘿，看看我们有啥，老兄？",  -- 3583
-        "如此杂乱，有失体面。",  -- 3584
-        "时间就是金钱。数一数。",  -- 3585
-        "乱七八糟。这可不行。",  -- 3586
-        "太沉了。风喜欢轻装的旅人。",  -- 3587
-        "嗯，这就行了。",  -- 3588
-        "感谢艾露恩。",  -- 3589
-        "圣光自会赐予。",  -- 3590
-        "哼。够用了。",  -- 3591
-        "嗯。够打一仗了。",  -- 3592
-        "轻装上路。不错。",  -- 3593
-        "还行。勉强。",  -- 3594
-        "全都登记在册了。很好。",  -- 3595
-        "轻得足以乘风。很好。",  -- 3596
-        "一格都不剩了。垃圾能卖%s：卖掉就有地方了。",  -- 3597
-        "一格都不剩了。路上用不着的，可以先存银行。",  -- 3598
-        "垃圾：%d件，这里值%s。按 X 卖掉我选中的那件，或用智能出售全部卖掉。",  -- 3599
-        "其中%d件该放银行：我在那儿存着同样的，或是我标记过。按“存入”，它们就进去了。",  -- 3600
-        "只剩%d格了。垃圾在任何商人那里都能卖%s。",  -- 3601
-        "只剩%d格了。该卖掉或存掉一些东西了。",  -- 3602
-        "上次看过之后新添了%d件。每件都有金色小点标着。",  -- 3603
-        "值得卖的：%d件。它们都在出售筛选下，每件的提示都写着在哪卖最值。",  -- 3604
-        "垃圾：%d件，值%s。下个商人收走吧。",  -- 3605
-        "只有必需品。没什么值得卖的。",  -- 3606
-        "一切井井有条，还空着%d格。",  -- 3607
-        "装备修好了：%s。",  -- 3608
-        "我可以花%s帮你修装备；坏掉的装备既没护甲也没属性。",  -- 3609
-        "你的包满了。%d件东西我出%s收：点智能出售，就又有空位了。",  -- 3610
-        "我出%s收%d件东西：垃圾，还有拍卖行不会出更高价的。点智能出售就行。",  -- 3611
-        "拍卖行想要的那%d件留着：比我多给%s。",  -- 3612
-        "你的包满了。买东西之前先卖我点什么吧。",  -- 3613
-        "你包里没什么值得我出好价的。看看我的货吧。",  -- 3614
-        "你身上有%d件该放这里：我这儿存着同样的，或是你标记过。按“存入”，我就帮你收好。",  -- 3615
-        "你身上有%d种东西我这儿还存着更多。按“取出”，我在你出发前把包补满。",  -- 3616
-        "你的包快满了。路上用不着的就放我这儿吧。",  -- 3617
-        "东西在我这儿很安全，你的包还空着%d格。",  -- 3618
-        "今天没有你的信。我查了两遍。",  -- 3619
-        "你的信：%d封，没有附件。有空再看吧。",  -- 3620
-        "你的信：%d封。里面有：%s。",  -- 3621
-        "按“全部拿取”即可一次清空。",  -- 3622
-        "货到付款：%d封。这些你自己打开、自己付钱。",  -- 3623
-        "你的包满了：物品先留在信里。",  -- 3624
-        "去哪儿？指个地方，我告诉你要飞多久。",  -- 3625
-        "%s：按地图算大约%s。这条航线你还没飞过。",  -- 3626
-        "%s：按你上次飞那里算，大约%s。",  -- 3627
-        "%s：还说不准要多久。飞一次我就知道了。",  -- 3628
-        "跑了%d条。这片水域要的技能比我高：鱼饵有用，好一点的鱼竿也有用。",  -- 3629
-        "钩上没挂鱼饵。鱼饵能加技能，跑掉的就少了。",  -- 3630
-        "鱼饵快用完了。再挂一个，技能就不掉。",  -- 3631
-        "每次渔获都会连同重量和星星记进我的野外图鉴。两次抛竿之间我可以按%s打开它。",  -- 3632
-        "这里还没钓到的鱼：%d种。接着抛竿。",  -- 3633
-        "这片水里的鱼我都钓过了。那就换个地方。",  -- 3634
-        "还什么都没钓到。每片水域的第一条鱼都记在这里。",  -- 3635
-        "钓到的种类：%d。每片水域都还藏着几种：钓鱼面板上，我在那里没钓到的每一种都标着一个 ?。",  -- 3636
-        "钓到的种类：%d。每片水域都有自己的鱼。",  -- 3637
-        "在火边歇好了：接下来击杀获得的%d点经验翻倍。",  -- 3638
-        "没攒下休息。去旅店或城里过一夜，一段时间内击杀经验翻倍。",  -- 3639
-        "“%s”",  -- 3640
-        "哟，这是什么呀？",  -- 3641
-        "圣光啊，来了个新鲜的！",  -- 3642
-        "嘿哟，你又是个啥？",  -- 3643
-        "没错，新发现！",  -- 3644
-        "哇！新标本！",  -- 3645
-        "太有意思了！带说明书吗？",  -- 3646
-        "以艾露恩之光起誓，你是什么？",  -- 3647
-        "深水里还有东西要让我见识。",  -- 3648
-        "圣光让我见到了新事物！",  -- 3649
-        "啊！我们还没见过呢，小家伙。",  -- 3650
-        "唔。这个我可不认识。",  -- 3651
-        "好啊，来了个生面孔。",  -- 3652
-        "啊，新朋友！欢迎欢迎。",  -- 3653
-        "每口池塘都藏着惊喜。",  -- 3654
-        "哈！新对手。很快就能打完。",  -- 3655
-        "先灵在上，这是什么东西？",  -- 3656
-        "从深处被拽上来。这感觉我懂。",  -- 3657
-        "新来的。别怕，死掉也没那么糟。",  -- 3658
-        "水里来了张新面孔。你好啊，小家伙。",  -- 3659
-        "大地母亲还有东西要让我见识。",  -- 3660
-        "俺的钩子上还从没见过你这号的，伙计！",  -- 3661
-        "洛阿这回给俺送啥来啦？",  -- 3662
-        "哦？这东西我没见过。",  -- 3663
-        "真有异域风情。也真够湿的。",  -- 3664
-        "新货！能卖多少钱呢？",  -- 3665
-        "这玩意儿没见过。不过没必要让别人知道。",  -- 3666
-        "此前从无记载。我来补上。",  -- 3667
-        "新标本。档案馆会想要的。",  -- 3668
-        "还有我不认识的东西。风依然在教导我们。",  -- 3669
-        "是风把我带到了对的水边。",  -- 3670
-        "这够全村人吃一顿了！",  -- 3671
-        "这个配得上国王的餐桌！",  -- 3672
-        "嘿哟，瞧瞧这个头！",  -- 3673
-        "以熔炉起誓，这得送进博物馆！",  -- 3674
-        "了不起！我的秤可不是为这个造的！",  -- 3675
-        "新纪录！我得弄张更大的网！",  -- 3676
-        "艾露恩之光眷顾着我。",  -- 3677
-        "多么壮美的生灵。它当然会来找我。",  -- 3678
-        "纳鲁在上，太壮丽了！",  -- 3679
-        "一份厚礼。我心怀感激。",  -- 3680
-        "老天，好一个大怪物！",  -- 3681
-        "这才叫像样的收获。",  -- 3682
-        "嚯嚯！光这一条就是一顿大餐！",  -- 3683
-        "耐心点，看看等来了什么！",  -- 3684
-        "值得一战的对手！",  -- 3685
-        "它战得光荣。它会让我们吃饱。",  -- 3686
-        "哎呀。我差点就有感觉了。",  -- 3687
-        "瞧瞧。下面有东西过得挺滋润。",  -- 3688
-        "大地母亲今天很慷慨。",  -- 3689
-        "这值得安安静静抽一斗宁神花。",  -- 3690
-        "哇，伙计！好大一个！",  -- 3691
-        "洛阿可真大方。回头准得要点啥回报。",  -- 3692
-        "这才配得上我。",  -- 3693
-        "华丽。理所当然。",  -- 3694
-        "叮当！瞧瞧这个头！",  -- 3695
-        "等我讲给别人听，它还能再大一倍！",  -- 3696
-        "出类拔萃。而且不用哪个元素之灵赏给我。",  -- 3697
-        "了不起。我们的学者会眼红的。",  -- 3698
-        "一份厚礼！这回我欠了风一个人情。",  -- 3699
-        "瞧瞧！这样的债我还得心甘情愿。",  -- 3700
-        "到此为止！",  -- 3701
-        "圣光与我们同在！",  -- 3702
-        "哈！趴下，别起来了！",  -- 3703
-        "这得喝上一轮麦酒！",  -- 3704
-        "假设成立：我们赢了！",  -- 3705
-        "测试完毕！几乎没爆炸！",  -- 3706
-        "艾露恩之光已审判了你。",  -- 3707
-        "结束了。从来就没有什么悬念。",  -- 3708
-        "圣光必胜！",  -- 3709
-        "结束了。愿它不再侵扰任何人。",  -- 3710
-        "这回别再起来了。",  -- 3711
-        "狩猎结束。",  -- 3712
-        "打得漂亮！好了，谁饿了？",  -- 3713
-        "呼口气。都过去了。",  -- 3714
-        "胜利！洛克塔尔！",  -- 3715
-        "你打得不错。光荣地死去吧。",  -- 3716
-        "好好死着。我们有些人还没这福分呢。",  -- 3717
-        "欢迎来到另一边。那股味儿习惯就好。",  -- 3718
-        "去与先祖同行吧。",  -- 3719
-        "完成了。让这片土地安歇吧。",  -- 3720
-        "躺好别动，伙计，把你的坏巫术也带走！",  -- 3721
-        "洛阿都瞧见啦。盼着他们看得高兴。",  -- 3722
-        "完美无瑕。不出所料。",  -- 3723
-        "真无聊。下一个？",  -- 3724
-        "哈！你们看见那一下没？",  -- 3725
-        "个头虽小，收场够大！",  -- 3726
-        "靠的是本事和学识。别的一概不需要。",  -- 3727
-        "这又一次证明，靠我们自己也行。",  -- 3728
-        "风与我们同在。我们欠它们一份情。",  -- 3729
-        "完成了。把风应得的还给风。",  -- 3730
-        "圣光啊，快看这个！",  -- 3731
-        "这下过冬有着落了！",  -- 3732
-        "嘿哟，这可算得上宝贝了！",  -- 3733
-        "没错，没白挖！",  -- 3734
-        "哇，里面是什么？里面是什么？",  -- 3735
-        "神秘盒子！我最喜欢这种了！",  -- 3736
-        "他人所失，艾露恩使之重现。",  -- 3737
-        "藏得不错。可惜还不够好。",  -- 3738
-        "意外的赐福！",  -- 3739
-        "是某人的损失。愿它物尽其用。",  -- 3740
-        "唔。老远就闻出来了。",  -- 3741
-        "瞧瞧是什么值得藏起来。",  -- 3742
-        "呀，礼物！给我的？",  -- 3743
-        "每个盒子都有个故事。有些还有零嘴。",  -- 3744
-        "战利品！好。",  -- 3745
-        "拿着。丢下它的人没本事守住。",  -- 3746
-        "前任主人没有意见。",  -- 3747
-        "来自已故亲友的礼物。那我就不客气了。",  -- 3748
-        "我们只取所需。",  -- 3749
-        "愿留下此物之人得享安宁。",  -- 3750
-        "哇，亮闪闪的！但愿没下咒，伙计。",  -- 3751
-        "没人白白丢下宝贝。当心背后。",  -- 3752
-        "总算有件有品位的东西。",  -- 3753
-        "落满了灰。不过我还是收下了。",  -- 3754
-        "发大财了！我是说……一点小小的发现。",  -- 3755
-        "寻获费：全部！",  -- 3756
-        "他人遗失之物，为有心人寻回。",  -- 3757
-        "看看那些平庸的寻宝者漏掉了什么。",  -- 3758
-        "风在引路，瞧瞧那是什么！",  -- 3759
-        "路上的馈赠。记得回报一些。",  -- 3760
-        "得记住它是从哪儿来的。",  -- 3761
-        "日志又添一页。",  -- 3762
-        "在同类里算沉的了。看来吃得不错。",  -- 3763
-        "大家伙。跟我好好较了一番劲。",  -- 3764
-        "这么大的可不多见。",  -- 3765
-        "我的胳膊可算领教了。",  -- 3766
-        "连鱼饵都快不值。它可以跟朋友吹自己更大。",  -- 3767
-        "小个子。再长一季，就是像样的收获了。",  -- 3768
-        "虽小，也算一条。",  -- 3769
-        "与其说是鱼，不如说是潜力。",  -- 3770
-        "笛鲷的颌可厉害。摘钩时当心手指。",  -- 3771
-        "鲶鱼靠胡须在水底探路。浑水难不倒它。",  -- 3772
-        "鳗鱼一身都是肌肉和黏液。从钩上摘下来又是一场恶战。",  -- 3773
-        "鲑鱼逆流而上。是固执，还是认得回家的路？",  -- 3774
-        "鳟鱼喜欢又冷又清的活水，一个影子就能把它吓跑。",  -- 3775
-        "鳕鱼是实在的吃食：朴素管饱，腌起来放得久。",  -- 3776
-        "有一条鲭鱼的地方，多半有一整群。",  -- 3777
-        "金枪鱼天生就是为速度长的。那条一直在拼命拽。",  -- 3778
-        "小鱼小虾。煎上一大锅照样是顿饭。",  -- 3779
-        "龙虾与其说是咬钩，不如说是死死抓住不撒手。",  -- 3780
-        "是鱿鱼。当心墨汁。",  -- 3781
-        "鲈鱼拼劲十足，一有机会就跃出水面。",  -- 3782
-        "它们只待在静水里。是不是知道些别的鱼不知道的事？",  -- 3783
-        "这种鱼的力气，要到鱼线那头才知道。",  -- 3784
-        "只要鱼线还在水里，就没别的事需要拿主意。",  -- 3785
-        "我在这儿站了多久了？",  -- 3786
-        "静静的水。正好想想事情。",  -- 3787
-        "下面还有些什么呢？",  -- 3788
-        "还有谁在这个地方下过钩？",  -- 3789
-        "再抛一竿，还是回到路上？",  -- 3790
-        "不是鱼。也许有人正惦记着它。",  -- 3791
-        "水里什么都能还回来。",  -- 3792
-        "这东西在下面有些年头了。",  -- 3793
-        "这可不是我要钓的。它是怎么掉下去的？",  -- 3794
-        "有人把它留在这儿了。原本打算回来取吗？",  -- 3795
-        "这是谁装起来的？那人后来怎么样了？",  -- 3796
-        "它在这儿放了多久了？",  -- 3797
-        "它现在还算是谁的吗？",  -- 3798
-        "每个合着的盖子都是一个疑问。",  -- 3799
-        "停下来这一趟值了。",  -- 3800
-        "怎么会有人丢下这样的东西？",  -- 3801
-        "肯定有人惦记过它。",  -- 3802
-        "从水底捞上来的。是谁掉的呢？",  -- 3803
-        "鱼线上挂着个箱子。里面会是什么？",  -- 3804
-        "要下雨了。不出一个钟头，路就成烂泥了。",  -- 3805
-        "第一滴雨。某处的农夫该高兴了。",  -- 3806
-        "下雨了。一下子到处都是湿泥土的气味。",  -- 3807
-        "开始下雨了。这荒郊野外，谁有个屋顶能躲？",  -- 3808
-        "雨落在叶子上，接着落在别的一切上。",  -- 3809
-        "好大的雨。雨声盖过了一切。",  -- 3810
-        "大雨如注。每条小路都成了小溪。",  -- 3811
-        "一分钟就湿透了。今晚这些包里还有什么是干的吗？",  -- 3812
-        "真正的暴风雨。动物们全都安静了。",  -- 3813
-        "雪轻轻落下。世界在雪下安静下来。",  -- 3814
-        "雪花落在袖子上。听说每一片形状都不一样。",  -- 3815
-        "下雪了。现在追踪足迹很容易，被人追踪也一样。",  -- 3816
-        "风里夹着雪。这里夜里会有多冷？",  -- 3817
-        "雪落下来了。雪下的一切都显得更新了。",  -- 3818
-        "真正的暴风雪。几步之外就看不清了。",  -- 3819
-        "雪横着吹过来。在这野外，人们去哪儿避一避？",  -- 3820
-        "四下一片白。路是往哪边来着？",  -- 3821
-        "风里夹着沙。什么地方都钻得进去。",  -- 3822
-        "沙暴来了。眼睛朝下，嘴巴闭紧。",  -- 3823
-        "牙缝里已经有沙子了。这里的人是怎么受得了的？",  -- 3824
-        "天边变成了褐色。沙子要来了。",  -- 3825
-        "雨停了。到处都在滴水，亮晶晶的。",  -- 3826
-        "天放晴了。空气闻起来像洗过一样。",  -- 3827
-        "雨过去了。现在水洼里映着天空。",  -- 3828
-        "云开了。刚才淋得够透。",  -- 3829
-        "雪停了。四下里一点声音都没有。",  -- 3830
-        "雪小了。现在每个脚印都会留下。",  -- 3831
-        "不再下雪了。不过寒意还在。",  -- 3832
-        "沙尘落定了。地平线又出现了。",  -- 3833
-        "风停了。半个沙漠都跟着进了我的靴子。",  -- 3834
-        "沙暴过去了。一切都黄了一层。",  -- 3835
-        "奥格瑞玛正下方就是个火焰洞窟。上面的人可曾想过？",  -- 3836
-        "火刃氏族在下面安了家，头顶上就是一整座城。",  -- 3837
-        "迪菲亚兄弟会把旧矿井改成了老巢，里面大得能藏下一艘船。",  -- 3838
-        "挖了那么多，最后成了迪菲亚的藏身处。",  -- 3839
-        "曾有位德鲁伊来此，想借翡翠梦境治愈大地。结果如何，这些洞穴就是答案。",  -- 3840
-        "干旱的贫瘠之地下面竟有这么多水。难怪有人觉得治愈可以从这里开始。",  -- 3841
-        "阿鲁高召来了狼人，它们占领了这座城堡。",  -- 3842
-        "银松森林里整整一座城堡，如今由狼人说了算。",  -- 3843
-        "这里曾是艾露恩的神殿，后来被水和更糟的东西占了去。",  -- 3844
-        "暮光之锤偏挑一座沉没的神殿聚会。他们从不选敞亮地方。",  -- 3845
-        "暴风城中心的监狱，竟被囚犯占了。",  -- 3846
-        "想到正上方就是寻常的街道，真是奇怪。",  -- 3847
-        "侏儒在这里失去了整座城。每一台坏掉的机器都曾是某人的心血。",  -- 3848
-        "穴居人从地下涌上来，而本该阻止他们的东西却毒害了整座城。",  -- 3849
-        "对野猪人来说，这些荆棘是圣物。我们就这么闯进来，在他们眼里是什么样？",  -- 3850
-        "传说这些荆棘长在半神阿迦玛甘倒下的地方。",  -- 3851
-        "又是野猪人的荆棘，其间还有亡者在蠢动。天灾军团找到这儿来了。",  -- 3852
-        "有人在野猪人的圣地上唤起亡者。",  -- 3853
-        "血色十字军起初是为了对抗天灾。他们从什么时候起，看谁都像天灾了？",  -- 3854
-        "这些厅堂宏伟得堪比任何礼拜堂。如今里面宣讲的又是什么？",  -- 3855
-        "早在今日这些王国之前很久，泰坦就离开了这里。从那以后，又有谁来过？",  -- 3856
-        "矮人一直在这里挖掘，想弄清自己从何而来。",  -- 3857
-        "沙怒巨魔守着这座城，熬过的沙暴多得没人数得清。",  -- 3858
-        "塔纳利斯腹地的巨魔城市，沙漠至今没能吞掉它。",  -- 3859
-        "对半人马来说，这里是圣地。他们的故事就从这下面开始。",  -- 3860
-        "如果古老的传说不假，所有半人马都是扎尔塔和瑟莱德丝的后代。",  -- 3861
-        "阿塔莱巨魔为哈卡建起这座神庙。它沉入沼泽是有缘由的。",  -- 3862
-        "绿龙军团让此地沉了下去，至今仍在看守着它。",  -- 3863
-        "山腹里竟有整整一座黑铁矮人的城市。要多久才能认全里面的路？",  -- 3864
-        "在这下面，黑铁矮人不管愿不愿意，都得听命于拉格纳罗斯。",  -- 3865
-        "兽人和黑龙，全都想要同一座山。",  -- 3866
-        "在这上面，雷德·黑手自称大酋长。可不是每个兽人都认。",  -- 3867
-        "这里曾是暗夜精灵的城市。如今食人魔和萨特霸占着残垣。",  -- 3868
-        "那么多古老的学问，如今废墟里却立起了一位食人魔国王。",  -- 3869
-        "凯尔达隆地下的通灵学校。什么人会报名上这种课？",  -- 3870
-        "这片土地曾属于巴罗夫家族。看到如今这样，他们会怎么说？",  -- 3871
-        "这里曾是座鲜活的城市。阿尔萨斯让它再也活不过来。",  -- 3872
-        "城里有些地方还在燃烧。有些故事不会结束，只是闷烧着。",  -- 3873
-        "满眼烈火，而拉格纳罗斯就在正中央。",  -- 3874
-        "黑龙可不会客客气气地让出巢穴。",  -- 3875
-        "黑暗中潜伏的东西又少了一个。",  -- 3876
-        "它守的究竟是什么，又是为了谁？",  -- 3877
-        "会有人想念它吗？",  -- 3878
-        "它的故事到此为止。可又是怎么开始的呢？",  -- 3879
-        "%s。值得好好看看。",  -- 3880
-        "%s。把这里当家的会是谁，他们过得惯吗？",  -- 3881
-        "%s。眼睛放亮些：每个地方都有自己的麻烦。",  -- 3882
-        "%s。像这样的地方，流传着什么故事呢？",  -- 3883
-        "“%s”，办成了。这可不是跑跑腿的活儿。",  -- 3884
-        "“%s”总算了结。付出的代价值得吗？",  -- 3885
-        "“%s”，完成了。有人今天能过得舒心些了。",  -- 3886
-        "“%s”，办成了。不知他们往后会怎样。",  -- 3887
-        "这样一来，我的日志里这种鱼有%d条了。",  -- 3888
-        "我日志里的第一条是在这儿钓到的：%s。",  -- 3889
-        "这种鱼我最重的纪录仍是%s，钓获地点：%s。",  -- 3890
-        "到这片水域以来，这种已经%d条了。",  -- 3891
-        "从开始钓到现在跑了%d条。这条没跑掉。",  -- 3892
-        "日志里的第%d次收获。",  -- 3893
-        "%s，%s。",  -- 3894
-        "%s。",  -- 3895
-        "我的日志又添了一个新品种。",  -- 3896
-        "我之前的最好成绩是%s。",  -- 3897
-        "从我开始记数以来，这样的发现有%d次了。",  -- 3898
-        "%s倒下了。",  -- 3899
-        "又是%s。这是第%d次了。",  -- 3900
-        "这一仗我熟。这是第%d次了。",  -- 3901
-        "今天早些时候",  -- 3902
-        "几天前",  -- 3903
-        "大约一周前",  -- 3904
-        "几周前",  -- 3905
-        "几个月前",  -- 3906
-        "又回到%s了。上次来是%s。",  -- 3907
-        "又是%s。我上次在这儿是%s。",  -- 3908
-        "又来了：%s。上次路过是%s。",  -- 3909
-        "又回到%s了。上次来是%s，那时我%d级。",  -- 3910
-        "又是%s。我上次在这儿是%s，%d级的时候。",  -- 3911
-        "那时我替这里的人干了不少活。",  -- 3912
-        "那时我替这里的人干了几件活。",  -- 3913
-        "那时我替这里的人干了一件活。",  -- 3914
-        "还钓了好一阵子鱼。",  -- 3915
-        "%s。我的日志里记着这里的收获：%d次。",  -- 3916
-        "%s：从我开始记数以来，在这儿办成了%d件事。",  -- 3917
-        "角色独白",  -- 3918
-        "你的角色偶尔会就钓到的东西、宝箱、地下城首领、新到的地方、天气变化或完成的任务说上几句：用本族的腔调说出口，或是用平实的话在心里想一想。只显示在屏幕上，绝不发到聊天里，战斗中也不会出现。需要开启叙事功能",  -- 3919
-        "吸收 %d",  -- 3920
-        "右侧列表",  -- 3921
-        "中间逐个显示",  -- 3922
-        "%d 次治疗暴击",  -- 3923
-        "%d 次暴击",  -- 3924
-        "审判",  -- 3925
-        "高光时刻：位置",  -- 3926
-        "角色右侧冷却提示正上方的一块区域：最新的紧挨提示，旧的向上移动并淡出；或在中间一次显示一个",  -- 3927
-        "展示高光时刻的样子和手感",  -- 3928
-        "故事目前只有英文。",  -- 3929
-        "故事已关闭：/cchud stories on（还需要开启叙事功能）。",  -- 3930
-        "战斗中故事会暂缓，等你脱离战斗再讲。",  -- 3931
-        "这会儿想不起什么故事。",  -- 3932
-        "故事已推后半小时。/cchud story 可以提前讲一个。",  -- 3933
-        "故事：暂停、继续，或现在讲一个",  -- 3934
-        "故事：现在不要",  -- 3935
-        "还没有显示过可以标记的内容。",  -- 3936
-        "已标记：%s",  -- 3937
-        "目前对这个地方没有更多想法了。",  -- 3938
-        "这个角色现在一个故事也没听过了。",  -- 3939
-        "故事试听：开启。故事会来得更快，步行时也会出现，每一条都会记下以便回看。/cchud storytest flag <备注> 标记最后一条；/cchud storytest off 结束试听。",  -- 3940
-        "故事试听：关闭。故事恢复平常的节奏。",  -- 3941
-        "故事试听已开启：/cchud storytest off 可结束。",  -- 3942
-        "暂停或继续正在讲的故事；没有在讲时，现在讲一个",  -- 3943
-        "停下正在讲的故事，并把故事推后半小时",  -- 3944
-        "试听故事：来得更快，步行时也有，每条都会记下。here：现在想想这个地方；flag <备注>：标记最后一条；reset：全部重新听一遍",  -- 3945
-        "荣誉",  -- 3946
-        "从这些奖励中选择一个：",  -- 3947
-        "奖励",  -- 3948
-        "再见",  -- 3949
-        "好的",  -- 3950
-        "接受",  -- 3951
-        "拒绝",  -- 3952
-        "需要的物品：",  -- 3953
-        "完成任务",  -- 3954
-        "请先选择你的奖励。",  -- 3955
-        "当前装备",  -- 3956
-        "暂停",  -- 3957
-        "跳过",  -- 3958
-        "%d点经验",  -- 3959
-        "任务目标",  -- 3960
-        "下面还有：右摇杆",  -- 3961
-        "下面还有：鼠标滚轮",  -- 3962
-        "恢复",  -- 3963
-        "按住%s跳过",  -- 3964
-        "手柄正在操作另一个窗口，所以你无法用方向键选择回答。按%s把它切换回来。",  -- 3965
-        "再按一次%s完成任务。",  -- 3966
-        "再点击一次完成任务。",  -- 3967
-        "按%s选择这个奖励。",  -- 3968
-        "点击选择这个奖励。",  -- 3969
-        "已收藏",  -- 3970
-        "已通过其他物品收藏",  -- 3971
-        "尚未收藏",  -- 3972
-        "外观",  -- 3973
-        "选择一个套装，把它的部件放到你的外观方案上。按 %s 保留；在那之前不花任何钱。",  -- 3974
-        "正在查看你的收藏...",  -- 3975
-        "你的外观方案已恢复原样。",  -- 3976
-        "%s：已穿上 %d/%d 件。",  -- 3977
-        "有 %d 件无法用于此外观方案。",  -- 3978
-        "1 个完整套装",  -- 3979
-        "你拥有部件的套装：1 个",  -- 3980
-        "%d 个完整套装",  -- 3981
-        "你拥有部件的套装：%d 个",  -- 3982
-        "你无法穿戴",  -- 3983
-        "缺少",  -- 3984
-        "全部 %d 件",  -- 3985
-        "%d/%d 件",  -- 3986
-        "缺少：%s",  -- 3987
-        "还没有完整套装。按 %s 查看你的全部套装。",  -- 3988
-        "显示全部套装",  -- 3989
-        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 3990
-        "撤销",  -- 3991
-        "只看完整套装",  -- 3992
-        "删除自定义套装%s？删除后无法恢复。",  -- 3993
-        "删除",  -- 3994
-        "请先指向一个自定义套装。",  -- 3995
-        "%s  删除自定义套装",  -- 3996
+        "点击条目即可加入采集清单。",  -- 3465
+        "全部采集",  -- 3466
+        "计划",  -- 3467
+        "采集此项",  -- 3468
+        "算上银行",  -- 3469
+        "隐藏",  -- 3470
+        "使用计划",  -- 3471
+        "按两次隐藏",  -- 3472
+        "这里没有可以试穿的。",  -- 3473
+        "已将%d项加入采集清单。",  -- 3474
+        "什么都不缺：所需材料都已齐备。",  -- 3475
+        "打开专业技能窗口即可制定计划。",  -- 3476
+        "导师（升级计划）：显示 / 隐藏",  -- 3477
+        "显示你最后打开的专业技能窗口的升级计划，并启用手柄按键",  -- 3478
+        "任务左侧",  -- 3479
+        "任务右侧",  -- 3480
+        "任务下方",  -- 3481
+        "采集清单已满。",  -- 3482
+        "采集清单：%s，需要%d个。",  -- 3483
+        "采集",  -- 3484
+        "暂无需采集的物品。",  -- 3485
+        "点击条目进行选择。",  -- 3486
+        "再加一组",  -- 3487
+        "移除",  -- 3488
+        "清空",  -- 3489
+        "清空整个采集清单？",  -- 3490
+        "采集清单：选择 / 完成",  -- 3491
+        "采集清单：添加你指向的物品",  -- 3492
+        "它不在采集清单上。",  -- 3493
+        "采集清单为空。",  -- 3494
+        "采集清单：位置",  -- 3495
+        "采集清单放在任务列表左侧、右侧或其任务下方",  -- 3496
+        "任务列表旁的采集清单：用手柄选择；add <物品> [数量]，remove <物品>，clear，或用 left / right / bottom 设置位置",  -- 3497
+        "仇恨百分比",  -- 3498
+        "在目标框体和姓名板的仇恨图标旁以数字显示你的仇恨占比",  -- 3499
+        "生命值数字",  -- 3500
+        "在条上显示缩写的剩余生命值（12.3k）（紧凑姓名板不显示，那里百分比就够了）",  -- 3501
+        "你的减益",  -- 3502
+        "目标姓名上方显示你的减益效果及其剩余时间",  -- 3503
+        "所有人的减益",  -- 3504
+        "游戏为姓名板标记的所有人的减益，而不只是你的",  -- 3505
+        "敌方增益",  -- 3506
+        "敌人减益效果旁的增益效果：只显示重要的（重要、激怒或你能驱散或偷取的），关闭“只显示重要效果”时显示全部",  -- 3507
+        "群体控制图标",  -- 3508
+        "单位被击晕、定身、恐惧时显示带剩余时间的大图标...",  -- 3509
+        "仇恨光晕",  -- 3510
+        "名字后的盾牌图标和光晕：攻击你时为红色，即将拉到仇恨时红黄交替，正在失去仇恨时黄蓝交替，不在你身上时为蓝色",  -- 3511
+        "任务标记",  -- 3512
+        "在你的任务仍然需要的单位上显示金色标记",  -- 3513
+        "姓名板动画",  -- 3514
+        "姓名板淡入，低生命值时呼吸闪动，群体控制时闪烁",  -- 3515
+        "小",  -- 3516
+        "普通",  -- 3517
+        "大",  -- 3518
+        "完整名字",  -- 3519
+        "简短名字",  -- 3520
+        "不显示名字",  -- 3521
+        "极简迷你",  -- 3522
+        "姓名板大小",  -- 3523
+        "姓名板上条的大小：小而细、普通，或大（更宽更高）",  -- 3524
+        "姓名板上的名字",  -- 3525
+        "有生命条的姓名板上的名字：完整、缩短或隐藏（目标框体有完整名字；等级和职业图标保留）。没有生命条的姓名板，例如友方NPC的，始终保留名字",  -- 3526
+        "姓名板样式",  -- 3527
+        "一键设置所有姓名板选项。完整：全部。极简：无能量条、公会或头衔，名字缩短。极简迷你：带生命值的小条、你的减益和重要的增益、等级和职业，不显示名字（目标框体有）。仇恨、控制和醒目的施法始终保留",  -- 3528
+        "玩家头衔",  -- 3529
+        "在玩家姓名旁显示其头衔",  -- 3530
+        "公会与NPC职业",  -- 3531
+        "姓名下方的一行：玩家的公会，或NPC的职业",  -- 3532
+        "战斗中的友方血条",  -- 3533
+        "友方姓名板在该单位处于战斗状态时显示生命值、能量和施法",  -- 3534
+        "游戏的友方姓名板",  -- 3535
+        "友方姓名板（你的队伍、其他玩家、友方NPC）保持游戏的外观；我们的只用于敌人",  -- 3536
+        "能量条",  -- 3537
+        "生命条下方的细长法力、怒气或能量条",  -- 3538
+        "施法目标",  -- 3539
+        "施法所指向的目标，显示在法术名称旁",  -- 3540
+        "生命值百分比",  -- 3541
+        "血条上的生命值百分比",  -- 3542
+        "目标姓名板上显示名字",  -- 3543
+        "关闭：目标的姓名板上不显示名字和等级（目标框体上有）",  -- 3544
+        "姓名板显示等级",  -- 3545
+        "敌人名字前的等级，按难度着色",  -- 3546
+        "紧凑姓名板",  -- 3547
+        "姓名板宽度约为一半",  -- 3548
+        "醒目的敌方施法",  -- 3549
+        "敌人的施法会闪烁、膨胀并越来越快地脉动直到完成，让你能及时打断",  -- 3550
+        "姓名板职业图标",  -- 3551
+        "在玩家名字前显示职业图标，无论敌友",  -- 3552
+        "NPC职能图标",  -- 3553
+        "在提供服务的友方NPC上方显示图标：商人显示背包，可修理的铁匠显示铁砧，训练师显示书本……（游戏的图标；即使姓名板本身在你指向前是隐藏的，它们也会显示）",  -- 3554
+        "友方NPC仅在指向时显示",  -- 3555
+        "友方NPC（商人、任务发布者、市民）的姓名板只在你指向时显示，与其鼠标提示一样",  -- 3556
+        "可互动物体上的名称",  -- 3557
+        "面对矿石、宝箱、铭牌等物体时在其上方显示名称（关闭：不显示名称，因为游戏的提示已说明它们是什么）",  -- 3558
+        "人群中的紧凑玩家姓名板",  -- 3559
+        "在主城或野外许多玩家聚集之处，其他玩家的姓名板只显示等级、职业图标和名字，战斗时显示一条细血条，让拥挤的广场依然清晰可读；你选中或指向的玩家显示完整姓名板（在地下城和团队副本中，友方姓名板由游戏自己绘制）",  -- 3560
+        "标出你的队伍和公会",  -- 3561
+        "在你队伍或公会中玩家的名字后加一圈柔和的光，颜色与你的小队（或团队）和公会聊天相同，路过时一眼就能认出；公会成员的公会行也用这个颜色，在人群中你的队伍保留完整的姓名板",  -- 3562
+        "迷你姓名板",  -- 3563
+        "仆从、小动物和不给经验的灰色敌人显示小型姓名板：一条细条，上面显示你的减益效果，不显示名字（没有血条的小动物保留名字；是否显示姓名板由游戏的选项决定）",  -- 3564
+        "地下城中的队友姓名板：仅名字",  -- 3565
+        "在地下城或团队副本中，友方玩家的姓名板由游戏绘制，插件无法修改，所以在那里会调整游戏的选项，让它们像我们的一样只显示职业颜色的名字而没有血条，战斗时游戏的血条会回来（开启了战斗中显示友方血条时）；离开时恢复你的选项",  -- 3566
+        "地下城中的队友姓名板：隐藏",  -- 3567
+        "在地下城或团队副本中，完全关闭游戏的友方玩家姓名板（离开时恢复成你原来的设置）",  -- 3568
+        "显示游戏为你的目标名字提供的内容（用于排查问题）",  -- 3569
+        "列出屏幕上的姓名板及其是否使用我们的外观（用于排查问题）",  -- 3570
+        "好吧，看看。",  -- 3571
+        "哎哟，这一大堆。",  -- 3572
+        "嗯，让我看看，看看……",  -- 3573
+        "艾露恩啊，赐我耐心。",  -- 3574
+        "以纳鲁之名，真是一团乱。",  -- 3575
+        "该死的背包。",  -- 3576
+        "包袱整齐，包袱就轻。",  -- 3577
+        "哼。破烂太多了。",  -- 3578
+        "全是累赘。",  -- 3579
+        "耐心。大地母亲自会赐予。",  -- 3580
+        "嘿，看看我们有啥，老兄？",  -- 3581
+        "如此杂乱，有失体面。",  -- 3582
+        "时间就是金钱。数一数。",  -- 3583
+        "乱七八糟。这可不行。",  -- 3584
+        "太沉了。风喜欢轻装的旅人。",  -- 3585
+        "嗯，这就行了。",  -- 3586
+        "感谢艾露恩。",  -- 3587
+        "圣光自会赐予。",  -- 3588
+        "哼。够用了。",  -- 3589
+        "嗯。够打一仗了。",  -- 3590
+        "轻装上路。不错。",  -- 3591
+        "还行。勉强。",  -- 3592
+        "全都登记在册了。很好。",  -- 3593
+        "轻得足以乘风。很好。",  -- 3594
+        "一格都不剩了。垃圾能卖%s：卖掉就有地方了。",  -- 3595
+        "一格都不剩了。路上用不着的，可以先存银行。",  -- 3596
+        "垃圾：%d件，这里值%s。按 X 卖掉我选中的那件，或用智能出售全部卖掉。",  -- 3597
+        "其中%d件该放银行：我在那儿存着同样的，或是我标记过。按“存入”，它们就进去了。",  -- 3598
+        "只剩%d格了。垃圾在任何商人那里都能卖%s。",  -- 3599
+        "只剩%d格了。该卖掉或存掉一些东西了。",  -- 3600
+        "上次看过之后新添了%d件。每件都有金色小点标着。",  -- 3601
+        "值得卖的：%d件。它们都在出售筛选下，每件的提示都写着在哪卖最值。",  -- 3602
+        "垃圾：%d件，值%s。下个商人收走吧。",  -- 3603
+        "只有必需品。没什么值得卖的。",  -- 3604
+        "一切井井有条，还空着%d格。",  -- 3605
+        "装备修好了：%s。",  -- 3606
+        "我可以花%s帮你修装备；坏掉的装备既没护甲也没属性。",  -- 3607
+        "你的包满了。%d件东西我出%s收：点智能出售，就又有空位了。",  -- 3608
+        "我出%s收%d件东西：垃圾，还有拍卖行不会出更高价的。点智能出售就行。",  -- 3609
+        "拍卖行想要的那%d件留着：比我多给%s。",  -- 3610
+        "你的包满了。买东西之前先卖我点什么吧。",  -- 3611
+        "你包里没什么值得我出好价的。看看我的货吧。",  -- 3612
+        "你身上有%d件该放这里：我这儿存着同样的，或是你标记过。按“存入”，我就帮你收好。",  -- 3613
+        "你身上有%d种东西我这儿还存着更多。按“取出”，我在你出发前把包补满。",  -- 3614
+        "你的包快满了。路上用不着的就放我这儿吧。",  -- 3615
+        "东西在我这儿很安全，你的包还空着%d格。",  -- 3616
+        "今天没有你的信。我查了两遍。",  -- 3617
+        "你的信：%d封，没有附件。有空再看吧。",  -- 3618
+        "你的信：%d封。里面有：%s。",  -- 3619
+        "按“全部拿取”即可一次清空。",  -- 3620
+        "货到付款：%d封。这些你自己打开、自己付钱。",  -- 3621
+        "你的包满了：物品先留在信里。",  -- 3622
+        "去哪儿？指个地方，我告诉你要飞多久。",  -- 3623
+        "%s：按地图算大约%s。这条航线你还没飞过。",  -- 3624
+        "%s：按你上次飞那里算，大约%s。",  -- 3625
+        "%s：还说不准要多久。飞一次我就知道了。",  -- 3626
+        "跑了%d条。这片水域要的技能比我高：鱼饵有用，好一点的鱼竿也有用。",  -- 3627
+        "钩上没挂鱼饵。鱼饵能加技能，跑掉的就少了。",  -- 3628
+        "鱼饵快用完了。再挂一个，技能就不掉。",  -- 3629
+        "每次渔获都会连同重量和星星记进我的野外图鉴。两次抛竿之间我可以按%s打开它。",  -- 3630
+        "这里还没钓到的鱼：%d种。接着抛竿。",  -- 3631
+        "这片水里的鱼我都钓过了。那就换个地方。",  -- 3632
+        "还什么都没钓到。每片水域的第一条鱼都记在这里。",  -- 3633
+        "钓到的种类：%d。每片水域都还藏着几种：钓鱼面板上，我在那里没钓到的每一种都标着一个 ?。",  -- 3634
+        "钓到的种类：%d。每片水域都有自己的鱼。",  -- 3635
+        "在火边歇好了：接下来击杀获得的%d点经验翻倍。",  -- 3636
+        "没攒下休息。去旅店或城里过一夜，一段时间内击杀经验翻倍。",  -- 3637
+        "“%s”",  -- 3638
+        "哟，这是什么呀？",  -- 3639
+        "圣光啊，来了个新鲜的！",  -- 3640
+        "嘿哟，你又是个啥？",  -- 3641
+        "没错，新发现！",  -- 3642
+        "哇！新标本！",  -- 3643
+        "太有意思了！带说明书吗？",  -- 3644
+        "以艾露恩之光起誓，你是什么？",  -- 3645
+        "深水里还有东西要让我见识。",  -- 3646
+        "圣光让我见到了新事物！",  -- 3647
+        "啊！我们还没见过呢，小家伙。",  -- 3648
+        "唔。这个我可不认识。",  -- 3649
+        "好啊，来了个生面孔。",  -- 3650
+        "啊，新朋友！欢迎欢迎。",  -- 3651
+        "每口池塘都藏着惊喜。",  -- 3652
+        "哈！新对手。很快就能打完。",  -- 3653
+        "先灵在上，这是什么东西？",  -- 3654
+        "从深处被拽上来。这感觉我懂。",  -- 3655
+        "新来的。别怕，死掉也没那么糟。",  -- 3656
+        "水里来了张新面孔。你好啊，小家伙。",  -- 3657
+        "大地母亲还有东西要让我见识。",  -- 3658
+        "俺的钩子上还从没见过你这号的，伙计！",  -- 3659
+        "洛阿这回给俺送啥来啦？",  -- 3660
+        "哦？这东西我没见过。",  -- 3661
+        "真有异域风情。也真够湿的。",  -- 3662
+        "新货！能卖多少钱呢？",  -- 3663
+        "这玩意儿没见过。不过没必要让别人知道。",  -- 3664
+        "此前从无记载。我来补上。",  -- 3665
+        "新标本。档案馆会想要的。",  -- 3666
+        "还有我不认识的东西。风依然在教导我们。",  -- 3667
+        "是风把我带到了对的水边。",  -- 3668
+        "这够全村人吃一顿了！",  -- 3669
+        "这个配得上国王的餐桌！",  -- 3670
+        "嘿哟，瞧瞧这个头！",  -- 3671
+        "以熔炉起誓，这得送进博物馆！",  -- 3672
+        "了不起！我的秤可不是为这个造的！",  -- 3673
+        "新纪录！我得弄张更大的网！",  -- 3674
+        "艾露恩之光眷顾着我。",  -- 3675
+        "多么壮美的生灵。它当然会来找我。",  -- 3676
+        "纳鲁在上，太壮丽了！",  -- 3677
+        "一份厚礼。我心怀感激。",  -- 3678
+        "老天，好一个大怪物！",  -- 3679
+        "这才叫像样的收获。",  -- 3680
+        "嚯嚯！光这一条就是一顿大餐！",  -- 3681
+        "耐心点，看看等来了什么！",  -- 3682
+        "值得一战的对手！",  -- 3683
+        "它战得光荣。它会让我们吃饱。",  -- 3684
+        "哎呀。我差点就有感觉了。",  -- 3685
+        "瞧瞧。下面有东西过得挺滋润。",  -- 3686
+        "大地母亲今天很慷慨。",  -- 3687
+        "这值得安安静静抽一斗宁神花。",  -- 3688
+        "哇，伙计！好大一个！",  -- 3689
+        "洛阿可真大方。回头准得要点啥回报。",  -- 3690
+        "这才配得上我。",  -- 3691
+        "华丽。理所当然。",  -- 3692
+        "叮当！瞧瞧这个头！",  -- 3693
+        "等我讲给别人听，它还能再大一倍！",  -- 3694
+        "出类拔萃。而且不用哪个元素之灵赏给我。",  -- 3695
+        "了不起。我们的学者会眼红的。",  -- 3696
+        "一份厚礼！这回我欠了风一个人情。",  -- 3697
+        "瞧瞧！这样的债我还得心甘情愿。",  -- 3698
+        "到此为止！",  -- 3699
+        "圣光与我们同在！",  -- 3700
+        "哈！趴下，别起来了！",  -- 3701
+        "这得喝上一轮麦酒！",  -- 3702
+        "假设成立：我们赢了！",  -- 3703
+        "测试完毕！几乎没爆炸！",  -- 3704
+        "艾露恩之光已审判了你。",  -- 3705
+        "结束了。从来就没有什么悬念。",  -- 3706
+        "圣光必胜！",  -- 3707
+        "结束了。愿它不再侵扰任何人。",  -- 3708
+        "这回别再起来了。",  -- 3709
+        "狩猎结束。",  -- 3710
+        "打得漂亮！好了，谁饿了？",  -- 3711
+        "呼口气。都过去了。",  -- 3712
+        "胜利！洛克塔尔！",  -- 3713
+        "你打得不错。光荣地死去吧。",  -- 3714
+        "好好死着。我们有些人还没这福分呢。",  -- 3715
+        "欢迎来到另一边。那股味儿习惯就好。",  -- 3716
+        "去与先祖同行吧。",  -- 3717
+        "完成了。让这片土地安歇吧。",  -- 3718
+        "躺好别动，伙计，把你的坏巫术也带走！",  -- 3719
+        "洛阿都瞧见啦。盼着他们看得高兴。",  -- 3720
+        "完美无瑕。不出所料。",  -- 3721
+        "真无聊。下一个？",  -- 3722
+        "哈！你们看见那一下没？",  -- 3723
+        "个头虽小，收场够大！",  -- 3724
+        "靠的是本事和学识。别的一概不需要。",  -- 3725
+        "这又一次证明，靠我们自己也行。",  -- 3726
+        "风与我们同在。我们欠它们一份情。",  -- 3727
+        "完成了。把风应得的还给风。",  -- 3728
+        "圣光啊，快看这个！",  -- 3729
+        "这下过冬有着落了！",  -- 3730
+        "嘿哟，这可算得上宝贝了！",  -- 3731
+        "没错，没白挖！",  -- 3732
+        "哇，里面是什么？里面是什么？",  -- 3733
+        "神秘盒子！我最喜欢这种了！",  -- 3734
+        "他人所失，艾露恩使之重现。",  -- 3735
+        "藏得不错。可惜还不够好。",  -- 3736
+        "意外的赐福！",  -- 3737
+        "是某人的损失。愿它物尽其用。",  -- 3738
+        "唔。老远就闻出来了。",  -- 3739
+        "瞧瞧是什么值得藏起来。",  -- 3740
+        "呀，礼物！给我的？",  -- 3741
+        "每个盒子都有个故事。有些还有零嘴。",  -- 3742
+        "战利品！好。",  -- 3743
+        "拿着。丢下它的人没本事守住。",  -- 3744
+        "前任主人没有意见。",  -- 3745
+        "来自已故亲友的礼物。那我就不客气了。",  -- 3746
+        "我们只取所需。",  -- 3747
+        "愿留下此物之人得享安宁。",  -- 3748
+        "哇，亮闪闪的！但愿没下咒，伙计。",  -- 3749
+        "没人白白丢下宝贝。当心背后。",  -- 3750
+        "总算有件有品位的东西。",  -- 3751
+        "落满了灰。不过我还是收下了。",  -- 3752
+        "发大财了！我是说……一点小小的发现。",  -- 3753
+        "寻获费：全部！",  -- 3754
+        "他人遗失之物，为有心人寻回。",  -- 3755
+        "看看那些平庸的寻宝者漏掉了什么。",  -- 3756
+        "风在引路，瞧瞧那是什么！",  -- 3757
+        "路上的馈赠。记得回报一些。",  -- 3758
+        "得记住它是从哪儿来的。",  -- 3759
+        "日志又添一页。",  -- 3760
+        "在同类里算沉的了。看来吃得不错。",  -- 3761
+        "大家伙。跟我好好较了一番劲。",  -- 3762
+        "这么大的可不多见。",  -- 3763
+        "我的胳膊可算领教了。",  -- 3764
+        "连鱼饵都快不值。它可以跟朋友吹自己更大。",  -- 3765
+        "小个子。再长一季，就是像样的收获了。",  -- 3766
+        "虽小，也算一条。",  -- 3767
+        "与其说是鱼，不如说是潜力。",  -- 3768
+        "笛鲷的颌可厉害。摘钩时当心手指。",  -- 3769
+        "鲶鱼靠胡须在水底探路。浑水难不倒它。",  -- 3770
+        "鳗鱼一身都是肌肉和黏液。从钩上摘下来又是一场恶战。",  -- 3771
+        "鲑鱼逆流而上。是固执，还是认得回家的路？",  -- 3772
+        "鳟鱼喜欢又冷又清的活水，一个影子就能把它吓跑。",  -- 3773
+        "鳕鱼是实在的吃食：朴素管饱，腌起来放得久。",  -- 3774
+        "有一条鲭鱼的地方，多半有一整群。",  -- 3775
+        "金枪鱼天生就是为速度长的。那条一直在拼命拽。",  -- 3776
+        "小鱼小虾。煎上一大锅照样是顿饭。",  -- 3777
+        "龙虾与其说是咬钩，不如说是死死抓住不撒手。",  -- 3778
+        "是鱿鱼。当心墨汁。",  -- 3779
+        "鲈鱼拼劲十足，一有机会就跃出水面。",  -- 3780
+        "它们只待在静水里。是不是知道些别的鱼不知道的事？",  -- 3781
+        "这种鱼的力气，要到鱼线那头才知道。",  -- 3782
+        "只要鱼线还在水里，就没别的事需要拿主意。",  -- 3783
+        "我在这儿站了多久了？",  -- 3784
+        "静静的水。正好想想事情。",  -- 3785
+        "下面还有些什么呢？",  -- 3786
+        "还有谁在这个地方下过钩？",  -- 3787
+        "再抛一竿，还是回到路上？",  -- 3788
+        "不是鱼。也许有人正惦记着它。",  -- 3789
+        "水里什么都能还回来。",  -- 3790
+        "这东西在下面有些年头了。",  -- 3791
+        "这可不是我要钓的。它是怎么掉下去的？",  -- 3792
+        "有人把它留在这儿了。原本打算回来取吗？",  -- 3793
+        "这是谁装起来的？那人后来怎么样了？",  -- 3794
+        "它在这儿放了多久了？",  -- 3795
+        "它现在还算是谁的吗？",  -- 3796
+        "每个合着的盖子都是一个疑问。",  -- 3797
+        "停下来这一趟值了。",  -- 3798
+        "怎么会有人丢下这样的东西？",  -- 3799
+        "肯定有人惦记过它。",  -- 3800
+        "从水底捞上来的。是谁掉的呢？",  -- 3801
+        "鱼线上挂着个箱子。里面会是什么？",  -- 3802
+        "要下雨了。不出一个钟头，路就成烂泥了。",  -- 3803
+        "第一滴雨。某处的农夫该高兴了。",  -- 3804
+        "下雨了。一下子到处都是湿泥土的气味。",  -- 3805
+        "开始下雨了。这荒郊野外，谁有个屋顶能躲？",  -- 3806
+        "雨落在叶子上，接着落在别的一切上。",  -- 3807
+        "好大的雨。雨声盖过了一切。",  -- 3808
+        "大雨如注。每条小路都成了小溪。",  -- 3809
+        "一分钟就湿透了。今晚这些包里还有什么是干的吗？",  -- 3810
+        "真正的暴风雨。动物们全都安静了。",  -- 3811
+        "雪轻轻落下。世界在雪下安静下来。",  -- 3812
+        "雪花落在袖子上。听说每一片形状都不一样。",  -- 3813
+        "下雪了。现在追踪足迹很容易，被人追踪也一样。",  -- 3814
+        "风里夹着雪。这里夜里会有多冷？",  -- 3815
+        "雪落下来了。雪下的一切都显得更新了。",  -- 3816
+        "真正的暴风雪。几步之外就看不清了。",  -- 3817
+        "雪横着吹过来。在这野外，人们去哪儿避一避？",  -- 3818
+        "四下一片白。路是往哪边来着？",  -- 3819
+        "风里夹着沙。什么地方都钻得进去。",  -- 3820
+        "沙暴来了。眼睛朝下，嘴巴闭紧。",  -- 3821
+        "牙缝里已经有沙子了。这里的人是怎么受得了的？",  -- 3822
+        "天边变成了褐色。沙子要来了。",  -- 3823
+        "雨停了。到处都在滴水，亮晶晶的。",  -- 3824
+        "天放晴了。空气闻起来像洗过一样。",  -- 3825
+        "雨过去了。现在水洼里映着天空。",  -- 3826
+        "云开了。刚才淋得够透。",  -- 3827
+        "雪停了。四下里一点声音都没有。",  -- 3828
+        "雪小了。现在每个脚印都会留下。",  -- 3829
+        "不再下雪了。不过寒意还在。",  -- 3830
+        "沙尘落定了。地平线又出现了。",  -- 3831
+        "风停了。半个沙漠都跟着进了我的靴子。",  -- 3832
+        "沙暴过去了。一切都黄了一层。",  -- 3833
+        "奥格瑞玛正下方就是个火焰洞窟。上面的人可曾想过？",  -- 3834
+        "火刃氏族在下面安了家，头顶上就是一整座城。",  -- 3835
+        "迪菲亚兄弟会把旧矿井改成了老巢，里面大得能藏下一艘船。",  -- 3836
+        "挖了那么多，最后成了迪菲亚的藏身处。",  -- 3837
+        "曾有位德鲁伊来此，想借翡翠梦境治愈大地。结果如何，这些洞穴就是答案。",  -- 3838
+        "干旱的贫瘠之地下面竟有这么多水。难怪有人觉得治愈可以从这里开始。",  -- 3839
+        "阿鲁高召来了狼人，它们占领了这座城堡。",  -- 3840
+        "银松森林里整整一座城堡，如今由狼人说了算。",  -- 3841
+        "这里曾是艾露恩的神殿，后来被水和更糟的东西占了去。",  -- 3842
+        "暮光之锤偏挑一座沉没的神殿聚会。他们从不选敞亮地方。",  -- 3843
+        "暴风城中心的监狱，竟被囚犯占了。",  -- 3844
+        "想到正上方就是寻常的街道，真是奇怪。",  -- 3845
+        "侏儒在这里失去了整座城。每一台坏掉的机器都曾是某人的心血。",  -- 3846
+        "穴居人从地下涌上来，而本该阻止他们的东西却毒害了整座城。",  -- 3847
+        "对野猪人来说，这些荆棘是圣物。我们就这么闯进来，在他们眼里是什么样？",  -- 3848
+        "传说这些荆棘长在半神阿迦玛甘倒下的地方。",  -- 3849
+        "又是野猪人的荆棘，其间还有亡者在蠢动。天灾军团找到这儿来了。",  -- 3850
+        "有人在野猪人的圣地上唤起亡者。",  -- 3851
+        "血色十字军起初是为了对抗天灾。他们从什么时候起，看谁都像天灾了？",  -- 3852
+        "这些厅堂宏伟得堪比任何礼拜堂。如今里面宣讲的又是什么？",  -- 3853
+        "早在今日这些王国之前很久，泰坦就离开了这里。从那以后，又有谁来过？",  -- 3854
+        "矮人一直在这里挖掘，想弄清自己从何而来。",  -- 3855
+        "沙怒巨魔守着这座城，熬过的沙暴多得没人数得清。",  -- 3856
+        "塔纳利斯腹地的巨魔城市，沙漠至今没能吞掉它。",  -- 3857
+        "对半人马来说，这里是圣地。他们的故事就从这下面开始。",  -- 3858
+        "如果古老的传说不假，所有半人马都是扎尔塔和瑟莱德丝的后代。",  -- 3859
+        "阿塔莱巨魔为哈卡建起这座神庙。它沉入沼泽是有缘由的。",  -- 3860
+        "绿龙军团让此地沉了下去，至今仍在看守着它。",  -- 3861
+        "山腹里竟有整整一座黑铁矮人的城市。要多久才能认全里面的路？",  -- 3862
+        "在这下面，黑铁矮人不管愿不愿意，都得听命于拉格纳罗斯。",  -- 3863
+        "兽人和黑龙，全都想要同一座山。",  -- 3864
+        "在这上面，雷德·黑手自称大酋长。可不是每个兽人都认。",  -- 3865
+        "这里曾是暗夜精灵的城市。如今食人魔和萨特霸占着残垣。",  -- 3866
+        "那么多古老的学问，如今废墟里却立起了一位食人魔国王。",  -- 3867
+        "凯尔达隆地下的通灵学校。什么人会报名上这种课？",  -- 3868
+        "这片土地曾属于巴罗夫家族。看到如今这样，他们会怎么说？",  -- 3869
+        "这里曾是座鲜活的城市。阿尔萨斯让它再也活不过来。",  -- 3870
+        "城里有些地方还在燃烧。有些故事不会结束，只是闷烧着。",  -- 3871
+        "满眼烈火，而拉格纳罗斯就在正中央。",  -- 3872
+        "黑龙可不会客客气气地让出巢穴。",  -- 3873
+        "黑暗中潜伏的东西又少了一个。",  -- 3874
+        "它守的究竟是什么，又是为了谁？",  -- 3875
+        "会有人想念它吗？",  -- 3876
+        "它的故事到此为止。可又是怎么开始的呢？",  -- 3877
+        "%s。值得好好看看。",  -- 3878
+        "%s。把这里当家的会是谁，他们过得惯吗？",  -- 3879
+        "%s。眼睛放亮些：每个地方都有自己的麻烦。",  -- 3880
+        "%s。像这样的地方，流传着什么故事呢？",  -- 3881
+        "“%s”，办成了。这可不是跑跑腿的活儿。",  -- 3882
+        "“%s”总算了结。付出的代价值得吗？",  -- 3883
+        "“%s”，完成了。有人今天能过得舒心些了。",  -- 3884
+        "“%s”，办成了。不知他们往后会怎样。",  -- 3885
+        "这样一来，我的日志里这种鱼有%d条了。",  -- 3886
+        "我日志里的第一条是在这儿钓到的：%s。",  -- 3887
+        "这种鱼我最重的纪录仍是%s，钓获地点：%s。",  -- 3888
+        "到这片水域以来，这种已经%d条了。",  -- 3889
+        "从开始钓到现在跑了%d条。这条没跑掉。",  -- 3890
+        "日志里的第%d次收获。",  -- 3891
+        "%s，%s。",  -- 3892
+        "%s。",  -- 3893
+        "我的日志又添了一个新品种。",  -- 3894
+        "我之前的最好成绩是%s。",  -- 3895
+        "从我开始记数以来，这样的发现有%d次了。",  -- 3896
+        "%s倒下了。",  -- 3897
+        "又是%s。这是第%d次了。",  -- 3898
+        "这一仗我熟。这是第%d次了。",  -- 3899
+        "今天早些时候",  -- 3900
+        "几天前",  -- 3901
+        "大约一周前",  -- 3902
+        "几周前",  -- 3903
+        "几个月前",  -- 3904
+        "又回到%s了。上次来是%s。",  -- 3905
+        "又是%s。我上次在这儿是%s。",  -- 3906
+        "又来了：%s。上次路过是%s。",  -- 3907
+        "又回到%s了。上次来是%s，那时我%d级。",  -- 3908
+        "又是%s。我上次在这儿是%s，%d级的时候。",  -- 3909
+        "那时我替这里的人干了不少活。",  -- 3910
+        "那时我替这里的人干了几件活。",  -- 3911
+        "那时我替这里的人干了一件活。",  -- 3912
+        "还钓了好一阵子鱼。",  -- 3913
+        "%s。我的日志里记着这里的收获：%d次。",  -- 3914
+        "%s：从我开始记数以来，在这儿办成了%d件事。",  -- 3915
+        "角色独白",  -- 3916
+        "你的角色偶尔会就钓到的东西、宝箱、地下城首领、新到的地方、天气变化或完成的任务说上几句：用本族的腔调说出口，或是用平实的话在心里想一想。只显示在屏幕上，绝不发到聊天里，战斗中也不会出现。需要开启叙事功能",  -- 3917
+        "吸收 %d",  -- 3918
+        "右侧列表",  -- 3919
+        "中间逐个显示",  -- 3920
+        "%d 次治疗暴击",  -- 3921
+        "%d 次暴击",  -- 3922
+        "审判",  -- 3923
+        "高光时刻：位置",  -- 3924
+        "角色右侧冷却提示正上方的一块区域：最新的紧挨提示，旧的向上移动并淡出；或在中间一次显示一个",  -- 3925
+        "展示高光时刻的样子和手感",  -- 3926
+        "故事目前只有英文。",  -- 3927
+        "故事已关闭：/cchud stories on（还需要开启叙事功能）。",  -- 3928
+        "战斗中故事会暂缓，等你脱离战斗再讲。",  -- 3929
+        "这会儿想不起什么故事。",  -- 3930
+        "故事已推后半小时。/cchud story 可以提前讲一个。",  -- 3931
+        "故事：暂停、继续，或现在讲一个",  -- 3932
+        "故事：现在不要",  -- 3933
+        "还没有显示过可以标记的内容。",  -- 3934
+        "已标记：%s",  -- 3935
+        "目前对这个地方没有更多想法了。",  -- 3936
+        "这个角色现在一个故事也没听过了。",  -- 3937
+        "故事试听：开启。故事会来得更快，步行时也会出现，每一条都会记下以便回看。/cchud storytest flag <备注> 标记最后一条；/cchud storytest off 结束试听。",  -- 3938
+        "故事试听：关闭。故事恢复平常的节奏。",  -- 3939
+        "故事试听已开启：/cchud storytest off 可结束。",  -- 3940
+        "暂停或继续正在讲的故事；没有在讲时，现在讲一个",  -- 3941
+        "停下正在讲的故事，并把故事推后半小时",  -- 3942
+        "试听故事：来得更快，步行时也有，每条都会记下。here：现在想想这个地方；flag <备注>：标记最后一条；reset：全部重新听一遍",  -- 3943
+        "荣誉",  -- 3944
+        "从这些奖励中选择一个：",  -- 3945
+        "奖励",  -- 3946
+        "再见",  -- 3947
+        "好的",  -- 3948
+        "接受",  -- 3949
+        "拒绝",  -- 3950
+        "需要的物品：",  -- 3951
+        "完成任务",  -- 3952
+        "请先选择你的奖励。",  -- 3953
+        "当前装备",  -- 3954
+        "暂停",  -- 3955
+        "跳过",  -- 3956
+        "%d点经验",  -- 3957
+        "任务目标",  -- 3958
+        "下面还有：右摇杆",  -- 3959
+        "下面还有：鼠标滚轮",  -- 3960
+        "恢复",  -- 3961
+        "按住%s跳过",  -- 3962
+        "手柄正在操作另一个窗口，所以你无法用方向键选择回答。按%s把它切换回来。",  -- 3963
+        "再按一次%s完成任务。",  -- 3964
+        "再点击一次完成任务。",  -- 3965
+        "按%s选择这个奖励。",  -- 3966
+        "点击选择这个奖励。",  -- 3967
+        "已收藏",  -- 3968
+        "已通过其他物品收藏",  -- 3969
+        "尚未收藏",  -- 3970
+        "外观",  -- 3971
+        "选择一个套装，把它的部件放到你的外观方案上。按 %s 保留；在那之前不花任何钱。",  -- 3972
+        "正在查看你的收藏...",  -- 3973
+        "你的外观方案已恢复原样。",  -- 3974
+        "%s：已穿上 %d/%d 件。",  -- 3975
+        "有 %d 件无法用于此外观方案。",  -- 3976
+        "1 个完整套装",  -- 3977
+        "你拥有部件的套装：1 个",  -- 3978
+        "%d 个完整套装",  -- 3979
+        "你拥有部件的套装：%d 个",  -- 3980
+        "你无法穿戴",  -- 3981
+        "缺少",  -- 3982
+        "全部 %d 件",  -- 3983
+        "%d/%d 件",  -- 3984
+        "缺少：%s",  -- 3985
+        "还没有完整套装。按 %s 查看你的全部套装。",  -- 3986
+        "显示全部套装",  -- 3987
+        "还没有套装。名字相同的物品，比如绿铁头盔和绿铁护手，只要你拥有其中一件，就会出现在这里。",  -- 3988
+        "撤销",  -- 3989
+        "只看完整套装",  -- 3990
+        "删除自定义套装%s？删除后无法恢复。",  -- 3991
+        "删除",  -- 3992
+        "请先指向一个自定义套装。",  -- 3993
+        "%s  删除自定义套装",  -- 3994
     },
     zhTW = {
         "錯誤：",  -- 1
@@ -39438,7 +39420,7 @@ local TRANSLATIONS = {
         "它偶爾還能加點，現在就做：%s要用。",  -- 3445
         "對你已經是灰色，不再提升技能。請為%s製作。",  -- 3446
         "指南這一段靠採集 %s 來提升。",  -- 3447
-        "%s：最多需要%d個即可升到%d。你有%d個，最多還差%d個。",  -- 3448
+        "還有%d項",  -- 3448
         "用於%s",  -- 3449
         "購買比用%s製作更便宜",  -- 3450
         "用%s製作",  -- 3451
@@ -39455,538 +39437,536 @@ local TRANSLATIONS = {
         "最多x%d",  -- 3462
         "留著，再做%d個，給%s（%d）",  -- 3463
         "留給%s（%d）",  -- 3464
-        "最多%d",  -- 3465
-        "點擊項目即可加入採集清單。",  -- 3466
-        "全部採集",  -- 3467
-        "計畫",  -- 3468
-        "採集此項",  -- 3469
-        "算上銀行",  -- 3470
-        "隱藏",  -- 3471
-        "使用計畫",  -- 3472
-        "按兩次隱藏",  -- 3473
-        "這裡沒有可以試穿的。",  -- 3474
-        "已將%d項加入採集清單。",  -- 3475
-        "什麼都不缺：所需材料都已齊備。",  -- 3476
-        "開啟專業技能視窗即可擬定計畫。",  -- 3477
-        "導師（升級計畫）：顯示 / 隱藏",  -- 3478
-        "顯示你最後開啟的專業技能視窗的升級計畫，並啟用手把按鍵",  -- 3479
-        "任務左側",  -- 3480
-        "任務右側",  -- 3481
-        "任務下方",  -- 3482
-        "採集清單已滿。",  -- 3483
-        "採集清單：%s，需要%d個。",  -- 3484
-        "採集",  -- 3485
-        "還有%d項",  -- 3486
-        "暫無需採集的物品。",  -- 3487
-        "點擊項目進行選擇。",  -- 3488
-        "再加一組",  -- 3489
-        "移除",  -- 3490
-        "清空",  -- 3491
-        "清空整個採集清單？",  -- 3492
-        "採集清單：選擇 / 完成",  -- 3493
-        "採集清單：加入你指向的物品",  -- 3494
-        "它不在採集清單上。",  -- 3495
-        "採集清單為空。",  -- 3496
-        "採集清單：位置",  -- 3497
-        "採集清單放在任務列表左側、右側或其任務下方",  -- 3498
-        "任務列表旁的採集清單：用手把選擇；add <物品> [數量]，remove <物品>，clear，或用 left / right / bottom 設定位置",  -- 3499
-        "仇恨百分比",  -- 3500
-        "在目標框架和名條的仇恨圖示旁以數字顯示你的仇恨佔比",  -- 3501
-        "生命值數字",  -- 3502
-        "在條上顯示縮寫的剩餘生命值（12.3k）（緊湊名條不顯示，那裡百分比就夠了）",  -- 3503
-        "你的減益",  -- 3504
-        "目標名稱上方顯示你的減益效果及其剩餘時間",  -- 3505
-        "所有人的減益",  -- 3506
-        "遊戲為名條標記的所有人的減益，而不只是你的",  -- 3507
-        "敵方增益",  -- 3508
-        "敵人減益效果旁的增益效果：只顯示重要的（重要、狂怒或你能驅散或竊取的），關閉「只顯示重要效果」時顯示全部",  -- 3509
-        "群體控制圖示",  -- 3510
-        "單位被擊昏、定身、恐懼時顯示帶剩餘時間的大圖示...",  -- 3511
-        "仇恨光暈",  -- 3512
-        "名字後的盾牌圖示和光暈：攻擊你時為紅色，即將拉到仇恨時紅黃交替，正在失去仇恨時黃藍交替，不在你身上時為藍色",  -- 3513
-        "任務標記",  -- 3514
-        "在你的任務仍然需要的單位上顯示金色標記",  -- 3515
-        "名條動畫",  -- 3516
-        "名條淡入，低生命值時呼吸閃動，群體控制時閃爍",  -- 3517
-        "小",  -- 3518
-        "普通",  -- 3519
-        "大",  -- 3520
-        "完整名字",  -- 3521
-        "簡短名字",  -- 3522
-        "不顯示名字",  -- 3523
-        "極簡迷你",  -- 3524
-        "名條大小",  -- 3525
-        "名條上條的大小：小而細、普通，或大（更寬更高）",  -- 3526
-        "名條上的名字",  -- 3527
-        "有生命條的名條上的名字：完整、縮短或隱藏（目標框架有完整名字；等級和職業圖示保留）。沒有生命條的名條，例如友方NPC的，始終保留名字",  -- 3528
-        "名條樣式",  -- 3529
-        "一鍵設定所有名條選項。完整：全部。極簡：無能量條、公會或頭銜，名字縮短。極簡迷你：帶生命值的小條、你的減益和重要的增益、等級和職業，不顯示名字（目標框架有）。仇恨、控制和醒目的施法始終保留",  -- 3530
-        "玩家頭銜",  -- 3531
-        "在玩家名稱旁顯示其頭銜",  -- 3532
-        "公會與NPC職業",  -- 3533
-        "名稱下方的一行：玩家的公會，或NPC的職業",  -- 3534
-        "戰鬥中的友方血條",  -- 3535
-        "友方名條在該單位處於戰鬥狀態時顯示生命力、能量與施法",  -- 3536
-        "遊戲的友方名條",  -- 3537
-        "友方名條（你的隊伍、其他玩家、友方NPC）保留遊戲的外觀；我們的只用於敵人",  -- 3538
-        "能量條",  -- 3539
-        "生命力條下方的細長法力、怒氣或能量條",  -- 3540
-        "施法目標",  -- 3541
-        "施法所指向的目標，顯示在法術名稱旁",  -- 3542
-        "生命力百分比",  -- 3543
-        "血條上的生命力百分比",  -- 3544
-        "目標名條上顯示名字",  -- 3545
-        "關閉：目標的名條上不顯示名字和等級（它們在目標框架上）",  -- 3546
-        "名條顯示等級",  -- 3547
-        "敵人名字前的等級，依難度著色",  -- 3548
-        "精簡名條",  -- 3549
-        "名條寬度約為一半",  -- 3550
-        "醒目的敵方施法",  -- 3551
-        "敵人的施法會閃爍、膨脹並越來越快地脈動直到完成，讓你能及時打斷",  -- 3552
-        "名條職業圖示",  -- 3553
-        "在玩家名字前顯示職業圖示，無論敵友",  -- 3554
-        "NPC職能圖示",  -- 3555
-        "在提供服務的友方NPC上方顯示圖示：商人顯示背包，可修理的鐵匠顯示鐵砧，訓練師顯示書本……（遊戲的圖示；即使名條本身在你指向之前隱藏著，它們也會顯示）",  -- 3556
-        "友方NPC僅在指向時顯示",  -- 3557
-        "友方NPC（商人、任務發布者、市民）的名條只在你指向時顯示，與其滑鼠提示一樣",  -- 3558
-        "可互動物件上的名稱",  -- 3559
-        "面對礦石、寶箱、銘牌等物件時在其上方顯示名稱（關閉：不顯示名稱，因為遊戲的提示已說明它們是什麼）",  -- 3560
-        "人群中的精簡玩家名條",  -- 3561
-        "在主城或野外許多玩家聚集之處，其他玩家的名條只顯示等級、職業圖示和名字，戰鬥時顯示一條細血條，讓擁擠的廣場依然清晰可讀；你選取或指向的玩家顯示完整名條（在地城和團隊副本中，友方名條由遊戲自己繪製）",  -- 3562
-        "標出你的隊伍和公會",  -- 3563
-        "在你隊伍或公會中玩家的名字後加一圈柔和的光，顏色與你的小隊（或團隊）和公會聊天相同，路過時一眼就能認出；公會成員的公會行也用這個顏色，在人群中你的隊伍保留完整的名條",  -- 3564
-        "迷你名條",  -- 3565
-        "僕從、小動物和不給經驗的灰色敵人顯示小型名條：一條細條，上面顯示你的減益效果，不顯示名字（沒有血條的小動物保留名字；是否顯示名條由遊戲選項決定）",  -- 3566
-        "地城中的隊友名條：僅名字",  -- 3567
-        "在地城或團隊副本中，友方玩家的名條由遊戲繪製，插件無法修改，所以在那裡會調整遊戲的選項，讓它們像我們的一樣只顯示職業顏色的名字而沒有血條，戰鬥時遊戲的血條會回來（開啟了戰鬥中顯示友方血條時）；離開時恢復你的選項",  -- 3568
-        "地城中的隊友名條：隱藏",  -- 3569
-        "在地城或團隊副本中，完全關閉遊戲的友方玩家名條（離開時恢復成你原來的設定）",  -- 3570
-        "顯示遊戲為你的目標名字提供的內容（用於排查問題）",  -- 3571
-        "列出畫面上的名條及其是否使用我們的外觀（用於排查問題）",  -- 3572
-        "好吧，看看。",  -- 3573
-        "哎喲，這一大堆。",  -- 3574
-        "嗯，讓我看看，看看……",  -- 3575
-        "伊露恩啊，賜我耐心。",  -- 3576
-        "以那魯之名，真是一團亂。",  -- 3577
-        "該死的背包。",  -- 3578
-        "包袱整齊，包袱就輕。",  -- 3579
-        "哼。破爛太多了。",  -- 3580
-        "全是累贅。",  -- 3581
-        "耐心。大地之母自會賜予。",  -- 3582
-        "嘿，看看我們有啥，老兄？",  -- 3583
-        "如此雜亂，有失體面。",  -- 3584
-        "時間就是金錢。數一數。",  -- 3585
-        "亂七八糟。這可不行。",  -- 3586
-        "太沉了。風喜歡輕裝的旅人。",  -- 3587
-        "嗯，這就行了。",  -- 3588
-        "感謝伊露恩。",  -- 3589
-        "聖光自會賜予。",  -- 3590
-        "哼。夠用了。",  -- 3591
-        "嗯。夠打一仗了。",  -- 3592
-        "輕裝上路。不錯。",  -- 3593
-        "還行。勉強。",  -- 3594
-        "全都登記在冊了。很好。",  -- 3595
-        "輕得足以乘風。很好。",  -- 3596
-        "一格都不剩了。垃圾能賣%s：賣掉就有地方了。",  -- 3597
-        "一格都不剩了。路上用不著的，可以先存銀行。",  -- 3598
-        "垃圾：%d件，這裡值%s。按 X 賣掉我選中的那件，或用智慧出售一次賣光。",  -- 3599
-        "其中%d件該放銀行：我在那裡存著同樣的，或是我標記過。存放一下，就收進去了。",  -- 3600
-        "只剩%d格了。垃圾在任何商人那裡都能賣%s。",  -- 3601
-        "只剩%d格了。該賣掉或存掉一些東西了。",  -- 3602
-        "上次看過之後新添了%d件。每件都有金色小點標著。",  -- 3603
-        "值得賣的：%d件。全都在出售篩選下，每件的提示都寫著在哪賣最值。",  -- 3604
-        "垃圾：%d件，值%s。下個商人收走吧。",  -- 3605
-        "只有必需品。沒什麼值得賣的。",  -- 3606
-        "一切井井有條，還空著%d格。",  -- 3607
-        "裝備修好了：%s。",  -- 3608
-        "我可以花%s幫你修裝備；壞掉的裝備既沒護甲也沒屬性。",  -- 3609
-        "你的包滿了。%d件東西我出%s收：點智慧出售，就又有空位了。",  -- 3610
-        "我出%s收%d件東西：垃圾，還有拍賣場不會出更高價的。點智慧出售就行。",  -- 3611
-        "拍賣場想要的那%d件留著：比我多給%s。",  -- 3612
-        "你的包滿了。買東西之前先賣我點什麼吧。",  -- 3613
-        "你包裡沒什麼值得我出好價的。看看我的貨吧。",  -- 3614
-        "你身上有%d件該放這裡：我這兒存著同樣的，或是你標記過。按存放，我就幫你收好。",  -- 3615
-        "你身上有%d種東西我這兒還存著更多。按取出，我在你出發前把包補滿。",  -- 3616
-        "你的包快滿了。路上用不著的就放我這兒吧。",  -- 3617
-        "東西在我這兒很安全，你的包還空著%d格。",  -- 3618
-        "今天沒有你的信。我查了兩遍。",  -- 3619
-        "你的信：%d封，沒有附件。有空再看吧。",  -- 3620
-        "你的信：%d封。裡面有：%s。",  -- 3621
-        "按全部拿取即可一次清空。",  -- 3622
-        "貨到付款：%d封。這些你自己打開、自己付錢。",  -- 3623
-        "你的包滿了：物品先留在信裡。",  -- 3624
-        "去哪兒？指個地方，我告訴你要飛多久。",  -- 3625
-        "%s：按地圖算大約%s。這條航線你還沒飛過。",  -- 3626
-        "%s：按你上次飛那裡算，大約%s。",  -- 3627
-        "%s：還說不準要多久。飛一次我就知道了。",  -- 3628
-        "跑了%d條。這片水域要的技能比我高：魚餌有用，好一點的釣竿也有用。",  -- 3629
-        "鉤上沒掛魚餌。魚餌能加技能，跑掉的就少了。",  -- 3630
-        "魚餌快用完了。再掛一個，技能就不掉。",  -- 3631
-        "每次漁獲都會連同重量和星星記進我的野外圖鑑。兩次拋竿之間我可以按%s打開它。",  -- 3632
-        "這裡還沒釣到的魚：%d種。接著拋竿。",  -- 3633
-        "這片水裡的魚我都釣過了。那就換個地方。",  -- 3634
-        "還什麼都沒釣到。每片水域的第一條魚都記在這裡。",  -- 3635
-        "釣到的種類：%d。每片水域都還藏著幾種：釣魚面板上我在那裡沒釣到的每一種都會顯示 ?。",  -- 3636
-        "釣到的種類：%d。每片水域都有自己的魚。",  -- 3637
-        "在火邊歇好了：接下來擊殺獲得的%d點經驗翻倍。",  -- 3638
-        "沒攢下休息。去旅店或城裡過一夜，一段時間內擊殺經驗翻倍。",  -- 3639
-        "「%s」",  -- 3640
-        "喲，這是什麼呀？",  -- 3641
-        "聖光啊，來了個新鮮的！",  -- 3642
-        "嘿喲，你又是個啥？",  -- 3643
-        "沒錯，新發現！",  -- 3644
-        "哇！新標本！",  -- 3645
-        "太有意思了！有附說明書嗎？",  -- 3646
-        "以伊露恩之光起誓，你是什麼？",  -- 3647
-        "深水裡還有東西要讓我見識。",  -- 3648
-        "聖光讓我見到了新事物！",  -- 3649
-        "啊！我們還沒見過呢，小傢伙。",  -- 3650
-        "唔。這個我可不認識。",  -- 3651
-        "好啊，來了個生面孔。",  -- 3652
-        "啊，新朋友！歡迎歡迎。",  -- 3653
-        "每口池塘都藏著驚喜。",  -- 3654
-        "哈！新對手。很快就能打完。",  -- 3655
-        "先靈在上，這是什麼東西？",  -- 3656
-        "從深處被拽上來。這感覺我懂。",  -- 3657
-        "新來的。別怕，死掉也沒那麼糟。",  -- 3658
-        "水裡來了張新面孔。你好啊，小傢伙。",  -- 3659
-        "大地之母還有東西要讓我見識。",  -- 3660
-        "俺的鉤子上還從沒見過你這號的，夥計！",  -- 3661
-        "羅亞這回給俺送啥來啦？",  -- 3662
-        "哦？這東西我沒見過。",  -- 3663
-        "真有異國風情。也真夠濕的。",  -- 3664
-        "新貨！能賣多少錢呢？",  -- 3665
-        "這玩意兒沒見過。不過沒必要讓別人知道。",  -- 3666
-        "此前從無記載。我來補上。",  -- 3667
-        "新標本。檔案館會想要的。",  -- 3668
-        "還有我不認識的東西。風依然在教導我們。",  -- 3669
-        "是風把我帶到了對的水邊。",  -- 3670
-        "這夠全村人吃一頓了！",  -- 3671
-        "這個配得上國王的餐桌！",  -- 3672
-        "嘿喲，瞧瞧這個頭！",  -- 3673
-        "以熔爐起誓，這得送進博物館！",  -- 3674
-        "了不起！我的秤可不是為這個造的！",  -- 3675
-        "新紀錄！我得弄張更大的網！",  -- 3676
-        "伊露恩之光眷顧著我。",  -- 3677
-        "多麼壯美的生靈。牠當然會來找我。",  -- 3678
-        "那魯在上，太壯麗了！",  -- 3679
-        "一份厚禮。我心懷感激。",  -- 3680
-        "老天，好一個大怪物！",  -- 3681
-        "這才叫像樣的收穫。",  -- 3682
-        "嚯嚯！光這一條就是一頓大餐！",  -- 3683
-        "耐心點，看看等來了什麼！",  -- 3684
-        "值得一戰的對手！",  -- 3685
-        "牠戰得光榮。牠會讓我們吃飽。",  -- 3686
-        "哎呀。我差點就有感覺了。",  -- 3687
-        "瞧瞧。下面有東西過得挺滋潤。",  -- 3688
-        "大地之母今天很慷慨。",  -- 3689
-        "這值得安安靜靜抽一斗寧神花。",  -- 3690
-        "哇，夥計！好大一個！",  -- 3691
-        "羅亞可真大方。回頭準得要點啥回報。",  -- 3692
-        "這才配得上我。",  -- 3693
-        "華麗。理所當然。",  -- 3694
-        "叮噹！瞧瞧這個頭！",  -- 3695
-        "等我講給別人聽，牠還能再大一倍！",  -- 3696
-        "出類拔萃。而且不用哪個元素之靈賞給我。",  -- 3697
-        "了不起。我們的學者會眼紅的。",  -- 3698
-        "一份厚禮！這回我欠了風一個人情。",  -- 3699
-        "瞧瞧！這樣的債我還得心甘情願。",  -- 3700
-        "到此為止！",  -- 3701
-        "聖光與我們同在！",  -- 3702
-        "哈！趴下，別起來了！",  -- 3703
-        "這得喝上一輪麥酒！",  -- 3704
-        "假設成立：我們贏了！",  -- 3705
-        "測試完畢！幾乎沒爆炸！",  -- 3706
-        "伊露恩之光已審判了你。",  -- 3707
-        "結束了。從來就沒有什麼懸念。",  -- 3708
-        "聖光必勝！",  -- 3709
-        "結束了。願它不再侵擾任何人。",  -- 3710
-        "這回別再起來了。",  -- 3711
-        "狩獵結束。",  -- 3712
-        "打得漂亮！好了，誰餓了？",  -- 3713
-        "呼口氣。都過去了。",  -- 3714
-        "勝利！洛克塔爾！",  -- 3715
-        "你打得不錯。光榮地死去吧。",  -- 3716
-        "好好死著。我們有些人還沒這福分呢。",  -- 3717
-        "歡迎來到另一邊。那股味兒習慣就好。",  -- 3718
-        "去與先祖同行吧。",  -- 3719
-        "完成了。讓這片土地安歇吧。",  -- 3720
-        "躺好別動，夥計，把你的壞巫術也帶走！",  -- 3721
-        "羅亞都瞧見啦。盼著祂們看得高興。",  -- 3722
-        "完美無瑕。不出所料。",  -- 3723
-        "真無聊。下一個？",  -- 3724
-        "哈！你們看見那一下沒？",  -- 3725
-        "個頭雖小，收場夠大！",  -- 3726
-        "靠的是本事和學識。別的一概不需要。",  -- 3727
-        "這又一次證明，靠我們自己也行。",  -- 3728
-        "風與我們同在。我們欠它們一份情。",  -- 3729
-        "完成了。把風應得的還給風。",  -- 3730
-        "聖光啊，快看這個！",  -- 3731
-        "這下過冬有著落了！",  -- 3732
-        "嘿喲，這可算得上寶貝了！",  -- 3733
-        "沒錯，沒白挖！",  -- 3734
-        "哇，裡面是什麼？裡面是什麼？",  -- 3735
-        "神祕盒子！我最喜歡這種了！",  -- 3736
-        "他人所失，伊露恩使之重現。",  -- 3737
-        "藏得不錯。可惜還不夠好。",  -- 3738
-        "意外的賜福！",  -- 3739
-        "是某人的損失。願它物盡其用。",  -- 3740
-        "唔。老遠就聞出來了。",  -- 3741
-        "瞧瞧是什麼值得藏起來。",  -- 3742
-        "呀，禮物！給我的？",  -- 3743
-        "每個盒子都有個故事。有些還有零嘴。",  -- 3744
-        "戰利品！好。",  -- 3745
-        "拿著。丟下它的人沒本事守住。",  -- 3746
-        "前任主人沒有意見。",  -- 3747
-        "來自已故親友的禮物。那我就不客氣了。",  -- 3748
-        "我們只取所需。",  -- 3749
-        "願留下此物之人得享安寧。",  -- 3750
-        "哇，亮閃閃的！但願沒下咒，夥計。",  -- 3751
-        "沒人白白丟下寶貝。當心背後。",  -- 3752
-        "總算有件有品味的東西。",  -- 3753
-        "落滿了灰。不過我還是收下了。",  -- 3754
-        "發大財了！我是說……一點小小的發現。",  -- 3755
-        "尋獲費：全部！",  -- 3756
-        "他人遺失之物，為有心人尋回。",  -- 3757
-        "看看那些平庸的尋寶者漏掉了什麼。",  -- 3758
-        "風在引路，瞧瞧那是什麼！",  -- 3759
-        "路上的餽贈。記得回報一些。",  -- 3760
-        "得記住牠是從哪兒來的。",  -- 3761
-        "日誌又添一頁。",  -- 3762
-        "在同類裡算沉的了。看來吃得不錯。",  -- 3763
-        "大傢伙。跟我好好較了一番勁。",  -- 3764
-        "這麼大的可不多見。",  -- 3765
-        "我的胳膊可算領教了。",  -- 3766
-        "連魚餌都快不值。牠可以跟朋友吹自己更大。",  -- 3767
-        "小個子。再長一季，就是像樣的收穫了。",  -- 3768
-        "雖小，也算一條。",  -- 3769
-        "與其說是魚，不如說是潛力。",  -- 3770
-        "笛鯛的顎可厲害。摘鉤時當心手指。",  -- 3771
-        "鯰魚靠鬍鬚在水底探路。濁水難不倒牠。",  -- 3772
-        "鰻魚一身都是肌肉和黏液。從鉤上摘下來又是一場惡戰。",  -- 3773
-        "鮭魚逆流而上。是固執，還是認得回家的路？",  -- 3774
-        "鱒魚喜歡又冷又清的活水，一個影子就能把牠嚇跑。",  -- 3775
-        "鱈魚是實在的吃食：樸素管飽，醃起來放得久。",  -- 3776
-        "有一條鯖魚的地方，多半有一整群。",  -- 3777
-        "鮪魚天生就是為速度長的。那條一直在拚命拽。",  -- 3778
-        "小魚小蝦。煎上一大鍋照樣是頓飯。",  -- 3779
-        "龍蝦與其說是咬鉤，不如說是死死抓住不撒手。",  -- 3780
-        "是魷魚。當心墨汁。",  -- 3781
-        "鱸魚拚勁十足，一有機會就躍出水面。",  -- 3782
-        "牠們只待在靜水裡。是不是知道些別的魚不知道的事？",  -- 3783
-        "這種魚的力氣，要到魚線那頭才知道。",  -- 3784
-        "只要魚線還在水裡，就沒別的事需要拿主意。",  -- 3785
-        "我在這兒站了多久了？",  -- 3786
-        "靜靜的水。正好想想事情。",  -- 3787
-        "下面還有些什麼呢？",  -- 3788
-        "還有誰在這個地方下過鉤？",  -- 3789
-        "再拋一竿，還是回到路上？",  -- 3790
-        "不是魚。也許有人正惦記著它。",  -- 3791
-        "水裡什麼都能還回來。",  -- 3792
-        "這東西在下面有些年頭了。",  -- 3793
-        "這可不是我要釣的。它是怎麼掉下去的？",  -- 3794
-        "有人把它留在這兒了。原本打算回來取嗎？",  -- 3795
-        "這是誰裝起來的？那人後來怎麼樣了？",  -- 3796
-        "它在這兒放了多久了？",  -- 3797
-        "它現在還算是誰的嗎？",  -- 3798
-        "每個合著的蓋子都是一個疑問。",  -- 3799
-        "停下來這一趟值了。",  -- 3800
-        "怎麼會有人丟下這樣的東西？",  -- 3801
-        "肯定有人惦記過它。",  -- 3802
-        "從水底撈上來的。是誰掉的呢？",  -- 3803
-        "魚線上掛著個箱子。裡面會是什麼？",  -- 3804
-        "要下雨了。不出一個小時，路就變成爛泥了。",  -- 3805
-        "第一滴雨。某處的農夫該高興了。",  -- 3806
-        "下雨了。一下子到處都是濕泥土的氣味。",  -- 3807
-        "開始下雨了。這荒郊野外，誰有個屋頂能躲？",  -- 3808
-        "雨落在葉子上，接著落在其他所有東西上。",  -- 3809
-        "好大的雨。雨聲蓋過了一切。",  -- 3810
-        "大雨如注。每條小路都成了小溪。",  -- 3811
-        "一分鐘就濕透了。今晚這些背包裡還有什麼是乾的嗎？",  -- 3812
-        "真正的暴風雨。動物們全都安靜了。",  -- 3813
-        "雪輕輕落下。世界在雪下安靜下來。",  -- 3814
-        "雪花落在袖子上。聽說每一片形狀都不一樣。",  -- 3815
-        "下雪了。現在追蹤足跡很容易，被人追蹤也一樣。",  -- 3816
-        "風裡夾著雪。這裡晚上會有多冷？",  -- 3817
-        "雪落下來了。雪下的一切都顯得更新了。",  -- 3818
-        "真正的暴風雪。幾步之外就看不清了。",  -- 3819
-        "雪橫著吹過來。在這野外，大家都去哪裡躲？",  -- 3820
-        "四下一片白。剛剛的路是往哪邊？",  -- 3821
-        "風裡夾著沙。什麼地方都鑽得進去。",  -- 3822
-        "沙塵暴來了。眼睛朝下，嘴巴閉緊。",  -- 3823
-        "牙縫裡已經有沙子了。這裡的人是怎麼受得了的？",  -- 3824
-        "天邊變成了褐色。沙子要來了。",  -- 3825
-        "雨停了。到處都在滴水，亮晶晶的。",  -- 3826
-        "天放晴了。空氣聞起來像洗過一樣。",  -- 3827
-        "雨過去了。現在水窪裡映著天空。",  -- 3828
-        "雲散開了。剛才淋得夠透。",  -- 3829
-        "雪停了。四下裡一點聲音都沒有。",  -- 3830
-        "雪小了。現在每個腳印都會留下。",  -- 3831
-        "不再下雪了。不過寒意還在。",  -- 3832
-        "沙塵落定了。地平線又出現了。",  -- 3833
-        "風停了。半個沙漠都跟著進了我的靴子。",  -- 3834
-        "沙塵暴過去了。一切都黃了一層。",  -- 3835
-        "奧格瑪正下方就是個火焰洞窟。上面的人可曾想過？",  -- 3836
-        "火刃氏族在下面安了家，頭頂上就是一整座城。",  -- 3837
-        "迪菲亞兄弟會把舊礦坑改成了老巢，裡面大得能藏下一艘船。",  -- 3838
-        "挖了那麼多，最後成了迪菲亞的藏身處。",  -- 3839
-        "曾有位德魯伊來此，想藉翡翠夢境治癒大地。結果如何，這些洞穴就是答案。",  -- 3840
-        "乾旱的貧瘠之地下面竟有這麼多水。難怪有人覺得治癒可以從這裡開始。",  -- 3841
-        "阿魯高召來了狼人，牠們佔領了這座城堡。",  -- 3842
-        "銀松森林裡整整一座城堡，如今由狼人說了算。",  -- 3843
-        "這裡曾是伊露恩的神殿，後來被水和更糟的東西佔了去。",  -- 3844
-        "暮光之鎚偏挑一座沉沒的神殿聚會。他們從不選敞亮地方。",  -- 3845
-        "暴風城中心的監獄，竟被囚犯佔了。",  -- 3846
-        "想到正上方就是尋常的街道，真是奇怪。",  -- 3847
-        "地精在這裡失去了整座城。每一臺壞掉的機器都曾是某人的心血。",  -- 3848
-        "穴居怪從地下湧上來，而本該阻止牠們的東西卻毒害了整座城。",  -- 3849
-        "對野豬人來說，這些荊棘是聖物。我們就這麼闖進來，在他們眼裡是什麼樣？",  -- 3850
-        "傳說這些荊棘長在半神阿迦瑪甘倒下的地方。",  -- 3851
-        "又是野豬人的荊棘，其間還有亡者在蠢動。天譴軍團找到這兒來了。",  -- 3852
-        "有人在野豬人的聖地上喚起亡者。",  -- 3853
-        "血色十字軍起初是為了對抗天譴軍團。他們從什麼時候起，看誰都像天譴了？",  -- 3854
-        "這些廳堂宏偉得堪比任何禮拜堂。如今裡面宣講的又是什麼？",  -- 3855
-        "早在今日這些王國之前很久，泰坦就離開了這裡。從那以後，又有誰來過？",  -- 3856
-        "矮人一直在這裡挖掘，想弄清自己從何而來。",  -- 3857
-        "沙怒食人妖守著這座城，熬過的沙暴多得沒人數得清。",  -- 3858
-        "塔納利斯腹地的食人妖城市，沙漠至今沒能吞掉它。",  -- 3859
-        "對半人馬來說，這裡是聖地。他們的故事就從這下面開始。",  -- 3860
-        "如果古老的傳說不假，所有半人馬都是札爾塔和瑟萊德絲的後代。",  -- 3861
-        "阿塔萊食人妖為哈卡建起這座神廟。它沉入沼澤是有緣由的。",  -- 3862
-        "綠龍軍團讓此地沉了下去，至今仍在看守著它。",  -- 3863
-        "山腹裡竟有整整一座黑鐵矮人的城市。要多久才能認全裡面的路？",  -- 3864
-        "在這下面，黑鐵矮人不管願不願意，都得聽命於拉格納羅斯。",  -- 3865
-        "獸人和黑龍，全都想要同一座山。",  -- 3866
-        "在這上面，雷德·黑手自稱大酋長。可不是每個獸人都認。",  -- 3867
-        "這裡曾是夜精靈的城市。如今巨魔和薩特霸佔著殘垣。",  -- 3868
-        "那麼多古老的學問，如今廢墟裡卻立起了一位巨魔國王。",  -- 3869
-        "凱爾達隆地下的通靈學校。什麼人會報名上這種課？",  -- 3870
-        "這片土地曾屬於巴羅夫家族。看到如今這樣，他們會怎麼說？",  -- 3871
-        "這裡曾是座鮮活的城市。阿薩斯讓它再也活不過來。",  -- 3872
-        "城裡有些地方還在燃燒。有些故事不會結束，只是悶燒著。",  -- 3873
-        "滿眼烈火，而拉格納羅斯就在正中央。",  -- 3874
-        "黑龍可不會客客氣氣地讓出巢穴。",  -- 3875
-        "黑暗中潛伏的東西又少了一個。",  -- 3876
-        "牠守的究竟是什麼，又是為了誰？",  -- 3877
-        "會有人想念牠嗎？",  -- 3878
-        "牠的故事到此為止。可又是怎麼開始的呢？",  -- 3879
-        "%s。值得好好看看。",  -- 3880
-        "%s。把這裡當家的會是誰，他們過得慣嗎？",  -- 3881
-        "%s。眼睛放亮些：每個地方都有自己的麻煩。",  -- 3882
-        "%s。像這樣的地方，流傳著什麼故事呢？",  -- 3883
-        "「%s」，辦成了。這可不是跑跑腿的活兒。",  -- 3884
-        "「%s」總算了結。付出的代價值得嗎？",  -- 3885
-        "「%s」，完成了。有人今天能過得舒心些了。",  -- 3886
-        "「%s」，辦成了。不知他們往後會怎樣。",  -- 3887
-        "這樣一來，我的日誌裡這種魚有%d條了。",  -- 3888
-        "我日誌裡的第一條是在這兒釣到的：%s。",  -- 3889
-        "這種魚我最重的紀錄仍是%s，釣獲地點：%s。",  -- 3890
-        "到這片水域以來，這種已經%d條了。",  -- 3891
-        "從開始釣到現在跑了%d條。這條沒跑掉。",  -- 3892
-        "日誌裡的第%d次收穫。",  -- 3893
-        "%s，%s。",  -- 3894
-        "%s。",  -- 3895
-        "我的日誌又添了一個新品種。",  -- 3896
-        "我之前的最好成績是%s。",  -- 3897
-        "從我開始記數以來，這樣的發現有%d次了。",  -- 3898
-        "%s倒下了。",  -- 3899
-        "又是%s。這是第%d次了。",  -- 3900
-        "這一仗我熟。這是第%d次了。",  -- 3901
-        "今天早些時候",  -- 3902
-        "幾天前",  -- 3903
-        "大約一週前",  -- 3904
-        "幾週前",  -- 3905
-        "幾個月前",  -- 3906
-        "又回到%s了。上次來是%s。",  -- 3907
-        "又是%s。我上次在這兒是%s。",  -- 3908
-        "又來了：%s。上次路過是%s。",  -- 3909
-        "又回到%s了。上次來是%s，那時我%d級。",  -- 3910
-        "又是%s。我上次在這兒是%s，%d級的時候。",  -- 3911
-        "那時我替這裡的人幹了不少活。",  -- 3912
-        "那時我替這裡的人幹了幾件活。",  -- 3913
-        "那時我替這裡的人幹了一件活。",  -- 3914
-        "還釣了好一陣子魚。",  -- 3915
-        "%s。我的日誌裡記著這裡的收穫：%d次。",  -- 3916
-        "%s：從我開始記數以來，在這兒辦成了%d件事。",  -- 3917
-        "角色獨白",  -- 3918
-        "你的角色偶爾會就釣到的東西、寶箱、地城首領、新到的地方、天氣變化或完成的任務說上幾句：用本族的腔調說出口，或是用平實的話在心裡想一想。只顯示在畫面上，絕不發到聊天裡，戰鬥中也不會出現。需要開啟敘事功能",  -- 3919
-        "吸收 %d",  -- 3920
-        "右側列表",  -- 3921
-        "中間逐個顯示",  -- 3922
-        "%d 次治療致命一擊",  -- 3923
-        "%d 次致命一擊",  -- 3924
-        "審判",  -- 3925
-        "高光時刻：位置",  -- 3926
-        "角色右側冷卻提示正上方的一塊區域：最新的緊挨提示，舊的向上移動並淡出；或在中間一次顯示一個",  -- 3927
-        "展示高光時刻的樣子和手感",  -- 3928
-        "故事目前只有英文。",  -- 3929
-        "故事已關閉：/cchud stories on（還需要開啟敘事功能）。",  -- 3930
-        "故事會保留到你脫離戰鬥。",  -- 3931
-        "這會兒想不起什麼故事。",  -- 3932
-        "故事已延後半小時。/cchud story 可以提前講一個。",  -- 3933
-        "故事：暫停、繼續，或現在講一個",  -- 3934
-        "故事：現在不要",  -- 3935
-        "還沒有顯示過可以標記的內容。",  -- 3936
-        "已標記：%s",  -- 3937
-        "目前對這個地方沒有更多想法了。",  -- 3938
-        "這個角色現在一個故事也沒聽過了。",  -- 3939
-        "故事試聽：開啟。故事會來得更快，步行時也會出現，每一條都會記下以便回看。/cchud storytest flag <備註> 標記最後一條；/cchud storytest off 結束試聽。",  -- 3940
-        "故事試聽：關閉。故事恢復平常的節奏。",  -- 3941
-        "故事試聽已開啟：/cchud storytest off 可結束。",  -- 3942
-        "暫停或繼續正在講的故事；沒有在講時，現在講一個",  -- 3943
-        "停下正在講的故事，並把故事延後半小時",  -- 3944
-        "試聽故事：來得更快，步行時也有，每條都會記下。here：現在想想這個地方；flag <備註>：標記最後一條；reset：全部重新聽一遍",  -- 3945
-        "榮譽",  -- 3946
-        "從這些獎勵中選擇一個：",  -- 3947
-        "獎勵",  -- 3948
-        "再見",  -- 3949
-        "好的",  -- 3950
-        "接受",  -- 3951
-        "拒絕",  -- 3952
-        "需要的物品：",  -- 3953
-        "完成任務",  -- 3954
-        "請先選擇你的獎勵。",  -- 3955
-        "目前裝備",  -- 3956
-        "暫停",  -- 3957
-        "跳過",  -- 3958
-        "%d點經驗",  -- 3959
-        "任務目標",  -- 3960
-        "下面還有：右搖桿",  -- 3961
-        "下面還有：滑鼠滾輪",  -- 3962
-        "恢復",  -- 3963
-        "按住%s跳過",  -- 3964
-        "手把正在操作另一個視窗，所以你無法用方向鍵選擇回答。按%s把它切換回來。",  -- 3965
-        "再按一次%s完成任務。",  -- 3966
-        "再點擊一次完成任務。",  -- 3967
-        "按%s選擇這個獎勵。",  -- 3968
-        "點擊選擇這個獎勵。",  -- 3969
-        "已收藏",  -- 3970
-        "已透過其他物品收藏",  -- 3971
-        "尚未收藏",  -- 3972
-        "外觀",  -- 3973
-        "選擇一個套裝，把它的部件放到你的外觀方案上。按 %s 保留；在那之前不花任何錢。",  -- 3974
-        "正在查看你的收藏...",  -- 3975
-        "你的外觀方案已恢復原樣。",  -- 3976
-        "%s：已穿上 %d/%d 件。",  -- 3977
-        "有 %d 件無法用於此外觀方案。",  -- 3978
-        "1 個完整套裝",  -- 3979
-        "你擁有部件的套裝：1 個",  -- 3980
-        "%d 個完整套裝",  -- 3981
-        "你擁有部件的套裝：%d 個",  -- 3982
-        "你無法穿戴",  -- 3983
-        "缺少",  -- 3984
-        "全部 %d 件",  -- 3985
-        "%d/%d 件",  -- 3986
-        "缺少：%s",  -- 3987
-        "還沒有完整套裝。按 %s 查看你的全部套裝。",  -- 3988
-        "顯示全部套裝",  -- 3989
-        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 3990
-        "復原",  -- 3991
-        "只看完整套裝",  -- 3992
-        "刪除自訂套裝%s？刪除後無法復原。",  -- 3993
-        "刪除",  -- 3994
-        "請先指向一個自訂套裝。",  -- 3995
-        "%s  刪除自訂套裝",  -- 3996
+        "點擊項目即可加入採集清單。",  -- 3465
+        "全部採集",  -- 3466
+        "計畫",  -- 3467
+        "採集此項",  -- 3468
+        "算上銀行",  -- 3469
+        "隱藏",  -- 3470
+        "使用計畫",  -- 3471
+        "按兩次隱藏",  -- 3472
+        "這裡沒有可以試穿的。",  -- 3473
+        "已將%d項加入採集清單。",  -- 3474
+        "什麼都不缺：所需材料都已齊備。",  -- 3475
+        "開啟專業技能視窗即可擬定計畫。",  -- 3476
+        "導師（升級計畫）：顯示 / 隱藏",  -- 3477
+        "顯示你最後開啟的專業技能視窗的升級計畫，並啟用手把按鍵",  -- 3478
+        "任務左側",  -- 3479
+        "任務右側",  -- 3480
+        "任務下方",  -- 3481
+        "採集清單已滿。",  -- 3482
+        "採集清單：%s，需要%d個。",  -- 3483
+        "採集",  -- 3484
+        "暫無需採集的物品。",  -- 3485
+        "點擊項目進行選擇。",  -- 3486
+        "再加一組",  -- 3487
+        "移除",  -- 3488
+        "清空",  -- 3489
+        "清空整個採集清單？",  -- 3490
+        "採集清單：選擇 / 完成",  -- 3491
+        "採集清單：加入你指向的物品",  -- 3492
+        "它不在採集清單上。",  -- 3493
+        "採集清單為空。",  -- 3494
+        "採集清單：位置",  -- 3495
+        "採集清單放在任務列表左側、右側或其任務下方",  -- 3496
+        "任務列表旁的採集清單：用手把選擇；add <物品> [數量]，remove <物品>，clear，或用 left / right / bottom 設定位置",  -- 3497
+        "仇恨百分比",  -- 3498
+        "在目標框架和名條的仇恨圖示旁以數字顯示你的仇恨佔比",  -- 3499
+        "生命值數字",  -- 3500
+        "在條上顯示縮寫的剩餘生命值（12.3k）（緊湊名條不顯示，那裡百分比就夠了）",  -- 3501
+        "你的減益",  -- 3502
+        "目標名稱上方顯示你的減益效果及其剩餘時間",  -- 3503
+        "所有人的減益",  -- 3504
+        "遊戲為名條標記的所有人的減益，而不只是你的",  -- 3505
+        "敵方增益",  -- 3506
+        "敵人減益效果旁的增益效果：只顯示重要的（重要、狂怒或你能驅散或竊取的），關閉「只顯示重要效果」時顯示全部",  -- 3507
+        "群體控制圖示",  -- 3508
+        "單位被擊昏、定身、恐懼時顯示帶剩餘時間的大圖示...",  -- 3509
+        "仇恨光暈",  -- 3510
+        "名字後的盾牌圖示和光暈：攻擊你時為紅色，即將拉到仇恨時紅黃交替，正在失去仇恨時黃藍交替，不在你身上時為藍色",  -- 3511
+        "任務標記",  -- 3512
+        "在你的任務仍然需要的單位上顯示金色標記",  -- 3513
+        "名條動畫",  -- 3514
+        "名條淡入，低生命值時呼吸閃動，群體控制時閃爍",  -- 3515
+        "小",  -- 3516
+        "普通",  -- 3517
+        "大",  -- 3518
+        "完整名字",  -- 3519
+        "簡短名字",  -- 3520
+        "不顯示名字",  -- 3521
+        "極簡迷你",  -- 3522
+        "名條大小",  -- 3523
+        "名條上條的大小：小而細、普通，或大（更寬更高）",  -- 3524
+        "名條上的名字",  -- 3525
+        "有生命條的名條上的名字：完整、縮短或隱藏（目標框架有完整名字；等級和職業圖示保留）。沒有生命條的名條，例如友方NPC的，始終保留名字",  -- 3526
+        "名條樣式",  -- 3527
+        "一鍵設定所有名條選項。完整：全部。極簡：無能量條、公會或頭銜，名字縮短。極簡迷你：帶生命值的小條、你的減益和重要的增益、等級和職業，不顯示名字（目標框架有）。仇恨、控制和醒目的施法始終保留",  -- 3528
+        "玩家頭銜",  -- 3529
+        "在玩家名稱旁顯示其頭銜",  -- 3530
+        "公會與NPC職業",  -- 3531
+        "名稱下方的一行：玩家的公會，或NPC的職業",  -- 3532
+        "戰鬥中的友方血條",  -- 3533
+        "友方名條在該單位處於戰鬥狀態時顯示生命力、能量與施法",  -- 3534
+        "遊戲的友方名條",  -- 3535
+        "友方名條（你的隊伍、其他玩家、友方NPC）保留遊戲的外觀；我們的只用於敵人",  -- 3536
+        "能量條",  -- 3537
+        "生命力條下方的細長法力、怒氣或能量條",  -- 3538
+        "施法目標",  -- 3539
+        "施法所指向的目標，顯示在法術名稱旁",  -- 3540
+        "生命力百分比",  -- 3541
+        "血條上的生命力百分比",  -- 3542
+        "目標名條上顯示名字",  -- 3543
+        "關閉：目標的名條上不顯示名字和等級（它們在目標框架上）",  -- 3544
+        "名條顯示等級",  -- 3545
+        "敵人名字前的等級，依難度著色",  -- 3546
+        "精簡名條",  -- 3547
+        "名條寬度約為一半",  -- 3548
+        "醒目的敵方施法",  -- 3549
+        "敵人的施法會閃爍、膨脹並越來越快地脈動直到完成，讓你能及時打斷",  -- 3550
+        "名條職業圖示",  -- 3551
+        "在玩家名字前顯示職業圖示，無論敵友",  -- 3552
+        "NPC職能圖示",  -- 3553
+        "在提供服務的友方NPC上方顯示圖示：商人顯示背包，可修理的鐵匠顯示鐵砧，訓練師顯示書本……（遊戲的圖示；即使名條本身在你指向之前隱藏著，它們也會顯示）",  -- 3554
+        "友方NPC僅在指向時顯示",  -- 3555
+        "友方NPC（商人、任務發布者、市民）的名條只在你指向時顯示，與其滑鼠提示一樣",  -- 3556
+        "可互動物件上的名稱",  -- 3557
+        "面對礦石、寶箱、銘牌等物件時在其上方顯示名稱（關閉：不顯示名稱，因為遊戲的提示已說明它們是什麼）",  -- 3558
+        "人群中的精簡玩家名條",  -- 3559
+        "在主城或野外許多玩家聚集之處，其他玩家的名條只顯示等級、職業圖示和名字，戰鬥時顯示一條細血條，讓擁擠的廣場依然清晰可讀；你選取或指向的玩家顯示完整名條（在地城和團隊副本中，友方名條由遊戲自己繪製）",  -- 3560
+        "標出你的隊伍和公會",  -- 3561
+        "在你隊伍或公會中玩家的名字後加一圈柔和的光，顏色與你的小隊（或團隊）和公會聊天相同，路過時一眼就能認出；公會成員的公會行也用這個顏色，在人群中你的隊伍保留完整的名條",  -- 3562
+        "迷你名條",  -- 3563
+        "僕從、小動物和不給經驗的灰色敵人顯示小型名條：一條細條，上面顯示你的減益效果，不顯示名字（沒有血條的小動物保留名字；是否顯示名條由遊戲選項決定）",  -- 3564
+        "地城中的隊友名條：僅名字",  -- 3565
+        "在地城或團隊副本中，友方玩家的名條由遊戲繪製，插件無法修改，所以在那裡會調整遊戲的選項，讓它們像我們的一樣只顯示職業顏色的名字而沒有血條，戰鬥時遊戲的血條會回來（開啟了戰鬥中顯示友方血條時）；離開時恢復你的選項",  -- 3566
+        "地城中的隊友名條：隱藏",  -- 3567
+        "在地城或團隊副本中，完全關閉遊戲的友方玩家名條（離開時恢復成你原來的設定）",  -- 3568
+        "顯示遊戲為你的目標名字提供的內容（用於排查問題）",  -- 3569
+        "列出畫面上的名條及其是否使用我們的外觀（用於排查問題）",  -- 3570
+        "好吧，看看。",  -- 3571
+        "哎喲，這一大堆。",  -- 3572
+        "嗯，讓我看看，看看……",  -- 3573
+        "伊露恩啊，賜我耐心。",  -- 3574
+        "以那魯之名，真是一團亂。",  -- 3575
+        "該死的背包。",  -- 3576
+        "包袱整齊，包袱就輕。",  -- 3577
+        "哼。破爛太多了。",  -- 3578
+        "全是累贅。",  -- 3579
+        "耐心。大地之母自會賜予。",  -- 3580
+        "嘿，看看我們有啥，老兄？",  -- 3581
+        "如此雜亂，有失體面。",  -- 3582
+        "時間就是金錢。數一數。",  -- 3583
+        "亂七八糟。這可不行。",  -- 3584
+        "太沉了。風喜歡輕裝的旅人。",  -- 3585
+        "嗯，這就行了。",  -- 3586
+        "感謝伊露恩。",  -- 3587
+        "聖光自會賜予。",  -- 3588
+        "哼。夠用了。",  -- 3589
+        "嗯。夠打一仗了。",  -- 3590
+        "輕裝上路。不錯。",  -- 3591
+        "還行。勉強。",  -- 3592
+        "全都登記在冊了。很好。",  -- 3593
+        "輕得足以乘風。很好。",  -- 3594
+        "一格都不剩了。垃圾能賣%s：賣掉就有地方了。",  -- 3595
+        "一格都不剩了。路上用不著的，可以先存銀行。",  -- 3596
+        "垃圾：%d件，這裡值%s。按 X 賣掉我選中的那件，或用智慧出售一次賣光。",  -- 3597
+        "其中%d件該放銀行：我在那裡存著同樣的，或是我標記過。存放一下，就收進去了。",  -- 3598
+        "只剩%d格了。垃圾在任何商人那裡都能賣%s。",  -- 3599
+        "只剩%d格了。該賣掉或存掉一些東西了。",  -- 3600
+        "上次看過之後新添了%d件。每件都有金色小點標著。",  -- 3601
+        "值得賣的：%d件。全都在出售篩選下，每件的提示都寫著在哪賣最值。",  -- 3602
+        "垃圾：%d件，值%s。下個商人收走吧。",  -- 3603
+        "只有必需品。沒什麼值得賣的。",  -- 3604
+        "一切井井有條，還空著%d格。",  -- 3605
+        "裝備修好了：%s。",  -- 3606
+        "我可以花%s幫你修裝備；壞掉的裝備既沒護甲也沒屬性。",  -- 3607
+        "你的包滿了。%d件東西我出%s收：點智慧出售，就又有空位了。",  -- 3608
+        "我出%s收%d件東西：垃圾，還有拍賣場不會出更高價的。點智慧出售就行。",  -- 3609
+        "拍賣場想要的那%d件留著：比我多給%s。",  -- 3610
+        "你的包滿了。買東西之前先賣我點什麼吧。",  -- 3611
+        "你包裡沒什麼值得我出好價的。看看我的貨吧。",  -- 3612
+        "你身上有%d件該放這裡：我這兒存著同樣的，或是你標記過。按存放，我就幫你收好。",  -- 3613
+        "你身上有%d種東西我這兒還存著更多。按取出，我在你出發前把包補滿。",  -- 3614
+        "你的包快滿了。路上用不著的就放我這兒吧。",  -- 3615
+        "東西在我這兒很安全，你的包還空著%d格。",  -- 3616
+        "今天沒有你的信。我查了兩遍。",  -- 3617
+        "你的信：%d封，沒有附件。有空再看吧。",  -- 3618
+        "你的信：%d封。裡面有：%s。",  -- 3619
+        "按全部拿取即可一次清空。",  -- 3620
+        "貨到付款：%d封。這些你自己打開、自己付錢。",  -- 3621
+        "你的包滿了：物品先留在信裡。",  -- 3622
+        "去哪兒？指個地方，我告訴你要飛多久。",  -- 3623
+        "%s：按地圖算大約%s。這條航線你還沒飛過。",  -- 3624
+        "%s：按你上次飛那裡算，大約%s。",  -- 3625
+        "%s：還說不準要多久。飛一次我就知道了。",  -- 3626
+        "跑了%d條。這片水域要的技能比我高：魚餌有用，好一點的釣竿也有用。",  -- 3627
+        "鉤上沒掛魚餌。魚餌能加技能，跑掉的就少了。",  -- 3628
+        "魚餌快用完了。再掛一個，技能就不掉。",  -- 3629
+        "每次漁獲都會連同重量和星星記進我的野外圖鑑。兩次拋竿之間我可以按%s打開它。",  -- 3630
+        "這裡還沒釣到的魚：%d種。接著拋竿。",  -- 3631
+        "這片水裡的魚我都釣過了。那就換個地方。",  -- 3632
+        "還什麼都沒釣到。每片水域的第一條魚都記在這裡。",  -- 3633
+        "釣到的種類：%d。每片水域都還藏著幾種：釣魚面板上我在那裡沒釣到的每一種都會顯示 ?。",  -- 3634
+        "釣到的種類：%d。每片水域都有自己的魚。",  -- 3635
+        "在火邊歇好了：接下來擊殺獲得的%d點經驗翻倍。",  -- 3636
+        "沒攢下休息。去旅店或城裡過一夜，一段時間內擊殺經驗翻倍。",  -- 3637
+        "「%s」",  -- 3638
+        "喲，這是什麼呀？",  -- 3639
+        "聖光啊，來了個新鮮的！",  -- 3640
+        "嘿喲，你又是個啥？",  -- 3641
+        "沒錯，新發現！",  -- 3642
+        "哇！新標本！",  -- 3643
+        "太有意思了！有附說明書嗎？",  -- 3644
+        "以伊露恩之光起誓，你是什麼？",  -- 3645
+        "深水裡還有東西要讓我見識。",  -- 3646
+        "聖光讓我見到了新事物！",  -- 3647
+        "啊！我們還沒見過呢，小傢伙。",  -- 3648
+        "唔。這個我可不認識。",  -- 3649
+        "好啊，來了個生面孔。",  -- 3650
+        "啊，新朋友！歡迎歡迎。",  -- 3651
+        "每口池塘都藏著驚喜。",  -- 3652
+        "哈！新對手。很快就能打完。",  -- 3653
+        "先靈在上，這是什麼東西？",  -- 3654
+        "從深處被拽上來。這感覺我懂。",  -- 3655
+        "新來的。別怕，死掉也沒那麼糟。",  -- 3656
+        "水裡來了張新面孔。你好啊，小傢伙。",  -- 3657
+        "大地之母還有東西要讓我見識。",  -- 3658
+        "俺的鉤子上還從沒見過你這號的，夥計！",  -- 3659
+        "羅亞這回給俺送啥來啦？",  -- 3660
+        "哦？這東西我沒見過。",  -- 3661
+        "真有異國風情。也真夠濕的。",  -- 3662
+        "新貨！能賣多少錢呢？",  -- 3663
+        "這玩意兒沒見過。不過沒必要讓別人知道。",  -- 3664
+        "此前從無記載。我來補上。",  -- 3665
+        "新標本。檔案館會想要的。",  -- 3666
+        "還有我不認識的東西。風依然在教導我們。",  -- 3667
+        "是風把我帶到了對的水邊。",  -- 3668
+        "這夠全村人吃一頓了！",  -- 3669
+        "這個配得上國王的餐桌！",  -- 3670
+        "嘿喲，瞧瞧這個頭！",  -- 3671
+        "以熔爐起誓，這得送進博物館！",  -- 3672
+        "了不起！我的秤可不是為這個造的！",  -- 3673
+        "新紀錄！我得弄張更大的網！",  -- 3674
+        "伊露恩之光眷顧著我。",  -- 3675
+        "多麼壯美的生靈。牠當然會來找我。",  -- 3676
+        "那魯在上，太壯麗了！",  -- 3677
+        "一份厚禮。我心懷感激。",  -- 3678
+        "老天，好一個大怪物！",  -- 3679
+        "這才叫像樣的收穫。",  -- 3680
+        "嚯嚯！光這一條就是一頓大餐！",  -- 3681
+        "耐心點，看看等來了什麼！",  -- 3682
+        "值得一戰的對手！",  -- 3683
+        "牠戰得光榮。牠會讓我們吃飽。",  -- 3684
+        "哎呀。我差點就有感覺了。",  -- 3685
+        "瞧瞧。下面有東西過得挺滋潤。",  -- 3686
+        "大地之母今天很慷慨。",  -- 3687
+        "這值得安安靜靜抽一斗寧神花。",  -- 3688
+        "哇，夥計！好大一個！",  -- 3689
+        "羅亞可真大方。回頭準得要點啥回報。",  -- 3690
+        "這才配得上我。",  -- 3691
+        "華麗。理所當然。",  -- 3692
+        "叮噹！瞧瞧這個頭！",  -- 3693
+        "等我講給別人聽，牠還能再大一倍！",  -- 3694
+        "出類拔萃。而且不用哪個元素之靈賞給我。",  -- 3695
+        "了不起。我們的學者會眼紅的。",  -- 3696
+        "一份厚禮！這回我欠了風一個人情。",  -- 3697
+        "瞧瞧！這樣的債我還得心甘情願。",  -- 3698
+        "到此為止！",  -- 3699
+        "聖光與我們同在！",  -- 3700
+        "哈！趴下，別起來了！",  -- 3701
+        "這得喝上一輪麥酒！",  -- 3702
+        "假設成立：我們贏了！",  -- 3703
+        "測試完畢！幾乎沒爆炸！",  -- 3704
+        "伊露恩之光已審判了你。",  -- 3705
+        "結束了。從來就沒有什麼懸念。",  -- 3706
+        "聖光必勝！",  -- 3707
+        "結束了。願它不再侵擾任何人。",  -- 3708
+        "這回別再起來了。",  -- 3709
+        "狩獵結束。",  -- 3710
+        "打得漂亮！好了，誰餓了？",  -- 3711
+        "呼口氣。都過去了。",  -- 3712
+        "勝利！洛克塔爾！",  -- 3713
+        "你打得不錯。光榮地死去吧。",  -- 3714
+        "好好死著。我們有些人還沒這福分呢。",  -- 3715
+        "歡迎來到另一邊。那股味兒習慣就好。",  -- 3716
+        "去與先祖同行吧。",  -- 3717
+        "完成了。讓這片土地安歇吧。",  -- 3718
+        "躺好別動，夥計，把你的壞巫術也帶走！",  -- 3719
+        "羅亞都瞧見啦。盼著祂們看得高興。",  -- 3720
+        "完美無瑕。不出所料。",  -- 3721
+        "真無聊。下一個？",  -- 3722
+        "哈！你們看見那一下沒？",  -- 3723
+        "個頭雖小，收場夠大！",  -- 3724
+        "靠的是本事和學識。別的一概不需要。",  -- 3725
+        "這又一次證明，靠我們自己也行。",  -- 3726
+        "風與我們同在。我們欠它們一份情。",  -- 3727
+        "完成了。把風應得的還給風。",  -- 3728
+        "聖光啊，快看這個！",  -- 3729
+        "這下過冬有著落了！",  -- 3730
+        "嘿喲，這可算得上寶貝了！",  -- 3731
+        "沒錯，沒白挖！",  -- 3732
+        "哇，裡面是什麼？裡面是什麼？",  -- 3733
+        "神祕盒子！我最喜歡這種了！",  -- 3734
+        "他人所失，伊露恩使之重現。",  -- 3735
+        "藏得不錯。可惜還不夠好。",  -- 3736
+        "意外的賜福！",  -- 3737
+        "是某人的損失。願它物盡其用。",  -- 3738
+        "唔。老遠就聞出來了。",  -- 3739
+        "瞧瞧是什麼值得藏起來。",  -- 3740
+        "呀，禮物！給我的？",  -- 3741
+        "每個盒子都有個故事。有些還有零嘴。",  -- 3742
+        "戰利品！好。",  -- 3743
+        "拿著。丟下它的人沒本事守住。",  -- 3744
+        "前任主人沒有意見。",  -- 3745
+        "來自已故親友的禮物。那我就不客氣了。",  -- 3746
+        "我們只取所需。",  -- 3747
+        "願留下此物之人得享安寧。",  -- 3748
+        "哇，亮閃閃的！但願沒下咒，夥計。",  -- 3749
+        "沒人白白丟下寶貝。當心背後。",  -- 3750
+        "總算有件有品味的東西。",  -- 3751
+        "落滿了灰。不過我還是收下了。",  -- 3752
+        "發大財了！我是說……一點小小的發現。",  -- 3753
+        "尋獲費：全部！",  -- 3754
+        "他人遺失之物，為有心人尋回。",  -- 3755
+        "看看那些平庸的尋寶者漏掉了什麼。",  -- 3756
+        "風在引路，瞧瞧那是什麼！",  -- 3757
+        "路上的餽贈。記得回報一些。",  -- 3758
+        "得記住牠是從哪兒來的。",  -- 3759
+        "日誌又添一頁。",  -- 3760
+        "在同類裡算沉的了。看來吃得不錯。",  -- 3761
+        "大傢伙。跟我好好較了一番勁。",  -- 3762
+        "這麼大的可不多見。",  -- 3763
+        "我的胳膊可算領教了。",  -- 3764
+        "連魚餌都快不值。牠可以跟朋友吹自己更大。",  -- 3765
+        "小個子。再長一季，就是像樣的收穫了。",  -- 3766
+        "雖小，也算一條。",  -- 3767
+        "與其說是魚，不如說是潛力。",  -- 3768
+        "笛鯛的顎可厲害。摘鉤時當心手指。",  -- 3769
+        "鯰魚靠鬍鬚在水底探路。濁水難不倒牠。",  -- 3770
+        "鰻魚一身都是肌肉和黏液。從鉤上摘下來又是一場惡戰。",  -- 3771
+        "鮭魚逆流而上。是固執，還是認得回家的路？",  -- 3772
+        "鱒魚喜歡又冷又清的活水，一個影子就能把牠嚇跑。",  -- 3773
+        "鱈魚是實在的吃食：樸素管飽，醃起來放得久。",  -- 3774
+        "有一條鯖魚的地方，多半有一整群。",  -- 3775
+        "鮪魚天生就是為速度長的。那條一直在拚命拽。",  -- 3776
+        "小魚小蝦。煎上一大鍋照樣是頓飯。",  -- 3777
+        "龍蝦與其說是咬鉤，不如說是死死抓住不撒手。",  -- 3778
+        "是魷魚。當心墨汁。",  -- 3779
+        "鱸魚拚勁十足，一有機會就躍出水面。",  -- 3780
+        "牠們只待在靜水裡。是不是知道些別的魚不知道的事？",  -- 3781
+        "這種魚的力氣，要到魚線那頭才知道。",  -- 3782
+        "只要魚線還在水裡，就沒別的事需要拿主意。",  -- 3783
+        "我在這兒站了多久了？",  -- 3784
+        "靜靜的水。正好想想事情。",  -- 3785
+        "下面還有些什麼呢？",  -- 3786
+        "還有誰在這個地方下過鉤？",  -- 3787
+        "再拋一竿，還是回到路上？",  -- 3788
+        "不是魚。也許有人正惦記著它。",  -- 3789
+        "水裡什麼都能還回來。",  -- 3790
+        "這東西在下面有些年頭了。",  -- 3791
+        "這可不是我要釣的。它是怎麼掉下去的？",  -- 3792
+        "有人把它留在這兒了。原本打算回來取嗎？",  -- 3793
+        "這是誰裝起來的？那人後來怎麼樣了？",  -- 3794
+        "它在這兒放了多久了？",  -- 3795
+        "它現在還算是誰的嗎？",  -- 3796
+        "每個合著的蓋子都是一個疑問。",  -- 3797
+        "停下來這一趟值了。",  -- 3798
+        "怎麼會有人丟下這樣的東西？",  -- 3799
+        "肯定有人惦記過它。",  -- 3800
+        "從水底撈上來的。是誰掉的呢？",  -- 3801
+        "魚線上掛著個箱子。裡面會是什麼？",  -- 3802
+        "要下雨了。不出一個小時，路就變成爛泥了。",  -- 3803
+        "第一滴雨。某處的農夫該高興了。",  -- 3804
+        "下雨了。一下子到處都是濕泥土的氣味。",  -- 3805
+        "開始下雨了。這荒郊野外，誰有個屋頂能躲？",  -- 3806
+        "雨落在葉子上，接著落在其他所有東西上。",  -- 3807
+        "好大的雨。雨聲蓋過了一切。",  -- 3808
+        "大雨如注。每條小路都成了小溪。",  -- 3809
+        "一分鐘就濕透了。今晚這些背包裡還有什麼是乾的嗎？",  -- 3810
+        "真正的暴風雨。動物們全都安靜了。",  -- 3811
+        "雪輕輕落下。世界在雪下安靜下來。",  -- 3812
+        "雪花落在袖子上。聽說每一片形狀都不一樣。",  -- 3813
+        "下雪了。現在追蹤足跡很容易，被人追蹤也一樣。",  -- 3814
+        "風裡夾著雪。這裡晚上會有多冷？",  -- 3815
+        "雪落下來了。雪下的一切都顯得更新了。",  -- 3816
+        "真正的暴風雪。幾步之外就看不清了。",  -- 3817
+        "雪橫著吹過來。在這野外，大家都去哪裡躲？",  -- 3818
+        "四下一片白。剛剛的路是往哪邊？",  -- 3819
+        "風裡夾著沙。什麼地方都鑽得進去。",  -- 3820
+        "沙塵暴來了。眼睛朝下，嘴巴閉緊。",  -- 3821
+        "牙縫裡已經有沙子了。這裡的人是怎麼受得了的？",  -- 3822
+        "天邊變成了褐色。沙子要來了。",  -- 3823
+        "雨停了。到處都在滴水，亮晶晶的。",  -- 3824
+        "天放晴了。空氣聞起來像洗過一樣。",  -- 3825
+        "雨過去了。現在水窪裡映著天空。",  -- 3826
+        "雲散開了。剛才淋得夠透。",  -- 3827
+        "雪停了。四下裡一點聲音都沒有。",  -- 3828
+        "雪小了。現在每個腳印都會留下。",  -- 3829
+        "不再下雪了。不過寒意還在。",  -- 3830
+        "沙塵落定了。地平線又出現了。",  -- 3831
+        "風停了。半個沙漠都跟著進了我的靴子。",  -- 3832
+        "沙塵暴過去了。一切都黃了一層。",  -- 3833
+        "奧格瑪正下方就是個火焰洞窟。上面的人可曾想過？",  -- 3834
+        "火刃氏族在下面安了家，頭頂上就是一整座城。",  -- 3835
+        "迪菲亞兄弟會把舊礦坑改成了老巢，裡面大得能藏下一艘船。",  -- 3836
+        "挖了那麼多，最後成了迪菲亞的藏身處。",  -- 3837
+        "曾有位德魯伊來此，想藉翡翠夢境治癒大地。結果如何，這些洞穴就是答案。",  -- 3838
+        "乾旱的貧瘠之地下面竟有這麼多水。難怪有人覺得治癒可以從這裡開始。",  -- 3839
+        "阿魯高召來了狼人，牠們佔領了這座城堡。",  -- 3840
+        "銀松森林裡整整一座城堡，如今由狼人說了算。",  -- 3841
+        "這裡曾是伊露恩的神殿，後來被水和更糟的東西佔了去。",  -- 3842
+        "暮光之鎚偏挑一座沉沒的神殿聚會。他們從不選敞亮地方。",  -- 3843
+        "暴風城中心的監獄，竟被囚犯佔了。",  -- 3844
+        "想到正上方就是尋常的街道，真是奇怪。",  -- 3845
+        "地精在這裡失去了整座城。每一臺壞掉的機器都曾是某人的心血。",  -- 3846
+        "穴居怪從地下湧上來，而本該阻止牠們的東西卻毒害了整座城。",  -- 3847
+        "對野豬人來說，這些荊棘是聖物。我們就這麼闖進來，在他們眼裡是什麼樣？",  -- 3848
+        "傳說這些荊棘長在半神阿迦瑪甘倒下的地方。",  -- 3849
+        "又是野豬人的荊棘，其間還有亡者在蠢動。天譴軍團找到這兒來了。",  -- 3850
+        "有人在野豬人的聖地上喚起亡者。",  -- 3851
+        "血色十字軍起初是為了對抗天譴軍團。他們從什麼時候起，看誰都像天譴了？",  -- 3852
+        "這些廳堂宏偉得堪比任何禮拜堂。如今裡面宣講的又是什麼？",  -- 3853
+        "早在今日這些王國之前很久，泰坦就離開了這裡。從那以後，又有誰來過？",  -- 3854
+        "矮人一直在這裡挖掘，想弄清自己從何而來。",  -- 3855
+        "沙怒食人妖守著這座城，熬過的沙暴多得沒人數得清。",  -- 3856
+        "塔納利斯腹地的食人妖城市，沙漠至今沒能吞掉它。",  -- 3857
+        "對半人馬來說，這裡是聖地。他們的故事就從這下面開始。",  -- 3858
+        "如果古老的傳說不假，所有半人馬都是札爾塔和瑟萊德絲的後代。",  -- 3859
+        "阿塔萊食人妖為哈卡建起這座神廟。它沉入沼澤是有緣由的。",  -- 3860
+        "綠龍軍團讓此地沉了下去，至今仍在看守著它。",  -- 3861
+        "山腹裡竟有整整一座黑鐵矮人的城市。要多久才能認全裡面的路？",  -- 3862
+        "在這下面，黑鐵矮人不管願不願意，都得聽命於拉格納羅斯。",  -- 3863
+        "獸人和黑龍，全都想要同一座山。",  -- 3864
+        "在這上面，雷德·黑手自稱大酋長。可不是每個獸人都認。",  -- 3865
+        "這裡曾是夜精靈的城市。如今巨魔和薩特霸佔著殘垣。",  -- 3866
+        "那麼多古老的學問，如今廢墟裡卻立起了一位巨魔國王。",  -- 3867
+        "凱爾達隆地下的通靈學校。什麼人會報名上這種課？",  -- 3868
+        "這片土地曾屬於巴羅夫家族。看到如今這樣，他們會怎麼說？",  -- 3869
+        "這裡曾是座鮮活的城市。阿薩斯讓它再也活不過來。",  -- 3870
+        "城裡有些地方還在燃燒。有些故事不會結束，只是悶燒著。",  -- 3871
+        "滿眼烈火，而拉格納羅斯就在正中央。",  -- 3872
+        "黑龍可不會客客氣氣地讓出巢穴。",  -- 3873
+        "黑暗中潛伏的東西又少了一個。",  -- 3874
+        "牠守的究竟是什麼，又是為了誰？",  -- 3875
+        "會有人想念牠嗎？",  -- 3876
+        "牠的故事到此為止。可又是怎麼開始的呢？",  -- 3877
+        "%s。值得好好看看。",  -- 3878
+        "%s。把這裡當家的會是誰，他們過得慣嗎？",  -- 3879
+        "%s。眼睛放亮些：每個地方都有自己的麻煩。",  -- 3880
+        "%s。像這樣的地方，流傳著什麼故事呢？",  -- 3881
+        "「%s」，辦成了。這可不是跑跑腿的活兒。",  -- 3882
+        "「%s」總算了結。付出的代價值得嗎？",  -- 3883
+        "「%s」，完成了。有人今天能過得舒心些了。",  -- 3884
+        "「%s」，辦成了。不知他們往後會怎樣。",  -- 3885
+        "這樣一來，我的日誌裡這種魚有%d條了。",  -- 3886
+        "我日誌裡的第一條是在這兒釣到的：%s。",  -- 3887
+        "這種魚我最重的紀錄仍是%s，釣獲地點：%s。",  -- 3888
+        "到這片水域以來，這種已經%d條了。",  -- 3889
+        "從開始釣到現在跑了%d條。這條沒跑掉。",  -- 3890
+        "日誌裡的第%d次收穫。",  -- 3891
+        "%s，%s。",  -- 3892
+        "%s。",  -- 3893
+        "我的日誌又添了一個新品種。",  -- 3894
+        "我之前的最好成績是%s。",  -- 3895
+        "從我開始記數以來，這樣的發現有%d次了。",  -- 3896
+        "%s倒下了。",  -- 3897
+        "又是%s。這是第%d次了。",  -- 3898
+        "這一仗我熟。這是第%d次了。",  -- 3899
+        "今天早些時候",  -- 3900
+        "幾天前",  -- 3901
+        "大約一週前",  -- 3902
+        "幾週前",  -- 3903
+        "幾個月前",  -- 3904
+        "又回到%s了。上次來是%s。",  -- 3905
+        "又是%s。我上次在這兒是%s。",  -- 3906
+        "又來了：%s。上次路過是%s。",  -- 3907
+        "又回到%s了。上次來是%s，那時我%d級。",  -- 3908
+        "又是%s。我上次在這兒是%s，%d級的時候。",  -- 3909
+        "那時我替這裡的人幹了不少活。",  -- 3910
+        "那時我替這裡的人幹了幾件活。",  -- 3911
+        "那時我替這裡的人幹了一件活。",  -- 3912
+        "還釣了好一陣子魚。",  -- 3913
+        "%s。我的日誌裡記著這裡的收穫：%d次。",  -- 3914
+        "%s：從我開始記數以來，在這兒辦成了%d件事。",  -- 3915
+        "角色獨白",  -- 3916
+        "你的角色偶爾會就釣到的東西、寶箱、地城首領、新到的地方、天氣變化或完成的任務說上幾句：用本族的腔調說出口，或是用平實的話在心裡想一想。只顯示在畫面上，絕不發到聊天裡，戰鬥中也不會出現。需要開啟敘事功能",  -- 3917
+        "吸收 %d",  -- 3918
+        "右側列表",  -- 3919
+        "中間逐個顯示",  -- 3920
+        "%d 次治療致命一擊",  -- 3921
+        "%d 次致命一擊",  -- 3922
+        "審判",  -- 3923
+        "高光時刻：位置",  -- 3924
+        "角色右側冷卻提示正上方的一塊區域：最新的緊挨提示，舊的向上移動並淡出；或在中間一次顯示一個",  -- 3925
+        "展示高光時刻的樣子和手感",  -- 3926
+        "故事目前只有英文。",  -- 3927
+        "故事已關閉：/cchud stories on（還需要開啟敘事功能）。",  -- 3928
+        "故事會保留到你脫離戰鬥。",  -- 3929
+        "這會兒想不起什麼故事。",  -- 3930
+        "故事已延後半小時。/cchud story 可以提前講一個。",  -- 3931
+        "故事：暫停、繼續，或現在講一個",  -- 3932
+        "故事：現在不要",  -- 3933
+        "還沒有顯示過可以標記的內容。",  -- 3934
+        "已標記：%s",  -- 3935
+        "目前對這個地方沒有更多想法了。",  -- 3936
+        "這個角色現在一個故事也沒聽過了。",  -- 3937
+        "故事試聽：開啟。故事會來得更快，步行時也會出現，每一條都會記下以便回看。/cchud storytest flag <備註> 標記最後一條；/cchud storytest off 結束試聽。",  -- 3938
+        "故事試聽：關閉。故事恢復平常的節奏。",  -- 3939
+        "故事試聽已開啟：/cchud storytest off 可結束。",  -- 3940
+        "暫停或繼續正在講的故事；沒有在講時，現在講一個",  -- 3941
+        "停下正在講的故事，並把故事延後半小時",  -- 3942
+        "試聽故事：來得更快，步行時也有，每條都會記下。here：現在想想這個地方；flag <備註>：標記最後一條；reset：全部重新聽一遍",  -- 3943
+        "榮譽",  -- 3944
+        "從這些獎勵中選擇一個：",  -- 3945
+        "獎勵",  -- 3946
+        "再見",  -- 3947
+        "好的",  -- 3948
+        "接受",  -- 3949
+        "拒絕",  -- 3950
+        "需要的物品：",  -- 3951
+        "完成任務",  -- 3952
+        "請先選擇你的獎勵。",  -- 3953
+        "目前裝備",  -- 3954
+        "暫停",  -- 3955
+        "跳過",  -- 3956
+        "%d點經驗",  -- 3957
+        "任務目標",  -- 3958
+        "下面還有：右搖桿",  -- 3959
+        "下面還有：滑鼠滾輪",  -- 3960
+        "恢復",  -- 3961
+        "按住%s跳過",  -- 3962
+        "手把正在操作另一個視窗，所以你無法用方向鍵選擇回答。按%s把它切換回來。",  -- 3963
+        "再按一次%s完成任務。",  -- 3964
+        "再點擊一次完成任務。",  -- 3965
+        "按%s選擇這個獎勵。",  -- 3966
+        "點擊選擇這個獎勵。",  -- 3967
+        "已收藏",  -- 3968
+        "已透過其他物品收藏",  -- 3969
+        "尚未收藏",  -- 3970
+        "外觀",  -- 3971
+        "選擇一個套裝，把它的部件放到你的外觀方案上。按 %s 保留；在那之前不花任何錢。",  -- 3972
+        "正在查看你的收藏...",  -- 3973
+        "你的外觀方案已恢復原樣。",  -- 3974
+        "%s：已穿上 %d/%d 件。",  -- 3975
+        "有 %d 件無法用於此外觀方案。",  -- 3976
+        "1 個完整套裝",  -- 3977
+        "你擁有部件的套裝：1 個",  -- 3978
+        "%d 個完整套裝",  -- 3979
+        "你擁有部件的套裝：%d 個",  -- 3980
+        "你無法穿戴",  -- 3981
+        "缺少",  -- 3982
+        "全部 %d 件",  -- 3983
+        "%d/%d 件",  -- 3984
+        "缺少：%s",  -- 3985
+        "還沒有完整套裝。按 %s 查看你的全部套裝。",  -- 3986
+        "顯示全部套裝",  -- 3987
+        "還沒有套裝。名字相同的物品，比如綠鐵頭盔和綠鐵護手，只要你擁有其中一件，就會出現在這裡。",  -- 3988
+        "復原",  -- 3989
+        "只看完整套裝",  -- 3990
+        "刪除自訂套裝%s？刪除後無法復原。",  -- 3991
+        "刪除",  -- 3992
+        "請先指向一個自訂套裝。",  -- 3993
+        "%s  刪除自訂套裝",  -- 3994
     },
 }
 TRANSLATIONS.esMX = TRANSLATIONS.esES      -- Latin American Spanish uses the same text

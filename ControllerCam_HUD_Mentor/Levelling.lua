@@ -1798,9 +1798,8 @@ local function Detail(plan, e)
             LV.EarlyWords(e.step))
     end
     if e.id then
-        local have = LV.Have(e.id)
-        local text = L["%s: at most %d to reach %d. You have %d, so %d more at most."]:format(ItemName(e.id),
-            e.total or 0, plan.target, have, e.more or 0)
+        -- (only how many more: what every character of yours on this realm holds is already taken off)
+        local text = ItemName(e.id) .. ": " .. L["%d more"]:format(e.more or 0)
         if not e.route then text = text .. "\n" .. LV.HowSentence(e.id, e.how) end
         local chain = LV.Chain(plan, e.id)
         if chain ~= "" then text = text .. "\n" .. L["for %s"]:format(chain) end
@@ -1975,7 +1974,7 @@ function LV:Refresh()
                 r.icon:SetTexture(Icon(e.id))
                 -- (a route is long: on a line of its own under the name)
                 r.text:SetText(ItemName(e.id) .. (e.route and "\n" or "  ") .. "|cff9d9d9d(" .. LV.HowWords(e) .. ")|r")
-                r.right:SetText(L["up to %d"]:format(e.more))
+                r.right:SetText(L["%d more"]:format(e.more))
             end
             if picking and at == self.index then r.hl:Show() else r.hl:Hide() end
             r:Show()

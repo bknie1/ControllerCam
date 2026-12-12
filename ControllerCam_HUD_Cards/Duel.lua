@@ -272,7 +272,7 @@ end
 -- A die of `sides`: from both salts, the turn and how many were rolled before (the same on every HUD)
 local function Roll(f, sides)
     f.rolls = (f.rolls or 0) + 1
-    return tonumber(T.Hash((f.dice or "") .. "/" .. f.turn .. "/" .. f.rolls):sub(1, 8), 16) % math.max(1, sides) + 1
+    return T.Die((f.dice or "") .. "/" .. f.turn .. "/" .. f.rolls, sides)
 end
 
 -- Does a swing miss? (and what made it: "immune", "counter", "dodge", "evade")

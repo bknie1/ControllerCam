@@ -410,6 +410,16 @@ end
 ---------------------------------------------------------------------------
 local function Text(fs, size) return (fs:GetText() or "") ~= "" and K.Height(fs, size * 1.25) or 0 end
 
+-- Words in a box `width` wide, each of their lines whole ("+5 block" is never "+5" over "block"): made smaller, to
+-- W.FIT_LEAST (lower where the text size is large), where that is what it takes, and only a line still too wide for that
+-- wraps
+W.FIT_LEAST = 0.75
+local function FitLines(fs, width)
+    local k, least = K.WholeLines(frame, fs:GetText() or "", fs.baseSize, width, W.FIT_LEAST)
+    ns.SetFontScale(fs, k or least, fs.fontFlags)
+    fs:SetWidth(width)
+end
+
 -- A side's frame, its top left at x, y, w wide. Its height (0 when no one is there)
 local function PlaceSide(s, body, x, y, w)
     local f = s.frame
@@ -483,7 +493,7 @@ local function PlaceTotal(lane, body, top, ch, edge, tw, rgb)
     t.rule:SetPoint(flip and "TOPRIGHT" or "TOPLEFT", body, "TOPLEFT", edge, -top)
     t.rule:Show()
     local side, from = flip and "TOPRIGHT" or "TOPLEFT", flip and edge - 8 or edge + 8
-    t.head:SetWidth(inner); t.lines:SetWidth(inner)
+    FitLines(t.head, inner); FitLines(t.lines, inner)
     t.head:ClearAllPoints(); t.lines:ClearAllPoints()
     t.head:SetPoint(side, body, "TOPLEFT", from, -top)
     t.head:Show(); t.lines:Show()
@@ -667,7 +677,7 @@ function W:Layout()
         didH = 0
         for _, lane in ipairs({ laneT, laneM }) do
             for i = 1, lane.shown do
-                lane.cards[i].did:SetWidth(cw + W.LANE_GAP - 2)
+                FitLines(lane.cards[i].did, cw + W.LANE_GAP - 2)
                 didH = math.max(didH, Text(lane.cards[i].did, 11))
             end
         end

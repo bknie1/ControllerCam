@@ -3445,7 +3445,7 @@ Chacun
 Ça donne encore un point de temps en temps, alors fabrique-le maintenant : %s en a besoin.
 Gris pour vous désormais : aucun point de compétence. Fabriquez-le pour %s.
 Les guides montent cette étape en récoltant %s.
-%s : au maximum %d pour atteindre %d. Vous en avez %d, il en manque donc %d au maximum.
+%d de plus
 pour %s
 Moins cher à acheter qu'à fabriquer avec %s
 Fabriqué avec %s
@@ -3462,7 +3462,6 @@ Récolter %s
 jusqu'à x%d
 à garder, plus %d, pour %s (%d)
 à garder pour %s (%d)
-jusqu'à %d
 Clique sur une entrée pour la farmer.
 Tout farmer
 Le plan
@@ -3483,7 +3482,6 @@ Sous les quêtes
 La liste à farmer est pleine.
 Liste à farmer : %s, %d voulu(s).
 À farmer
-%d de plus
 Rien à farmer pour l'instant.
 Clique sur une entrée pour la choisir.
 Une pile de plus
