@@ -45045,6 +45045,19 @@ def seeded(e, seed):
     return e
 
 
+def same_random_everywhere(e, seed):
+    """Lua 5.1's math.random is the C library's rand(), which deals differently on Windows and Linux even from one
+    seed; a test that builds a match with it has to bring its own."""
+    rng = random.Random(seed)
+
+    def draw(a=None, b=None):
+        if a is None:
+            return rng.random()
+        return rng.randint(a, b) if b is not None else rng.randint(1, a)
+    e.lua.globals().math.random = draw
+    return e
+
+
 def stack_rolls(e, rolls):
     """Liar's Dice with the dice named: rolls[i] for the player at place i + 1 in the round's order (with fewer
     dice left, the first of them)."""
@@ -47971,7 +47984,7 @@ class CardDuel(unittest.TestCase):
                            db="{ v = 9, textScale = %s }" % text)
         e.mock.units.player["class"] = klass
         seeded(e, seed)                                                        # (the dummy's class and plays: the same
-        e.lua.execute("math.randomseed(%d)" % seed)                            # every run, whatever ran before)
+        same_random_everywhere(e, seed)                                        # every run, on every platform)
         D = e.ns.Duel
         e.cmd("duel")
         self.assertTrue(self.press(e, "PAD1"))                                # A: practice (alone)
