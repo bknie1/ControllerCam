@@ -171,6 +171,11 @@ local function GameFacts(g)
         for i = 1, math.min(G.TOP, #mine) do
             lines[#lines + 1] = L["Yours: %d rounds, %s"]:format(tonumber(mine[i].rounds) or 0, mine[i].route or "?")
         end
+        local raid = Db("flightGameBombing")                           -- (its bombing runs: your best)
+        if type(raid) == "table" and tonumber(raid.score) then
+            lines[#lines + 1] = L["Your best bombing run: %d gold, %d of %d wrecked."]:format(raid.score,
+                tonumber(raid.wrecked) or 0, tonumber(raid.of) or 0)
+        end
         for i = 1, math.min(G.TOP, #theirs) do
             lines[#lines + 1] = Muted(L["%s: %d rounds, %s"]:format(theirs[i].name or "?", tonumber(theirs[i].rounds) or 0,
                 theirs[i].route or "?"))
@@ -276,6 +281,7 @@ local function ProfileLines(p, lines, mine)
         end
     end
     if p.flight then lines[#lines + 1] = L["Flight game: best run %d rounds."]:format(p.flight) end
+    if p.bombing then lines[#lines + 1] = L["Flight game: best bombing run %d gold."]:format(p.bombing) end
     if #lines == scores then lines[#lines + 1] = L["No high scores yet."] end
 end
 

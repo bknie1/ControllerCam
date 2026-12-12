@@ -25743,6 +25743,145 @@ class FlightGame(unittest.TestCase):
         self.assertTrue(G.deep.shown)
         self.assertEqual(e.errors(), [])
 
+    def test_a_bombing_run_lb_drops_bombs_rb_lights_flares_and_your_best_is_kept(self):
+        e = self.env(faction="Horde")
+        G, ov = e.ns.FlightGame, e.mock.overrides
+        self.play(e)
+        G.nextPickup, G.nextAlly, G.paceOffer = 9999, 9999, None
+        G.GRAVITY = 0
+        G.y, G.vy = 70, 0
+        e.lua.execute("C_GamePad = nil")
+        # offered in the trench's stead from the third round: the first time always (the trench seen already)
+        G.trenchSeen, G.roundNo, G.trenchOffer, G.nextEvent = True, 2, 0.01, 20
+        G.random = lambda: 0.9
+        G.Step(G, 0.02)
+        self.assertEqual(len(G.pickups), 0)                                  # (not in the second round)
+        G.roundNo, G.trenchOffer = 3, 0.01
+        G.Step(G, 0.02)
+        way = [p for p in G.pickups.values() if p.kind == "raid"]
+        self.assertEqual(len(way), 1)
+        self.assertIn("Goblin bombs!", plain(G.word))
+        e.update(0.02, 0.02)
+        self.assertEqual(G.pickTex[1].icon.texture, G.PICKUP_ART.raid)
+        rider = G.NewRider(G, None, 1, 220, 60)                              # the open sky as it is
+        G.riders = e.lua.table_from([rider])
+        gold, lives, pick = G.gold, G.lives, G.pick
+        way[0].x, way[0].y = G.MountX(G) + 1, G.y
+        G.Step(G, 0.001)
+        r = G.raid
+        self.assertIsNotNone(r)                                              # flown into: over the camp
+        self.assertEqual(G.banner, "Bombing run")
+        self.assertEqual(len(G.riders), 0)                                   # (the open sky waits, out of sight)
+        self.assertEqual((r.bombsLeft, r.flaresLeft), (G.RAID_LOAD, G.RAID_FLARES))
+        # LB and RB are the keys bound already: no trigger, nothing new
+        self.assertEqual(ov.PADLSHOULDER, "CLICK ControllerCamHUD_Key_FlightGame_PADLSHOULDER:LeftButton")
+        self.assertEqual(ov.PADRSHOULDER, "CLICK ControllerCamHUD_Key_FlightGame_PADRSHOULDER:LeftButton")
+        for key in ("PADLTRIGGER", "PADRTRIGGER", "PAD2"):
+            self.assertIsNone(ov[key])
+        r.next = 9999
+        # LB: a bomb, straight down, on what is at the mark ahead now: wrecked, paid as gold
+        G.y = 100
+        mark = G.BombMark(G)
+        self.assertGreater(mark, G.MountX(G))
+        c = G.CAMP.cauldron
+        r.camp = e.lua.table_from([e.lua.table(kind="cauldron", x=mark, w=c.w, h=c.h, hp=c.hp, worth=c.worth, shot=99)])
+        self.press(e, "PADLSHOULDER")
+        self.assertEqual((len(r.bombs), r.bombsLeft), (1, G.RAID_LOAD - 1))
+        self.assertEqual(G.pick, pick)                                       # (not the shop's next upgrade)
+        self.assertFalse(G.Bomb(G))                                          # (a moment between bombs)
+        for _ in range(100):
+            G.Step(G, 0.02)
+            if r.wrecked:
+                break
+        self.assertEqual((r.wrecked, r.score, G.gold), (1, c.worth, gold + c.worth))
+        e.update(0.02, 0.02)
+        self.assertTrue(G.camp.shown)
+        d = G.raidTex
+        self.assertTrue(d.mark.shown and d.camp[1].block.shown)
+        self.assertIn("bomb", plain(G.frame.lines[1].text))
+        self.assertIn("flare", plain(G.frame.lines[1].text))
+        self.assertNotIn("next", plain(G.frame.lines[2].text))               # (no shop while LB and RB bomb)
+        self.assertIn("Bombing run: %d bombs" % (G.RAID_LOAD - 1), plain(G.frame.roundText.text))
+        # a spire winds up and flings plague at you; it turns after you and costs a life
+        r.camp = e.lua.table_from([e.lua.table(kind="spire", x=150, w=11, h=34, hp=1, worth=5, shot=0.01)])
+        G.Step(G, 0.05)
+        G.Step(G, G.WINDUP + 0.05)
+        self.assertEqual(len(r.shots), 1)
+        G.grace = G.shield = 0
+        for _ in range(150):
+            G.Step(G, 0.02)
+            if G.lives < lives:
+                break
+        self.assertEqual(G.lives, lives - 1)
+        # RB: a flare, and their plague goes after it instead of you
+        r.camp, r.shots = e.lua.table(), e.lua.table_from([e.lua.table(x=G.MountX(G) + 70, y=G.y, vx=-G.RAID_SHOT, vy=0, t=0)])
+        G.grace = 0
+        self.press(e, "PADRSHOULDER")
+        self.assertEqual((len(r.flares), r.flaresLeft), (1, G.RAID_FLARES - 1))
+        G.Step(G, 0.02)
+        self.assertIsNotNone(r.shots[1].lure)                                # (it goes after the flare)
+        for _ in range(140):                                                 # (and is spent with it)
+            G.Step(G, 0.02)
+        self.assertEqual(G.lives, lives - 1)
+        self.assertEqual(len(r.shots), 0)
+        # a fight lets LB and RB go at once
+        e.mock.fire("PLAYER_REGEN_DISABLED")
+        e.update(0.02, 0.02)
+        self.assertIsNone(ov.PADLSHOULDER)
+        self.assertIsNone(ov.PADRSHOULDER)
+        e.mock.fire("PLAYER_REGEN_ENABLED")
+        G.state = "playing"
+        # the camp behind you: the bonus, your best kept, the open sky as it was, and LB the shop's again
+        score = r.score
+        r.t, r.camp, r.shots, r.bombs = G.RAID_TIME, e.lua.table(), e.lua.table(), e.lua.table()
+        G.Step(G, 0.05)
+        G.Step(G, G.RAID_OUT)
+        self.assertIsNone(G.raid)
+        self.assertIn("Camp bombed: 1 of 0 wrecked", plain(G.banner))
+        self.assertIn("Your best bombing run: %d gold" % score, plain(G.word))
+        self.assertEqual(e.ns.db.flightGameBombing.score, score)
+        self.assertEqual(G.gold, gold + score + G.RAID_BONUS)
+        self.assertEqual(len(G.riders), 1)
+        e.update(0.02, 0.02)
+        self.assertFalse(G.camp.shown)
+        G.Pad(G, "PADLSHOULDER")
+        self.assertNotEqual(G.pick, pick)
+        # shot down over the camp: out of it, the round again in the open sky
+        G.Recruit(G, "healer")
+        G.EnterRaid(G)
+        G.lives, G.grace, G.shield = 1, 0, 0
+        G.raid.next, G.y = 9999, 14
+        G.raid.camp = e.lua.table_from([e.lua.table(kind="cauldron", x=G.MountX(G), w=20, h=12, hp=1, worth=3, shot=99)])
+        G.Step(G, 0.02)
+        self.assertEqual(G.phase, "down")
+        self.assertIsNone(G.raid)
+        self.assertIsNone(G.ally)                                            # (what you had with you goes, as ever)
+        self.assertIn("bombing run out (2 this run)", G.Describe())
+        G.random = None
+        self.assertEqual(e.errors(), [])
+
+    def test_a_bombing_run_drawn_still_with_fewer_animations(self):
+        e = self.env(faction="Horde")
+        G = e.ns.FlightGame
+        e.cmd("reducemotion on")
+        self.play(e)
+        e.lua.execute("C_GamePad = nil")
+        G.EnterRaid(G)
+        r = G.raid
+        r.next = 9999
+        r.camp = e.lua.table_from([e.lua.table(kind="ziggurat", x=200, w=42, h=30, hp=2, worth=10, shot=99),
+                                   e.lua.table(kind="spire", x=250, w=11, h=34, hp=1, worth=5, shot=99, windup=0.2)])
+        G.y = 100
+        self.assertTrue(G.Bomb(G))
+        self.assertTrue(G.Flare(G))
+        G.Step(G, 0.1)
+        e.update(0.02, 0.02)
+        d = G.raidTex
+        self.assertTrue(d.camp[1].art.shown and d.camp[2].block.shown)
+        self.assertTrue(d.bombs[1].shown)
+        self.assertTrue(d.flares[1].glow.shown)
+        self.assertEqual(e.errors(), [])
+
     def test_their_riders_come_big_and_small_from_the_second_round(self):
         e = self.env(faction="Horde")
         G = e.ns.FlightGame
@@ -42879,6 +43018,7 @@ class GuideGames(unittest.TestCase):
                                { result = "lost", against = "Kel", turns = 9 } }
             db.blackjack = { chips = 140, hands = 6, won = 4, most = 160 }
             db.flightGameBoard = { { rounds = 7, score = 90, route = "Crossroads > Orgrimmar" } }
+            db.flightGameBombing = { score = 34, wrecked = 7, of = 11 }
         """)
         W = self.games(e)
         self.assertIn("Games", e.ns.GuideWindow.TITLES["games"])
@@ -42909,6 +43049,10 @@ class GuideGames(unittest.TestCase):
         self.choose(W, "Flight game")
         W.Refresh(W)
         self.assertNotIn("Play", plain(W.frame.hint.text))                      # (it plays on a flight: no A)
+        self.assertIn("Your best bombing run: 34 gold, 7 of 11 wrecked.", plain(W.frame.facts.text))
+        P = e.ns.MyPlace                                                       # (and shared with your profile)
+        self.assertIn("m:34", P.Shared())
+        self.assertEqual(P.Read("r:7,m:34").bombing, 34)
         self.choose(W, "Tinderbox")
         W.Pad(W, "PAD1")                                                       # A: the guide closes, the duel opens
         self.assertFalse(W.frame.IsShown(W.frame))

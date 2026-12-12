@@ -2139,9 +2139,17 @@ La bombe des gobelins fait mouche ! Il perd un quart de sa force
 Naxxramas
 Dans sa tranchée : le stick gauche vous déplace de côté, %s prenez au filet les chauves-souris du Fléau, évitez la peste
 Naxxramas traversée ! +%d
+Bombardement
+%s lâche une bombe là où l'indique la marque devant, %s allume une fusée éclairante qui détourne leur peste de vous
+Camp bombardé : %d sur %d détruits, +%d
+Votre meilleur bombardement : %d d'or tiré du camp
+Plus de bombes
+Plus de fusées éclairantes
+Fusée éclairante ! Leur peste la poursuit
 Le ballon des gobelins ! Gardez leurs filets loin de lui, et il bombardera l'assaillant à venir
 Vent arrière en haut, air calme en bas : prends-en un pour régler l'allure du ciel, ou aucun
 Un passage vers Naxxramas ! Volez dedans pour parcourir sa tranchée
+Bombes gobelines ! Volez dans la caisse pour bombarder le camp du Fléau
 Vous avez traversé l'embuscade : +%d
 Leur canonnière : %d filets l'abattent, et elle riposte
 Escorté sain et sauf : +%d
@@ -2170,6 +2178,7 @@ Bouclier
 Vous %d, leur champion %d
 Ciel %d %%
 Naxxramas, encore %d s
+Bombardement : %d bombes, %d fusées
 %d d'or de vol
 Abattu à la manche %d avec %d d'or de vol
 %s revoler la manche %d, améliorations gardées
@@ -2177,6 +2186,9 @@ Stick gauche : de côté
 %s filet
 %s haute altitude
 %s battre des ailes
+%s bombe
+%s fusée
+Détruits %d, %d d'or
 %s : un jeu en chemin
 votre record : manches réussies %d, %d d'or
 %d d'or de vol à dépenser en améliorations
@@ -2403,6 +2415,7 @@ Contre la maison gobeline, pour des jetons, jamais d'or : ruine sa banque pour g
 Hauts faits : %d sur %d
 Pas encore de parties. Le jeu de vol se joue pendant un vol.
 Les tiennes : %d manches, %s
+Votre meilleur bombardement : %d d'or, %d sur %d détruits.
 %s : %d manches, %s
 Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
 %s : %s, %.1f lb
@@ -2422,6 +2435,7 @@ Blackjack : au plus %d jetons, %d mains gagnées sur %d.
 Blackjack : au plus %d jetons, dette envers la banque %d.
 Blackjack : au plus %d jetons, aucune dette envers la banque.
 Jeu de vol : meilleur vol, %d manches.
+Jeu de vol : meilleur bombardement, %d d'or.
 Pas encore de records.
 Tes autres personnages : %s.
 Ses autres personnages, selon ses dires : %s.

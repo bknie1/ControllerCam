@@ -179,6 +179,8 @@ function P.Scores()
     end
     local best = (Db("flightGameBoard") or {})[1]
     if type(best) == "table" and tonumber(best.rounds) then s.flight = math.floor(best.rounds) end
+    local raid = Db("flightGameBombing")
+    if type(raid) == "table" and tonumber(raid.score) and raid.score > 0 then s.bombing = math.floor(raid.score) end
     return s
 end
 
@@ -201,6 +203,7 @@ function P.Shared()
         parts[#parts + 1] = ("o:%d"):format(s.blackjack.debt)      -- (its own part: a HUD from before reads the rest)
     end
     if s.flight then parts[#parts + 1] = ("r:%d"):format(s.flight) end
+    if s.bombing then parts[#parts + 1] = ("m:%d"):format(s.bombing) end   -- (its own part: a HUD from before skips it)
     local alts = {}
     for _, name in ipairs(P.Alts()) do alts[#alts + 1] = Word(name) end
     if #alts > 0 then parts[#parts + 1] = "a:" .. table.concat(alts, "+") end
@@ -241,6 +244,8 @@ function P.Read(text)
             p.debt = value:match("^%d+$") and Number(value) or nil
         elseif key == "r" then
             p.flight = value:match("^%d+$") and Number(value) or nil
+        elseif key == "m" then
+            p.bombing = value:match("^%d+$") and Number(value) or nil
         elseif key == "a" then
             for name in value:gmatch("[^+]+") do
                 name = Word(name)

@@ -89,6 +89,12 @@
 --     the dark at its end, growing as they near, and throw plague; plague clouds rise from its floor. Bats netted
 --     pay as anywhere; getting through pays a bonus, and the open sky is there again as you left it. Drawn in a
 --     frame of its own (G.deep), from what the lane already has: no new art.
+--   * A bombing run: from the third round, a crate of goblin bombs drifts by now and then, in the trench's
+--     stead (the first time always). Fly into it and you fly low over the Scourge's camp, seen from the side as
+--     ever: LB drops a bomb (a mark on the ground ahead shows where it will land), RB lights a flare that draws
+--     their plague off you. Their spires fling plague up at you; fly into a building and it bumps you. What you
+--     wreck pays flight gold, getting through a bonus, and your best bombing run is kept. LB and RB are the same
+--     keys the game already binds while it is played: only what they do changes, and only over the camp.
 --
 -- For later, not built yet: hazards (a goblin's parachuted dynamite you can set off and must fly clear of);
 -- catching parachuting loot and goodies with your fishing line; a drake that dives across the lane.
@@ -112,7 +118,8 @@ G.ART = { tree = MEDIA .. "treetop", zeppelin = MEDIA .. "zeppelin", cloud = MED
 G.WINGS = { gryphon = MEDIA .. "wing_gryphon", windrider = MEDIA .. "wing_windrider", bat = MEDIA .. "wing_bat" }
 -- the power-ups, in the game's own icons
 G.PICKUP_ART = { shield = "Interface\\Icons\\Spell_Holy_PowerWordShield", fast = "Interface\\Icons\\Ability_Rogue_Sprint",
-                 slow = "Interface\\Icons\\Spell_Nature_Slow", trench = "Interface\\Icons\\Spell_Shadow_RaiseDead" }
+                 slow = "Interface\\Icons\\Spell_Nature_Slow", trench = "Interface\\Icons\\Spell_Shadow_RaiseDead",
+                 raid = MEDIA .. "bomb" }
 G.BADGE = { Alliance = "Interface\\TargetingFrame\\UI-PVP-Alliance", Horde = "Interface\\TargetingFrame\\UI-PVP-Horde" }
 
 G.W, G.H = 300, 140                -- the lane, in its own units: as wide as the flight bar, and how tall
@@ -324,6 +331,31 @@ G.TRENCH_CLOUDS, G.TRENCH_CLOUD_W = { 1.9, 3.0 }, 50   -- plague clouds from the
 G.TRENCH_NET = 7.5                         -- your nets, flying away into it
 G.TRENCH_DODGE = 16                        -- their plague misses you by this much or more (across)
 G.TRENCH_BAT_W = 46                        -- a bat, wing to wing, as large as it is drawn at your depth
+-- A bombing run: from the third round, now and then a crate of goblin bombs drifts by in the trench's stead (the
+-- first time always). Fly into it and you fly low over the Scourge's camp: LB drops a bomb, RB lights a flare that
+-- draws their plague off you. Wreck what you can before the camp is behind you; the open sky waits as it was.
+G.RAID_FROM = 3                            -- (from this round; offered instead of the trench, half the time)
+G.RAID_TIME, G.RAID_BONUS = 30, 10         -- how long the camp goes by beneath you; getting through is worth this
+G.RAID_OUT = 1.2                           -- (the camp behind you: this long, then the open sky)
+G.RAID_GROUND = 8                          -- the camp's ground, over the lane's foot
+G.RAID_SPEED = 52                          -- it goes by this fast
+G.RAID_EVERY = { 1.2, 2.2 }                -- the next of their buildings after this long (between the two)
+G.RAID_LOAD, G.RAID_FLARES = 16, 3         -- bombs and flares in the crate
+G.RAID_BOMB_EVERY = 0.4                    -- a bomb no sooner than this after the last
+G.RAID_FALL = 260                          -- a bomb falls this hard (it keeps your speed: it drops straight down)
+G.RAID_BLAST = 7                           -- it wrecks a building it lands this near (past its edge)
+G.RAID_FLARE = 2.5                         -- a flare burns this long, and their plague goes after it instead of you
+G.RAID_SPIRE_EVERY = { 2.4, 3.4 }          -- a spire flings plague at you this often
+G.RAID_SHOT, G.RAID_TURN = 62, 1.5         -- their plague: how fast, and how hard it turns after you (or a flare)
+G.RAID_SHOT_LIFE, G.RAID_SHOT_HIT = 4, 9
+G.RAID_SLOTS, G.RAID_BOMBS, G.RAID_SHOTS = 7, 6, 6   -- buildings, bombs and plague in sight at once, at most
+-- Their buildings: how wide and tall, how many bombs each takes, what it pays, and how often it comes
+G.CAMP = {
+    cauldron = { w = 20, h = 12, hp = 1, worth = 3, often = 0.4 },
+    spire = { w = 11, h = 34, hp = 1, worth = 5, often = 0.4 },
+    ziggurat = { w = 42, h = 30, hp = 2, worth = 10, often = 0.2 },
+}
+G.CAMP_KINDS = { "cauldron", "spire", "ziggurat" }
 -- Upgrades: three levels each, at these prices (a run's own gold has to do: the first within a few catches)
 G.UPGRADES = {
     { key = "net", label = "Wider net", tip = "catches riders from further away", cost = { 10, 20, 35 } },
@@ -416,6 +448,13 @@ ns.RegisterSaved("flightGameUpgrades", function(old)
         out[u.key] = math.max(0, math.min(#u.cost, math.floor(n or 0)))
     end
     return out
+end)
+-- Your best bombing run: the gold its wrecks paid, how many of the camp's buildings, when, and who flew it
+ns.RegisterSaved("flightGameBombing", function(old)
+    if type(old) ~= "table" or not tonumber(old.score) then return nil end
+    local function N(v) return math.max(0, math.floor(tonumber(v) or 0)) end
+    return { score = N(old.score), wrecked = N(old.wrecked), of = N(old.of), date = tonumber(old.date),
+             character = Text(old.character) }
 end)
 -- The gunsmith's: whether it is open to you, and what you have of it
 ns.RegisterSaved("flightGameMastery", function(old)
@@ -612,6 +651,7 @@ local function Fresh(self)
     self.rival, self.rivalNets = nil, {}
     self.paceOffer = G.PACE_OFFER
     self.trench, self.trenchOffer = nil, G.TRENCH_OFFER
+    self.raid = nil
 end
 
 -- A new run: round one, every life, no gold yet
@@ -632,6 +672,7 @@ function G:NewRun()
     self.route = G.Route()
     self.toldBest, self.toldGun = false, false
     self.trenchSeen, self.trenchRuns = false, 0                      -- (Naxxramas's trench: not offered yet)
+    self.raidSeen, self.raidRuns = false, 0                          -- (nor a bombing run)
     self.started = true
     if self.easy and G.Full() then G.Unlock(self) end              -- (the easy game's kept upgrades, all full)
 end
@@ -776,7 +817,7 @@ end
 
 function G:Fire()
     local nets = self.trench and self.trench.nets or self.nets
-    if self.state ~= "playing" or self.phase == "down" or self.cool > 0 or self.dazed > 0
+    if self.state ~= "playing" or self.phase == "down" or self.raid or self.cool > 0 or self.dazed > 0
             or G.OwnNets(nets) >= G.Nets() * ((self.scatter or 0) > 0 and 3 or 1) then
         return false
     end
@@ -815,6 +856,7 @@ end
 -- Shot down: the round's unbanked gold goes with the round, and the fall costs a share of what was banked (both
 -- said plainly); A flies the same round again from its start, the upgrades kept
 function G:ShotDown()
+    if self.raid then self:EndRaid() end                            -- (over the camp: the sky as it was, then cleared)
     local lost = self.purse or 0
     local fee = G.Fee(self.gold - lost)
     ns.db.flightGoldLost = (ns.db.flightGoldLost or 0) + lost + fee
@@ -897,6 +939,8 @@ function G:Take(kind)
             or L["Thrall answers! His chain lightning strikes every foe in the sky"], 3)
     elseif kind == "trench" then
         self:EnterTrench()
+    elseif kind == "raid" then
+        self:EnterRaid()
     else
         local step = kind == "fast" and G.PACE_STEP or -G.PACE_STEP
         self.pace = ns.Clamp(math.floor(((self.pace or 1) + step) * 10 + 0.5) / 10, G.PACE_MIN, G.PACE_MAX)
@@ -1882,6 +1926,242 @@ function G:StepTrench(dt, real, hard, calm)
     end
 end
 
+---------------------------------------------------------------------------
+-- A bombing run over the Scourge's camp: the same lane and the same mount, the camp going by beneath you
+---------------------------------------------------------------------------
+-- The crate flown into: its bombs and flares are yours, and the camp comes. The open sky's riders, things and
+-- friends wait as they were (out of sight) and are there again when the camp is behind you.
+function G:EnterRaid()
+    self.raid = { t = 0, camp = {}, bombs = {}, shots = {}, flares = {}, bombsLeft = G.RAID_LOAD,
+                  flaresLeft = G.RAID_FLARES, next = 1.4, bombCool = 0, score = 0, wrecked = 0, built = 0,
+                  saved = { things = self.things, riders = self.riders, nets = self.nets, pickups = self.pickups,
+                            ally = self.ally, recruit = self.recruit, balloon = self.balloon, hero = self.hero } }
+    self.things, self.riders, self.nets, self.pickups = {}, {}, {}, {}
+    self.ally, self.recruit, self.balloon, self.hero = nil, nil, nil, nil
+    self.foes, self.fires, self.bolts = {}, {}, {}                  -- (what was thrown at you is behind you)
+    self.raidRuns = (self.raidRuns or 0) + 1
+    self:Banner(L["Bombing run"], 2.5)
+    self:Say(L["%s drops a bomb where the mark ahead shows, %s lights a flare to draw their plague off you"]
+        :format(G.KeyText and G.KeyText("PADLSHOULDER") or "LB", G.KeyText and G.KeyText("PADRSHOULDER") or "RB"), 4)
+    ns.Note("flight game: a bombing run in round %d", self.roundNo)
+    return self.raid
+end
+
+-- The open sky again, as it was (also when shot down over the camp)
+function G:EndRaid()
+    local r = self.raid
+    if not r then return false end
+    self.raid = nil
+    local s = r.saved
+    self.things, self.riders, self.nets, self.pickups = s.things or {}, s.riders or {}, s.nets or {}, s.pickups or {}
+    self.ally, self.recruit, self.balloon, self.hero = s.ally, s.recruit, s.balloon, s.hero
+    self.foes, self.fires, self.bolts = {}, {}, {}
+    return r
+end
+
+-- Your best bombing run, kept (not the easy game's): the gold its wrecks paid. Returns true when this one is it.
+function G.RaidBest() return ns.db and ns.db.flightGameBombing end
+function G:KeepRaid(r)
+    if self.easy or r.score <= 0 then return false end
+    local best = G.RaidBest()
+    if best and best.score >= r.score then return false end
+    ns.db.flightGameBombing = { score = r.score, wrecked = r.wrecked, of = r.built, date = time and time() or 0,
+                                character = UnitName and UnitName("player") or nil }
+    return true
+end
+
+-- The camp behind you: the bonus, what you wrecked of it, your best if it is one, and the open sky
+function G:LeaveRaid()
+    local r = self:EndRaid()
+    if not r then return false end
+    self.grace = math.max(self.grace or 0, G.GRACE)
+    self:Earn(G.RAID_BONUS)
+    self:Pop(self:MountX(), self.y + 14, ("+%d"):format(G.RAID_BONUS))
+    self:Burst(self:MountX(), self.y, 8, 1, 0.7, 0.35)
+    local best = self:KeepRaid(r)
+    self:Banner(L["Camp bombed: %d of %d wrecked, +%d"]:format(r.wrecked, r.built, G.RAID_BONUS), 3)
+    if best then
+        self:Say(L["Your best bombing run: %d gold from the camp"]:format(r.score), 3)
+        G.Sound("first")
+    else
+        G.Sound("cleared")
+    end
+    ns.Note("flight game: bombing run done, %d of %d wrecked for %d", r.wrecked, r.built, r.score)
+    return true
+end
+
+-- Where a bomb dropped now would land: straight down from you (it keeps your speed) on what is at this mark now,
+-- since the camp goes by beneath it as it falls (the sky's pace speeds both alike)
+function G:BombMark()
+    local fall = math.max(0, self.y - 6 - G.RAID_GROUND)
+    return self:MountX() + G.RAID_SPEED * math.sqrt(2 * fall / G.RAID_FALL)
+end
+
+-- LB over the camp: a bomb, straight down from your mount
+function G:Bomb()
+    local r = self.raid
+    if not r or self.state ~= "playing" or self.phase == "down" or r.out then return false end
+    if r.bombsLeft <= 0 then self:Say(L["No bombs left"], 1.5) return false end
+    if r.bombCool > 0 or #r.bombs >= G.RAID_BOMBS then return false end
+    r.bombsLeft, r.bombCool = r.bombsLeft - 1, G.RAID_BOMB_EVERY
+    r.bombs[#r.bombs + 1] = { x = self:MountX(), y = self.y - 6, vy = 0, spin = 0 }
+    self.firedAt = self.clock
+    return true
+end
+
+-- RB over the camp: a flare, dropped behind you; their plague goes after it while it burns
+function G:Flare()
+    local r = self.raid
+    if not r or self.state ~= "playing" or self.phase == "down" or r.out then return false end
+    if r.flaresLeft <= 0 then self:Say(L["No flares left"], 1.5) return false end
+    r.flaresLeft = r.flaresLeft - 1
+    r.flares[#r.flares + 1] = { x = self:MountX() - 6, y = self.y - 4, vx = -G.RAID_SPEED * 0.5, vy = -14, t = 0 }
+    self:Burst(self:MountX() - 6, self.y - 4, 6, 1, 0.75, 0.3)
+    self:Say(L["Flare! Their plague goes after it"], 1.5)
+    return true
+end
+
+-- One of their buildings, coming in at the lane's right
+local function Building()
+    local roll, kind = Random(), "spire"
+    for _, k in ipairs(G.CAMP_KINDS) do
+        roll = roll - G.CAMP[k].often
+        if roll < 0 then kind = k break end
+    end
+    local c = G.CAMP[kind]
+    return { kind = kind, x = G.W + c.w / 2 + 4, w = c.w, h = c.h, hp = c.hp, worth = c.worth,
+             shot = Between(G.RAID_SPIRE_EVERY) * 0.6 }
+end
+
+-- One step over the camp: its buildings going by, your bombs falling, their spires' plague after you (or your
+-- flare), a building in your way; once the camp is behind you, the open sky
+function G:StepRaid(dt, real, hard, calm, me)
+    local r = self.raid
+    r.t = r.t + real
+    r.bombCool = math.max(0, r.bombCool - real)
+    local ground = G.RAID_SPEED * dt
+    local ending = r.t >= G.RAID_TIME
+    if not ending then
+        r.next = r.next - real
+        if r.next <= 0 then
+            r.next = Between(G.RAID_EVERY) / math.sqrt(hard)
+            if #r.camp < G.RAID_SLOTS then
+                r.camp[#r.camp + 1] = Building()
+                r.built = r.built + 1
+            end
+        end
+    end
+    -- their buildings, going by beneath you; a spire flings plague at you (once in sight, as it winds up)
+    for i = #r.camp, 1, -1 do
+        local b = r.camp[i]
+        b.x = b.x - ground
+        if b.wreck then
+            b.wreck = b.wreck + real
+        else
+            if b.kind == "spire" and b.x < G.W - 6 and b.x > me - 20 then
+                if b.windup then
+                    b.windup = b.windup - dt
+                    if b.windup <= 0 and #r.shots < G.RAID_SHOTS then
+                        b.windup = nil
+                        local x, y = b.x, G.RAID_GROUND + b.h
+                        local dx, dy = me - x, self.y - y
+                        local len = math.max(1, math.sqrt(dx * dx + dy * dy))
+                        r.shots[#r.shots + 1] = { x = x, y = y, vx = G.RAID_SHOT * dx / len, vy = G.RAID_SHOT * dy / len,
+                                                  t = 0 }
+                    end
+                else
+                    b.shot = b.shot - real
+                    if b.shot <= 0 then b.shot, b.windup = Between(G.RAID_SPIRE_EVERY) / hard, G.WINDUP end
+                end
+            end
+            -- flown into: a bump (once)
+            if not b.bumped and math.abs(b.x - me) < b.w / 2 + 6 and self.y - 6 < G.RAID_GROUND + b.h then
+                b.bumped = true
+                if self.shield > 0 then self:Burst(me, self.y, 5, 0.6, 0.85, 1)
+                else
+                    self:Hurt("bump")
+                    if not self.raid then return end                -- (shot down: out of it)
+                end
+            end
+        end
+        if b.x < -b.w then table.remove(r.camp, i) end
+    end
+    -- your bombs: straight down, and a building they land on is hit (two for a ziggurat), wrecked, paid for
+    for i = #r.bombs, 1, -1 do
+        local m = r.bombs[i]
+        m.vy = m.vy + G.RAID_FALL * dt
+        m.y = m.y - m.vy * dt
+        m.spin = m.spin + dt * 4
+        local landed = false
+        for _, b in ipairs(r.camp) do
+            if not b.wreck and math.abs(b.x - m.x) < b.w / 2 + G.RAID_BLAST and m.y <= G.RAID_GROUND + b.h then
+                landed = true
+                b.hp, b.hitAt = b.hp - 1, self.clock
+                self:Burst(m.x, m.y, 7, 1, 0.6, 0.25)
+                if b.hp <= 0 then
+                    b.wreck, b.windup = 0, nil
+                    r.wrecked = r.wrecked + 1
+                    r.score = r.score + b.worth
+                    self:Pop(b.x, G.RAID_GROUND + b.h + 10, ("+%d"):format(b.worth))
+                    self:Burst(b.x, G.RAID_GROUND + b.h / 2, 9, 0.5, 1, 0.4)
+                    G.Sound("catch")
+                    self:Earn(b.worth)
+                else
+                    G.Sound("trap")
+                end
+                break
+            end
+        end
+        if not landed and m.y <= G.RAID_GROUND then                  -- (a miss: dust on the ground)
+            landed = true
+            self:Burst(m.x, G.RAID_GROUND + 2, 4, 0.7, 0.6, 0.45)
+        end
+        if landed then table.remove(r.bombs, i) end
+    end
+    -- your flares: drifting back and down, burning a while
+    local lure
+    for i = #r.flares, 1, -1 do
+        local f = r.flares[i]
+        f.t = f.t + real
+        f.x, f.y = f.x + f.vx * dt, math.max(G.RAID_GROUND + 4, f.y + f.vy * dt)
+        if f.t >= G.RAID_FLARE then table.remove(r.flares, i) elseif not lure then lure = f end
+    end
+    -- their plague: it turns after you; while a flare burns, everything in the air goes after it instead and is
+    -- spent on it (gone with it as it burns out), never on you
+    for i = #r.shots, 1, -1 do
+        local s = r.shots[i]
+        s.t = s.t + dt
+        if lure and not s.lure then s.lure = lure end
+        local tx, ty = me, self.y
+        if s.lure then tx, ty = s.lure.x, s.lure.y end
+        local dx, dy = tx - s.x, ty - s.y
+        local len = math.max(1, math.sqrt(dx * dx + dy * dy))
+        local k = math.min(1, G.RAID_TURN * dt)
+        s.vx = s.vx + (G.RAID_SHOT * dx / len - s.vx) * k
+        s.vy = s.vy + (G.RAID_SHOT * dy / len - s.vy) * k
+        s.x, s.y = s.x + s.vx * dt, s.y + s.vy * dt
+        local gone = s.t >= G.RAID_SHOT_LIFE or s.x < -10 or s.y > G.H + 10
+        if not gone and s.lure and (len < G.RAID_SHOT_HIT or s.lure.t >= G.RAID_FLARE) then
+            gone = true
+            self:Burst(s.x, s.y, 4, 1, 0.8, 0.4)
+        elseif not gone and not s.lure and len < G.RAID_SHOT_HIT then
+            gone = true
+            if self.shield > 0 then self:Burst(me, self.y, 5, 0.6, 0.85, 1)
+            elseif self.grace <= 0 then
+                table.remove(r.shots, i)
+                self:Hurt("plague")
+                if not self.raid then return end
+            end
+        end
+        if gone and r.shots[i] == s then table.remove(r.shots, i) end
+    end
+    -- the camp behind you (nothing of theirs left in sight, or a little after): a moment, then the open sky
+    if r.out or (ending and (#r.camp + #r.shots == 0 or r.t >= G.RAID_TIME + 6)) then
+        r.out = (r.out or 0) + real
+        if r.out >= G.RAID_OUT then self:LeaveRaid() end
+    end
+end
+
 -- The clock on your net gun, a hit's fog and grace, scatter nets; what just happened, drawn for a moment
 local function Settle(self, dt, real)
     self.cool = math.max(0, self.cool - real)
@@ -1971,6 +2251,8 @@ function G:Step(dt)
             if c.x < -c.w / 2 then self.clouds[i] = Cloud(G.W + c.w / 2 + 20 * Random()) end
         end
     end
+    -- over the Scourge's camp: the open sky waits (its riders, its round) until the camp is behind you
+    if self.raid and not down then return self:StepRaid(dt, real, hard, calm, me) end
     -- open sky for a while, then the round's event
     if self.phase == "open" then
         self.nextEvent = self.nextEvent - real
@@ -2008,11 +2290,24 @@ function G:Step(dt)
             self.trenchOffer = self.trenchOffer - real
             if self.trenchOffer <= 0 then
                 self.trenchOffer = nil
-                if (self.roundNo or 1) >= G.TRENCH_FROM and self.nextEvent > 6
-                        and (not self.trenchSeen or Random() < G.TRENCH_CHANCE) then
+                local round = self.roundNo or 1
+                local raids = round >= G.RAID_FROM
+                local way
+                if round >= G.TRENCH_FROM and self.nextEvent > 6 then
+                    if not self.trenchSeen then way = "trench"
+                    elseif raids and not self.raidSeen then way = "raid"       -- (the first time: always)
+                    elseif Random() < G.TRENCH_CHANCE then
+                        way = (raids and Random() < 0.5) and "raid" or "trench"
+                    end
+                end
+                if way == "trench" then
                     self.trenchSeen = true
                     self.pickups[#self.pickups + 1] = { kind = "trench", x = G.W + 12, y = G.H * 0.5, phase = 1.6 }
                     self:Say(L["A way into Naxxramas! Fly into it to run its trench"], 3.5)
+                elseif way == "raid" then
+                    self.raidSeen = true
+                    self.pickups[#self.pickups + 1] = { kind = "raid", x = G.W + 12, y = G.H * 0.5, phase = 1.6 }
+                    self:Say(L["Goblin bombs! Fly into the crate for a bombing run over the Scourge's camp"], 3.5)
                 end
             end
         end
@@ -2475,8 +2770,8 @@ function G:Pad(key)
         if self.phase == "down" then self:Again() else self:Flap() end
     elseif key == "PAD3" then self:Fire()
     elseif key == "PAD4" then self:Toggle()
-    elseif key == "PADLSHOULDER" then self:Next()
-    elseif key == "PADRSHOULDER" then self:Buy()
+    elseif key == "PADLSHOULDER" then if self.raid then self:Bomb() else self:Next() end    -- (over the camp: bombs,
+    elseif key == "PADRSHOULDER" then if self.raid then self:Flare() else self:Buy() end    -- flares; else the shop)
     end
 end
 
@@ -2511,6 +2806,10 @@ local function KeyText(key)
     return (type(text) == "string" and text ~= "") and text or key
 end
 G.KeyText = KeyText
+
+local function Hide(...)
+    for i = 1, select("#", ...) do select(i, ...):Hide() end
+end
 
 local function Tex(parent, layer, sub, path)
     local t = parent:CreateTexture(nil, layer, nil, sub)
@@ -2691,6 +2990,55 @@ local function BuildTrench()
     d.shield:SetVertexColor(0.6, 0.85, 1, 0.9)
     d.shield:SetBlendMode("ADD")
     d.shield:Hide()
+end
+
+-- A bombing run, drawn in a frame of its own over the open sky (which shows behind it as ever): the camp's ground
+-- and the plague light over it, its buildings, the mark where a bomb would land, your bombs, their plague, your flares
+local function BuildRaid()
+    local camp = CreateFrame("Frame", nil, frame)
+    camp:SetAllPoints(frame)
+    camp:SetFrameLevel((frame:GetFrameLevel() or 1) + 2)
+    if camp.SetClipsChildren then pcall(camp.SetClipsChildren, camp, true) end
+    camp:Hide()
+    G.camp = camp
+    local d = { camp = {}, bombs = {}, shots = {}, flares = {} }
+    G.raidTex = d
+    d.haze = Tex(camp, "BACKGROUND", -1, ns.media.soft)               -- plague light over the camp
+    d.haze:SetVertexColor(0.35, 0.8, 0.3, 0.3)
+    d.haze:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", -20, 0)
+    d.haze:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", 20, 46)
+    d.ground = Tex(camp, "BACKGROUND", 0)                              -- its ground
+    d.ground:SetColorTexture(0.1, 0.09, 0.08, 1)
+    d.ground:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 0)
+    d.ground:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", 0, G.RAID_GROUND)
+    for i = 1, G.RAID_SLOTS do                                         -- their buildings
+        local c = { art = Tex(camp, "BORDER", 1, G.ART.necropolis), block = Tex(camp, "BORDER", 1),
+                    roof = Tex(camp, "BORDER", 2), glow = Tex(camp, "ARTWORK", 0, ns.media.halo) }
+        c.block:SetColorTexture(1, 1, 1, 1)
+        c.roof:SetColorTexture(1, 1, 1, 1)
+        c.glow:SetBlendMode("ADD")
+        for _, t in pairs(c) do t:Hide() end
+        d.camp[i] = c
+    end
+    d.mark = Tex(camp, "ARTWORK", 2, ns.media.ring)                    -- where a bomb dropped now lands
+    d.mark:Hide()
+    for i = 1, G.RAID_BOMBS do
+        d.bombs[i] = Tex(camp, "OVERLAY", 1, G.ART.bomb)
+        d.bombs[i]:SetSize(9, 9)
+        d.bombs[i]:Hide()
+    end
+    for i = 1, G.RAID_SHOTS do                                         -- their plague, and your flares: a glow and
+        local s = { glow = Tex(camp, "OVERLAY", 2, ns.media.halo), core = Tex(camp, "OVERLAY", 3, ns.media.spark) }
+        s.glow:SetBlendMode("ADD")
+        Hide(s.glow, s.core)
+        d.shots[i] = s
+    end
+    for i = 1, G.RAID_FLARES do                                        -- a bright heart
+        local f = { glow = Tex(camp, "OVERLAY", 2, ns.media.halo), core = Tex(camp, "OVERLAY", 3, ns.media.spark) }
+        f.glow:SetBlendMode("ADD")
+        Hide(f.glow, f.core)
+        d.flares[i] = f
+    end
 end
 
 local function Build()
@@ -3034,6 +3382,7 @@ local function Build()
         frame.lines[i] = fs
     end
     BuildTrench()
+    BuildRaid()
     Place(frame)
     frame:Hide()
     G.frame = frame
@@ -3169,9 +3518,6 @@ function G.Shop()
         u.mastery and L["%d saved gold to spend"]:format(G.Savings()) or L["%d gold to spend"]:format(G.Wallet()))
 end
 
-local function Hide(...)
-    for i = 1, select("#", ...) do select(i, ...):Hide() end
-end
 
 -- The open sky, seen from the side: the hour's sky, you on your mount, and everything flying by
 function G:DrawSide(now, calm, clock)
@@ -3630,13 +3976,13 @@ function G:DrawSide(now, calm, clock)
                 local hero = p.kind == "hero" and G.HEROES[(G.Sides())]
                 pt.icon:SetTexture(hero and hero.art or G.PICKUP_ART[p.kind])
                 local c = hero and hero.colour or p.kind == "shield" and { 0.6, 0.85, 1 } or p.kind == "fast" and { 1, 0.85, 0.4 }
-                    or p.kind == "trench" and { 0.45, 1, 0.4 } or { 0.7, 1, 0.8 }
+                    or p.kind == "trench" and { 0.45, 1, 0.4 } or p.kind == "raid" and { 1, 0.62, 0.3 } or { 0.7, 1, 0.8 }
                 pt.glow:SetVertexColor(c[1], c[2], c[3], 1)
                 pt.ring:SetVertexColor(c[1], c[2], c[3], 1)
             end
             local y = p.y + (calm and 0 or math.sin(now * 2.2 + p.phase) * 3)
             local a = Edge(p.x, 16)
-            local big = p.kind == "trench" and (1.5 + (calm and 0 or 0.08 * math.sin(now * 5))) or 1   -- (the way in)
+            local big = (p.kind == "trench" or p.kind == "raid") and (1.5 + (calm and 0 or 0.08 * math.sin(now * 5))) or 1   -- (the way in)
             pt.icon:SetSize(15 * big, 15 * big)
             pt.glow:SetSize(30 * big, 30 * big)
             At(pt.icon, p.x, y)
@@ -3856,6 +4202,98 @@ function G:DrawTrench(now, calm, clock)
     end
 end
 
+-- Over the Scourge's camp: its buildings going by on the ground (a spire's plague brightening as it winds up, a
+-- wreck burning a moment), the mark where a bomb dropped now lands (lit when one of theirs is on it), your bombs
+-- falling, their plague, your flares. Fewer animations: no flicker or pulse, bombs do not tumble.
+function G:DrawRaid(now, calm, clock)
+    local d, r = G.raidTex, self.raid
+    local base = G.RAID_GROUND
+    local mx = self:BombMark()
+    local on = false
+    for _, b in ipairs(r.camp) do
+        if not b.wreck and math.abs(b.x - mx) < b.w / 2 + G.RAID_BLAST then on = true break end
+    end
+    if r.bombsLeft > 0 and not r.out and self.phase ~= "down" then
+        Paint(d.mark, mx, base + 1, 16, 6, 1, on and 0.85 or 0.75, on and 0.3 or 0.55, on and 1 or 0.5)
+    else
+        d.mark:Hide()
+    end
+    for i, c in ipairs(d.camp) do
+        local b = r.camp[i]
+        if b then
+            local a = Edge(b.x, b.w)
+            local hit = b.hitAt and clock - b.hitAt < 0.12
+            local wk = b.wreck
+            local dim = wk and 0.45 or 1
+            local k = wk and 0.4 or 1                                   -- (a wreck: rubble)
+            local hr, hg = hit and 1 or dim, hit and 0.55 or dim
+            local top
+            if b.kind == "ziggurat" then
+                local h = b.h * k
+                Paint(c.art, b.x, base + h / 2, b.w, h, 0.8 * hr, 0.85 * hg, 0.8 * hg, a)
+                Hide(c.block, c.roof)
+                top = base + h
+            else
+                c.art:Hide()
+                local spire = b.kind == "spire"
+                local h = (spire and b.h or b.h * 0.75) * k
+                local w = spire and b.w * 0.6 or b.w
+                Paint(c.block, b.x, base + h / 2, w, h, (spire and 0.24 or 0.17) * hr, (spire and 0.18 or 0.16) * hg,
+                    (spire and 0.28 or 0.18) * hg, a)
+                if wk then c.roof:Hide()
+                else Paint(c.roof, b.x, base + h, spire and b.w or b.w + 4, 3, 0.36 * hr, 0.32 * hg, 0.4 * hg, a) end
+                top = base + h
+            end
+            if wk then                                                  -- burning a moment
+                local life = 1 - wk / 1.6
+                if life > 0 then
+                    Paint(c.glow, b.x, base + b.h * 0.3, b.w * 1.4, b.h, 1, 0.5, 0.2,
+                        a * life * (calm and 0.6 or (0.5 + 0.3 * math.sin(now * 12 + i))))
+                else
+                    c.glow:Hide()
+                end
+            else                                                        -- the brew, the plague, its light
+                local p = b.windup and (1 - b.windup / G.WINDUP) or 0
+                local size = (b.kind == "ziggurat" and b.w * 0.6 or b.w * 1.3) * (1 + p)
+                Paint(c.glow, b.x, top, size, size, 0.45, 1, 0.4,
+                    a * math.min(1, (calm and 0.6 or (0.5 + 0.15 * math.sin(now * 3 + i))) + p))
+            end
+        else
+            Hide(c.art, c.block, c.roof, c.glow)
+        end
+    end
+    for i, t in ipairs(d.bombs) do
+        local m = r.bombs[i]
+        if m then
+            At(t, m.x, m.y)
+            Turn(t, calm and 0 or m.spin)
+            t:Show()
+        else
+            t:Hide()
+        end
+    end
+    for i, s in ipairs(d.shots) do
+        local o = r.shots[i]
+        if o then
+            Paint(s.glow, o.x, o.y, 14, 14, 0.45, 1, 0.4, 0.9)
+            Paint(s.core, o.x, o.y, 5, 5, 0.85, 1, 0.8, 1)
+        else
+            Hide(s.glow, s.core)
+        end
+    end
+    for i, f in ipairs(d.flares) do
+        local fl = r.flares[i]
+        if fl then
+            local fade = math.min(1, (G.RAID_FLARE - fl.t) / 0.5)
+            local size = 20 * (calm and 1 or (1 + 0.15 * math.sin(now * 23 + i)))
+            Paint(f.glow, fl.x, fl.y, size, size, 1, 0.65, 0.25, fade)
+            Paint(f.core, fl.x, fl.y, 6, 6, 1, 0.95, 0.75, fade)
+        else
+            Hide(f.glow, f.core)
+        end
+    end
+end
+
 function G:Draw(now)
     if not frame then return end
     local calm = ns.Calm()
@@ -3901,7 +4339,9 @@ function G:Draw(now)
         .. (math.abs((self.pace or 1) - 1) > 0.01 and ("  ·  " .. L["Sky %d%%"]:format(math.floor(self.pace * 100 + 0.5)))
             or "")
         .. ((self.trench and self.trench.t < G.TRENCH_TIME) and ("  ·  " .. L["Naxxramas, %d s left"]
-            :format(math.ceil(G.TRENCH_TIME - self.trench.t))) or ""))
+            :format(math.ceil(G.TRENCH_TIME - self.trench.t))) or "")
+        .. (self.raid and ("  ·  " .. L["Bombing run: %d bombs, %d flares"]:format(self.raid.bombsLeft,
+            self.raid.flaresLeft)) or ""))
     -- the open sky, or Naxxramas's trench (the sky waits behind it as it was)
     if self.trench then
         sky:Hide()
@@ -3911,6 +4351,12 @@ function G:Draw(now)
         G.deep:Hide()
         sky:Show()
         self:DrawSide(now, calm, clock)
+    end
+    if self.raid and not self.trench then                           -- (over the Scourge's camp)
+        G.camp:Show()
+        self:DrawRaid(now, calm, clock)
+    else
+        G.camp:Hide()
     end
     local down = self.phase == "down"
     -- what just happened: sparks, puffs and smoke, and gold rising from a catch
@@ -3988,6 +4434,17 @@ function G:Draw(now)
         lines[1]:SetText(("%s   %s   %s"):format(L["Left stick: side to side"], L["%s net"]:format(KeyText("PAD3")),
             L["%s high altitude"]:format(KeyText("PAD4"))))
         lines[2]:SetText(G.Shop())
+        for i = 1, 2 do
+            lines[i]:SetTextColor(unpack(C.muted))
+            lines[i]:SetAlpha(1)
+            lines[i]:Show()
+        end
+        lines[3]:Hide()
+    elseif self.raid then                                           -- (LB and RB: bombs and flares, no shop)
+        lines[1]:SetText(("%s   %s   %s   %s"):format(L["%s flap"]:format(KeyText("PAD1")),
+            L["%s bomb"]:format(KeyText("PADLSHOULDER")), L["%s flare"]:format(KeyText("PADRSHOULDER")),
+            L["%s high altitude"]:format(KeyText("PAD4"))))
+        lines[2]:SetText(L["Wrecked %d, %d gold"]:format(self.raid.wrecked, self.raid.score))
         for i = 1, 2 do
             lines[i]:SetTextColor(unpack(C.muted))
             lines[i]:SetAlpha(1)
@@ -4601,6 +5058,8 @@ function G.Describe()
         tostring(G.Easy()), G.runSpent or 0, G.falls or 0, tostring(G.place))
     local smith = {}
     for _, u in ipairs(G.MASTERY) do smith[#smith + 1] = u.key .. " " .. G.Mastery(u.key) end
+    text = text .. (G.raid and (", bombing run in, %.0f s, %d wrecked"):format(G.raid.t, G.raid.wrecked)
+        or (", bombing run out (%d this run)"):format(G.raidRuns or 0))
     return text .. (", sky %d%%, ally %s, gunsmith %s (%s), trench %s (%d this run)"):format(
         math.floor((G.pace or 1) * 100 + 0.5), G.ally and G.ally.kind or "none", G.Open() and "open" or "hidden",
         table.concat(smith, ", "), G.trench and ("in, %.0f s"):format(G.trench.t) or "out", G.trenchRuns or 0)

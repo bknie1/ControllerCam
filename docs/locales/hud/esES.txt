@@ -2139,9 +2139,17 @@ Tu sanador te devuelve una vida
 Naxxramas
 Por su foso: el stick izquierdo te lleva de lado a lado, %s atrapa con la red a los murciélagos de la Plaga, mantente lejos de la peste
 ¡Has atravesado Naxxramas! +%d
+Bombardeo
+%s suelta una bomba donde muestra la marca de delante, %s enciende una bengala para apartar su peste de ti
+Campamento bombardeado: %d de %d destruidos, +%d
+Tu mejor bombardeo: %d de oro del campamento
+No quedan bombas
+No quedan bengalas
+¡Bengala! Su peste va tras ella
 ¡El globo de los goblins! Mantén sus redes lejos de él y bombardeará al invasor que viene
 Viento de cola arriba, aire en calma abajo: toma uno para ajustar el ritmo del cielo, o ninguno
 ¡Un camino a Naxxramas! Vuela hacia él para recorrer su foso
+¡Bombas goblin! Vuela hacia la caja para bombardear el campamento de la Plaga
 Has superado la emboscada: +%d
 Su cañonero: %d redes lo derriban, y devuelve los golpes
 Escoltado a salvo: +%d
@@ -2170,6 +2178,7 @@ Escudo
 Tú %d, su campeón %d
 Cielo %d%%
 Naxxramas, quedan %d s
+Bombardeo: %d bombas, %d bengalas
 %d de oro de vuelo
 Derribado en la ronda %d con %d de oro de vuelo
 %s volar la ronda %d de nuevo, con las mejoras
@@ -2177,6 +2186,9 @@ Stick izquierdo: de lado a lado
 %s red
 %s gran altitud
 %s aletear
+%s bomba
+%s bengala
+Destruidos %d, %d de oro
 %s: un juego por el camino
 tu mejor marca: rondas superadas %d, %d de oro
 %d de oro de vuelo para mejoras
@@ -2403,6 +2415,7 @@ Contra la casa goblin, por fichas, nunca oro: rompe su banca para ganar la parti
 Logros: %d de %d
 Aún no hay partidas. El juego de vuelo se juega durante un vuelo.
 Tuya: %d rondas, %s
+Tu mejor bombardeo: %d de oro, %d de %d destruidos.
 %s: %d rondas, %s
 Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medida que llegan.
 %s: %s, %.1f lb
@@ -2422,6 +2435,7 @@ Blackjack: como máximo %d fichas, %d manos ganadas de %d.
 Blackjack: como máximo %d fichas, deuda con la banca %d.
 Blackjack: como máximo %d fichas, sin deuda con la banca.
 Juego de vuelo: mejor vuelo, %d rondas.
+Juego de vuelo: mejor bombardeo, %d de oro.
 Aún no hay récords.
 Tus otros personajes: %s.
 Sus otros personajes, según dice: %s.
