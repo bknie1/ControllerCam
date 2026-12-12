@@ -1369,31 +1369,100 @@ Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 Quantos PNJs
 abre ou fecha a mesa de pôquer: Texas Hold'em por fichas (nunca por ouro), contra 1 a 4 PNJs ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque
+A Horda pagou %d da sua dívida com a banca.
+A Aliança pagou %d da sua dívida com a banca.
+Seus amigos pagaram %d da sua dívida com a banca.
+Mão de sorte
+Tenha 2000 fichas na mesa.
+Banca quebrada
+Vença uma partida: quebre a banca da casa.
+Mão de cinco cartas
+Vença uma mão com cinco cartas ou mais.
+Contou certo
+Vença uma aposta de 200 ou mais com a contagem por baralho em +2 ou melhor.
+O último na mesa
+Vença uma partida com jogadores NPC sentados com você.
+Apostador de peso
+Tenha 3000 fichas na mesa. Libera apostas de até 1000.
+Conquista: %s. %s
 Pedir carta
 Parar
 Dobrar: mais %d
-Uma nova pilha de %d fichas
+Dividir: mais %d
+Uma nova partida
 Dar as cartas: aposta %d
-Blackjack! Você ganha %d.
-Você ganha %d.
+Ocultar a contagem
+Mostrar a contagem
 A banca estourou. Você ganha %d.
+Você ganha %d.
+Você perde %d.
+Ficou no zero: suas apostas voltam para você.
+Blackjack de uma só facção! Você ganha %d e a moeda da sorte.
+Blackjack! Você ganha %d.
+Blackjack de uma só facção paga 2 para 1! Você ganha %d.
+Investida do kodo! Cinco cartas: você ganha %d.
 Empate: sua aposta volta para você.
 Passou de 21: você perde %d.
 A banca tem blackjack. Você perde %d.
 A banca ganha. Você perde %d.
+A casa não conseguiu pagar tudo.
+A moeda da sorte levou uma carta de volta.
+Investida do kodo
+Você: %d
+Investida do kodo: cinco cartas sem estourar ganham a mão. A moeda da sorte: você a ganha com um blackjack de uma só facção, e ela leva de volta a próxima carta que estourar sua mão.
+Você quebrou a banca! A partida é sua.
+A casa quebrou, mas %s tem mais fichas que você: a partida é dele.
+Suas fichas acabaram: a casa vence a partida.
+pedir carta
+parar
+dobrar
+dividir
+Um sapato novo: a contagem recomeça do 0.
+A contagem: %+d, por baralho %+.1f, restam %d cartas.
+O manual diz: %s.
+Sobraram muitos dez e ases: blackjacks e boas dobras vêm com mais frequência. Hora de apostar mais.
+Sobraram muitas cartas baixas: a casa estoura menos. Hora de apostar pouco.
+Mais ou menos equilibrado: uma aposta normal.
+Blackjack!
+Ganha
+Empate
+Perde
+Estourou
+Blackjack: a contagem e o manual
+na mesa de Blackjack, a contagem de cartas (o que saiu do sapato diz o que resta) com o que ela significa para sua aposta, e o que o manual diz na sua vez
+%s abriu uma mesa de Blackjack para o seu grupo. Abra o Blackjack (/cchud blackjack) para se sentar.
+Sua vez na mesa de Blackjack.
+As cartas do sapato %d não batem com os números selados da mesa: o HUD do carteador as mudou.
+Sentando…
+%s joga a própria mão.
+Suas fichas acabaram: você assiste ao resto desta partida.
+Sua aposta está na mesa. Esperando os outros.
+Ajuste a aposta com o direcional, depois A a coloca na mesa.
+Você ficou de fora desta mão.
 Blackjack
-Um goblin do cartel dá as cartas. A banca para em qualquer 17; blackjack paga 3 para 2.
+Um goblin do cartel distribui e joga para te vencer. Quebre a banca da casa para vencer a partida; o blackjack paga 3 para 2.
+Fora
 A banca: %d
 A banca: %d à mostra
 A banca
-Você: %d
+Banca da casa: %d
 Escolha sua aposta com o direcional, depois A dá as cartas.
-A banca compra até 17.
-Você ficou sem fichas. A banca lhe dá uma nova pilha.
+Os outros jogam suas mãos.
+A casa compra até vencer a melhor mão de pé, ou estourar.
+%d fichas e a moeda da sorte
+Dívida: %d
 Sua aposta: %d
+A moeda da sorte!
+Você quebrou a banca!
+%s vence a partida
+A casa vence a partida
 Você perde %d
 Empate
-abre ou fecha o blackjack contra a banca, por fichas (nunca por ouro): um goblin dá as cartas, a banca para em qualquer 17 e blackjack paga 3 para 2. Você joga sozinho; suas fichas ficam guardadas
+abre ou fecha o Blackjack contra a casa, por fichas (nunca ouro): um goblin distribui e joga para te vencer, e o blackjack paga 3 para 2. Quebre a banca da casa para vencer a partida; de vez em quando jogadores NPC sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a contar cartas. Só ficam guardadas as fichas de quando você joga sozinho
+Lance de %s
+Mesa de %s
+Seu lance
+Quantas
 Golpe
 Guarda
 Matilha de lobos
@@ -1699,6 +1768,12 @@ Uma armadilha, virada para baixo
 o bloqueio some (%d)
 veneno -%d
 quatro totens: +%d energia
+As brasas liberam suas cartas de classe, uma após a outra.
+A próxima em %d.
+Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
++%d brasas
+próxima carta de classe em %d
+Carta nova: %s
 Entre num grupo para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.
 %s para abrir uma.
@@ -1714,10 +1789,7 @@ Fim do turno: você leva %d
 A partida termina empatada.
 %s vence: %s desistiu.
 %s vence a partida.
-+%d brasas
-Carta nova: %s
 Treino
-Mesa de %s
 partida %d, turno %d
 Baralho: %d de ataque, %d de bloqueio, %d de habilidade.
 %d de %d cartas na coleção. No draft: %d de %d:
@@ -1733,10 +1805,8 @@ No baralho x%d
 No baralho
 No draft
 Brasas %d
-próxima carta em %d
 Continuar
 Escolher carta
-abre ou fecha o Tinderbox, o jogo de cartas: dois jogadores, cada um com um deck de dez cartas e as cartas que pegou num draft, revezam-se para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N
@@ -2080,9 +2150,17 @@ A bomba dos goblins acerta! Um quarto da força dele se foi
 Naxxramas
 Pela trincheira: o analógico esquerdo leva você de um lado a outro, %s pegue com a rede os morcegos do Flagelo, fique longe da peste
 Você atravessou Naxxramas! +%d
+Bombardeio
+%s solta uma bomba onde a marca à frente mostra, %s acende um sinalizador para desviar a praga deles de você
+Acampamento bombardeado: %d de %d destruídos, +%d
+Seu melhor bombardeio: %d de ouro do acampamento
+Sem bombas
+Sem sinalizadores
+Sinalizador! A praga deles vai atrás dele
 O balão dos goblins! Mantenha as redes deles longe dele, e ele bombardeia o invasor que vem
 Vento de cauda em cima, ar parado embaixo: pegue um para ajustar o ritmo do céu, ou nenhum
 Um caminho para Naxxramas! Voe para dentro para percorrer a trincheira
+Bombas goblins! Voe para a caixa e bombardeie o acampamento do Flagelo
 Você passou pela emboscada: +%d
 A canhoneira deles: %d redes a derrubam, e ela revida
 Escoltado em segurança: +%d
@@ -2111,6 +2189,7 @@ Escudo
 Você %d, o campeão deles %d
 Céu %d%%
 Naxxramas, faltam %d s
+Bombardeio: %d bombas, %d sinalizadores
 %d de ouro de voo
 Abatido na rodada %d com %d de ouro de voo
 %s voar a rodada %d de novo, melhorias mantidas
@@ -2118,6 +2197,9 @@ Analógico esquerdo: de um lado a outro
 %s rede
 %s grande altitude
 %s bater as asas
+%s bomba
+%s sinalizador
+Destruídos %d, %d de ouro
 %s: um jogo no caminho
 seu recorde: rodadas concluídas %d, %d de ouro
 %d de ouro de voo para melhorias
@@ -2321,7 +2403,8 @@ por perto
 Ainda não jogado
 %d vitórias, %d derrotas
 Contra jogadores PNJ ou seu grupo
-Fichas %d, %d mãos ganhas de %d
+Fichas %d, dívida com a banca %d
+Fichas %d, sem dívida com a banca
 Seu melhor: %d rodadas
 Recordes no placar: %d
 Nenhum recorde ainda
@@ -2335,17 +2418,22 @@ Cartas de criatura ganhas: %d.
 %s contra %s, %d turnos
 o boneco-alvo
 Texas Hold'em por fichas, nunca por ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
-Fichas %d (o máximo que você teve: %d). %d mãos ganhas de %d.
-Contra a casa goblin, por fichas, nunca por ouro.
+Fichas %d (o máximo que você teve: %d). Dívida com a banca: %d.
+Sua facção paga a dívida enquanto você fica longe da mesa: tudo em um mês.
+Fichas %d (o máximo que você teve: %d). Sem dívida com a banca.
+Partidas vencidas: %d de %d.
+Contra a casa goblin, por fichas, nunca ouro: quebre a banca para vencer a partida. Sozinho ou na mesa do seu grupo.
+Conquistas: %d de %d
 Nenhuma partida ainda. O jogo de voo é jogado durante um voo.
 Suas: %d rodadas, %s
+Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
 %s: %d rodadas, %s
 Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
 %s: %s, %.1f lb
 um peixe
 A abre. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
 A abre. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
-A abre. A casa sempre dá as cartas.
+A abre. A casa sempre distribui e joga para te vencer. O treinador te ensina a contar cartas.
 O jogo de voo começa durante um voo. As melhores partidas da sua guilda chegam enquanto eles voam.
 Sua melhor pesca de cada tipo vai para a sua guilda, e as deles vêm para você. A página Peixes tem o resto.
 HUD %s, ouvido por %s, %s
@@ -2355,7 +2443,10 @@ Nenhum jogo favorito escolhido.
 Tinderbox: %d vitórias, %d derrotas.
 Cartas de criatura: %d.
 Blackjack: no máximo %d fichas, %d mãos ganhas de %d.
+Blackjack: no máximo %d fichas, dívida com a banca %d.
+Blackjack: no máximo %d fichas, sem dívida com a banca.
 Jogo de voo: melhor voo, %d rodadas.
+Jogo de voo: melhor bombardeio, %d de ouro.
 Ainda sem recordes.
 Seus outros personagens: %s.
 Outros personagens, segundo o jogador: %s.
@@ -3072,7 +3163,6 @@ Put: %s
 %d ações a %s, restam %d sinos
 sem dados
 Confirmar: %s
-Quantas
 Tipo de operação
 Negociando %s: escolha o tipo de operação e quantas, depois confirme.
 Casas
@@ -3148,7 +3238,6 @@ seu lance
 Arremate no total
 Maior lance
 Outro vendedor mais barato
-Seu lance
 Maior lance de
 outra pessoa
 Vendeu. O dinheiro chega à sua caixa de correio, menos a taxa da casa; nada a fazer aqui.
@@ -3185,7 +3274,6 @@ Sugerido: %s (%s).
 Ver os leilões
 Comprar %d por %s
 Arrematar por %s
-Lance de %s
 Tirar favorito
 Pôr nos favoritos
 %s: não está mais marcado para a casa de leilões

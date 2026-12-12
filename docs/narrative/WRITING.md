@@ -183,6 +183,8 @@ Redridge, Duskwood: the kingdom's patrols and milestones), `Farms` (farms still 
 children), `Eastern` and `Kalimdor` (a continent); or one map number. Thoughts only: a line said out loud stays
 plain. Before writing a road line, ask where it would be false. If the answer is "Durotar", it needs a `lands`.
 
+The weather works the same way. The game tells the HUD whether it is raining or snowing where the player stands, so a thought that says it is raining now carries `sky = "rain"` (or `"snow"`) and comes up only then. A thought that says rain is on the way, or that the boots are dry, carries `sky = "dry"`. Add `lands = "Rainy"` if it also needs a land where rain falls (not desert, snow or ash). Lines said out loud stay plain, so keep the weather out of them.
+
 ```lua
 -- Tales_Scourge.lua
 local ns = ControllerCamHUD.ns

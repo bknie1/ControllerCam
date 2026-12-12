@@ -38,6 +38,7 @@ S.SHORT = 3                  -- a tale for the road or the water has at most thi
 S.FLIGHT_MOST = 80           -- a flight of unknown length: a tale no longer than this (seconds)
 S.LANDING = 35               -- a tale is over this long before a flight lands (the weather report comes in the last half minute)
 S.SNOOZE = 1800              -- /cchud storylater: this long
+S.AFTER_WINDOW = 10          -- seconds after the Field Guide or a table game closes before a tale or thought may begin
 S.AGAIN = 30 * 86400         -- a place's thoughts, all had, rest this long before they come round again
 S.HERE = 0.7                 -- how often a tale about the place you are in goes first
 S.WEIGHT = { race = 3, side = 2, world = 2 }                -- which shelf: your people's, your side's, the world's
@@ -178,6 +179,9 @@ end
 -- A thought of the road or the air can be kept to the lands it describes: { "line", lands = name or map number }.
 -- A Forsaken's old kingdom has roads nobody mends; Stormwind's are patrolled and milestoned; living farm country has
 -- hedges, gates and sheep; kodo walk only Kalimdor. Ridden or flown anywhere else, such a line is not thought.
+-- A thought of the weather can be kept to its sky as well: sky = "rain" or "snow" (the game says so, now: where it
+-- does not say, never), or "dry" (neither, as far as the game says). Rain on the collar only when it is raining;
+-- "rain by dusk" only under a dry sky, and only where rain falls (lands = "Rainy").
 -- (Thoughts only: the lines said out loud are the commentary's too, and stay plain.)
 S.LANDS = {
     Lordaeron = { 1416, 1417, 1420, 1421, 1422, 1423, 1424 },     -- the fallen kingdom: Alterac to the Plaguelands
@@ -188,6 +192,8 @@ S.LANDS = {
                 1432, 1433, 1434, 1435, 1436, 1437, 1453, 1455, 1458 },
     Kalimdor = { 1411, 1412, 1413, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450,
                  1451, 1452, 1454, 1456, 1457 },
+    Rainy = { 1412, 1417, 1420, 1421, 1422, 1423, 1424, 1425, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436,
+              1437, 1438, 1439, 1440, 1442, 1444, 1445, 1447, 1448, 1449, 1450 },   -- not desert, snow or ash
 }
 local landSets = {}
 local function InLands(lands, map)
@@ -201,11 +207,24 @@ local function InLands(lands, map)
     return map ~= nil and set[map] == true
 end
 
--- A line as written, where you are (map number): its text when it may be thought there, or nil
-function S.Fits(line, map)
+local function UnderSky(want, sky)
+    if want == "dry" then return sky ~= "rain" and sky ~= "snow" end
+    return sky ~= nil and sky == want
+end
+
+-- The sky as the game tells it where you are: "clear", "rain", "snow", "sand", "other", or nil when it does not say
+function S.Sky()
+    local now = ns.WeatherNow and ns.WeatherNow()
+    return type(now) == "table" and now.kind or nil
+end
+
+-- A line as written, where you are (map number) and under what sky (S.Sky): its text when it may be thought
+-- there, or nil
+function S.Fits(line, map, sky)
     if type(line) == "string" then return line end
     if type(line) ~= "table" or type(line[1]) ~= "string" then return nil end
     if line.lands ~= nil and not InLands(line.lands, map) then return nil end
+    if line.sky ~= nil and not UnderSky(line.sky, sky) then return nil end
     return line[1]
 end
 
@@ -233,11 +252,11 @@ local function PoolAndKey(part, occasion)
         end
         S.pools["raw:" .. key] = raw
     end
-    local map, fit = nil, {}                      -- (which of the lines kept to some lands fit here)
+    local map, sky, fit = nil, nil, {}            -- (which of the lines kept to some lands or sky fit here)
     for i, line in ipairs(raw) do
-        if type(line) == "table" and line.lands ~= nil then
-            if map == nil then map = S.Where() or false end
-            if S.Fits(line, map or nil) then fit[#fit + 1] = i end
+        if type(line) == "table" and (line.lands ~= nil or line.sky ~= nil) then
+            if map == nil then map, sky = S.Where() or false, S.Sky() end
+            if S.Fits(line, map or nil, sky) then fit[#fit + 1] = i end
         end
     end
     if #fit > 0 then key = key .. ":" .. table.concat(fit, ",") end
@@ -245,7 +264,7 @@ local function PoolAndKey(part, occasion)
     if got == nil then
         local out, at = {}, {}                    -- (at: where each of them stands among all your lines)
         for i, line in ipairs(raw) do
-            local text = S.Fits(line, map or nil)
+            local text = S.Fits(line, map or nil, sky)
             if text then out[#out + 1] = text; at[#at + 1] = i end
         end
         got = #out > 0 and out or false
@@ -526,6 +545,8 @@ function S.Step()
     if moment ~= S.moment then S.moment, S.since, S.did = moment, now, {} end
     if not moment then return end
     if S.quietUntil and now < S.quietUntil then return end
+    if ns.Engaged() then S.engagedAt = now return end           -- (the Field Guide, a table game: none begins)
+    if Since(S.engagedAt) < S.AFTER_WINDOW then return end      -- (and not the moment it closes)
     local G, C = ns.Stage, ns.Commentary
     if not G or G.Playing() or (C and C.Current()) then return end
     if Fighting() or InInstance() or ns.Yes(Try(UnitIsDeadOrGhost, "player")) then return end

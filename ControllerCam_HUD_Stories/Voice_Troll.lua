@@ -167,7 +167,7 @@ S.Voice("Troll", {
             "The beast's ears go flat beside a stand of dead trees. Animals feel bad ground before people do. Ride wide now, wonder why later.",
             "Every stranger on the road gets the same small nod. On the islands a nod meant: I see you, and I see your hands. Does it mean that here?",
             "Orcs ride as if the road owes them something. Tauren ride as if they have the whole season. Somewhere between the two is a troll's pace.",
-            "Rain coming in off the sea. On the islands the rain was warm. This rain seems to have travelled a long way to be this cold.",
+            { "Rain coming in off the sea. On the islands the rain was warm. This rain seems to have travelled a long way to be this cold.", sky = "rain" },
             "The old ones say a troll who rides alone ends up talking to the road. Mine has not said much back yet.",
             "Sweat in the eyes and sun on the neck. The islands were hotter than this, and nobody there ever complained.",
             "A trader at the last stop asked whether the tusks were for fighting. They are for looking good in the saddle. Fighting comes second.",

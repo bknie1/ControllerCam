@@ -111,7 +111,8 @@ function QI.Find()
     local out, have = {}, {}
     local special = G("GetQuestLogSpecialItemInfo")
     if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo and special) then return out end
-    for i = 1, tonumber(Call(C_QuestLog.GetNumQuestLogEntries)) or 0 do
+    -- (the game gives two counts, entries and quests: only the first, or the second is taken for a number base)
+    for i = 1, tonumber((Call(C_QuestLog.GetNumQuestLogEntries))) or 0 do
         local info = Call(C_QuestLog.GetInfo, i)
         if type(info) == "table" and not info.isHeader and type(info.questID) == "number" then
             local link, icon, _, whenDone = Call(special, i)

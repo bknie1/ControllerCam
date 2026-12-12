@@ -9,7 +9,7 @@ It is built in parts, and you keep only the ones you want:
 - **The camera** (ControllerCam): an over-the-shoulder Action camera straight away, with a profile for every situation.
 - **The HUD** (ControllerCam: HUD, optional): your frames and cast bar, bags, bank and vendor you can work with the controller, button icons for your pad, and a screen that fades out of the way between fights.
 - **Modules**, each an addon of its own: nameplates, party and raid frames, dungeon maps, quest talk, the Field Guide, the auction house Market, fishing and more. A module you switch off is not loaded at all: its files are not read and nothing of it runs.
-- **Extras**: card games (poker, Blackjack, a card duel), the flight game, campfire scenes and stories. They are for the quiet moments between pulls, not things you need. They are on when you install, and each one is off with a single switch.
+- **Extras**: Tinderbox (a card game), the flight game, campfire scenes and stories. They are for the quiet moments between pulls, not things you need. They are on when you install, and each one is off with a single switch.
 
 The HUD asks before it does anything. The first time it loads you choose **Camera + HUD** or **Camera only**, and until you answer, the game's interface is exactly as it was.
 

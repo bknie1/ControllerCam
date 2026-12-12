@@ -25,7 +25,7 @@ computer opponent). Where this page and the code differ, the code is right and t
 | Spell | a swing that counters stop, and dodges don't | magic, Holy, Shadow cards |
 | Melee | a swing that dodges stop, and counters don't | everything else |
 | Exhaust | a card removed for the rest of the match once played | once a match |
-| Core | the 10 cards a player builds their deck from | your deck |
+| Core | the 10 to 20 cards a player builds their deck from | your deck |
 | Pool | cards both players draft from at the start | the draft |
 | Progress currency | earned by finishing matches; unlocks cards in order | Embers |
 | Road | a class's 40 cards in their unlock order | the class road |
@@ -37,7 +37,7 @@ computer opponent). Where this page and the code differ, the code is right and t
 | `D.HEALTH` | 40 | starting life, and the most it can be mended to |
 | `D.ENERGY` | 3 | energy at the start of each turn |
 | `D.HAND` | 5 | starting hand, and the hand size drawn back up to each turn |
-| `D.CORE` | 10 | cards in a player's core |
+| `D.CORE_MIN` / `D.CORE_MAX` | 10 / 20 | fewest and most cards in a player's core (`D.CORE` = `D.CORE_MIN`) |
 | `D.BRING` | 5 | cards each player may add to the draft pool |
 | `D.LAST_TURN` | 40 | after this many turns the match ends: higher life wins, equal is a draw |
 | `D.LASTING` | 3 | permanents a side may have, not counting slots |
@@ -54,7 +54,7 @@ Cards cost 0 to 5 energy. Most cost 0 to 3; the 4s and 5s are each class's showp
 
 ### Setup
 
-1. **Classes.** Each player plays their class. Their core is up to 10 cards: base attacks (Strike: 1 energy,
+1. **Classes.** Each player plays their class. Their core is 10 to 20 cards: base attacks (Strike: 1 energy,
    5 attack), base blocks (Guard: 1 energy, 4 block) and the class cards they have unlocked. A new player's core
    is 4 Strikes, 4 Guards and their class's first 2 cards.
 2. **Sealed exchange.** Each side picks a secret number for its deck's order and commits to it with a hash, and
@@ -199,8 +199,9 @@ At the end of a player's turn, each swing the other side sent last turn lands on
 
 ## Decks
 
-- The **core** is 10 cards. Putting a class card in takes the place of a base attack or base block card (whichever
-  there are more of); taking one out puts one back.
+- The **core** is 10 to 20 cards. A class card goes in as an extra card until the core holds 20; then it takes the
+  place of a base attack or base block card (whichever there are more of). Taking one out puts a base card back only
+  at 10.
 - **Copies:** up to 4 of a common card (cost 0-2), 2 of a rare card (cost 3+), 1 of an exhaust card. Base cards: as
   many as fit.
 - A good first shape is **4 attack / 4 defence / 2 ability**; aggressive decks go 5/3/2, setup decks 2/5/3.
