@@ -156,8 +156,8 @@ and never from the combat log (closed on this client).
      untaken: the match's log doesn't keep the pool in a form the rules can read yet.
    - Until stage 5 gives each its own source, the trade set is earned as the goblin set is, by defeating mechanical
      foes (5 for its commons, 25 for the next four, 100 or an elite for Pay Day).
-   - Mrglcoin is as the user gave it (1 energy, a d3). By the budget it gives a quarter of its cost; it stays, as a
-     fun card, and the grid will say whether it needs a draw.
+   - Mrglcoin keeps what the user gave it (1 energy, a d3: that much coin, or lose 1 on a 1), and on top of it gives
+     1 coin and draws a card. The die alone gave a quarter of its cost by the budget; with these it gives 88%.
 
 ## What it takes
 

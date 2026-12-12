@@ -47764,7 +47764,7 @@ class CardDuel(unittest.TestCase):
         D.Play(f, 1, at["mrglcoin"])
         r = f.last.rolls[1]
         self.assertIn(r, (1, 2, 3))
-        self.assertEqual(coin(me), 1 if r == 1 else 2 + r)
+        self.assertEqual(coin(me), 2 + 1 + (-1 if r == 1 else r))           # (its die, and the coin it always gives)
         D.Put(them, "coin", 1)
         before = coin(me)
         D.Play(f, 1, at["plunder"])
@@ -47779,7 +47779,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(f.last.bought, me.deck[deck + 1])
         self.assertIn(f.last.bought, list(D.MARKET_CARDS.values()))
         self.assertIn("bought", W.Did(f.last))
-        self.assertEqual(D.Text("mrglcoin"), "Roll a die of 3: gain that much coin, or lose 1 on a 1")
+        self.assertEqual(D.Text("mrglcoin"), "Gain 1 coin\nRoll a die of 3: gain that much coin, or lose 1 on a 1\nDraw 1 card")
         self.assertEqual(D.Text("bruiser"), "7 attack\nShort of energy, you can pay 5 coin instead")
         self.assertEqual(D.SET_OF["mrglcoin"].words, "goblin")                # (earned as the goblin set, for now)
         # the window: the Market over the seam

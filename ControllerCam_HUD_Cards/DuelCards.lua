@@ -396,7 +396,7 @@ D.CARDS = {
     -- coin, up to that much, yours), ruin (they lose up to that much coin), buy (a random card off the market, into
     -- your hand), cashOut (every coin you hold, spent: that many times its number in attack), hire (short of energy,
     -- it can be paid with that much coin)
-    mrglcoin     = { cost = 1, coinDie = 3, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_01" },
+    mrglcoin     = { cost = 1, coinDie = 3, gain = { coin = 1 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_01" },
     caravan      = { cost = 1, gain = { coin = 2 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Bag_10" },
     charter      = { cost = 2, banner = true, income = 2, tribe = "goblin", icon = ICONS .. "INV_Scroll_03" },
     boom         = { cost = 1, market = 2, gain = { coin = 1 }, draw = 1, tribe = "goblin", icon = ICONS .. "INV_Misc_Coin_02" },
