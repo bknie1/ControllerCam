@@ -37,10 +37,8 @@ local function Build()
     U.Felt(frame, 40, 318)
 
     -- the seats, on the felt
-    local across = P.SEATS * (SEAT_W + 6) - 6
     for i = 1, P.SEATS do
         local s = U.Panel(stage, SEAT_W, SEAT_H)
-        s:SetPoint("TOPLEFT", stage, "TOPLEFT", (U.WIDTH - across) / 2 + (i - 1) * (SEAT_W + 6), -46)
         s.name = U.Text(s, "body")
         s.name:SetPoint("TOPLEFT", s, "TOPLEFT", 6, -5)
         s.name:SetWidth(SEAT_W - 12)
@@ -160,14 +158,18 @@ function W:Refresh()
     if v and t and v.host ~= t.host then v = nil end
     local status = ""
     if not t and not ns.Table.Reach() then
-        status = L["Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party or a guild to play with your friends."]
+        status = ns.ByInput(L["Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party or a guild to play with your friends."],
+            L["Squabble over five shared cards against NPC players, for tokens. Choose below how many sit with you. Join a party or a guild to play with your friends."])
     elseif not t then
-        status = L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."]
+        status = ns.ByInput(L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."],
+            L["No table is open. Open one below for your party, or for your guild when you are in no party. Each player sits down with a click."])
     elseif not P.AtTable(t) then
-        status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
+        status = ns.ByInput(L["%s's table: %s. Press A to sit down."],
+            L["%s's table: %s. Click below to sit down."]):format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if P.Hosting() then
-            status = #names >= 2 and L["Everyone sitting down plays. Press A to deal the first hand."]
+            status = #names >= 2 and ns.ByInput(L["Everyone sitting down plays. Press A to deal the first hand."],
+            L["Everyone sitting down plays. Deal the first hand when you are ready."])
                 or L["Waiting for players to sit down."]
         else
             status = L["Waiting for %s to deal."]:format(t.host)
@@ -176,7 +178,8 @@ function W:Refresh()
         status = L["Shuffling with every seat's sealed number."]
     elseif v.phase == "over" then
         status = names[v.winner] and L["%s has every token."]:format(names[v.winner])
-            or L["You are out of tokens. Press A to start a new game, with %d tokens each."]:format(P.STACK)
+            or ns.ByInput(L["You are out of tokens. Press A to start a new game, with %d tokens each."],
+            L["You are out of tokens. Start a new game below, with %d tokens each."]):format(P.STACK)
     end
     frame.status:SetText(status)
     local hand = v and v.hand > 0 and (", " .. L["hand %d"]:format(v.hand)) or ""
@@ -188,8 +191,21 @@ function W:Refresh()
 
     -- the seats
     local me = P.MySeat()
+    local taken = 0                                       -- (the seats in play sit in one row, centred)
+    for i = 1, #W.seats do if names[i] then taken = taken + 1 end end
+    local across = math.max(1, taken) * (SEAT_W + 6) - 6
+    if frame.stageWide ~= across then
+        frame.stageWide = across
+        U.PlaceStage(frame)                               -- (a full table is drawn a little smaller, to fit)
+    end
+    local at = 0
     for i, s in ipairs(W.seats) do
         local name = names[i]
+        if name then
+            s:ClearAllPoints()
+            s:SetPoint("TOPLEFT", stage, "TOPLEFT", (U.WIDTH - across) / 2 + at * (SEAT_W + 6), -46)
+            at = at + 1
+        end
         local seat = v and v.seats[i]
         if name then
             s.name:SetText((i == me and GOLD or "") .. name .. (i == me and "|r" or ""))

@@ -669,7 +669,7 @@ end
 
 function F:Clicks()
     if InCombatLockdown() then return end
-    local mouse = self.active and not F.Pad()
+    local mouse = self.active                -- (the prompt is clicked with a controller too: a cursor may be on it)
     local shown = hint and hint:IsShown()
     local cast = mouse and shown and (self.state == "cast" or self.state == "recast") and self.spell
     local b = cast and CastButton() or castButton

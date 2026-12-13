@@ -22,6 +22,7 @@ B.DEAL = 0.1                                                -- 10% from the usua
 
 local function Plain(v) if ns.IsSecret(v) then return nil end return v end
 local function AH() return C_AuctionHouse end
+local function Mouse() return ns.IsGamepadUI ~= nil and not ns.IsGamepadUI() end   -- (nothing is pressed: clicked)
 local function Log(...) if ns.AuctionSales then ns.AuctionSales.Log(...) end end
 local function Refresh() local P = ns.AuctionPanel; if P and P.view and P.view:IsShown() then P:Refresh() end end
 
@@ -328,17 +329,29 @@ function B.Why(e)
         lines[1] = L["No usual price known yet: one is worked out from each day you read the house's prices."]
     end
     if e.shop == "result" then
-        lines[#lines + 1] = L["Press A to see every auction of it, cheapest first."]
+        lines[#lines + 1] = Mouse() and L["Click it again to see every auction of it, cheapest first."]
+            or L["Press A to see every auction of it, cheapest first."]
     elseif e.shop == "tier" then
-        lines[#lines + 1] = L["You buy the cheapest first: choose how many with the d-pad, and you see the price before you pay."]
+        lines[#lines + 1] = Mouse()
+            and L["You buy the cheapest first: choose how many with - and +, and you see the price before you pay."]
+            or L["You buy the cheapest first: choose how many with the d-pad, and you see the price before you pay."]
     elseif e.shop == "lot" and e.buyout then
-        lines[#lines + 1] = L["Press A to buy it out now, or X to bid instead: it is yours if no one bids more before it ends."]
+        lines[#lines + 1] = Mouse()
+            and L["Buy it out now, or bid instead: with a bid it is yours if no one bids more before it ends."]
+            or L["Press A to buy it out now, or X to bid instead: it is yours if no one bids more before it ends."]
     elseif e.shop == "lot" then
         lines[#lines + 1] = L["Bids only: it is yours if no one bids more before it ends."]
     end
     if B.ItemOf(e) then
-        lines[#lines + 1] = B.IsFavourite(e) and L["Press RB to take it off your favourites."]
-            or L["Press RB to add it to your favourites, the first line of the Buy page, to buy it again quickly."]
+        if Mouse() then
+            lines[#lines + 1] = B.IsFavourite(e)
+                and L["Click %s to take it off your favourites."]:format(L["Remove favourite"])
+                or L["Click %s to add it to your favourites, the first line of the Buy page, to buy it again quickly."]
+                    :format(L["Add favourite"])
+        else
+            lines[#lines + 1] = B.IsFavourite(e) and L["Press RB to take it off your favourites."]
+                or L["Press RB to add it to your favourites, the first line of the Buy page, to buy it again quickly."]
+        end
     end
     return table.concat(lines, "\n")
 end
@@ -347,7 +360,9 @@ end
 function B.Says(list)
     if not (AH() and AH().SendBrowseQuery) then return L["This client's auction house cannot be browsed from here."] end
     if B.level == "cats" then
-        return #B.path == 0 and L["Choose a kind of goods, or press Y to search by name."]
+        local kinds = Mouse() and L["Choose a kind of goods, or click %s to search by name."]:format(L["Search"])
+            or L["Choose a kind of goods, or press Y to search by name."]
+        return #B.path == 0 and kinds
             or L["%s: choose a kind, or the first line for all of it."]:format(B.path[#B.path].name)
     end
     if B.level == "results" then

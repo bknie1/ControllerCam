@@ -4,7 +4,8 @@
 -- 0 wins. A deck is a core of ten to twenty (D.CORE_MIN, D.CORE_MAX: Strikes, Guards and the player's class cards; four, four and two to
 -- start) and the cards they took in the draft. Each starts with five cards in hand. Players take turns; each turn
 -- gives D.ENERGY energy to spend on cards. At the start of your turn your block from last turn falls away, your
--- Lasting cards act, and you draw until you hold five (the second player draws to six on their first turn). An
+-- Lasting cards act, and you draw until you hold five (the second player draws to six on their first turn). When your
+-- turn ends the cards still in your hand are discarded, all but the Kept ones. An
 -- attack card sends a swing: it waits in the open, and lands at the end of the other player's turn, after they have
 -- had that turn to meet it (dodges and counters first, then block, then the Stronghold). Defence cards played back
 -- to back give a little more. When the draw pile runs out, the discards are shuffled into a new one. A Lasting card
@@ -67,7 +68,11 @@ local C = D.CARDS
 ---------------------------------------------------------------------------
 -- The log: the draft's picks and the match's plays, each by a place ("." ends a turn)
 ---------------------------------------------------------------------------
-D.PLACES = "123456789abcdefghijk"           -- places 1..20 (in a deck, or in the draft's pool)
+-- A card is named in the log by its place, one character (in a deck, or in the draft's pool). A deck is up to 20 cards
+-- and the drafted ones on top, and more as the Market sells them: never "." (a turn's end) or "+" (a card Kept)
+D.PLACES = "123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+D.RULES = 3                                  -- (the rules both HUDs play by: a match needs the same ones)
+-- (and at a turn's end, before the ".": a "+" for each card Kept, or "?" where time ran out and it is not known)
 
 function D.Place(i) return D.PLACES:sub(i, i) end
 function D.Index(ch) return D.PLACES:find(ch, 1, true) end
@@ -108,7 +113,10 @@ function D.Picker(n, first)
 end
 
 -- The draft as it stands: { pool = { keys }, from = { seat that brought each }, taken = { [i] = seat },
--- cards = { [1] = { keys }, [2] = { keys } }, next = seat to pick or nil, done }
+-- cards = { [1] = { keys }, [2] = { keys } }, room = { what each deck can still take }, n (turns so far), next = seat
+-- to pick or nil, done }. A pick is a pool place, or "." for a pass. A player whose deck has no room left passes by
+-- themselves (no move is sent: both HUDs count it the same). It ends when the pool is empty, both have passed one
+-- after the other, or neither has room; what nobody took goes home with whoever brought it.
 function D.Draft(v)
     local d = { pool = {}, from = {}, taken = {}, cards = { {}, {} } }
     if v.pool and v.pool ~= "" then
@@ -121,18 +129,33 @@ function D.Draft(v)
         end
     end
     local first = 3 - (v.first or 1)
-    local n = 0
+    for seat = 1, 2 do
+        local deck = D.Deck(v.classes and v.classes[seat], nil, v.decks and v.decks[seat])
+        d.room = d.room or {}
+        d.room[seat] = D.DraftRoom(deck)
+    end
+    local n, passes, left = 0, 0, #d.pool
+    local function Over() return left == 0 or passes >= 2 or (d.room[1] <= 0 and d.room[2] <= 0) end
+    local function Skip()                                  -- (a full deck passes by itself)
+        while not Over() and d.room[D.Picker(n + 1, first)] <= 0 do n, passes = n + 1, passes + 1 end
+    end
+    Skip()
     for ch in (v.picks or ""):gmatch(".") do
-        local i = D.Index(ch)
-        if i and d.pool[i] and not d.taken[i] then
-            n = n + 1
-            local who = D.Picker(n, first)
+        if Over() then break end
+        local who = D.Picker(n + 1, first)
+        local i = ch ~= "." and D.Index(ch)
+        if ch == "." then
+            n, passes = n + 1, passes + 1
+        elseif i and d.pool[i] and not d.taken[i] then
+            n, passes, left = n + 1, 0, left - 1
             d.taken[i] = who
             table.insert(d.cards[who], d.pool[i])
+            d.room[who] = d.room[who] - 1
         end
+        Skip()
     end
     d.n = n
-    d.done = n >= #d.pool
+    d.done = Over()
     if not d.done then d.next = D.Picker(n + 1, first) end
     return d
 end
@@ -469,7 +492,10 @@ function D.CanPlay(f, who, place)
     if not c then return false, "hand" end
     if s.key then
         if not Find(s.hand, place) then return false, "hand" end
-    elseif #s.hand == 0 or Find(s.discard, place) or Find(s.gone, place) or Find(s.banners, place) then
+    -- (a hand this HUD cannot see: a card known to lie in their discards cannot be played again. After a turn that
+    -- ran out of time, how many they Kept is not known and the piles are a guess; the end of the match checks every
+    -- play against the hand it came from)
+    elseif #s.hand == 0 or (not s.blur and Find(s.discard, place)) or Find(s.gone, place) or Find(s.banners, place) then
         return false, "hand"
     end
     if Cost(s, c) > s.energy then return false, "energy" end
@@ -525,6 +551,12 @@ local function Apply(f, who, key)
     local c = C[key]
     local out = f.out or {}
     f.out = out
+    if c.rollTable then                                      -- (a die picks what it does: that face's effect)
+        out.face = Roll(f, 6)
+        local face = setmetatable({}, { __index = c })
+        for k, v in pairs(c.rollTable[out.face] or {}) do face[k] = v end
+        c = face
+    end
     local attack, block = c.attack or 0, c.block or 0
     if c.reckon then attack = c.reckon * math.max(1, s.recent) end
     if c.command then attack = s.pet and (PetSwing(s) * (c.commandX or 1) + c.command) or 0 end
@@ -727,7 +759,7 @@ local function Apply(f, who, key)
         for _, k in ipairs(D.MARKET_CARDS) do
             if not (C[k].buy or C[k].hireAll or C[k].steal) then options[#options + 1] = k end
         end
-        if #options > 0 then
+        if #options > 0 and #s.deck < #D.PLACES then
             local k = options[Roll(f, #options)]
             s.deck[#s.deck + 1] = k
             s.hand[#s.hand + 1] = s.key and #s.deck or 0
@@ -749,7 +781,7 @@ local function Apply(f, who, key)
         local more = (c.kinDraw and (s.tribes[c.tribe] or 0) > 0) and c.kinDraw or 0
         Draw(s, #s.hand + c.draw + more)
     end
-    if c.raise and #s.discard > 0 then
+    if c.raise and (#s.discard > 0 or s.blur) then
         local back = table.remove(s.discard)
         s.hand[#s.hand + 1] = s.key and back or 0
     end
@@ -799,11 +831,26 @@ local function Play(f, who, place)
                stripped = out.stripped, multi = c.multi, school = out.school, inForm = out.inForm, spent = out.spent,
                element = out.element, recalled = out.recalled, gained = out.gained, hired = out.hired,
                plundered = out.plundered, ruined = out.ruined, market = out.market,
-               bought = out.bought, bestOf = out.bestOf, hurled = out.hurled }
+               bought = out.bought, bestOf = out.bestOf, hurled = out.hurled, face = out.face }
     if f.plays then f.plays[#f.plays + 1] = f.last end      -- (this turn's plays, for the window to show)
     return true
 end
 D.Play, D.Begin, D.Apply, D.NewSide = Play, Begin, Apply, NewSide   -- (a card played, a turn begun, on a match laid out by hand: tests)
+
+-- The turn's end: the hand goes to the discards, all but the Kept cards. A hand this HUD cannot see goes as cards
+-- it does not know, `kept` of them staying (their HUD's word), so the piles keep their counts
+local function Discard(s, kept)
+    local held = {}
+    for _, place in ipairs(s.hand) do
+        local stays
+        if s.key then stays = D.Kept(s.deck[place])
+        else stays = #held < (kept or 0) end
+        if stays then held[#held + 1] = place
+        else s.discard[#s.discard + 1] = place end
+    end
+    s.hand = held
+end
+D.Discard = Discard
 
 -- The match, played from its log: { sides = { [1], [2] }, draft, turn, toAct, winner, over, ok, last, plays, prev,
 -- landed }: plays, the cards played this turn (each as last is), and prev, the turn before's (with what landed at
@@ -826,6 +873,10 @@ function D.Fold(v, keys)
         f.plays = { who = who, turn = n }
         Begin(f, who, n)
         if f.winner then break end
+        local kept, unsure
+        plays, kept = plays:gsub("%+", "")                  -- (a "+" for each card they Kept, at the turn's end)
+        plays, unsure = plays:gsub("%?", "")
+        if unsure > 0 and not f.sides[who].key then f.sides[who].blur = true end
         for i = 1, #plays do
             local place = D.Index(plays:sub(i, i))
             f.blind = D.blind == who and n == #turns - 1 and i == #plays   -- (DuelBot.lua: the card it weighs)
@@ -837,6 +888,7 @@ function D.Fold(v, keys)
         end
         if f.winner then break end
         if n < #turns then                                   -- (the turn is over: their swings land on it)
+            Discard(f.sides[who], kept)
             Land(f, who)
             if f.winner then break end
         end
@@ -852,6 +904,7 @@ end
 -- Where the match is played: at a party's table, or in practice against the training dummy (on this HUD alone)
 ---------------------------------------------------------------------------
 D.practice = nil        -- { t = the practice table }
+D.practiceClock = nil   -- (true: a practice keeps a table's clock; only the tests' layout checks want it)
 
 function D.Table()
     if D.practice then return D.practice.t end
@@ -934,12 +987,15 @@ function D.Encode()
     return table.concat({ "d", H.match, PHASE[H.phase], H.first or 0, H.log or "", left, H.classes[1] or "",
         H.classes[2] or "", H.c1 or "", H.k1 or "", H.c2 or "", H.s2 or "", H.salt1 or "", H.seed1 or "",
         H.seed2 or "", H.ended or "", table.concat(H.pool or {}, ","), H.brought or 0, H.picks or "",
-        H.decks and H.decks[1] or "", H.decks and H.decks[2] or "" }, ";")
+        H.decks and H.decks[1] or "", H.decks and H.decks[2] or "", D.RULES }, ";")
 end
 
 function D.Publish()
     if not H then return end
-    if D.practice then return D.OnState(D.practice.t, D.Encode()) end
+    if D.practice then
+        D.KeepPractice()
+        return D.OnState(D.practice.t, D.Encode())
+    end
     if T.at and T.at.mine and T.at.game == D.GAME then T.State(D.Encode(), true) end
 end
 
@@ -954,6 +1010,7 @@ end
 
 local function Over(ended)
     H.phase, H.ended, H.deadline, H.toAct = "over", ended, nil, nil
+    if D.practice then D.Forget() end
     H.seed1 = D.secret and D.secret.match == H.match and D.secret.seed or nil
     D.Publish()
 end
@@ -962,15 +1019,27 @@ local function Turn()
     local f = Fold(H.log)
     if f.winner then return Over(f.winner == 0 and "t" or ("w" .. f.winner)) end
     H.toAct = f.toAct
-    H.deadline = Now() + D.TURN
     H.turnId = (H.turnId or 0) + 1
+    if D.practice and not D.practiceClock then            -- (against the dummy: no clock; take your time)
+        H.deadline = nil
+        return D.Publish()
+    end
+    H.deadline = Now() + D.TURN
     local id, who = H.turnId, f.toAct
     D.Publish()
     C_Timer.After(D.TURN, function()
         if not (H and H.turnId == id and H.phase == "play") then return end
         H.missed[who] = (H.missed[who] or 0) + 1                -- (time: the turn ends; twice running, given up)
         if H.missed[who] >= D.MISSED then return Over("f" .. (3 - who)) end
-        H.log = H.log .. "."
+        local mark = "?"                                      -- (what they Kept: the host knows its own hand only)
+        if who == 1 then
+            local f, n = Fold(H.log), 0
+            for _, place in ipairs(f.sides[1].hand) do
+                if f.sides[1].key and D.Kept(f.sides[1].deck[place]) then n = n + 1 end
+            end
+            mark = string.rep("+", n)
+        end
+        H.log = H.log .. mark .. "."
         Turn()
     end)
 end
@@ -983,17 +1052,19 @@ local function Pick()
         return Turn()
     end
     H.phase = "draft"
-    H.deadline = Now() + D.PICK
     H.turnId = (H.turnId or 0) + 1
+    if D.practice and not D.practiceClock then            -- (against the dummy: no clock here either)
+        H.deadline = nil
+        return D.Publish()
+    end
+    H.deadline = Now() + D.PICK
     local id, n = H.turnId, d.n
     D.Publish()
-    C_Timer.After(D.PICK, function()                          -- (time: the first card left is taken for them)
+    C_Timer.After(D.PICK, function()                          -- (time: a pass)
         if not (H and H.turnId == id and H.phase == "draft") then return end
         local now = D.Draft(HostView())
         if now.n ~= n then return end
-        for i = 1, #now.pool do
-            if not now.taken[i] then H.picks = H.picks .. D.Place(i); break end
-        end
+        H.picks = H.picks .. "."
         Pick()
     end)
 end
@@ -1020,16 +1091,26 @@ function D.Start()
     return true
 end
 
--- A move (the host's HUD): "h<seal>,<salt>,<class>,<cards>,<core>" the guest's seal (the cards it brings "."
--- between; its core, a character a card: D.CoreCode); "k<place>" a
--- draft pick; "p<place>" a card; "e" the turn's end; "v<number>" the guest's number, shown at the end
+-- A move (the host's HUD): "h<seal>,<salt>,<class>,<cards>,<core>,<rules>" the guest's seal (the cards it brings
+-- "." between; its core, a character a card: D.CoreCode); "k<place>" a draft pick ("k." a pass); "p<place>:<at>" a card, chosen
+-- when the log was `at` long; "e<kept>" the turn's end (how many cards stay in hand); "v<number>" the guest's number,
+-- shown at the end
+local function OtherRules()
+    ns.Say(L["Tinderbox: you have different versions of ControllerCam. Both of you need the newest one to play."])
+end
+
 function D.OnMove(t, sender, payload)
     if not (H and type(payload) == "string") then return end
     local seat = T.Seated(t, sender)
     local kind, rest = payload:sub(1, 1), payload:sub(2)
     if kind == "h" and seat == 2 and H.phase == "seal" then
-        local seal, salt, class, cards, core = rest:match("^(%x+),(%d+),(%u*),?([%w%.]*),?(%w*)$")
+        local seal, salt, class, cards, core, rules = rest:match("^(%x+),(%d+),(%u*),?([%w%.]*),?(%w*),?(%d*)$")
         if not seal then return end
+        if tonumber(rules) ~= D.RULES then                    -- (an older ControllerCam: no match by two rules)
+            OtherRules()
+            H.phase = "wait"
+            return D.Publish()
+        end
         H.c2, H.s2, H.classes[2] = seal, salt, D.CLASS[class] and class or "WARRIOR"
         H.decks[2] = core ~= "" and core or nil
         local theirs = Brought(Split(cards, "."))
@@ -1044,20 +1125,24 @@ function D.OnMove(t, sender, payload)
         return
     elseif kind == "k" and H.phase == "draft" then
         local d = D.Draft(HostView())
-        local i = D.Index(rest)
-        if #rest ~= 1 or not i or not d.pool[i] or d.taken[i] or d.next ~= seat then return end
+        if #rest ~= 1 or d.next ~= seat then return end
+        local i = rest ~= "." and D.Index(rest)
+        if rest ~= "." and not (i and d.pool[i] and not d.taken[i]) then return end
         H.picks = H.picks .. rest
         return Pick()
     end
     if H.phase ~= "play" or seat ~= H.toAct then return end
     H.missed[seat] = 0
     if kind == "e" then
-        H.log = H.log .. "."
+        H.log = H.log .. string.rep("+", math.min(tonumber(rest) or 0, #D.PLACES)) .. "."
         return Turn()
     elseif kind == "p" then
-        local place = D.Index(rest)
-        if not place or #rest ~= 1 then return end
-        local log = H.log .. rest
+        local ch, at = rest:match("^(.):?(%d*)$")
+        local place = ch and D.Index(ch)
+        if not place then return end
+        -- (a second press sent before the first had come back: the log has moved on since it was chosen)
+        if at ~= "" and tonumber(at) ~= #H.log then return end
+        local log = H.log .. ch
         local f = Fold(log)
         if not f.ok then return end                           -- (a card that cannot be played now)
         H.log = log
@@ -1085,7 +1170,7 @@ function D.Decode(payload)
              left = tonumber(f[6]) or 0, at = Now(), classes = { blank(f[7]), blank(f[8]) }, c1 = blank(f[9]),
              k1 = blank(f[10]), c2 = blank(f[11]), s2 = blank(f[12]), salt1 = blank(f[13]), seed1 = blank(f[14]),
              seed2 = blank(f[15]), ended = f[16] or "", pool = f[17] or "", brought = tonumber(f[18]) or 0,
-             picks = f[19] or "", decks = { blank(f[20] or ""), blank(f[21] or "") } }
+             picks = f[19] or "", decks = { blank(f[20] or ""), blank(f[21] or "") }, rules = tonumber(f[22]) or 1 }
 end
 
 -- The keys this HUD knows for the match in view
@@ -1148,8 +1233,12 @@ function D.OnState(t, payload)
     local me = D.MySeat()
     if me == 2 and v.phase == "seal" and not (D.secret and D.secret.match == v.match) then
         D.secret = { match = v.match, seed = T.NewSeed(), salt = T.NewSeed() }
-        D.Send("h" .. T.Hash(D.secret.seed) .. "," .. D.secret.salt .. "," .. D.MyClass() .. ","
-            .. table.concat(Brought(D.Bringing()), ".") .. "," .. D.CoreCode(D.MyClass(), D.MyCore(D.MyClass())))
+        if v.rules ~= D.RULES then OtherRules()
+        else
+            D.Send("h" .. T.Hash(D.secret.seed) .. "," .. D.secret.salt .. "," .. D.MyClass() .. ","
+                .. table.concat(Brought(D.Bringing()), ".") .. "," .. D.CoreCode(D.MyClass(), D.MyCore(D.MyClass()))
+                .. "," .. D.RULES)
+        end
     end
     if (v.phase == "play" or v.phase == "over" or v.phase == "draft") and v.classes[1] and v.classes[2] then
         v.f = D.Fold(v, Keys(v))
@@ -1232,9 +1321,71 @@ end
 
 function D.EndPractice()
     if not D.practice then return false end
+    D.Forget()
     D.practice, H, D.view, D.secret = nil, nil, nil, nil
     if D.Bot then D.Bot.New() end
     if D.Refresh then D.Refresh() end
+    return true
+end
+
+-- A practice match is kept for you, each character its own, until it ends or you give it up: closed, or after a
+-- /reload or a night away, it is there as you left it when Tinderbox opens again (the user, 2026-12-13: "I should
+-- be able to just pick it back up later until I quit"). Kept: the host's state and the dummy's (its seed, class
+-- and cards), all plain values. A match kept by another version of the rules is let go.
+local function Plain(v, depth)
+    if type(v) ~= "table" then
+        return (type(v) == "string" or type(v) == "number" or type(v) == "boolean") and v or nil
+    end
+    if (depth or 0) > 3 then return nil end
+    local out = {}
+    for k, x in pairs(v) do
+        if type(k) == "string" or type(k) == "number" then out[k] = Plain(x, (depth or 0) + 1) end
+    end
+    return out
+end
+ns.RegisterSaved("duelPractice", function(old)
+    local out = {}
+    for who, kept in pairs(type(old) == "table" and old or {}) do
+        if type(who) == "string" and type(kept) == "table" and type(kept.h) == "table" then out[who] = Plain(kept) end
+    end
+    return out
+end)
+
+function D.KeepPractice()
+    local me, store = Me(), ns.db and ns.db.duelPractice
+    if not (me and store and D.practice and H) then return end
+    if H.phase ~= "play" and H.phase ~= "draft" then store[me] = nil; return end
+    local Bot = D.Bot or {}
+    store[me] = Plain({ rules = D.RULES, h = H, secret = D.secret,
+        bot = { secret = Bot.secret, class = Bot.class, core = Bot.core, bring = Bot.bring } })
+end
+
+function D.Forget()
+    local me, store = Me(), ns.db and ns.db.duelPractice
+    if me and store then store[me] = nil end
+end
+
+-- The kept practice, back on the table (when nothing else is going). true when it is
+function D.Resume()
+    local me, store = Me(), ns.db and ns.db.duelPractice
+    local kept = me and store and store[me]
+    if not kept or T.at or D.practice then return false end
+    if kept.rules ~= D.RULES or type(kept.h) ~= "table" or (kept.h.phase ~= "play" and kept.h.phase ~= "draft") then
+        store[me] = nil
+        return false
+    end
+    D.practice = { t = { id = "practice", game = D.GAME, host = me, seats = { me, D.BotName() }, max = 2, mine = true } }
+    local Bot = D.Bot
+    if Bot then
+        Bot.New()
+        local b = type(kept.bot) == "table" and kept.bot or {}
+        Bot.secret, Bot.class, Bot.core, Bot.bring = b.secret, b.class or Bot.class, b.core, b.bring or {}
+    end
+    H = kept.h
+    H.missed, H.deadline = type(H.missed) == "table" and H.missed or {}, nil
+    D.secret, D.view, D.fair = kept.secret, nil, nil
+    ns.Note("Tinderbox: the practice match kept for %s is back (match %s, %s)", me, tostring(H.match), tostring(H.phase))
+    D.Publish()
     return true
 end
 
@@ -1285,29 +1436,114 @@ function D.Row()
         end
         return "draft", out
     end
+    local class = D.MyClass()
+    local core = D.MyCore(class)
+    local tab = D.tab
     local out = {}
-    if D.tab == "deck" then                               -- (your deck: Strike, Guard, then your class's road)
-        local class = D.MyClass()
-        local core = D.MyCore(class)
-        local count = {}
-        for _, key in ipairs(core) do count[key] = (count[key] or 0) + 1 end
-        for _, key in ipairs(D.Codes(class)) do
-            out[#out + 1] = { key = key, owned = D.OwnsClassCard(class, key), inDeck = count[key] or 0 }
-        end
-        return "deck", out, core
+    for _, item in ipairs(D.Collection(class, core)) do
+        if D.InTab(item, tab) then out[#out + 1] = item end
     end
-    for _, key in ipairs(D.CREATURE) do out[#out + 1] = { key = key, owned = D.Owns(key) } end
-    return "cards", out
+    if D.sort == "name" then
+        table.sort(out, function(a, b) return a.name < b.name end)
+    elseif D.sort == "cost" then
+        table.sort(out, function(a, b)
+            if a.cost ~= b.cost then return a.cost < b.cost end
+            return a.name < b.name
+        end)
+    end
+    return (D.sort == "kind" and tab == "draft") and "cards" or "deck", out, core
 end
 
--- The lobby's two tabs: the creature cards you bring to the draft ("cards"), and your deck ("deck")
-D.tab = "cards"
-function D.Tab(step)
-    if D.Table() and D.view and D.AtTable(D.Table()) and D.view.phase ~= "wait" and D.view.phase ~= "over" then
-        return false
+-- Every card of the lobby, in the order of its kinds: your class's (Strike, Guard, your road), the common cards,
+-- the draft's. { key, group, owned, inDeck (yours), name, cost }
+function D.Collection(class, core)
+    local count, out = {}, {}
+    for _, key in ipairs(core or {}) do count[key] = (count[key] or 0) + 1 end
+    local function Add(key, owned)
+        local c = D.CARDS[key]
+        out[#out + 1] = { key = key, group = D.Group(key), owned = owned, inDeck = count[key] or 0,
+                          name = owned and D.Name(key) or "", cost = c and c.cost or 0 }
     end
-    D.tab = D.tab == "deck" and "cards" or "deck"
+    for _, key in ipairs(D.Codes(class)) do Add(key, D.OwnsClassCard(class, key)) end
+    for _, key in ipairs(D.CREATURE) do Add(key, D.Owns(key)) end
+    return out
+end
+
+-- The lobby's sorts, and the tabs each gives along the top: the kinds; the letters your cards' names start with;
+-- their costs (4 and up together). Sorted by name or cost only the cards you have are shown: a card not earned yet
+-- has no name to read
+D.SORTS = { "kind", "name", "cost" }
+D.sort, D.tab = "kind", "draft"           -- (it opens on the draft: where a match begins)
+local function Initial(name)
+    local first = name:match("^[%z\1-\127\194-\244][\128-\191]*") or ""
+    return first:upper()
+end
+function D.CostTab(cost) return tostring(math.min(4, cost or 0)) end
+
+function D.InTab(item, tab)
+    if D.sort == "kind" then return item.group == tab end
+    if not item.owned then return false end
+    if D.sort == "name" then return Initial(item.name) == tab end
+    return D.CostTab(item.cost) == tab
+end
+
+-- The tabs as they are now: { { id, label } }
+function D.Tabs()
+    if D.sort == "kind" then
+        return { { "class", L["Class"] }, { "common", L["Common"] }, { "draft", L["Draft"] } }
+    end
+    local seen, out = {}, {}
+    for _, item in ipairs(D.Collection(D.MyClass())) do
+        local id = item.owned and (D.sort == "name" and Initial(item.name) or D.CostTab(item.cost))
+        if id and id ~= "" and not seen[id] then seen[id] = true; out[#out + 1] = { id, id == "4" and "4+" or id } end
+    end
+    table.sort(out, function(a, b) return a[1] < b[1] end)
+    return out
+end
+
+local function Busy()
+    return D.Table() and D.view and D.AtTable(D.Table()) and D.view.phase ~= "wait" and D.view.phase ~= "over"
+end
+
+-- The next tab (step 1) or the one before (-1), or a tab by its id
+function D.Tab(step, id)
+    if Busy() then return false end
+    local tabs = D.Tabs()
+    if #tabs == 0 then return false end
+    local at = 1
+    for i, t in ipairs(tabs) do if t[1] == D.tab then at = i end end
+    if id then
+        for i, t in ipairs(tabs) do if t[1] == id then at = i end end
+    else
+        at = (at - 1 + (step or 1)) % #tabs + 1
+    end
+    D.tab, D.pick = tabs[at][1], 1
+    return true
+end
+
+-- The next sort: its tabs replace the ones along the top, the card you were on kept where it can be
+function D.Sort(step)
+    if Busy() then return false end
+    local held = D.Picked()
+    local at = 1
+    for i, s in ipairs(D.SORTS) do if s == D.sort then at = i end end
+    D.sort = D.SORTS[(at - 1 + (step or 1)) % #D.SORTS + 1]
+    local tabs = D.Tabs()
+    D.tab = tabs[1] and tabs[1][1] or "class"
+    if held and held.key then
+        for _, item in ipairs(D.Collection(D.MyClass())) do
+            if item.key == held.key then
+                local id = D.sort == "kind" and item.group or (item.owned and (D.sort == "name" and Initial(item.name)
+                    or D.CostTab(item.cost)))
+                if id then D.tab = id end
+            end
+        end
+    end
     D.pick = 1
+    if held and held.key then
+        local _, row = D.Row()
+        for i, item in ipairs(row) do if item.key == held.key then D.pick = i end end
+    end
     return true
 end
 
@@ -1337,11 +1573,10 @@ function D.CanAdd(key)
     local c, n = D.CARDS[key], 0
     for _, k in ipairs(core) do if k == key then n = n + 1 end end
     if n >= D.MostCopies(key) then return false, "copies" end
-    local band = D.BAND_OF[key]
-    if band then                                            -- (D.BAND_MOST band cards at most, of any bands)
-        local banded = 0
-        for _, k in ipairs(core) do if D.BAND_OF[k] then banded = banded + 1 end end
-        if banded >= D.BAND_MOST then return false, "bandFull" end
+    if D.Group(key) == "common" then                       -- (common cards: half your deck at most)
+        local n = D.Shares(core)
+        local size = #core < D.CORE_MAX and #core + 1 or #core
+        if n.common + 1 > math.floor(size / 2) then return false, "commonFull" end
     end
     if #core < D.CORE_MAX then return true end
     for _, k in ipairs(core) do if k == "strike" or k == "guard" then return true end end
@@ -1481,10 +1716,11 @@ function D.Choices()
     local kind = D.Row()
     local item = D.Picked()
     local practise = { L["Play the Target Dummy"], function() return D.Practice() end }
-    if kind == "cards" and item and item.owned then
+    if (kind == "cards" or kind == "deck") and item and item.owned and item.group == "draft" then
         out.x = { Bringing(item.key) and L["Remove from draft"] or L["Add to draft"],
                   function() return D.Bring(item.key) end }
     end
+    if kind == "deck" and item and item.group == "draft" then kind = "cards" end
     if kind == "deck" then                                -- (your deck: A in, X out, Y the dummy)
         if item and item.owned and D.CanAdd(item.key) then
             out.a = { L["Put in deck"], function() return D.AddToDeck(item.key) end }
@@ -1512,15 +1748,22 @@ function D.Choices()
     local me = D.MySeat()
     if D.MyTurn() then
         if item and item.place and D.CanPlay(v.f, me, item.place) then
-            out.a = { L["Play %s"]:format(D.Name(item.key)), function() return D.Send("p" .. D.Place(item.place)) end }
+            out.a = { L["Play %s"]:format(D.Name(item.key)), function() return D.Send("p" .. D.Place(item.place) .. ":" .. #v.log) end }
         end
-        local function End() return D.Send("e") end
+        local function End()
+            local kept = 0                                    -- (the Kept cards stay; their HUD is told how many)
+            for _, place in ipairs(D.Hand()) do
+                if D.Kept(v.f.sides[me].deck[place]) then kept = kept + 1 end
+            end
+            return D.Send(kept > 0 and ("e" .. kept) or "e")
+        end
         out.x = Playable(v.f, me) and Confirmed("e", L["End your turn"], L["Cards left to play: press again"], End)
             or { L["End your turn"], End }
     elseif D.MyPick() then
         if item and item.place and not item.taken then
             out.a = { L["Take %s"]:format(D.Name(item.key)), function() return D.Send("k" .. D.Place(item.place)) end }
         end
+        out.x = { L["Pass"], function() return D.Send("k.") end }
     elseif D.Hosting() and #t.seats >= 2 and (not v or v.phase == "wait" or v.phase == "over") then
         out.a = { v and v.phase == "over" and L["Play again"] or L["Start the match"], function() return D.Start() end }
     end

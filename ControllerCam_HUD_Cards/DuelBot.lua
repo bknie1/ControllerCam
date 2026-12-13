@@ -134,6 +134,7 @@ function Bot.Choose(v)
         Bot.secret = { match = v.match, seed = T.NewSeed(), salt = T.NewSeed() }
         return "h" .. T.Hash(Bot.secret.seed) .. "," .. Bot.secret.salt .. "," .. Bot.class .. ","
             .. table.concat(Bot.bring or {}, ".") .. "," .. (Bot.core and D.CoreCode(Bot.class, Bot.core) or "")
+            .. "," .. D.RULES
     end
     if v.phase == "over" and not v.seed2 and Bot.secret and Bot.secret.match == v.match and not Bot.secret.shown then
         Bot.secret.shown = true
@@ -150,26 +151,33 @@ function Bot.Choose(v)
                 if not best or value > bestValue then best, bestValue = i, value end
             end
         end
-        return best and ("k" .. D.Place(best)) or nil
+        return best and ("k" .. D.Place(best)) or "k."
     end
     if v.phase == "play" then
         local keys = { nil, Bot.Key(v) }
         local f = D.Fold(v, keys)
         if f.toAct ~= 2 or f.winner then return nil end
         local best = Bot.Best(v, f, 2, keys)
-        return best and ("p" .. D.Place(best)) or "e"
+        if best then return "p" .. D.Place(best) end
+        local kept = 0                                        -- (what stays in its hand: D.Kept)
+        for _, place in ipairs(f.sides[2].hand) do
+            if D.Kept(f.sides[2].deck[place]) then kept = kept + 1 end
+        end
+        return kept > 0 and ("e" .. kept) or "e"
     end
 end
 
 -- The card the side in seat `me` would play now (its deck's key in keys[me]), or nil to end the turn. The match
 -- grid (tools/tinderbox_grid.py) plays both seats with it
 function Bot.Best(v, f, me, keys)
-    local best, bestValue = nil, 0.5
+    local best, bestValue = nil, nil
     local base = Standing(Folded(v, v.log .. ".", keys), me)
     for _, place in ipairs(f.sides[me].hand) do
         if D.CanPlay(f, me, place) then
             local value = Worth(v, f, place, base, me, keys)
-            if value > bestValue then best, bestValue = place, value end
+            -- (a Kept card waits for a good turn; any other is lost at the turn's end, so a little good is enough)
+            local least = D.Kept(f.sides[me].deck[place]) and 0.5 or 0
+            if value > least and (not bestValue or value > bestValue) then best, bestValue = place, value end
         end
     end
     return best

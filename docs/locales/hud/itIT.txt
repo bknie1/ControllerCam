@@ -80,6 +80,8 @@ Gioco di volo: suoni
 suoni del gioco nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano al volume degli effetti sonori
 Giochi di carte
 Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo o la tua gilda, e ogni giocatore si siede con una pressione. A un tavolo con altri giocatori le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita
+Giochi di carte: dimensione del tavolo
+quanta parte dello schermo occupano i tavoli di carte e dadi, in percentuale; con 100 lo riempiono
 Giochi di carte: suoni
 suoni del gioco ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo di un gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano al volume degli effetti sonori
 Mappe delle spedizioni
@@ -127,7 +129,9 @@ il nome completo di un giocatore sui riquadri e sulle targhette, cognome compres
 Salute sulla barra del bersaglio
 la salute rimasta (12.3k) e la percentuale sulle barre di bersaglio e focus; un bersaglio compatto mostra solo la percentuale
 Assonnato a riposo
-in una locanda o in una città, dopo circa un minuto fermo, il tuo riquadro sonnecchia: piccole z ne salgono e un tenue chiarore lunare gli respira intorno (un passo o un combattimento lo svegliano)
+in una locanda o in città, piccole z tenui salgono dal tuo riquadro; stai fermo per circa un minuto e si appisola: le z si fanno più chiare e un morbido bagliore lunare respira intorno (un passo o un combattimento lo svegliano)
+Simboli sopra le tue barre
+sopra la tua salute, il numero del tuo gruppo in un'incursione; segnato per il PvP, un debole bagliore intorno alle barre, blu dell'Alleanza o rosso dell'Orda
 Bersaglio
 Bersaglio del bersaglio
 Focus
@@ -706,6 +710,7 @@ Le barre non si possono cambiare in combattimento. Riprova dopo.
 Posa prima ciò che hai in mano.
 Impossibile mettere la macro «Quest Item» sulla tua barra.
 L'oggetto della missione è sulla tua barra, pagina %d: %s.
+L'oggetto della missione è stato spostato a pagina %d: %s. In una forma o aura la barra delle posizioni del gioco prende i tasti su cui si trovava.
 L'oggetto della missione è già sulla tua barra, pagina %d: %s.
 Clic destro: l'oggetto della missione successivo
 Oggetto della missione: premi %s per usare %s, sul tuo bersaglio quando ne serve uno. È un pulsante della tua barra del controller, quindi funziona anche in combattimento.
@@ -1203,7 +1208,7 @@ confronta ciò che è a schermo con le impostazioni (check elenca ogni riga)
 salva una descrizione dell'interfaccia gamepad di questo client (per la risoluzione dei problemi)
 mostra questo elenco
 gli ultimi errori dell'HUD, conservati anche dopo un ricaricamento (per segnalarli)
-Tutto
+Ordinato
 Armatura
 Armi
 Consumabili
@@ -1213,6 +1218,7 @@ Miglioramenti
 Intelligente
 Per tipo
 Come nelle borse
+Tutto
 Equipaggiamento
 Reagenti
 Altro
@@ -1351,14 +1357,19 @@ Tocca a te: %d per seguire, %d s
 Tocca a te: %d s
 Tocca a %s, %d s
 Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
+Battibecco su cinque carte comuni contro giocatori PNG, a gettoni. Scegli qui sotto quanti siedono con te. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
 Nessun tavolo è aperto. Premi A per aprirne uno per il tuo gruppo, o per la tua gilda se non sei in un gruppo. Ognuno si siede con una pressione.
+Nessun tavolo è aperto. Aprine uno qui sotto per il tuo gruppo, o per la tua gilda se non sei in un gruppo. Ogni giocatore si siede con un clic.
 Tavolo di %s: %s. Premi A per sederti.
+Tavolo di %s: %s. Clicca qui sotto per sederti.
 Gioca chiunque sia seduto. Premi A per distribuire la prima mano.
+Gioca chiunque sia seduto. Distribuisci la prima mano quando siete pronti.
 In attesa che i giocatori si siedano.
 In attesa che %s distribuisca.
 Mescolo con il numero sigillato di ogni posto.
 %s ha tutti i gettoni.
 Hai finito i gettoni. Premi A per avviare una nuova partita, con %d gettoni a testa.
+Hai finito i gettoni. Comincia una nuova partita qui sotto, con %d gettoni a testa.
 mano %d
 Contro PNG, poste d'apertura %d e %d%s
 Tavolo di %s, poste d'apertura %d e %d%s
@@ -1445,6 +1456,7 @@ Ti stai sedendo…
 Hai finito i gettoni: guardi il resto di questa partita.
 La tua posta è sul tavolo. Si aspettano gli altri.
 Imposta la posta con la croce direzionale, poi premi A per metterla sul tavolo.
+Scegli la posta con %s e %s, poi mettila sul tavolo.
 Hai saltato questa mano.
 Ventidue del Goblin
 Fuori
@@ -1456,6 +1468,7 @@ Il goblin: %d scoperto
 Il goblin
 La borsa del goblin: %d
 Scegli la posta con la croce direzionale, poi premi A per distribuire.
+Scegli la posta con %s e %s, poi distribuisci.
 Gli altri giocano le loro mani.
 Il goblin pesca finché non batte la miglior mano rimasta, o sballa.
 %d gettoni e la moneta fortunata
@@ -1489,7 +1502,9 @@ giro %d
 Contro i goblin
 Tavolo di %s
 Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
+Punta sugli ossi sotto tutti i bussolotti, o chiama bugia l'ultima puntata. Gli uno valgono tutto. Scegli qui sotto quanti goblin giocano. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
 Gioca chiunque sia seduto. Premi A per tirare il primo giro.
+Gioca chiunque sia seduto. Tira il primo giro quando siete pronti.
 In attesa che %s tiri.
 Tiro con il numero sigillato di ogni posto.
 La tua offerta
@@ -1589,11 +1604,22 @@ Maledizione del tunnel
 Corrente curativa
 Pugnalata sinistra
 Bomba incendiaria
+Occhio di Murloc
+Zampa di Gnoll
+Candela grande
+Cuore di Worg scolorito
+Zanna Scalpo Insanguinato
+Tannino d'orco
+Sacchetto di biglie
+Fiasca di Grande Mojo
+Potere Juju
+Sudore di Troll
 Giudicato: %d di attacco
 Giudicato: %d di attacco; i tuoi attacchi fanno %d in più questo turno
 Giudicato: cura %d
 Giudicato: +%d di energia, pesca %d
 Giudicato: %d di attacco; perde %d di energia nel prossimo turno
+Tira un dado:
 Totem della Terra
 Totem del Fuoco
 Totem dell’Acqua
@@ -1756,6 +1782,8 @@ L'ultima carta che hai scartato torna nella tua mano
 La tua roccaforte si ripara di quanto infligge
 Gioca per te una carta a caso del suo mazzo, gratis
 Una volta per partita
+Conta come un Murloc
+Resta tra un turno e l’altro
 Nuova carta di Tinderbox: %s.
 Guadagna %d braci o raggiungi il livello %d
 Guadagna %d braci
@@ -1773,14 +1801,23 @@ Si ottiene sconfiggendo %d %s (%d finora)
 coboldi
 gnoll
 trogg
+troll
+worg
+troll Scalpo Insanguinato
+orchi Gordok
+troll Atal'ai
+furbolg Cadutinverno
 Sconfiggi %d %s
 Oppure: %s con una città goblin
 Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro
+Tinderbox: avete versioni diverse di ControllerCam. Per giocare serve a entrambi la più recente.
 Partita di Tinderbox %d: è stata giocata una carta che il suo giocatore non aveva.
 Partita di Tinderbox %d: l'HUD dell'ospite ha permesso una carta che infrange le regole.
 Tocca a te a Tinderbox.
 %s ha aperto un tavolo di Tinderbox. Scrivi /cchud tinderbox per sederti.
 Manichino bersaglio
+Classe
+Draft
 Gioca contro il Manichino bersaglio
 Togli dal draft
 Aggiungi al draft
@@ -1814,7 +1851,7 @@ Nessun famiglio in gioco.
 C'è già una trappola piazzata.
 Non hai abbastanza monete per questa carta.
 Nessuna scoperta da spendere.
-Al massimo sei carte di banda in un mazzo.
+Le carte comuni sono al massimo metà del tuo mazzo.
 In arrivo %d
 In arrivo %d (%d colpi)
 Ogni attacco manca
@@ -1925,10 +1962,10 @@ Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocat
 %d braci su %d per %s
 +%d braci
 Nuova carta: %s
-Unisciti a un gruppo o a una gilda per giocare contro un amico.
-Premi %s per giocare contro il Manichino bersaglio.
-%s per aprirne uno.
 Nessun tavolo aperto.
+Premi %s per giocare contro il Manichino bersaglio.
+Unisciti a un gruppo o a una gilda per giocare contro un amico.
+%s per aprirne uno.
 %s per sederti.
 Tavolo di %s: %s.
 %s per iniziare.
@@ -1942,22 +1979,29 @@ La partita finisce in parità.
 %s vince la partita.
 Allenamento
 partita %d, turno %d
-Mazzo: %d di attacco, %d di blocco, %d di abilità.
-%d carte su %d nella collezione. Nel draft: %d su %d:
+Mazzo: %d carte, fino a %d in più dal draft.
+Classe %d, comuni %d.
+Porti %d carte a ogni draft: %d scelte, il resto a caso.
 Attiva la Guida da campo per ottenere carte.
+%d di attacco, %d di blocco, %d di abilità.
 Carte del draft:
-Carte del draft
-Il tuo mazzo
 Partita %d: ogni giocata corrispondeva ai mazzi sigillati
 Partita %d: le giocate non corrispondevano ai mazzi sigillati
 Presa da %s
 Portata da %s
+Nel draft
 Nel mazzo x%d
 Nel mazzo
-Nel draft
 Braci %d
 Continua
 Scegli una carta
+Clic sinistro per aggiungere una carta, clic destro per toglierla
+Carte precedenti
+Carte successive
+Ordina: tipo
+Ordina: nome
+Ordina: energia
+La tua partita di allenamento contro il Manichino bersaglio è come l'hai lasciata.
 apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo o la tua gilda. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo
 In alto
 In basso
@@ -2159,6 +2203,8 @@ Dove
 Presi qui: %d
 Tipi trovati qui: %d
 Tua. Premi %s per usarla.
+Tuo. Clicca su %s per usarlo.
+Usa questa esca
 Le esche sono per il gioco di pesca, che è disattivato (/cchud fishgame on).
 Per nome
 Per prezzo
@@ -2166,7 +2212,6 @@ Per prezzo
 Acque in cui hai pescato: %d
 Esca in uso: %s
 Ancora niente. Porta una canna all'acqua.
-Usa questa esca
 Unisciti alla classifica della tua gilda
 Le tue catture, le tue esche e la classifica della tua gilda sono nella pagina Pesci della Guida da campo. La Guida da campo è disattivata: attivala nelle opzioni dell'HUD per vederle.
 Guida da campo: pagina Pesci
@@ -2195,8 +2240,10 @@ destinazione sconosciuta
 stimato dalla distanza
 primo volo su questa rotta: sto imparando la sua durata
 atterraggio
-%s: circa %s, stimato dalla distanza
-%s: circa %s
+In volo per %s - arrivo %s ora del server (%s, stimato dalla distanza)
+In volo per %s - arrivo %s ora del server (%s)
+In volo per %s (%s, stimato dalla distanza)
+In volo per %s (%s)
 %s: primo volo su questa rotta, durata sconosciuta
 In volo, destinazione sconosciuta
 %s: durata del volo imparata, %s
@@ -2457,10 +2504,10 @@ ieri
 [Guida da campo] %s: voce completa
 [Guida da campo] %s: ne sai di più
 Novità della guida da campo
-una riga in chat quando impari qualcosa di nuovo per la tua Guida da campo: la specie e la dimora di una creatura, le sue abitudini, ciò che porta con sé, un luogo nuovo. Trattenuta finché il combattimento non è finito
-cos'è e dove vive
+una riga in chat quando impari qualcosa di nuovo per la tua Guida da campo: specie e casa di una creatura, le sue abitudini, il suo bottino, un luogo nuovo. Attende la fine di un combattimento
+la sua specie e la sua casa
 le sue abitudini
-ciò che porta con sé
+il suo bottino
 altro della loro storia
 Élite
 Raro
@@ -2496,7 +2543,7 @@ qui
 Parte %d di %d della loro storia
 Lancia: %s
 Sconfiggerle ha cambiato la tua reputazione: %s
-Portava, su %d che hai saccheggiato: %s
+Saccheggiato da %d: %s
 Preso dal suo corpo: %s
 Vista l'ultima volta
 %s Pagina successiva
@@ -2532,7 +2579,7 @@ Conosciuti: %d, %d visitati da te
 Ancora nessun luogo. Ogni zona in cui entri finisce qui, con i luoghi che vi trovi.
 conosciuta del tutto
 parte %d della loro storia
-ora sai: %s
+appreso: %s
 %d sconfitte: %s
 trovato: %s e altri %d
 trovato: %s
@@ -2639,9 +2686,14 @@ Non condiviso: gli altri giocatori vedono solo che %s ha l'HUD, la sua versione 
 Il tuo HUD: versione %s.
 Il collegamento con gli HUD degli altri giocatori è spento, quindi nessuno può vedere il tuo MyPlace.
 Aggiungimi su MyPlace. Premi A per le tue scelte sotto questa riga: condividerlo o no, i tuoi giochi preferiti e quali dei tuoi personaggi sono collegati. Il tuo gruppo vede una modifica poco dopo; la tua gilda, al tuo prossimo accesso.
+Aggiungimi su MyPlace. Cliccaci per le tue scelte sotto questa riga: condividere o no, i tuoi giochi preferiti e quali dei tuoi personaggi sono collegati. Il tuo gruppo vede un cambiamento poco dopo; la tua gilda, al tuo prossimo accesso.
 Attivo: gli altri giocatori vedono i tuoi giochi preferiti, i tuoi record e i personaggi che hai collegato. Spento: vedono solo che hai l'HUD, la sua versione e i giochi che sa giocare, che servono a una partita al tavolo.
 I tuoi giochi preferiti compaiono nel tuo MyPlace.
 I personaggi collegati compaiono nel MyPlace l'uno dell'altro come di un solo giocatore. I tuoi personaggi sono collegati solo qui, o da una nota di gilda come «alt di Remy».
+Cliccaci per aprirlo. Gioca contro il Manichino bersaglio, o apri un tavolo per il tuo gruppo o la tua gilda. Guadagni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
+Cliccaci per aprirlo. Gioca contro giocatori PNG, o apri un tavolo per il tuo gruppo o la tua gilda.
+Cliccaci per aprirlo. Il goblin dà sempre le carte e gioca per batterti. Prendi una lezione per imparare a contare.
+Cliccaci per aprirlo. Gioca contro dei goblin, o apri un tavolo per il tuo gruppo o la tua gilda.
 giochi
 giocatori
 Chiedi chi c'è
@@ -2651,8 +2703,10 @@ Ancora nessuno sentito.
 Uguale su tutti i tuoi personaggi
 Condivisione, giochi preferiti e personaggi collegati. I record sono di questo account, tranne le carte creatura, che ogni personaggio ottiene da sé.
 Premi A per chiedere a ogni HUD a portata di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore viene aggiunto a questa lista.
+Cliccaci per chiedere risposta a ogni HUD a portata: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore viene aggiunto a questo elenco.
 Un HUD invia un saluto anche quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
 Premi A per chiedere al suo HUD di rispondere. La risposta compare in chat, con la via che ha seguito.
+Cliccaci per chiedere al suo HUD di rispondere. La risposta compare in chat, con la strada che ha fatto.
 Il collegamento con gli HUD degli altri giocatori è spento: attivalo nelle opzioni per vedere qui gli altri giocatori.
 Giocatori con l'HUD sentiti: %d (%d di recente).  Sei in %s.
 un gruppo e una gilda
@@ -2709,9 +2763,25 @@ Opzioni > AddOns > ControllerCam > HUD
 Ogni parte dell'HUD ha lì il suo interruttore. Una parte che spegni non viene caricata dopo il prossimo ricaricamento, quindi non costa nulla.
 Dove il gioco ha una sua impostazione, l'HUD usa quella, così i menu del gioco e quelli dell'HUD coincidono sempre.
 Aprile con l'ingranaggio in cima alla Guida da campo, o con /cchud config.
+Scrivi /cchud guide per aprirla
+Scrivi /cchud guide, o assegna alla Guida da campo un tasto in Opzioni > Scorciatoie, sotto AddOns.
+Clicca una scheda per aprire la sua pagina e gira la rotella del mouse per scendere nell'elenco. Esc la chiude.
+Ordina e sposta ciò che punti, con tasti tuoi
+Assegna un tasto a «Ordina le tue borse», «Spostamento rapido» e «Azioni oggetto» in Opzioni > Scorciatoie, sotto AddOns.
+Dal mercante, in banca, in uno scambio o alla cassetta postale, punta un oggetto e premi il tasto di Spostamento rapido. Una pressione lo vende o lo deposita, senza menu.
+Con il tasto di Azioni oggetto puoi provare un oggetto, contrassegnarlo, vederne i dettagli o distruggerlo.
+Scorri i testi lunghi con la rotella del mouse. La finestra del gioco continua a funzionare sotto.
+Un pulsante «Spedizioni» sulla mappa del mondo
+Apri la mappa del mondo e clicca «Spedizioni» in alto: le spedizioni della zona che guardi, ciascuna con mappa e boss.
+Clicca «Mappa del mondo», o chiudi la mappa, per tornare; la mappa del gioco resta com'è.
+Con una canna in mano, clicca l'avviso per lanciare
+Con una canna da pesca in mano, clicca l'avviso, o premi il tasto Interagisci, per lanciare. Per agganciare il pesce premi Interagisci o fai clic destro sul galleggiante.
+Con un tasto Interagisci, premilo due volte di fila per mettere l'esca sulla canna.
+Clicca la riga sotto l'avviso per riporre la canna e riprendere le armi.
 (spento)
 Spento nelle tue opzioni.
 Cosa aggiunge l'HUD al controller, e perché. Questa pagina è sempre l'ultima scheda della Guida da campo.
+Cosa l'HUD aggiunge al gioco, e perché. Questa pagina è sempre l'ultima scheda della Guida da campo.
 Opzioni
 Tieni premuto Select per aprire la Guida da campo
 tieni premuto il tasto indietro (Select) per mezzo secondo, o premilo con Start, per aprire o chiudere la Guida da campo. Il tasto mantiene la sua funzione nel gioco: una pressione breve funziona come al solito
@@ -2756,13 +2826,21 @@ i suoni di libro del gioco quando la Guida da campo si apre, si chiude e volta u
 aprire o chiudere la guida da campo: le creature incontrate, i luoghi percorsi, ogni pesce, erba, minerale e pelle, dove si trova e quanto rende, e ciò che vale il tuo tempo; con parte di un nome, si apre su quell'oggetto, creatura o luogo
 Nessun posto libero sulle barre del controller. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
 Questo gioco non ha barre del controller per la Guida da campo. Aprila con la sua macro o il suo tasto assegnato.
+Nessun tasto libero sulle tue barre delle azioni. La macro della Guida da campo è tra le tue macro: mettila dove vuoi.
+Nessuna barra delle azioni in vista per la Guida da campo. Aprila dalle borse, con /cchud guide o con la sua scorciatoia.
 Non c'è posto per un'altra macro, quindi la Guida da campo non ha ancora un pulsante.
 Impossibile mettere la Guida da campo sulla tua barra.
+La Guida da campo è già sulla tua barra delle azioni, su %s.
+La Guida da campo è già sulla tua barra delle azioni.
+La Guida da campo è sulla tua barra delle azioni, su %s.
+La Guida da campo è sulla tua barra delle azioni.
 La Guida da campo è sulla tua barra, pagina %d: %s.
 La Guida da campo è già sulla tua barra, pagina %d: %s.
 Pulsante della guida da campo sulla barra
-una volta per personaggio, una macro della guida da campo va nel primo posto libero delle barre del controller; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud guidebar la rimette)
-mette il pulsante della Guida da campo nel primo posto libero delle barre del controller (nulla viene spostato o sovrascritto)
+una volta per personaggio, una macro della Guida da campo va nel primo posto libero delle barre del controller, o con mouse e tastiera sulle barre delle azioni visibili; nulla viene spostato o sovrascritto, e se la togli resta tolta (/cchud guidebar la rimette)
+Tasto della Guida da campo sulle borse
+con mouse e tastiera, un tasto della Guida da campo sulla finestra delle borse: apri le borse e cliccalo (con un controller è nel menu della finestra delle borse, Y)
+mette il tasto della Guida da campo nel primo posto libero delle barre del controller, o con mouse e tastiera sulle barre delle azioni (nulla viene spostato o sovrascritto)
 Sala dei Thane
 Rovine di Lordaeron
 Sito di scavo: Paludi
@@ -2912,13 +2990,22 @@ Costa il %d%% in meno dei soliti %s: buon momento per comprare, se ti serve.
 Costa il %d%% in più dei soliti %s: compra solo se ti serve ora; di solito costa meno.
 Circa i soliti %s: un prezzo giusto.
 Prezzo abituale non ancora noto: se ne calcola uno da ogni giorno in cui leggi i prezzi della casa d'aste.
+Cliccalo di nuovo per vedere tutte le sue aste, la più economica per prima.
 Premi A per vedere tutte le sue aste, la più economica per prima.
+Compri prima i più economici: scegli quanti con - e +, e vedi il prezzo prima di pagare.
 Compri prima i più economici: scegli quanti con la croce direzionale, e vedi il prezzo prima di pagare.
+Compralo subito o fai un'offerta: con un'offerta è tuo se nessuno offre di più prima della fine.
 Premi A per comprarlo subito, o X per fare un'offerta: è tuo se nessuno offre di più prima della fine.
 Solo offerte: è tuo se nessuno offre di più prima della fine.
+Clicca su %s per toglierlo dai preferiti.
+Togli preferito
+Clicca su %s per aggiungerlo ai preferiti, la prima riga della pagina Compra, e ricomprarlo in fretta.
+Aggiungi preferito
 Premi RB per toglierlo dai tuoi preferiti.
 Premi RB per aggiungerlo ai tuoi preferiti, la prima riga della pagina Compra, per ricomprarlo in fretta.
 La casa d'aste di questo client non si può sfogliare da qui.
+Scegli un tipo di merce, o clicca su %s per cercare per nome.
+Cerca
 Scegli un tipo di merce, o premi Y per cercare per nome.
 %s: scegli un tipo, o la prima riga per tutto.
 Chiedo alla casa d'aste...
@@ -2931,7 +3018,6 @@ Non ce n'è più in vendita.
 %s: %d in vendita, i più economici per primi.
 Preferiti
 Già comprati
-Cerca
 Chiedo il prezzo alla casa d'aste...
 Non comprare
 Hai %s: non basta.
@@ -3241,6 +3327,9 @@ chiedi meno, o mettine meno alla volta
 Smetti di metterlo in vendita
 i depositi costano più di quanto rende
 il resto potrebbe essere ancora in vendita
+Leggi tutti i prezzi
+Nascondi i tenuti
+Mostra i tenuti
 Il Mediatore
 Mercato
 Il controller è sulle tue borse. Premi la croce direzionale per metterle via e usare di nuovo il Mercato.
@@ -3256,6 +3345,7 @@ Ogni visita una candela: verde chiusa più in alto, rossa più in basso
 Ancora nessuna cronologia dei prezzi: leggi la casa d'aste per qualche giorno.
 Un solo giorno di prezzi finora: la linea cresce ogni giorno in cui visiti la casa d'aste.
 In vendita
+Non viene messo in vendita nulla finché non clicchi il pulsante di vendita.
 Non si mette in vendita niente finché non premi A.
 Chiederebbe %s l'uno
 Chiedo %s l'uno, %s per i %d che lasci andare; %d restano a te
@@ -3302,6 +3392,7 @@ Cartello degli Spargifumo
 Vendita allo scoperto e put sono a tua disposizione.
 La prossima campanella può suonare tra %d min, quando leggi la casa d'aste.
 La prossima campanella suona quando leggi la casa d'aste.
+Per iniziare, scegli una casata sul tabellone qui sotto e clicca su %s per scambiarne una quota.
 Per cominciare, scegli una casa sul tabellone qui sotto e premi A per trattarne un'azione.
 Prezzo
 su %d merci
@@ -3358,6 +3449,7 @@ Ancora niente messo in vendita da qui: ciò che metti in vendita dal Mercato vie
 Il tuo libro, amico, il meglio per primo: %d su %d si vendono bene.
 Le tue vendite, il meglio per primo: %d su %d si vendono bene.
 Circa %s guadagnati in tutto.
+Stai mettendo in vendita %s: scegli prezzo, quantità e durata, poi clicca il pulsante di vendita.
 Metti all'asta %s: scegli prezzo, quantità e durata, poi premi A per pubblicarla.
 Un tabellone di prova: qui niente tocca il tuo conto vero.
 Solo soldi per gioco: i gettoni non comprano nulla fuori da questo tabellone.
@@ -3365,9 +3457,6 @@ Ancora niente messo in vendita da qui.
 Nessuna tua asta è attiva e non hai offerte.
 Vendita rapida
 Paziente
-Leggi tutti i prezzi
-Nascondi i tenuti
-Mostra i tenuti
 Pagine
 Linea
 Candele
@@ -3398,6 +3487,7 @@ qualcun altro
 Venduta. Il denaro arriva nella tua cassetta, meno la quota della casa d'aste; qui non c'è niente da fare.
 Un altro venditore chiede %s, meno dei tuoi %s, e i compratori prendono prima il più economico. Annulla e rimettila sotto il suo prezzo se vale la cauzione persa; oppure aspetta, e la tua si venderà quando le sue saranno vendute.
 Le tue sono le più economiche, i compratori le vedono per prime: lasciale.
+Nessun prezzo di altri venditori letto finora: leggi tutti i prezzi per vedere se qualcuno chiede meno.
 Nessun prezzo di altri venditori ancora letto: leggi tutti i prezzi (LB) per vedere se qualcuno chiede meno.
 Sei il miglior offerente: se nessuno offre di più prima della fine, ti arriva per posta.
 Qualcuno ha offerto di più e il tuo denaro torna per posta. Rilancia solo se ne vale ancora la pena.
@@ -3429,8 +3519,6 @@ Suggerito: %s (%s).
 Vedi le sue aste
 Compra %d per %s
 Compralo subito per %s
-Togli preferito
-Aggiungi preferito
 %s: non più segnato per la casa d'aste
 %s: segnato da vendere alla casa d'aste
 Qui si può solo comprare.
@@ -3683,6 +3771,7 @@ Abbastanza leggero per il vento. Bene.
 Non c'è un posto libero. La robaccia frutterebbe %s: venderla fa spazio.
 Non c'è un posto libero. Quello che non mi serve in viaggio può aspettare in banca.
 Robaccia: %d, vale %s qui. X per vendere quella che ho scelto, o Vendita furba per tutto.
+Cianfrusaglie: %d, qui valgono %s. Fai clic destro su una per venderla, o usa Vendita furba per tutto.
 %d di questi vanno in banca: lì ne tengo altri uguali, o li ho segnati. Deposita, e ci finiscono.
 Solo %d posti liberi. La robaccia frutterebbe %s da qualsiasi mercante.
 Solo %d posti liberi. È ora di vendere o depositare qualcosa.

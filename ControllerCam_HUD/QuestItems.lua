@@ -5,7 +5,10 @@
 --     have, its cooldown, and the press that uses it. A click uses it too, and a right-click switches.
 --   * The press is the game's own: once on each character a "Quest Item" macro goes into the first empty place of
 --     your gamepad bars (as the Field Guide's does: nothing moved or written over; taken off, it stays off). Its
---     button shows the item, and the game uses it on your target, or on you, as the item needs.
+--     button shows the item, and the game uses it on your target, or on you, as the item needs. Never into the
+--     cluster the game's stance bar (or possess bar) stands in for: in a form, an aura or Stealth that cluster is
+--     the form's own, and its press does the form's ability (the user, 2026-12-13: LT + A was the item and a
+--     Paladin aura's button at once). A macro of ours found there moves to a free place, once, out of a fight.
 --   * No button of the controller is taken: in play every one of them is the game's (the face buttons, the d-pad,
 --     the shoulders and triggers through its own bindings; L3 is auto-run, R3 the ping). The two key bindings
 --     (the game's key bindings, under AddOns) are yours to set, on whatever you have free.
@@ -253,6 +256,34 @@ local PAGES, PER_PAGE, PER_BAR = 3, 32, 8
 local HOLD = { [0] = {}, { "PADLTRIGGER" }, { "PADRTRIGGER" }, { "PADLTRIGGER", "PADRTRIGGER" } }
 local PRESS = { "PADDLEFT", "PADDUP", "PADDRIGHT", "PADDDOWN", "PAD3", "PAD4", "PAD2", "PAD1" }
 
+-- The cluster the game's stance bar or possess bar stands in for (its setting "Page1LeftBar": page 1, the left
+-- trigger's), as { page, bar } pairs; bar 0 is no trigger, 1 the left, 2 the right, 3 both (the game's Top, Left,
+-- Right and Bottom bars)
+local CLUSTER = { Top = 0, Left = 1, Right = 2, Bottom = 3 }
+QI.OVERRIDES = { "GamepadStanceBarOverride", "GamepadPossessBarOverride" }
+function QI.Overridden()
+    local out = {}
+    for _, cvar in ipairs(QI.OVERRIDES) do
+        local value = tonumber(ns.Plain(Call(G("GetCVar"), cvar)))
+        local names = type(Enum) == "table" and Enum[cvar]
+        for name, v in pairs(type(names) == "table" and names or {}) do
+            local page, bar = tostring(name):match("^Page(%d+)(%a+)Bar$")
+            if v == value and page and CLUSTER[bar] then
+                out[#out + 1] = { page = tonumber(page), bar = CLUSTER[bar], by = cvar }
+            end
+        end
+    end
+    return out
+end
+
+-- Is this place under one of them? (then its press is not always the macro's) Gives the setting's name
+function QI.Covered(place)
+    local bar = math.floor((place.id - 1) / PER_BAR)
+    for _, o in ipairs(QI.Overridden()) do
+        if o.page == place.page and o.bar == bar then return o.by end
+    end
+end
+
 -- Every place of the gamepad bars a macro can go, in order: { storage, page, id } (the game's own sums)
 function QI.Places()
     local util = G("GamepadActionBarBindingUtil")
@@ -329,19 +360,48 @@ function QI.Point()
     return true
 end
 
--- Puts it on the first empty place. Returns "placed" (and the place), "there", "full", "nobars", "nomacro",
--- "combat", "cursor" (you hold something) or "refused"
+-- The first empty place no stance or possess bar stands over, or nil
+local function Free(places)
+    for _, place in ipairs(places) do
+        if Empty(place.storage) and not QI.Covered(place) then return place end
+    end
+end
+
+-- Ours under a stance bar: moved to a free place (once each time the HUD loads). "moved" and the place, or nil
+local function MoveOut(there, places)
+    if not QI.Covered(there) or QI.moveTried then return nil end
+    QI.moveTried = true
+    if Call(G("GetCursorInfo")) ~= nil then return nil end
+    local free = Free(places)
+    if not free then return nil end
+    Call(G("PickupAction"), there.storage)
+    if Call(G("GetCursorInfo")) == nil then return nil end
+    Call(G("PlaceAction"), free.storage)
+    if Call(G("GetCursorInfo")) ~= nil then                      -- (refused: back where it was)
+        Call(G("PlaceAction"), there.storage)
+        Call(G("ClearCursor"))
+        return nil
+    end
+    if not Ours(free.storage) then return nil end
+    ns.Note("quest item: moved from page %d place %d (under %s) to page %d place %d", there.page, there.id,
+        tostring(QI.Covered(there)), free.page, free.id)
+    return "moved", free
+end
+
+-- Puts it on the first empty place. Returns "placed" (and the place), "moved" (out from under a stance bar),
+-- "there", "full", "nobars", "nomacro", "combat", "cursor" (you hold something) or "refused"
 function QI.Put()
     if InCombatLockdown() then return "combat" end
     local places = QI.Places()
     if #places == 0 then return "nobars" end
     local there = QI.Place()
-    if there then return "there", there end
-    if Call(G("GetCursorInfo")) ~= nil then return "cursor" end    -- (what you hold is yours: left on the cursor)
-    local free
-    for _, place in ipairs(places) do
-        if Empty(place.storage) then free = place; break end
+    if there then
+        local moved, to = MoveOut(there, places)
+        if moved then return moved, to end
+        return "there", there
     end
+    if Call(G("GetCursorInfo")) ~= nil then return "cursor" end    -- (what you hold is yours: left on the cursor)
+    local free = Free(places)
     if not free then return "full" end
     local index = QI.Macro(true)
     if not index then return "nomacro" end
@@ -373,6 +433,9 @@ function QI.Bar(asked)
     ns.Note("quest item: bar macro %s", QI.placed)
     if what == "placed" then
         ns.Say(L["The quest item is on your bar, page %d: %s."]:format(place.page, QI.Words(place)))
+    elseif what == "moved" then
+        ns.Say(L["The quest item moved to page %d: %s. In a form or aura the game's stance bar takes over the buttons it was on."]
+            :format(place.page, QI.Words(place)))
     elseif asked then
         if what == "there" then
             ns.Say(L["The quest item is already on your bar, page %d: %s."]:format(place.page, QI.Words(place)))
@@ -384,7 +447,9 @@ function QI.Bar(asked)
         QI.Point()
         ns.Say(SAID.full)
     end
-    if what == "placed" or what == "there" or what == "full" then ns.db.questItemBarDone[Who()] = true end
+    if what == "placed" or what == "moved" or what == "there" or what == "full" then
+        ns.db.questItemBarDone[Who()] = true
+    end
     return what, place
 end
 
@@ -532,8 +597,13 @@ function QI:Settle()
     local e = run and self.best or nil
     local changed = (e and e.item) ~= (self.shown and self.shown.item)
     self.shown = e
-    if run and ns.db.questButtonBar and ns.IsGamepadUI() and e and not ns.db.questItemBarDone[Who()] then
-        QI.Bar(false)
+    if run and ns.db.questButtonBar and ns.IsGamepadUI() and e then
+        if not ns.db.questItemBarDone[Who()] then
+            QI.Bar(false)
+        elseif not QI.moveTried then                            -- (placed before under what a form takes over)
+            local there = QI.Place()
+            if there and QI.Covered(there) then QI.Bar(false) end
+        end
     end
     if run then QI.Point() end
     if not e then
@@ -733,8 +803,8 @@ function QI.Describe()
     local index = QI.Macro(false)
     local _, _, body = Call(G("GetMacroInfo"), index or 0)
     out[#out + 1] = ("bar macro: %s; on the bar %s; last try %s; done for %s %s; body %s"):format(
-        index and ("#" .. index) or "none", place and ("page %d place %d (%s)"):format(place.page, place.id,
-        tostring(QI.Words(place))) or "no", tostring(QI.placed), Who(), tostring(ns.db.questItemBarDone[Who()] or false),
+        index and ("#" .. index) or "none", place and ("page %d place %d (%s%s)"):format(place.page, place.id,
+        tostring(QI.Words(place)), QI.Covered(place) and (", under " .. QI.Covered(place)) or "") or "no", tostring(QI.placed), Who(), tostring(ns.db.questItemBarDone[Who()] or false),
         type(body) == "string" and body:gsub("\n", " ") or "?")
     local use = GetBindingKey and Call(GetBindingKey, "CLICK " .. QI.BUTTON .. ":LeftButton")
     local nextKey = GetBindingKey and Call(GetBindingKey, "CCHUD_QUESTITEMNEXT")

@@ -80,6 +80,8 @@ Juego de vuelo: sonidos
 sonidos del juego en el juego de vuelo: monedas al atrapar a un jinete, una trampa que se cierra cuando una red alcanza algo sin derribarlo, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan al volumen de Efectos de sonido
 Juegos de cartas
 Pelea de cinco cartas, Veintidós del goblin, Huesos del embustero y Tinderbox, por fichas, nunca por oro: /cchud squabble, /cchud twentytwo, /cchud bones y /cchud tinderbox (o sus atajos de teclado). Solo, juega a la Pelea de cinco cartas contra PNJ, al Veintidós del goblin contra un goblin, a los Huesos del embustero contra goblins y a Tinderbox contra el Muñeco de tiro; o abre una mesa para tu grupo o hermandad, y cada jugador se sienta con una pulsación. En una mesa con más jugadores, las cartas se barajan a partir de números sellados y el HUD de cada jugador los comprueba al terminar la partida
+Juegos de cartas: tamaño de la mesa
+cuánto de la pantalla ocupan las mesas de cartas y dados, en porcentaje; con 100 la llenan
 Juegos de cartas: sonidos
 sonidos del juego en las mesas de cartas: un roce cuando se reparten o se juegan las cartas, monedas cuando entran las fichas, un tictac cuando te toca en la mesa de un grupo, una campanilla cuando ganas y una nota sorda cuando pierdes. Suenan al volumen de Efectos de sonido
 Mapas de mazmorras
@@ -127,7 +129,9 @@ el nombre completo de un jugador en los marcos de unidad y las placas de nombre,
 Salud en la barra del objetivo
 la salud restante (12.3k) y el porcentaje en las barras del objetivo y el foco; un objetivo compacto muestra solo el porcentaje
 Somnoliento al descansar
-en una posada o una ciudad, cuando llevas cerca de un minuto quieto, tu marco dormita: pequeñas z suben de él y un suave brillo de luna respira a su alrededor (un paso o un combate lo despiertan)
+en una posada o una ciudad, unas zetas tenues suben flotando desde tu marco; quédate quieto un minuto y se adormece: las zetas brillan más y un suave resplandor de luna respira a su alrededor (un paso o un combate lo despiertan)
+Marcas sobre tus barras
+sobre tu salud, el número de tu grupo en una banda; marcado para JcJ, un brillo tenue alrededor de tus barras, azul de la Alianza o rojo de la Horda
 Objetivo
 Objetivo del objetivo
 Foco
@@ -706,6 +710,7 @@ Tus barras no se pueden cambiar en combate. Prueba después.
 Suelta primero lo que tienes en la mano.
 No se pudo poner la macro «Quest Item» en tu barra.
 El objeto de misión está en tu barra, página %d: %s.
+El objeto de misión se ha movido a la página %d: %s. En una forma o aura, la barra de actitud del juego ocupa los botones donde estaba.
 El objeto de misión ya está en tu barra, página %d: %s.
 Clic derecho: el siguiente objeto de misión
 Objeto de misión: pulsa %s para usar %s, sobre tu objetivo cuando lo necesita. Es un botón de tu barra del mando, así que también funciona en combate.
@@ -1203,7 +1208,7 @@ compara lo que hay en pantalla con los ajustes (check all enumera cada fila)
 guarda una descripción de la interfaz de mando de este cliente (para solucionar problemas)
 mostrar esta lista
 los últimos errores del HUD, que se conservan también tras recargar (para informar de ellos)
-Todo
+Ordenado
 Armadura
 Armas
 Consumibles
@@ -1213,6 +1218,7 @@ Mejoras
 Inteligente
 Por tipo
 Como en tus bolsas
+Todo
 Equipo
 Componentes
 Otros
@@ -1351,14 +1357,19 @@ Te toca: %d para igualar, %d s
 Te toca: %d s
 Le toca a %s, %d s
 Pelea por cinco cartas comunes contra PNJ, por fichas. Pulsa izquierda y derecha para elegir cuántos se sientan contigo. Únete a un grupo o a una hermandad para jugar con tus amigos.
+Disputa por cinco cartas comunes contra jugadores PNJ, por fichas. Elige abajo cuántos se sientan contigo. Únete a un grupo o una hermandad para jugar con tus amigos.
 No hay ninguna mesa abierta. Pulsa A para abrir una para tu grupo, o para tu hermandad si no estás en un grupo. Cada jugador se sienta con una pulsación.
+No hay ninguna mesa abierta. Abre una abajo para tu grupo, o para tu hermandad si no estás en grupo. Cada jugador se sienta con un clic.
 Mesa de %s: %s. Pulsa A para sentarte.
+Mesa de %s: %s. Haz clic abajo para sentarte.
 Juegan todos los que se sientan. Pulsa A para repartir la primera mano.
+Juegan todos los que están sentados. Reparte la primera mano cuando estéis listos.
 Esperando a que se sienten los jugadores.
 Esperando a que %s reparta.
 Barajando con el número sellado de cada asiento.
 %s tiene todas las fichas.
 Te has quedado sin fichas. Pulsa A para empezar una partida nueva, con %d fichas cada uno.
+Te has quedado sin fichas. Empieza una partida nueva abajo, con %d fichas cada uno.
 mano %d
 Contra PNJ, puestas iniciales %d y %d%s
 Mesa de %s, puestas iniciales %d y %d%s
@@ -1445,6 +1456,7 @@ Sentándote…
 Te has quedado sin fichas: ves el resto de esta partida.
 Tu puesta está hecha. Esperando a los demás.
 Ajusta tu puesta con el d-pad y luego pulsa A para ponerla.
+Fija tu puesta con %s y %s y déjala en la mesa.
 No jugaste esta mano.
 Veintidós del goblin
 Fuera
@@ -1456,6 +1468,7 @@ El goblin: %d a la vista
 El goblin
 Bolsa del goblin: %d
 Ajusta tu puesta con el d-pad y luego pulsa A para repartir.
+Fija tu puesta con %s y %s y reparte.
 Los demás juegan sus manos.
 El goblin roba hasta superar la mejor mano en pie, o hasta pasarse.
 %d fichas y la moneda de la suerte
@@ -1489,7 +1502,9 @@ ronda %d
 Contra goblins
 Mesa de %s
 Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Pulsa izquierda y derecha para elegir cuántos goblins juegan. Únete a un grupo o a una hermandad para jugar con tus amigos.
+Puja por los huesos bajo todos los cubiletes, o di que la última puja es mentira. Los unos valen por todo. Elige abajo cuántos goblins juegan. Únete a un grupo o una hermandad para jugar con tus amigos.
 Juegan todos los que se sientan. Pulsa A para tirar la primera ronda.
+Juegan todos los que están sentados. Tira la primera ronda cuando estéis listos.
 Esperando a que %s tire.
 Tirando con el número sellado de cada asiento.
 Tu puja
@@ -1589,11 +1604,22 @@ Maldición del túnel
 Corriente de sanación
 Puñalada siniestra
 Bomba de fuego
+Ojo de múrloc
+Zarpa de gnoll
+Vela grande
+Corazón de huargo descolorido
+Colmillo Sangrapellejo
+Tanino de ogro
+Bolsa de canicas
+Frasco de gran mojo
+Poder juju
+Sudor de trol
 Juzgado: %d de ataque
 Juzgado: %d de ataque; tus ataques hacen %d más este turno
 Juzgado: cura %d
 Juzgado: +%d de energía, roba %d
 Juzgado: %d de ataque; pierde %d de energía el próximo turno
+Tira un dado:
 Tótem de tierra
 Tótem de fuego
 Tótem de agua
@@ -1756,6 +1782,8 @@ Tu última carta descartada vuelve a tu mano
 Tu fortaleza se repara lo que inflige
 Juega una carta al azar de su mazo por ti, gratis
 Una vez por partida
+Cuenta como múrloc
+Se queda entre turnos
 Nueva carta de Tinderbox: %s.
 Gana %d brasas o alcanza el nivel %d
 Consigue %d brasas
@@ -1773,14 +1801,23 @@ Se gana derrotando a %d %s (%d hasta ahora)
 kóbolds
 gnolls
 troggs
+trols
+huargos
+trols Sangrapellejo
+ogros Gordok
+trols Atal'ai
+fúrbolgs Nevada
 Derrota a %d %s
 O bien: %s con una ciudad goblin
 Derrota a un élite, raro o jefe entre los %s, o a %d de ellos
+Tinderbox: tenéis versiones distintas de ControllerCam. Los dos necesitáis la más nueva para jugar.
 Partida de Tinderbox %d: se jugó una carta que su jugador no tenía.
 Partida de Tinderbox %d: el HUD del anfitrión permitió una carta que rompe las reglas.
 Te toca en Tinderbox.
 %s abrió una mesa de Tinderbox. Escribe /cchud tinderbox para sentarte.
 Muñeco de tiro
+Clase
+Draft
 Jugar contra el Muñeco de tiro
 Quitar del draft
 Añadir al draft
@@ -1814,7 +1851,7 @@ No hay mascota en juego.
 Ya hay una trampa puesta.
 No tienes monedas suficientes para esta carta.
 No tienes hallazgos que gastar.
-Seis cartas de banda en un mazo como mucho.
+Las cartas comunes son como mucho la mitad de tu mazo.
 Entrante %d
 Entrante %d (%d embates)
 Todo ataque falla
@@ -1925,10 +1962,10 @@ Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d,
 %d de %d brasas para %s
 +%d brasas
 Carta nueva: %s
-Únete a un grupo o a una hermandad para jugar contra un amigo.
-Pulsa %s para jugar contra el Muñeco de tiro.
-%s para abrir una.
 No hay mesa abierta.
+Pulsa %s para jugar contra el Muñeco de tiro.
+Únete a un grupo o a una hermandad para jugar contra un amigo.
+%s para abrir una.
 %s para sentarte.
 Mesa de %s: %s.
 %s para empezar.
@@ -1942,22 +1979,29 @@ La partida termina en empate.
 %s gana la partida.
 Práctica
 partida %d, turno %d
-Mazo: %d de ataque, %d de bloqueo, %d de habilidad.
-%d de %d cartas en la colección. En el draft: %d de %d:
+Mazo: %d cartas, hasta %d más del draft.
+Clase %d, comunes %d.
+Llevas %d a cada draft: %d elegidas, el resto al azar.
 Activa la Guía de campo para ganar cartas.
+%d de ataque, %d de bloqueo, %d de habilidad.
 Cartas del draft:
-Cartas del draft
-Tu mazo
 Partida %d: cada jugada coincidió con los mazos sellados
 Partida %d: las jugadas no coincidieron con los mazos sellados
 Cogida por %s
 Traída por %s
+En el draft
 En el mazo x%d
 En el mazo
-En el draft
 Brasas %d
 Continuar
 Elegir carta
+Clic izquierdo para añadir una carta, clic derecho para quitarla
+Cartas anteriores
+Cartas siguientes
+Orden: tipo
+Orden: nombre
+Orden: energía
+Tu partida de práctica contra el Muñeco de tiro está como la dejaste.
 abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez a veinte cartas y las cartas que tomaron en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro, o abre una mesa para tu grupo o hermandad. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
 Arriba
 Abajo
@@ -2159,6 +2203,8 @@ Dónde
 Capturados aquí: %d
 Tipos encontrados aquí: %d
 Tuyo. Pulsa %s para usarlo.
+Tuyo. Haz clic en %s para usarlo.
+Usar este señuelo
 Los señuelos son para el juego de pesca, que está desactivado (/cchud fishgame on).
 Por nombre
 Por precio
@@ -2166,7 +2212,6 @@ Por precio
 Aguas en las que has pescado: %d
 Señuelo en uso: %s
 Aún no has sacado nada. Lleva una caña al agua.
-Usar este señuelo
 Unirte a la clasificación de tu hermandad
 Tus capturas, tus señuelos y la clasificación de tu hermandad están en la página Peces de la Guía de campo. La Guía de campo está desactivada: actívala en las opciones del HUD para verlos.
 Guía de campo: página Peces
@@ -2195,8 +2240,10 @@ destino desconocido
 calculado por la distancia
 primer vuelo en esta ruta: aprendiendo su duración
 aterrizando
-%s: unos %s, calculado por la distancia
-%s: unos %s
+Volando a %s - llegada %s hora del servidor (%s, calculado por la distancia)
+Volando a %s - llegada %s hora del servidor (%s)
+Volando a %s (%s, calculado por la distancia)
+Volando a %s (%s)
 %s: primer vuelo en esta ruta, tiempo desconocido
 En vuelo, destino desconocido
 %s: tiempo de vuelo aprendido, %s
@@ -2457,10 +2504,10 @@ ayer
 [Guía de campo] %s: entrada completa
 [Guía de campo] %s: sabes más
 Novedades de la guía de campo
-una línea en el chat cuando aprendes algo nuevo para tu guía de campo: la especie y el hogar de una criatura, sus costumbres, lo que lleva, un lugar nuevo. Se guarda hasta que termina el combate
-qué es y dónde vive
+una línea en el chat cuando aprendes algo nuevo para tu Guía de campo: el tipo y hogar de una criatura, sus costumbres, su botín, un lugar nuevo. Espera a que acabe un combate
+su tipo y hogar
 sus costumbres
-lo que lleva
+su botín
 más de su historia
 Élite
 Raro
@@ -2496,7 +2543,7 @@ aquí
 Parte %d de %d de su historia
 Lanza: %s
 Derrotarlas cambió tu reputación: %s
-Llevaba, de %d que despojaste: %s
+Despojado de %d: %s
 Tomado de su cuerpo: %s
 Vista por última vez
 %s Página siguiente
@@ -2532,7 +2579,7 @@ Conocidos: %d, %d de ellos visitados por ti
 Aún no hay ningún lugar. Cada zona en la que entres se anota aquí, con los lugares que encuentres dentro.
 conocida del todo
 parte %d de su historia
-ahora sabes: %s
+aprendido: %s
 %d derrotadas: %s
 encontrado: %s y %d más
 encontrado: %s
@@ -2639,9 +2686,14 @@ No compartido: los demás jugadores solo ven que %s tiene el HUD, su versión y 
 Tu HUD: versión %s.
 La conexión con los HUD de otros jugadores está desactivada, así que nadie puede ver tu MyPlace.
 Agrégame en MyPlace. Pulsa A para ver tus opciones debajo de esta línea: compartirlo o no, tus juegos favoritos y qué personajes tuyos están vinculados. Tu grupo ve un cambio al momento; tu hermandad, la próxima vez que entres.
+Apúntame en MyPlace. Haz clic para ver tus opciones debajo de esta línea: compartir o no, tus juegos favoritos y cuáles de tus personajes están vinculados. Tu grupo ve un cambio al momento; tu hermandad, la próxima vez que entres.
 Activado: los demás jugadores ven tus juegos favoritos, tus récords y los personajes que vinculaste. Desactivado: solo ven que tienes el HUD, su versión y los juegos que puede jugar, que una partida en mesa necesita.
 Tus juegos favoritos aparecen en tu MyPlace.
 Los personajes vinculados aparecen en el MyPlace de los otros como de un mismo jugador. Tus personajes solo se vinculan aquí, o mediante una nota de hermandad como «alt de Remy».
+Haz clic para abrirlo. Juega contra el Muñeco de tiro o abre una mesa para tu grupo o hermandad. Ganas cartas de criatura al derrotar criaturas, según las cuenta tu Guía de campo.
+Haz clic para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo o hermandad.
+Haz clic para abrirlo. El goblin siempre reparte y juega para ganarte. Toma una lección para aprender a llevar la cuenta.
+Haz clic para abrirlo. Juega contra goblins o abre una mesa para tu grupo o hermandad.
 juegos
 jugadores
 Preguntar quién anda cerca
@@ -2651,8 +2703,10 @@ Aún no se ha oído a nadie.
 Igual en todos tus personajes
 Compartir, juegos favoritos y personajes vinculados. Los récords son de esta cuenta, salvo las cartas de criatura, que gana cada personaje.
 Pulsa A para pedir a cada HUD a tu alcance que responda: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat, y el jugador se añade a esta lista.
+Haz clic para pedir respuesta a todos los HUD a tu alcance: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat y el jugador se añade a esta lista.
 Un HUD también envía un saludo cuando su jugador se une a tu grupo, o entra al juego mientras estás conectado.
 Pulsa A para pedir a su HUD que responda. La respuesta aparece en el chat, con la ruta que siguió.
+Haz clic para pedir respuesta a su HUD. La respuesta aparece en el chat, con el camino que siguió.
 La conexión con los HUD de otros jugadores está desactivada: actívala en las opciones para ver aquí a otros jugadores.
 Jugadores con el HUD oídos: %d (%d hace poco).  Estás en %s.
 un grupo y una hermandad
@@ -2709,9 +2763,25 @@ Opciones > AddOns > ControllerCam > HUD
 Cada parte del HUD tiene allí su interruptor. Una parte que desactives no se carga tras la siguiente recarga, así que no cuesta nada.
 Donde el juego tiene su propio ajuste, el HUD lo usa, así que los menús del juego y los del HUD siempre coinciden.
 Ábrelas con el engranaje en la parte superior de la guía de campo, o con /cchud config.
+Escribe /cchud guide para abrirla
+Escribe /cchud guide, o dale a la Guía de campo una tecla en Opciones > Asignación de teclas, en AddOns.
+Haz clic en una pestaña para ver su página y gira la rueda del ratón para bajar por la lista. Pulsa Esc para cerrarla.
+Ordena y mueve lo que señalas, con tus propias teclas
+Dale teclas a «Ordena tus bolsas», «Movimiento rápido» y «Acciones de objeto» en Opciones > Asignación de teclas, en AddOns.
+En un vendedor, el banco, un intercambio o el buzón, señala un objeto y pulsa tu tecla de Movimiento rápido. Una pulsación lo vende o lo guarda, sin menús.
+Con tu tecla de Acciones de objeto puedes probarte un objeto, marcarlo, ver sus detalles o destruirlo.
+Desplaza los textos largos con la rueda del ratón. La ventana del juego sigue funcionando por debajo.
+Un botón «Mazmorras» en el mapa del mundo
+Abre el mapa del mundo y haz clic en «Mazmorras», arriba: las mazmorras de la zona que miras, cada una con su mapa y sus jefes.
+Haz clic en «Mapa del mundo», o cierra el mapa, para volver; el mapa del juego no cambia.
+Con una caña en las manos, haz clic en el aviso para lanzar
+Con una caña de pescar en las manos, haz clic en el aviso, o pulsa tu tecla de Interactuar, para lanzar. Para enganchar el pez, pulsa Interactuar o haz clic derecho en el flotador.
+Con una tecla de Interactuar, púlsala dos veces seguidas para poner cebo en la caña.
+Haz clic en la línea bajo el aviso para guardar la caña y recuperar tus armas.
 (desactivado)
 Desactivado en tus opciones.
 Lo que el HUD añade al mando, y por qué. Esta página es siempre la última pestaña de la guía de campo.
+Lo que el HUD añade al juego, y por qué. Esta página es siempre la última pestaña de la Guía de campo.
 Opciones
 Mantén Select para abrir la guía de campo
 mantén el botón atrás (Select) medio segundo, o púlsalo con Start, para abrir o cerrar la guía de campo. El botón conserva su función en el juego: una pulsación corta funciona como siempre
@@ -2756,13 +2826,21 @@ los sonidos de libro del juego cuando la guía de campo se abre, se cierra y pas
 abrir o cerrar la guía de campo: las criaturas que has visto, los lugares que has recorrido, cada pez, hierba, mineral y piel, dónde se encuentra y cuánto paga, y lo que vale tu tiempo; con parte de un nombre, se abre en ese objeto, criatura o lugar
 No queda hueco libre en tus barras del mando. La macro de la Guía de campo está en tus macros: ponla donde quieras.
 Este juego no tiene barras de mando donde poner la Guía de campo. Ábrela con su macro o su asignación de tecla.
+No hay ningún botón libre en tus barras de acción. La macro de la Guía de campo está en tus macros: ponla donde quieras.
+No se ve ninguna barra de acción donde poner la Guía de campo. Ábrela desde tus bolsas, con /cchud guide o con su atajo de teclado.
 No cabe otra macro, así que la Guía de campo aún no tiene botón.
 No se pudo poner la Guía de campo en tu barra.
+La Guía de campo ya está en tu barra de acción, en %s.
+La Guía de campo ya está en tu barra de acción.
+La Guía de campo está en tu barra de acción, en %s.
+La Guía de campo está en tu barra de acción.
 La Guía de campo está en tu barra, página %d: %s.
 La Guía de campo ya está en tu barra, página %d: %s.
 Botón de la guía de campo en tu barra
-una vez en cada personaje, una macro de la guía de campo va al primer hueco libre de tus barras del mando; no se mueve ni se sobrescribe nada, y si la quitas se queda quitada (/cchud guidebar la vuelve a poner)
-pone el botón de la Guía de campo en el primer hueco libre de tus barras del mando (no se mueve ni se sobrescribe nada)
+una vez por personaje, una macro de la Guía de campo va al primer hueco libre de tus barras de mando, o con ratón y teclado a las barras de acción que ves; no se mueve ni se sustituye nada, y si la quitas no vuelve (/cchud guidebar la pone de nuevo)
+Botón de la Guía de campo en tus bolsas
+con ratón y teclado, un botón de la Guía de campo en tu ventana de bolsas: abre tus bolsas y haz clic en él (con un mando está en el menú de la ventana de bolsas, Y)
+pone el botón de la Guía de campo en el primer hueco libre de tus barras de mando, o con ratón y teclado en tus barras de acción (no se mueve ni se sustituye nada)
 Salón de los Señores Feudales
 Ruinas de Lordaeron
 Sitio de excavación: Los Humedales
@@ -2912,13 +2990,22 @@ Cuesta un %d%% menos que sus %s habituales: buen momento para comprar, si lo nec
 Cuesta un %d%% más que sus %s habituales: compra solo si lo necesitas ya; suele ser más barato.
 Más o menos sus %s habituales: un precio justo.
 Aún no se conoce un precio habitual: se calcula a partir de cada día que lees los precios de la casa.
+Haz clic otra vez para ver todas sus subastas, la más barata primero.
 Pulsa A para ver todas sus subastas, la más barata primero.
+Compras primero lo más barato: elige cuántos con - y +, y verás el precio antes de pagar.
 Compras primero lo más barato: elige cuántos con la cruceta, y ves el precio antes de pagar.
+Cómpralo ya o puja: con una puja es tuyo si nadie puja más antes de que termine.
 Pulsa A para comprarlo ya, o X para pujar en su lugar: será tuyo si nadie puja más antes de que acabe.
 Solo pujas: será tuyo si nadie puja más antes de que acabe.
+Haz clic en %s para quitarlo de tus favoritos.
+Quitar favorito
+Haz clic en %s para añadirlo a tus favoritos, la primera línea de la página de compra, y volver a comprarlo rápido.
+Añadir favorito
 Pulsa RB para quitarlo de tus favoritos.
 Pulsa RB para añadirlo a tus favoritos, la primera línea de la página Comprar, para volver a comprarlo rápido.
 La casa de subastas de este cliente no se puede explorar desde aquí.
+Elige un tipo de mercancía o haz clic en %s para buscar por nombre.
+Buscar
 Elige un tipo de mercancía o pulsa Y para buscar por nombre.
 %s: elige un tipo, o la primera línea para todo.
 Preguntando a la casa...
@@ -2931,7 +3018,6 @@ Ya no queda nada a la venta.
 %s: %d a la venta, los más baratos primero.
 Favoritos
 Comprado antes
-Buscar
 Preguntando el precio a la casa...
 No comprar
 Tienes %s: no es suficiente.
@@ -3241,6 +3327,9 @@ pide menos, o pon menos de una vez
 Deja de ponerlo
 los depósitos cuestan más de lo que da
 el resto puede seguir a la venta
+Leer todos los precios
+Ocultar lo guardado
+Mostrar lo guardado
 El Corredor
 Mercado
 El mando está en tus bolsas. Pulsa la cruceta para guardarlas y volver a usar el Mercado.
@@ -3256,6 +3345,7 @@ Cada visita una vela: verde cerró más alto, rojo más bajo
 Aún no hay historial de precios: lee la casa de subastas durante unos días.
 Solo un día de precios: la línea crece cada día que visitas la casa de subastas.
 Vendiendo
+No se publica nada hasta que hagas clic en el botón de publicar.
 No se publica nada hasta que pulses A.
 Pediría %s cada uno
 Pido %s cada uno, %s por los %d que sueltas; %d se quedan contigo
@@ -3302,6 +3392,7 @@ Cártel Bonvapor
 La venta en corto y los puts están a tu alcance.
 La próxima campana puede sonar en %d min, cuando leas la casa de subastas.
 La próxima campana suena cuando lees la casa de subastas.
+Para empezar, elige una casa en el tablero de abajo y haz clic en %s para negociar una acción suya.
 Para empezar, elige una casa en el tablero de abajo y pulsa A para negociar una acción.
 Precio
 sobre %d mercancías
@@ -3358,6 +3449,7 @@ Aún no has puesto nada desde aquí: lo que pones desde el Mercado se cuenta, y 
 Tu libro, amigo, lo mejor primero: %d de %d se venden bien.
 Tus ventas, lo mejor primero: %d de %d se venden bien.
 Unos %s ganados en total.
+Publicando %s: fija tu precio, cuántos y por cuánto tiempo, y haz clic en el botón de publicar.
 Publicar %s: elige precio, cantidad y duración, y luego pulsa A para publicarlo.
 Un tablero de práctica: nada de aquí toca tu cuenta de verdad.
 Solo dinero de juego: las fichas no compran nada fuera de este tablero.
@@ -3365,9 +3457,6 @@ Aún no has puesto nada desde aquí.
 No tienes subastas activas ni pujas.
 Venta rápida
 Paciente
-Leer todos los precios
-Ocultar lo guardado
-Mostrar lo guardado
 Páginas
 Línea
 Velas
@@ -3398,6 +3487,7 @@ otra persona
 Se vendió. El dinero llega a tu buzón, menos la comisión de la casa; aquí no hay nada que hacer.
 Otro vendedor pide %s, menos que tus %s, y los compradores se llevan primero lo más barato. Cancela y vuelve a publicarla por debajo si compensa perder el depósito; o espera, y la tuya se venderá cuando se vendan las suyas.
 Las tuyas son las más baratas, así que los compradores las ven primero: déjalas.
+Aún no se ha leído el precio de otro vendedor: lee todos los precios para ver si alguien pide menos.
 Aún no se ha leído el precio de otros vendedores: lee todos los precios (LB) para ver si alguien pide menos.
 Eres el mejor postor: si nadie puja más antes de que acabe, te llegará por correo.
 Alguien pujó más y tu dinero vuelve por correo. Puja de nuevo solo si aún te compensa.
@@ -3429,8 +3519,6 @@ Sugerido: %s (%s).
 Ver sus subastas
 Comprar %d por %s
 Comprar ya por %s
-Quitar favorito
-Añadir favorito
 %s: ya no está marcado para la casa de subastas
 %s: marcado para vender en la casa de subastas
 Aquí solo se puede comprar.
@@ -3683,6 +3771,7 @@ Lo bastante ligero para el viento. Bien.
 No queda ni un hueco. La basura daría %s: venderla hace sitio.
 No queda ni un hueco. Lo que no necesite en el camino puede esperar en el banco.
 Basura: %d, vale %s aquí. X para vender lo que he elegido, o Venta inteligente para todo.
+Basura: %d, vale %s aquí. Haz clic derecho en una para venderla, o usa Venta inteligente para todo.
 %d de estos van al banco: allí guardo más iguales, o los marqué. Deposita y entran.
 Solo quedan %d huecos. La basura daría %s en cualquier vendedor.
 Solo quedan %d huecos. Hora de vender o guardar en el banco unas cuantas cosas.

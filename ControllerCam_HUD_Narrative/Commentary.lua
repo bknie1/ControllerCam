@@ -264,6 +264,7 @@ end)
 -- while something greater is on show.
 function M.Say(r)
     if not (M.On() and r and (r.said or r.thought)) then return false end
+    if ns.InBattleground() then return false end                  -- (nothing said in a battleground)
     if Fighting() then
         if not M.waiting or r.rank >= M.waiting.rank then
             r.since = GetTime()

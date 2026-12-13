@@ -80,6 +80,8 @@ Flight game: sounds
 sounds from the game in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play at your Sound Effects volume
 Card games
 Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party or guild, and each player sits down with a press. At a table with others the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends
+Card games: table size
+how much of the screen the card and dice tables take, in percent; 100 fills it
 Card games: sounds
 sounds from the game at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party table, a chime when you win and a dull note when you lose. They play at your Sound Effects volume
 Dungeon maps
@@ -127,7 +129,9 @@ a player's full name on the unit frames and nameplates, last name included: Fait
 Health on the target bar
 the health left (12.3k) and the percent on the target and focus bars; a compact target shows the percent alone
 Sleepy while resting
-in an inn or a city, once you have stood still for about a minute, your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (a step or a fight wakes it)
+in an inn or a city, faint little z's drift up from your frame; stand still for about a minute and it dozes: the z's grow brighter and a soft moonlit glow breathes round it (a step or a fight wakes it)
+Marks over your bars
+over your health, your group's number in a raid; flagged for PvP, a faint glow round your bars, Alliance blue or Horde red
 Target
 Target of target
 Focus
@@ -706,6 +710,7 @@ Your bars can't be changed in a fight. Try again after it.
 Put down what you're holding first.
 The Quest Item could not be put on your bar.
 The quest item is on your bar, page %d: %s.
+The quest item moved to page %d: %s. In a form or aura the game's stance bar takes over the buttons it was on.
 The quest item is already on your bar, page %d: %s.
 Right-click: the next quest item
 Quest item: press %s to use %s, on your target when it needs one. It's a button on your gamepad bar, so it works in a fight too.
@@ -1203,7 +1208,7 @@ compare what is on screen with the settings (check all lists every row)
 save a description of this client's Gamepad UI (for troubleshooting)
 show this list
 the last errors in the HUD, kept after a reload too (to report them)
-All
+Sorted
 Armour
 Weapons
 Consumables
@@ -1213,6 +1218,7 @@ Upgrades
 Smart
 By type
 As in your bags
+All
 Equipment
 Reagents
 Other
@@ -1351,14 +1357,19 @@ Your turn: %d to match, %d s
 Your turn: %d s
 %s to act, %d s
 Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party or a guild to play with your friends.
+Squabble over five shared cards against NPC players, for tokens. Choose below how many sit with you. Join a party or a guild to play with your friends.
 No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press.
+No table is open. Open one below for your party, or for your guild when you are in no party. Each player sits down with a click.
 %s's table: %s. Press A to sit down.
+%s's table: %s. Click below to sit down.
 Everyone sitting down plays. Press A to deal the first hand.
+Everyone sitting down plays. Deal the first hand when you are ready.
 Waiting for players to sit down.
 Waiting for %s to deal.
 Shuffling with every seat's sealed number.
 %s has every token.
 You are out of tokens. Press A to start a new game, with %d tokens each.
+You are out of tokens. Start a new game below, with %d tokens each.
 hand %d
 Against NPC players, opening tosses %d and %d%s
 %s's table, opening tosses %d and %d%s
@@ -1445,6 +1456,7 @@ Sitting down…
 You are out of tokens: you watch the rest of this match.
 Your toss-in is down. Waiting for the others.
 Set your toss-in with the d-pad, then press A to put it down.
+Set your toss-in with %s and %s, then put it down.
 You sat this hand out.
 Goblin's Twenty-Two
 Out
@@ -1456,6 +1468,7 @@ The goblin: %d showing
 The goblin
 The goblin's purse: %d
 Set your toss-in with the d-pad, then press A to deal.
+Set your toss-in with %s and %s, then deal.
 The others play their hands.
 The goblin draws until it beats the best hand standing, or busts.
 %d tokens, and the Lucky Coin
@@ -1489,7 +1502,9 @@ round %d
 Against goblins
 %s's table
 Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party or a guild to play with your friends.
+Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Choose below how many goblins play. Join a party or a guild to play with your friends.
 Everyone sitting down plays. Press A to roll the first round.
+Everyone sitting down plays. Roll the first round when you are ready.
 Waiting for %s to roll.
 Rolling with every seat's sealed number.
 Your bid
@@ -1589,11 +1604,22 @@ Curse of the Tunnel
 Healing Stream
 Sinister Shank
 Firebomb
+Murloc Eye
+Gnoll Paw
+Large Candle
+Discolored Worg Heart
+Bloodscalp Tusk
+Ogre Tannin
+Bag of Marbles
+Flask of Big Mojo
+Juju Power
+Troll Sweat
 Judged: %d attack
 Judged: %d attack; your attacks do %d more this turn
 Judged: mend %d
 Judged: +%d energy, draw %d
 Judged: %d attack; they lose %d energy next turn
+Roll a die:
 Earth Totem
 Fire Totem
 Water Totem
@@ -1756,6 +1782,8 @@ Your last discarded card comes back to your hand
 Your Stronghold mends what it deals
 Plays a random card of their deck for you, free
 Once a match
+Counts as a Murloc
+Kept between turns
 New Tinderbox card: %s.
 Earn %d Embers, or reach level %d
 Earn %d Embers
@@ -1773,14 +1801,23 @@ Earned by defeating %d %s (%d so far)
 kobolds
 gnolls
 troggs
+trolls
+worgs
+Bloodscalp trolls
+Gordok ogres
+Atal'ai trolls
+Winterfall furbolgs
 Defeat %d %s
 Or: %s with a goblin town
 Defeat an elite, rare or boss among the %s, or %d of them
+Tinderbox: you have different versions of ControllerCam. Both of you need the newest one to play.
 Tinderbox match %d: a card was played that its player did not hold.
 Tinderbox match %d: the host's HUD allowed a card that breaks the rules.
 Your turn at Tinderbox.
 %s opened a Tinderbox table. Type /cchud tinderbox to sit down.
 Target Dummy
+Class
+Draft
 Play the Target Dummy
 Remove from draft
 Add to draft
@@ -1814,7 +1851,7 @@ No pet in play.
 A trap is set already.
 Not enough coin for this card.
 No find to spend.
-Six band cards in a deck at most.
+Common cards are half your deck at most.
 Incoming %d
 Incoming %d (%d swings)
 Every attack misses
@@ -1925,10 +1962,10 @@ Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first
 %d of %d Embers for %s
 +%d Embers
 New card: %s
-Join a party or a guild to play a friend.
-Press %s to play the Target Dummy.
-%s to open one.
 No table open.
+Press %s to play the Target Dummy.
+Join a party or a guild to play a friend.
+%s to open one.
 %s to sit down.
 %s's table: %s.
 %s to start.
@@ -1942,22 +1979,29 @@ The match ends even.
 %s wins the match.
 Practice
 match %d, turn %d
-Deck: %d attack, %d block, %d ability.
-%d of %d cards in collection. Drafting %d of %d:
+Deck: %d cards, up to %d more from the draft.
+Class %d, common %d.
+You bring %d to each draft: %d chosen, the rest at random.
 Switch on the Field Guide to earn cards.
+%d attack, %d block, %d ability.
 Draft pool:
-Draft cards
-Your deck
 Match %d: every play matched the sealed decks
 Match %d: the plays did not match the sealed decks
 Taken by %s
 Brought by %s
+In draft
 In deck x%d
 In deck
-In draft
 Embers %d
 Continue
 Pick a card
+Left-click a card to add it, right-click to take it out
+Earlier cards
+Later cards
+Sort: kind
+Sort: name
+Sort: energy
+Your practice match against the Target Dummy is as you left it.
 open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them
 Top
 Bottom
@@ -2159,6 +2203,8 @@ Where
 Landed here: %d
 Kinds found here: %d
 Yours. Press %s to use it.
+Yours. Click %s to use it.
+Use this lure
 The lures are for the fishing game, which is off (/cchud fishgame on).
 By name
 By price
@@ -2166,7 +2212,6 @@ By price
 Waters fished: %d
 Lure in use: %s
 Nothing landed yet. Take a pole to the water.
-Use this lure
 Join your guild's board
 Your catches, your lures and your guild's board are on the Field Guide's Fish page. The Field Guide is off: switch it on in the HUD's options to see them.
 Field Guide: Fish page
@@ -2195,8 +2240,10 @@ destination unknown
 a guess from the distance
 first flight on this route: learning its time
 landing
-%s: about %s, a guess from the distance
-%s: about %s
+Flying to %s - ETA %s server time (%s, a guess from the distance)
+Flying to %s - ETA %s server time (%s)
+Flying to %s (%s, a guess from the distance)
+Flying to %s (%s)
 %s: first flight on this route, time unknown
 On a flight, destination unknown
 %s: flight time learned, %s
@@ -2457,10 +2504,10 @@ yesterday
 [Field Guide] %s: entry complete
 [Field Guide] %s: more learned
 Field Guide news
-a line in chat when you learn something new for your Field Guide: a creature's kind and home, its habits, what it carries, a new place. Held until a fight is over
-what it is and where it lives
+a line in chat when you learn something new for your Field Guide: a creature's kind and home, its habits, its loot, a new place. Held until a fight is over
+its kind and home
 its habits
-what it carries
+its loot
 more of their story
 Elite
 Rare
@@ -2496,7 +2543,7 @@ here
 Part %d of %d of their story
 Casts: %s
 Defeating them changed your standing: %s
-Carried, of %d you looted: %s
+Looted from %d: %s
 Taken from its body: %s
 Last seen
 %s Next Page
@@ -2532,7 +2579,7 @@ Known: %d, %d of them visited by you
 No place yet. Every zone you walk into goes in here, with the places you find within it.
 known fully
 part %d of their story
-now known: %s
+learned %s
 %d kills: %s
 found: %s and %d more
 found: %s
@@ -2639,9 +2686,14 @@ Not shared: other players see only that %s has the HUD, its version and the game
 Your HUD: version %s.
 Talking to other players' HUDs is off, so nobody can see your MyPlace.
 Add me on MyPlace. Press A for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in.
+Add me on MyPlace. Click it for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in.
 On: other players see your favourite games, your high scores and the characters you linked. Off: they see only that you have the HUD, its version and the games it can play, which a game at a table needs.
 Your favourite games show on your MyPlace.
 Linked characters show on each other's MyPlace as one player's. Your characters are linked only here, or by a guild note such as “alt of Remy”.
+Click it to open it. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them.
+Click it to open it. Play against NPC players, or open a table for your party or guild.
+Click it to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally.
+Click it to open it. Play against goblins, or open a table for your party or guild.
 games
 players
 Ask who is around
@@ -2651,8 +2703,10 @@ None heard yet.
 The same on all your characters
 Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns.
 Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list.
+Click it to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list.
 A HUD also sends a hello when its player joins your group, or logs in while you are on.
 Press A to ask their HUD to answer. The answer appears in chat, with the route it took.
+Click it to ask their HUD to answer. The answer appears in chat, with the route it took.
 Talking to other players' HUDs is off: switch it on in the options to see other players here.
 Players with the HUD heard: %d (%d lately).  You are in %s.
 a group and a guild
@@ -2709,9 +2763,25 @@ Options > AddOns > ControllerCam > HUD
 Every part of the HUD has a switch there. A part you switch off is not loaded after the next reload, so it costs nothing.
 Where the game has its own setting, the HUD uses it, so the game's menus and the HUD's always match.
 Open them with the gear at the top of the Field Guide, or with /cchud config.
+Type /cchud guide to open it
+Type /cchud guide, or give Field Guide a key in the game's Options > Keybindings, under AddOns.
+Click a tab to turn to its page, and turn the mouse wheel to move down the list. Press Esc to close it.
+Sort them and move what you point at, with keys of your own
+Give Sort your bags, Quick move and Item actions keys in Options > Keybindings, under AddOns.
+At a vendor, the bank, a trade or the mailbox, point at an item and press your Quick move key. One press sells or banks it, with no menu.
+With your Item actions key you can try an item on, mark it, see its details or destroy it.
+Scroll long text with the mouse wheel. The game's window still works underneath.
+A Dungeons button on the world map
+Open the world map and click Dungeons along the top: the dungeons of the zone you look at, each with its map and bosses.
+Click World map, or close the map, to go back; the game's map is unchanged.
+With a pole in your hands, click the prompt to cast
+With a fishing pole in your hands, click the prompt, or press your Interact key, to cast. To hook the fish, press Interact or right-click the float.
+With an Interact key, press it twice quickly to put bait on the pole.
+Click the line under the prompt to put the pole away and take your weapons back.
 (off)
 Switched off in your options.
 What the HUD adds to the controller, and why. This page is always the Field Guide's last tab.
+What the HUD adds to the game, and why. This page is always the Field Guide's last tab.
 Options
 Hold Select to open the Field Guide
 hold the back button (Select) for half a second, or press it with Start, to open or close the Field Guide. The button keeps its game binding: a short press works as usual
@@ -2756,13 +2826,21 @@ the game's book sounds as the Field Guide opens, closes and turns a page, and a 
 open or close the Field Guide: the creatures you met, the places you walked, every fish, herb, ore and hide, where each is found and what it pays, and what is worth your time; with a piece of a name, it opens at that item, creature or place
 No empty place on your gamepad bars. The Field Guide macro is in your macros: put it where you like.
 This game has no gamepad bars to put the Field Guide on. Open it with its macro or key binding.
+No empty button on your action bars. The Field Guide macro is in your macros: put it where you like.
+No action bar in sight to put the Field Guide on. Open it from your bags, with /cchud guide, or with its key binding.
 No room for another macro, so the Field Guide has no button yet.
 The Field Guide could not be put on your bar.
+The Field Guide is already on your action bar, on %s.
+The Field Guide is already on your action bar.
+The Field Guide is on your action bar, on %s.
+The Field Guide is on your action bar.
 The Field Guide is on your bar, page %d: %s.
 The Field Guide is already on your bar, page %d: %s.
 Field Guide button on your bar
-once on each character, a Field Guide macro goes into the first empty place on your gamepad bars; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)
-put the Field Guide's button on the first empty place of your gamepad bars (nothing on them is moved or written over)
+once on each character, a Field Guide macro goes into the first empty place on your gamepad bars, or with mouse and keyboard on the action bars you can see; nothing on them is moved or written over, and if you take it off it stays off (/cchud guidebar puts it there again)
+Field Guide button on your bags
+with mouse and keyboard, a Field Guide button on your bag window: open your bags and click it (with a controller it is in the bag window's menu, Y)
+put the Field Guide's button on the first empty place of your gamepad bars, or with mouse and keyboard your action bars (nothing on them is moved or written over)
 Hall of Thanes
 Ruins of Lordaeron
 Excavation Site: Wetlands
@@ -2912,13 +2990,22 @@ It costs %d%% less than its usual %s: a good time to buy, if you need it.
 It costs %d%% more than its usual %s: buy only if you need it now; it is usually cheaper.
 About its usual %s: a fair price.
 No usual price known yet: one is worked out from each day you read the house's prices.
+Click it again to see every auction of it, cheapest first.
 Press A to see every auction of it, cheapest first.
+You buy the cheapest first: choose how many with - and +, and you see the price before you pay.
 You buy the cheapest first: choose how many with the d-pad, and you see the price before you pay.
+Buy it out now, or bid instead: with a bid it is yours if no one bids more before it ends.
 Press A to buy it out now, or X to bid instead: it is yours if no one bids more before it ends.
 Bids only: it is yours if no one bids more before it ends.
+Click %s to take it off your favourites.
+Remove favourite
+Click %s to add it to your favourites, the first line of the Buy page, to buy it again quickly.
+Add favourite
 Press RB to take it off your favourites.
 Press RB to add it to your favourites, the first line of the Buy page, to buy it again quickly.
 This client's auction house cannot be browsed from here.
+Choose a kind of goods, or click %s to search by name.
+Search
 Choose a kind of goods, or press Y to search by name.
 %s: choose a kind, or the first line for all of it.
 Asking the house...
@@ -2931,7 +3018,6 @@ None of it is up any more.
 %s: %d for sale, cheapest first.
 Favourites
 Bought before
-Search
 Asking the house for the price...
 Don't buy
 You have %s: not enough.
@@ -3241,6 +3327,9 @@ ask less, or post fewer at a time
 Stop posting it
 the deposits cost more than it brings
 the rest may still be up
+Read all prices
+Hide kept
+Show kept
 The Broker
 Market
 The controller is on your bags. Press the d-pad to put them away and use the Market again.
@@ -3256,6 +3345,7 @@ Each visit a candle: green closed higher, red lower
 No price history yet: read the auction house on a few days.
 One day of prices so far: the line grows each day you visit the auction house.
 Selling
+Nothing is posted until you click the post button.
 Nothing is posted until you press A.
 Would ask %s each
 Asking %s each, %s for the %d you let go; %d stay with you
@@ -3302,6 +3392,7 @@ Steamwheedle Cartel
 Short selling and puts are open to you.
 The next bell can ring in %d min, when you read the auction house.
 The next bell rings when you read the auction house.
+To begin, choose a house on the board below and click %s to trade a share of it.
 To begin, choose a house on the board below and press A to trade a share of it.
 Price
 on %d goods
@@ -3358,6 +3449,7 @@ Nothing posted from here yet: what you post from the Market is counted, and what
 Your book, friend, best first: %d of %d sell well.
 Your sales, best first: %d of %d sell well.
 About %s earned in all.
+Posting %s: set your price, how many and how long, then click the post button.
 Posting %s: set your price, how many and how long, then press A to post it.
 A practice board: nothing here touches your real account.
 Play money only: chits buy nothing outside this board.
@@ -3365,9 +3457,6 @@ Nothing posted from here yet.
 None of yours are up, and you have no bids.
 Quick sale
 Patient
-Read all prices
-Hide kept
-Show kept
 Pages
 Line
 Candles
@@ -3398,6 +3487,7 @@ someone else
 It sold. The money comes to your mailbox, less the house's cut; nothing to do here.
 Another seller asks %s, under your %s, and buyers take the cheapest first. Cancel and post it again under theirs if that is worth losing the deposit; or wait, and yours sell once theirs have.
 Yours are the cheapest up, so buyers see them first: leave them up.
+No other seller's price read yet: read all prices to see whether anyone asks less.
 No other seller's price read yet: read all prices (LB) to see whether anyone asks less.
 You are the highest bidder: if no one bids more before it ends, it comes to you by mail.
 Someone bid more, and your money comes back by mail. Bid again only if it is still worth it to you.
@@ -3429,8 +3519,6 @@ Suggested: %s (%s).
 See its auctions
 Buy %d for %s
 Buy out for %s
-Remove favourite
-Add favourite
 %s: no longer marked for the auction house
 %s: marked to sell at the auction house
 Buying is the only trade open here.
@@ -3683,6 +3771,7 @@ Light enough for the wind. Good.
 Not a slot to spare. The junk would fetch %s: selling it makes room.
 Not a slot to spare. Anything I won't need on the road can wait in the bank.
 Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot.
+Junk: %d, worth %s here. Right-click one to sell it, or Smart sell for the lot.
 %d of these belong in the bank: I keep more of the same there, or I marked them. Deposit, and in they go.
 Only %d slots left. The junk would fetch %s at any vendor.
 Only %d slots left. Time to sell or bank a few things.

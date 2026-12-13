@@ -149,7 +149,7 @@ local LAYOUT = {
     { page = "Your frames", groups = {
         { head = "Your bars", "Player frame", "Vertical bars", "verticalIdle", "followZoom", "idle", "Pet bar", "petMood", "petAlert",
           "ammoAlert", "ammoLow",
-          "Personal Resource Display", "breathBar", "swingTimer", "The game's swing timer bars", "sleepy" },
+          "Personal Resource Display", "breathBar", "swingTimer", "The game's swing timer bars", "playerMarks", "sleepy" },
         { head = "In a fight", "combatAlpha", "alertHealth", "alertPower", "playerShake" },
         { head = "Health bars", "classColors", "combatColors", "shieldBars", "wards", "healColors", "healerNames",
           "hotVines" },
@@ -207,7 +207,7 @@ local LAYOUT = {
         { head = "Chat window", "chat", "chatSize", "chatFade", "chatTime", "chatLinks" },
         { head = "Names in chat", "Class colours for names in chat" },
         { head = "Channels", "chatNotices", "comm", "updateNotice" },
-        { head = "Card games", "cardTable", "cardSound" },
+        { head = "Card games", "cardTable", "tableSize", "cardSound" },
         { head = "Filters", "chatSpam", "chatAds" },
         { head = "Error messages", "quietErrors", "quietNotReady", "quietFocus" },
     } },
@@ -244,7 +244,7 @@ local LAYOUT = {
     { page = "Fishing and professions", groups = {
         { head = "Fishing", "fishMode", "fishing", "fishBig", "fishRecast", "fishBait", "fishHideBars", "fishJournal",
           "fishPanel", "fishGame", "fishJournalKey", "guildFish" },
-        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideChord", "guideMacro", "guideNews", "guideSound", "guideLook", "guideFills", "guideFullText", "guideScale" },
+        { head = "Professions", "skillPlan", "skillBank", "fieldGuide", "guideChord", "guideMacro", "guideBagButton", "guideNews", "guideSound", "guideLook", "guideFills", "guideFullText", "guideScale" },
     } },
     { page = "Accessibility", groups = {
         { "reduceMotion" },

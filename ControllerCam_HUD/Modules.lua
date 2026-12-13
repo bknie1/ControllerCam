@@ -37,7 +37,7 @@ local MODULES = {
                    "abilityRumble" },
       keys = { momentPlace = 1 },
       commands = { "momentplace", "momenttest" } },
-    { addon = "ControllerCam_HUD_Bags", switches = { "bagWindow" }, keys = { bagOrder = 1 }, commands = { "bagorder" } },
+    { addon = "ControllerCam_HUD_Bags", switches = { "bagWindow" }, keys = { bagOrder = 2 }, commands = { "bagorder" } },
     { addon = "ControllerCam_HUD_Market", switches = { "ahPanel" },
       keys = { ahVoice = true, ahShowKept = false, ahCandles = false, ahTicker = true, ahFirst = true, ahExchange = true,
                ahBagsAway = true },
@@ -68,8 +68,8 @@ local MODULES = {
       commands = { "flightorbit", "flightplay", "flightrider", "flightscores", "flightweather", "guildflight", "routes" },
       bindings = { "ControllerCamHUD_FlightGame" } },
     { addon = "ControllerCam_HUD_Guide", switches = { "fieldGuide" }, keys = { guideFills = false, guideScale = 1, guideFullText = 1.6, guideLook = 1, guideMacro = true, guideNews = true,
-                                                                       guideChord = true, guideSound = true },
-      commands = { "basics", "guide", "guidebar", "guidechord", "guidefull", "guidelook", "guidemacro", "guidenews",
+                                                                       guideChord = true, guideSound = true, guideBagButton = true },
+      commands = { "basics", "guide", "guidebar", "guidebagbutton", "guidechord", "guidefull", "guidelook", "guidemacro", "guidenews",
                    "guidesize", "guidesound", "guidetext" },
       bindings = { "ControllerCamHUD_FieldGuide" } },
     { addon = "ControllerCam_HUD_Maps", switches = { "dungeonMaps" }, keys = { dungeonMapsInline = false },
@@ -316,6 +316,12 @@ ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
     tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party or guild, and each player sits down with a press. At a table with others the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",
+})
+
+ns.RegisterSetting({
+    key = "tableSize", kind = "number", default = 1, min = 0.5, max = 1, percent = true, command = "tablesize",
+    section = "Quests, chat and map", label = "Card games: table size",
+    tip = "how much of the screen the card and dice tables take, in percent; 100 fills it",
 })
 
 ns.RegisterSetting({

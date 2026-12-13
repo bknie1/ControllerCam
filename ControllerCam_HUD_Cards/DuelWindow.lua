@@ -1,6 +1,6 @@
 -- ControllerCam HUD: Tinderbox, the card game (the window). /cchud tinderbox (or /cchud duel), or its key binding.
 -- It opens in the table window of TableUI.lua (U.Window: the look every table game shares), over the whole screen
--- (frame.full: the game needs the room more than the chat does), on a leather table (U.Leather). The game's name is
+-- as every table is, on a leather table (U.Leather). The game's name is
 -- across the top, what the buttons do along the bottom, and the game in the body between, laid out each time it
 -- changes (W:Layout) so nothing runs into anything else, at any size of text:
 --   * the left column is yours and the right one theirs: a frame drawn as the HUD draws a unit (the Stronghold as
@@ -32,7 +32,7 @@ local W = { row = {}, backs = {} }
 ns.DuelWindow = W
 local F = ns.DuelFighters
 
-W.KEYS = { "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD2", "ESCAPE" }
+W.KEYS = { "PADDLEFT", "PADDRIGHT", "PADDUP", "PADDDOWN", "PADLSHOULDER", "PADRSHOULDER", "PAD2", "ESCAPE" }
 W.ACT = { a = "PAD1", x = "PAD3", y = "PAD4" }
 W.MAX_SHOWN = 10        -- cards in the row at most (a hand is squeezed to fit; the lobby shows W.LOBBY_SHOWN)
 W.SHOWN = 6
@@ -71,6 +71,7 @@ W.FROM_THEM, W.FROM_YOU = { 0, 90 }, { 0, -110 }   -- where a card played flies 
 W.GLASS = { size = 30, top = { 0.181, 0.484 }, bottom = { 0.516, 0.819 } }
 W.HURRY = 10            -- seconds left at which your turn's time turns red (and sounds, once)
 W.HARD = 8              -- a hit for this much is a heavy one (the fighter staggers)
+W.HIT_GAP = 0.6                          -- (seconds between one card's swing landing and the next)
 local GOLD = "|cffffd24d"
 W.BLUE, W.RED, W.GREEN = { 0.55, 0.8, 1 }, { 1, 0.4, 0.35 }, { 0.45, 0.9, 0.45 }
 W.STEEL, W.SPELL, W.SAND = { 1, 0.62, 0.38 }, { 0.62, 0.72, 1 }, { 0.96, 0.8, 0.42 }
@@ -104,8 +105,10 @@ local SET_COLOURS = {
     pack = { 0.55, 0.38, 0.2 }, dragon = { 0.75, 0.2, 0.15 }, demon = { 0.5, 0.2, 0.6 }, elemental = { 0.2, 0.55, 0.8 },
     giant = { 0.45, 0.42, 0.38 }, scourge = { 0.25, 0.45, 0.9 }, bandit = { 0.6, 0.15, 0.15 },
     murloc = { 0.15, 0.6, 0.5 }, goblin = { 0.85, 0.25, 0.15 }, trade = { 0.8, 0.62, 0.15 },
+    goods = { 0.52, 0.47, 0.38 },
 }
-local BAND_COLOURS = { kobold = { 0.62, 0.52, 0.32 }, gnoll = { 0.55, 0.42, 0.3 }, trogg = { 0.5, 0.5, 0.48 } }
+local BAND_COLOURS = { kobold = { 0.62, 0.52, 0.32 }, gnoll = { 0.55, 0.42, 0.3 }, trogg = { 0.5, 0.5, 0.48 },
+                       goods = { 0.52, 0.47, 0.38 } }
 
 -- A card, as the face draws it (now: what it would do if played this moment, D.Preview: a number that is not the
 -- printed one is written as it stands, green for more and red for less)
@@ -113,7 +116,7 @@ function W.Info(key, class, now)
     local c = D.CARDS[key]
     if not c then return nil end
     local set, band = D.SET_OF[key], D.BAND_OF[key]
-    local colour = set and SET_COLOURS[set.key] or (band and BAND_COLOURS[band.key])
+    local colour = set and SET_COLOURS[set.key] or (band and BAND_COLOURS[band.goods and "goods" or band.key])
         or ((key ~= "strike" and key ~= "guard") and ClassColour(class) or nil)
     return { name = D.Name(key), cost = c.cost, text = D.Text(key, now), icon = D.Icon(key), colour = colour,
              now = now and ((now.attack or 0) .. "/" .. (now.block or 0)) or nil }
@@ -287,7 +290,6 @@ end
 
 local function Build()
     frame = U.Window("ControllerCamHUD_DuelWindow", L["Tinderbox"], W, function() W:Clock() end)
-    frame.full = true                                       -- (the whole screen: U.Fit)
     local body = frame.body
     frame.field = U.Leather(frame)                          -- (a leather table on a wooden window)
 
@@ -296,6 +298,11 @@ local function Build()
     F.Pair(W.mine.fighter, W.them.fighter)
     frame.tabs = U.Text(frame, "label", "RIGHT")            -- (the lobby's tabs, across the top: LB / RB)
     frame.tabs:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -U.PAD, -U.PAD - 4)
+    frame.tabMeasure = U.Text(frame, "label", "LEFT")        -- never seen: measures a tab's name
+    frame.tabMeasure:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
+    frame.tabMeasure:SetAlpha(0)
+    if frame.EnableMouseWheel then frame:EnableMouseWheel(true) end
+    frame:SetScript("OnMouseWheel", ns.Protect(function(_, delta) W:Scroll(-delta) end))
     for i = 1, W.BACKS do                                  -- (their hand, face down, held up across the top)
         local c = U.PlayCard(body, "large")
         U.Glide(c, true)
@@ -334,7 +341,9 @@ local function Build()
         local c = U.PlayCard(body, "large")
         U.Glide(c, true)
         c:EnableMouse(true)
-        c:SetScript("OnMouseUp", ns.Protect(function() W:Click(i) end))
+        c:SetScript("OnMouseUp", ns.Protect(function(_, button) W:Click(i, button) end))
+        c:SetScript("OnEnter", ns.Protect(function() c.hover = true; W.Light(c) end))   -- (lit under the cursor)
+        c:SetScript("OnLeave", ns.Protect(function() c.hover = nil; W.Light(c) end))
         c.lit = c:CreateTexture(nil, "BACKGROUND", nil, -2)   -- (the picked card: a gold light round it)
         c.lit:SetTexture(ns.media.soft)
         c.lit:SetVertexColor(U.COLOURS.gold[1], U.COLOURS.gold[2], U.COLOURS.gold[3], 0.9)
@@ -359,7 +368,7 @@ local function Build()
     W.spot.did:SetPoint("TOP", W.spot.card, "BOTTOM", 0, -6)
     over:Hide()
     W.summon = F.NewSummon(body)
-    W.streak = F.Streak(body)
+    W.fx = ns.DuelEffects.New(body)                       -- (each card's own effect, over all of it)
 
     U.Keys(W, "Duel", W.KEYS, frame)                      -- (A, X and Y bound only while they have a use)
     frame:Hide()
@@ -373,6 +382,7 @@ function W:Step(dt)
         if s then F.Step(s.fighter, dt) end
     end
     F.SummonStep(W.summon, dt)
+    ns.DuelEffects.Step(W.fx, dt)
     local spot = W.spot
     if spot and spot.at then
         local a = ns.Envelope(Now() - spot.at, W.SPOT.fadeIn, W.SPOT.hold, W.SPOT.out)
@@ -596,6 +606,10 @@ function W:Layout()
     local room = (W.rowX1 or x1) - x0
     local function Wide(fs) return (fs:GetText() or "") ~= "" and (ns.Plain(fs:GetStringWidth()) or 0) or 0 end
     frame.label:SetWidth(0)
+    if frame.labelFull then                                -- (the deck's total always; what follows it where it fits)
+        frame.label:SetText(frame.labelFull)
+        if Wide(frame.label) + Wide(frame.more) + 14 > room then frame.label:SetText(frame.labelShort) end
+    end
     local stacked = Wide(frame.label) + Wide(frame.more) + 14 > room      -- (too long for one line: the count over it)
     frame.label:ClearAllPoints()
     frame.label:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", x0, lineY)
@@ -755,11 +769,17 @@ function W:Clock()
     local t = D.Table()
     local names = t and t.seats or {}
     local mine = D.MyTurn() or D.MyPick()
-    local low = mine and left <= W.HURRY
+    local practice = D.practice and not D.practiceClock
+    local low = mine and left <= W.HURRY and not practice
     local secs = "  " .. (low and Colour(W.RED, L["%d s"]:format(left)) or L["%d s"]:format(left))
-    W.clock = { left = v.left, at = v.at, all = v.phase == "draft" and D.PICK or D.TURN, mine = mine }
-    Sand(g, left / W.clock.all, low)
-    g:Show()
+    if practice then                                      -- (against the dummy: no clock; take your time)
+        secs, W.clock = "", nil
+        g:Hide()
+    else
+        W.clock = { left = v.left, at = v.at, all = v.phase == "draft" and D.PICK or D.TURN, mine = mine }
+        Sand(g, left / W.clock.all, low)
+        g:Show()
+    end
     if v.phase == "draft" then
         frame.turn:SetText(D.MyPick() and (GOLD .. L["Your pick"] .. "|r" .. secs)
             or (L["%s picks"]:format(names[v.f.draft.next] or "?") .. secs))
@@ -785,7 +805,7 @@ local WHY = {
     traps = L["A trap is set already."],
     coin = L["Not enough coin for this card."],
     finds = L["No find to spend."],
-    bandFull = L["Six band cards in a deck at most."],
+    commonFull = L["Common cards are half your deck at most."],
 }
 function W.WHY_OF(why) return WHY[why] end
 
@@ -968,6 +988,10 @@ function W.Did(play)
     local c = D.CARDS[play.key] or {}
     local did = {}
     local function Add(s) did[#did + 1] = s end
+    if play.face and c.rollTable then                     -- (a die picked what it did: that face, as its card)
+        Add(L["rolled %s"]:format(play.face))
+        c = c.rollTable[play.face] or {}
+    end
     local rolled = 0
     if play.rolls then
         local faces = {}
@@ -1088,6 +1112,22 @@ function W:ActPlay(play, sideOf)
     end
 end
 
+-- ... and the card's own effect (DuelEffects.lua): what it is as it is played, and what came of it (a card stolen
+-- and played, a trap sprung, block smashed, coin taken, a mend)
+function W:PlayEffects(play, sideOf, secret)
+    local E = ns.DuelEffects
+    local from, to = sideOf(play.who).fighter, sideOf(3 - play.who).fighter
+    local c = D.CARDS[play.key] or {}
+    E.Cast(W.fx, play.key, from, to, 0, secret)
+    if secret then return end
+    if play.stole then E.Cast(W.fx, play.stole.key, from, to, 0.8) end
+    if play.sprung then E.Action(W.fx, "trap", from, to, 0.5) end
+    if play.stripped then E.Action(W.fx, "shatter", to, from, 0.4, "frost") end
+    if play.bought then E.Take(W.fx, play.bought, from) end
+    if play.plundered or play.ruined then E.Action(W.fx, "coins", to, from, 0.3, "gold") end
+    if (play.mended or 0) > 0 and not (c.heal or c.mend or c.leech) then E.Action(W.fx, "heal", from, to, 0.4, "nature") end
+end
+
 -- A card they played, large over the field for a moment, with what it did under it
 function W:Spotlight(play, class, secret)
     local spot = W.spot
@@ -1117,23 +1157,34 @@ function W:FlashLanded(l, sideOf)
     if l.thorns > 0 then back[#back + 1] = Colour(W.RED, L["-%d thorns"]:format(l.thorns)) end
     if l.mended > 0 then back[#back + 1] = Colour(W.GREEN, ("+%d"):format(l.mended)) end
     local to, from = sideOf(l.who), sideOf(3 - l.who)
-    local spell = false
-    for _, hit in ipairs(l.hits) do spell = spell or Spell(hit.key) end
-    local kind, colour = spell and "burst" or "slash", spell and W.SPELL or W.STEEL
-    F.Strike(W.streak, from.fighter, to.fighter, kind, colour, function()
-        if l.dealt > 0 then
-            F.Struck(to.fighter, kind, colour, l.dealt >= W.HARD)
-            ns.FX.Jolt(to.frame, to.flip and 7 or -7, 0, 0.26)
-        elseif l.blocked > 0 then
-            F.Act(to.fighter, "block")
-            F.Impact(to.fighter, "burst", W.BLUE)
-        elseif l.missed > 0 then
-            F.Act(to.fighter, "dodge")
+    -- each card's swing in turn, so it is seen what every one of them does; the sums are said with the last
+    local E = ns.DuelEffects
+    for i, hit in ipairs(l.hits) do
+        local spell = Spell(hit.key)
+        local kind, colour = spell and "burst" or "slash", spell and W.SPELL or W.STEEL
+        local after, last = (i - 1) * W.HIT_GAP, i == #l.hits
+        local function Arrive()
+            if (hit.dealt or 0) > 0 then
+                F.Struck(to.fighter, kind, colour, hit.dealt >= W.HARD)
+                ns.FX.Jolt(to.frame, to.flip and 7 or -7, 0, 0.26)
+            elseif hit.missed then
+                F.Act(to.fighter, "dodge")
+            elseif (hit.blocked or 0) > 0 or hit.soaked then
+                F.Act(to.fighter, "block")
+                F.Impact(to.fighter, "burst", W.BLUE)
+            end
+            if (hit.thorns or 0) > 0 then F.Glow(from.fighter, W.RED, 0.5) end
+            if last then
+                Flash(to, on)
+                Flash(from, back)
+            end
         end
-        if l.thorns > 0 then F.Glow(from.fighter, W.RED, 0.5) end
-        Flash(to, on)
-        Flash(from, back)
-    end)
+        if ns.Calm() then Arrive()
+        else
+            E.Later(W.fx, after, function() F.Lunge(from.fighter, spell) end)
+            E.Strike(W.fx, hit.key, from.fighter, to.fighter, hit, after, Arrive)
+        end
+    end
 end
 
 -- A turn begun: its block falling away, poison, what its cards in play did, energy over the usual
@@ -1150,6 +1201,17 @@ function W:FlashBegin(b, sideOf, f)
     local g = sideOf(b.who).fighter
     if b.poison > 0 then F.Glow(g, W.GREEN, 0.6); F.Act(g, "hit")
     elseif b.heal > 0 then F.Glow(g, W.GREEN, 0.6) end
+    local E, foe, at = ns.DuelEffects, sideOf(3 - b.who).fighter, 0
+    local function Do(name, family)
+        E.Action(W.fx, name, g, foe, at, family)
+        at = at + 0.35
+    end
+    if b.poison > 0 then Do("poison", "nature") end
+    if b.heal > 0 then Do("heal", "nature") end
+    if b.ward > 0 then Do("ward", "steel") end
+    if b.harmony or (side and (side.bonus or 0) > 0) then Do("surge", "gold") end
+    if (b.coin or 0) > 0 or (b.finds or 0) > 0 then Do("coins", "gold") end
+    if b.gone then Do("shatter", "arcane") end
     Flash(sideOf(b.who), own)
     Flash(sideOf(3 - b.who), other)
 end
@@ -1164,10 +1226,10 @@ function W:Happened(v, f, mine)
     local function Played(play, gained)
         self:FlashPlay(play, sideOf, gained)
         self:ActPlay(play, sideOf)
-        if play.who ~= me then
-            local c = D.CARDS[play.key]
-            self:Spotlight(play, v.classes[play.who], c and c.trap and me ~= nil)
-        end
+        local c = D.CARDS[play.key]
+        local secret = play.who ~= me and c and c.trap and me ~= nil or false
+        self:PlayEffects(play, sideOf, secret)
+        if play.who ~= me then self:Spotlight(play, v.classes[play.who], secret) end
     end
     if W.seenTurn == turnKey then
         if n > (W.seenN or 0) and f.last then
@@ -1175,12 +1237,31 @@ function W:Happened(v, f, mine)
             Played(f.last, was and (f.sides[f.last.who].most or 0) - was or 0)
         end
     elseif W.seenTurn ~= nil and f.begun then
+        if f.prev then                                        -- (the turn just over: its hand is discarded)
+            ns.DuelEffects.Action(W.fx, "discard", sideOf(f.prev.who).fighter)
+        end
         self:FlashBegin(f.begun, sideOf, f)
         if f.prev and f.prev.landed then self:FlashLanded(f.prev.landed, sideOf) end
         if n > 0 and f.last then Played(f.last, 0) end
     end
     W.seenTurn, W.seenN = turnKey, n
     W.seenMost = { f.sides[1].most or 0, f.sides[2].most or 0 }
+end
+
+-- A card taken in the draft flies to whoever took it (not those already taken when the window opened)
+function W:Drafted(v, f, mine)
+    local draft = v and v.phase == "draft" and f and f.draft
+    if not draft then W.draftSeen = nil; return end
+    local n = { #draft.cards[1], #draft.cards[2] }
+    local seen = W.draftSeen
+    if seen and seen.match == v.match then
+        for seat = 1, 2 do
+            for i = seen[seat] + 1, n[seat] do
+                ns.DuelEffects.Take(W.fx, draft.cards[seat][i], (seat == mine and W.mine or W.them).fighter)
+            end
+        end
+    end
+    W.draftSeen = { match = v.match, n[1], n[2] }
 end
 
 -- A lane's total, said: the heading and its lines. A heading that changes pops (not with reduced motion)
@@ -1339,7 +1420,12 @@ end
 local function Status(t, v, f, names)
     local grouped = ns.Table.Reach()
     local kind = D.Row()
+    local picked = D.Picked()
+    if kind == "deck" and picked and picked.group == "draft" then kind = "cards" end
     if not t then
+        if kind == "deck" then                             -- (A is "Put in deck" there: no table is opened)
+            return Lines(L["No table open."], Prompt("PAD4", L["Press %s to play the Target Dummy."]))
+        end
         if kind == "cards" and not grouped then
             return Lines(L["Join a party or a guild to play a friend."], Prompt("PAD1", L["Press %s to play the Target Dummy."]))
         end
@@ -1405,6 +1491,7 @@ function W:Refresh()
     if W.matchKey ~= matchKey then                         -- (a new match: both on their feet again)
         if matchKey and not overKey then W.result = nil end   -- (and the last one's result is said no more)
         W.matchKey = matchKey
+        ns.DuelEffects.Clear(W.fx)
         F.Act(W.mine.fighter, "stand")
         F.Act(W.them.fighter, "stand")
     end
@@ -1428,19 +1515,26 @@ function W:Refresh()
     frame.sub:SetText(sub)
 
     -- the line over the row
-    if kind == "deck" then
+    if kind == "deck" or kind == "cards" then           -- (your deck's total, always; then the tab's own line)
         local _, _, core = D.Row()
-        local n = D.Shape(core)
-        frame.label:SetText(L["Deck: %d attack, %d block, %d ability."]:format(n.attack, n.block, n.ability))
-    elseif kind == "cards" then
-        local owned = 0
-        for _, item in ipairs(row) do if item.owned then owned = owned + 1 end end
-        local label = L["%d of %d cards in collection. Drafting %d of %d:"]:format(owned, #row, #D.Bringing(), D.BRING)
-        if ns.db and ns.db.fieldGuide == false then label = label .. "  " .. L["Switch on the Field Guide to earn cards."] end
+        local n, s = D.Shape(core), D.Shares(core)
+        local label = L["Deck: %d cards, up to %d more from the draft."]:format(s.all, D.DraftRoom(core))
+        frame.labelShort = label
+        label = label .. "   " .. L["Class %d, common %d."]:format(s.class, s.common)
+        if kind == "cards" then
+            label = label .. "   " .. L["You bring %d to each draft: %d chosen, the rest at random."]:format(
+                D.BRING, #D.Bringing())
+            if ns.db and ns.db.fieldGuide == false then label = label .. "  " .. L["Switch on the Field Guide to earn cards."] end
+        else
+            label = label .. "   " .. L["%d attack, %d block, %d ability."]:format(n.attack, n.block, n.ability)
+        end
+        frame.labelFull = label
         frame.label:SetText(label)
     elseif kind == "draft" then
+        frame.labelFull = nil
         frame.label:SetText(L["Draft pool:"])
     else
+        frame.labelFull = nil
         frame.label:SetText("")
     end
 
@@ -1462,16 +1556,20 @@ function W:Refresh()
     local lobby = kind == "cards" or kind == "deck"
     if lobby then
         local function Tab(on, text) return on and (GOLD .. text .. "|r") or ("|cff8c8c8c" .. text .. "|r") end
-        local tabs = Tab(kind == "cards", L["Draft cards"]) .. "    " .. Tab(kind == "deck", L["Your deck"])
+        local list = {}
+        for _, tab in ipairs(D.Tabs()) do list[#list + 1] = Tab(tab[1] == D.tab, tab[2]) end
+        local tabs = table.concat(list, W.TabGap())
         if ns.IsGamepadUI() then tabs = ns.KeyText("PADLSHOULDER") .. "  " .. tabs .. "  " .. ns.KeyText("PADRSHOULDER") end
         frame.tabs:SetText(tabs)
     else
         frame.tabs:SetText("")
     end
+    self:TabButtons(lobby, kind)
 
     -- the cards played last turn and this one, and what just happened
     ShowLog(playing and f or nil, v, names, mine, theirs, me)
     if playing and v.phase == "play" then self:Happened(v, f, mine) else W.seenTurn, W.seenN, W.seenMost = nil, nil, nil end
+    self:Drafted(v, f, mine)
     local fair = D.fair
     frame.fair:SetText(fair and v and fair.match == v.match and (fair.ok
         and L["Match %d: every play matched the sealed decks"]:format(fair.match)
@@ -1518,6 +1616,8 @@ function W:Refresh()
                 dim = item.taken ~= nil
                 if item.taken then c.tag:SetText(L["Taken by %s"]:format(names[item.taken] or "?"))
                 else c.tag:SetText(L["Brought by %s"]:format(names[item.from] or "?")) end
+            elseif kind == "deck" and item.group == "draft" then
+                if D.IsBrought(item.key) then c.tag:SetText(GOLD .. L["In draft"] .. "|r") end
             elseif kind == "deck" then
                 if (item.inDeck or 0) > 1 then c.tag:SetText(GOLD .. L["In deck x%d"]:format(item.inDeck) .. "|r")
                 elseif (item.inDeck or 0) == 1 then c.tag:SetText(GOLD .. L["In deck"] .. "|r") end
@@ -1529,12 +1629,12 @@ function W:Refresh()
                 c.tag:SetText(GOLD .. L["In draft"] .. "|r")
             end
             U.Dim(c, dim and 0.45 or (W.big and 1 or W.HAND.dim))
-            c.up = up
-            if up and W.big then c.lit:Show() else c.lit:Hide() end
+            c.up, c.held = up, true
         else
             U.PaintPlay(frame, c, nil)
-            c.lit:Hide()
+            c.up, c.held = false, false
         end
+        W.Light(c)
     end
     frame.why:SetText(why)
     local more = (#row > W.SHOWN) and ("%d / %d"):format(D.pick or 1, #row) or ""
@@ -1560,6 +1660,8 @@ function W:Refresh()
             local won, lost = who == mine and W.mine or W.them, who == mine and W.them or W.mine
             F.Act(lost.fighter, "die")
             F.Act(won.fighter, "cheer")
+            ns.DuelEffects.Action(W.fx, "cheer", won.fighter, lost.fighter, 0.4, "gold")
+            ns.DuelEffects.Action(W.fx, "defeat", lost.fighter, won.fighter, 0.4, "shadow")
         end
     end
 
@@ -1568,7 +1670,18 @@ function W:Refresh()
     W.choices = choices
     local hints = {}
     if #row > 1 then hints[#hints + 1] = { "PADDLEFT", L["Pick a card"], mouse = false } end
-    if lobby then hints[#hints + 1] = { "PADRSHOULDER", kind == "deck" and L["Draft cards"] or L["Your deck"] } end
+    if kind == "deck" or kind == "cards" then             -- (your collection: a click acts, either button)
+        hints[#hints + 1] = { nil, L["Left-click a card to add it, right-click to take it out"], pad = false }
+    end
+    -- (with a mouse, a collection longer than the row is gone through with these, or the wheel)
+    if #row > W.SHOWN then
+        hints[#hints + 1] = { "EARLIER", L["Earlier cards"], pad = false }
+        hints[#hints + 1] = { "LATER", L["Later cards"], pad = false }
+    end
+    if lobby then
+        local sorts = { kind = L["Sort: kind"], name = L["Sort: name"], cost = L["Sort: energy"] }
+        hints[#hints + 1] = { "PADDUP", sorts[D.sort] }
+    end
     if choices.a then hints[#hints + 1] = { "PAD1", choices.a[1] } end
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
@@ -1585,12 +1698,16 @@ function W:Pad(key)
         self:PutAway()
         return true
     end
+    if key == "EARLIER" or key == "LATER" then return self:Scroll(key == "LATER" and 1 or -1) end
     local choices = D.Choices()
     local pick = (key == "PAD1" and choices.a) or (key == "PAD3" and choices.x) or (key == "PAD4" and choices.y)
     if pick then
         pick[2]()
     elseif key == "PADLSHOULDER" or key == "PADRSHOULDER" then
-        if not D.Tab() then return false end
+        if not D.Tab(key == "PADRSHOULDER" and 1 or -1) then return false end
+    elseif key == "PADDUP" or key == "PADDDOWN" then
+        local kind = D.Row()
+        if not ((kind == "deck" or kind == "cards") and D.Sort(key == "PADDDOWN" and -1 or 1)) then return false end
     elseif key == "PADDLEFT" then D.Move(-1); W.browseAt = Now()
     elseif key == "PADDRIGHT" then D.Move(1); W.browseAt = Now()
     elseif key == "PAD2" or key == "ESCAPE" then
@@ -1603,12 +1720,96 @@ function W:Pad(key)
     return true
 end
 
--- A card clicked: picked, or played (taken) if it was picked already
-function W:Click(slot)
-    local i = (W.from or 0) + slot
+-- Along a row longer than the window shows, a rowful at a time (the mouse's wheel and its two buttons)
+function W:Scroll(way)
     local _, row = D.Row()
+    local shown = W.SHOWN or #row
+    if #row <= shown then return false end
+    local middle = (W.from or 0) + math.ceil(shown / 2)
+    D.pick = math.max(1, math.min(#row, middle + way * math.max(1, shown - 1)))
+    W.browseAt = Now()
+    self:Refresh()
+    return true
+end
+
+-- The space between two of the lobby's tabs: a word's apart, a letter's closer
+function W.TabGap() return D.sort == "kind" and "    " or "  " end
+
+-- The lobby's tabs, clicked with the mouse: a button over each name, from the right edge of their line
+function W:TabButtons(on, kind)
+    W.tabClicks = W.tabClicks or {}
+    for _, b in pairs(W.tabClicks) do b:Hide() end
+    if not on then return end
+    local pad = ns.IsGamepadUI()                           -- (the line then begins and ends with LB and RB)
+    local function Wide(text)
+        frame.tabMeasure:SetText(text)
+        local ok, v = pcall(frame.tabMeasure.GetStringWidth, frame.tabMeasure)
+        v = ok and ns.Plain(v)
+        return (type(v) == "number" and v > 0) and v or 7 * #text
+    end
+    local after = 0
+    local lead = pad and Wide(ns.KeyText("PADLSHOULDER") .. "  ") or 0
+    local trail = pad and Wide("  " .. ns.KeyText("PADRSHOULDER")) or 0
+    local tabs = D.Tabs()
+    for i = #tabs, 1, -1 do
+        local tab = { tabs[i][1], tabs[i][2], (i == #tabs and trail or 0) + (i == 1 and lead or 0) }
+        local name = tab[1]
+        local b = W.tabClicks[name]
+        if not b then
+            b = CreateFrame("Button", nil, frame)
+            b.over = b:CreateTexture(nil, "BACKGROUND")      -- (a soft light behind the name under the cursor)
+            b.over:SetAllPoints(b)
+            b.over:SetColorTexture(1, 0.82, 0.3, 0.16)
+            b.over:Hide()
+            b:SetScript("OnEnter", ns.Protect(function(btn) btn.over:Show() end))
+            b:SetScript("OnLeave", ns.Protect(function(btn) btn.over:Hide() end))
+            W.tabClicks[name] = b
+        end
+        b:SetScript("OnClick", ns.Protect(function()
+            if D.tab ~= name and D.Tab(nil, name) then W:Refresh() end
+        end))
+        local width = Wide(tab[2]) + tab[3]                 -- (its shoulder button is part of it)
+        b:ClearAllPoints()
+        b:SetPoint("TOPRIGHT", frame.tabs, "TOPRIGHT", -after, 5)          -- (as tall as the words, and a little)
+        b:SetPoint("BOTTOMRIGHT", frame.tabs, "BOTTOMRIGHT", -after, -5)
+        b:SetWidth(width)
+        b:Show()
+        after = after + width + Wide(W.TabGap())
+    end
+end
+
+-- A card's light: the picked one while the eye is on the row, a fainter one under the cursor
+function W.Light(c)
+    local picked = c.up and W.big
+    if picked or (c.hover and c.held) then
+        c.lit:SetAlpha(picked and 1 or 0.55)
+        c.lit:Show()
+    else
+        c.lit:Hide()
+    end
+end
+
+-- A card clicked. In your collection (your deck, the draft's cards) the left button puts it in and the right takes
+-- it out, at once. In a match a click picks it and a second one plays (takes) it: nothing is played by a slip
+function W:Click(slot, button)
+    local i = (W.from or 0) + slot
+    local kind, row = D.Row()
     if W.held or not row[i] then return end
-    if D.pick == i then
+    local right = button == "RightButton"
+    if kind == "deck" or kind == "cards" then
+        D.pick = i
+        W.browseAt = Now()
+        local choices, act = D.Choices(), nil
+        if kind == "deck" and row[i].group == "draft" then kind = "cards" end
+        if kind == "deck" then
+            if right then act = choices.x else act = choices.a end
+        elseif choices.x and right == (D.IsBrought(row[i].key) and true or false) then
+            act = choices.x                                 -- (one action there and back)
+        end
+        if act then act[2]() end
+    elseif right then
+        return
+    elseif D.pick == i then
         local choices = D.Choices()
         if (D.MyTurn() or D.MyPick()) and choices.a then choices.a[2]() end
     else
@@ -1627,6 +1828,7 @@ function W:Toggle()
     self:Fit()                                            -- (the screen may have changed since: its share)
     D.Collect()                                           -- (cards earned since the last look)
     T.Ask()                                               -- (a table opened before you came)
+    if D.Resume() then ns.Say(L["Your practice match against the Target Dummy is as you left it."]) end
     self:Refresh()
     return true
 end

@@ -22,6 +22,7 @@ KEEP_ALL = {
     "ARPG", "Skyborne", "Mrglcoin", "Soulslike", "Crossbar", "Atal'Byzal", "Gnomeregan", "Uldaman",
     "Zul'Farrak", "Maraudon", "HUD", "%d min", "Put: %s", "Scholomance", "Stratholme", "Zan'jiri", "Merrow Vane", "Aldous Penhallow", "Naxxramas",
     "Tinderbox",           # (the card game's name, kept as a name)
+    "Draft",               # (the card game's draft: the word those languages use for it)
     "MyPlace: %s",
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
@@ -44,7 +45,7 @@ KEEP = {
              "Aura", "Combo %d", "+%d combo", "totem: +%d"},
     "ptBR": {"Blackjack", "kobolds", "gnolls", "troggs", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
              "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
-             "Aura", "Combo %d", "totem: +%d"},
+             "Aura", "Combo %d", "totem: +%d", "trolls", "worgs"},
 }
 
 

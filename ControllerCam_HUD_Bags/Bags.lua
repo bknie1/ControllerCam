@@ -64,7 +64,10 @@ B.OTHER = { "MerchantFrame", "BankFrame", "MailFrame", "TradeFrame", "AuctionHou
             "GuildBankFrame", "CharacterFrame", "LootFrame" }
 
 B.FILTERS = {
-    { key = "all", text = L["All"] },
+    -- everything, in the window's order: by type (the default) it is "Sorted", in sections under their headings
+    -- (the user, 2026-12-13: "Just make Sorted the default. No need for 'All'"); in another order chosen in the
+    -- settings, "All" (B.FirstTab)
+    { key = "all", text = L["Sorted"] },
     { key = "armour", text = L["Armour"] },
     { key = "weapons", text = L["Weapons"] },
     { key = "consumable", text = L["Consumables"] },
@@ -77,7 +80,7 @@ B.FILTERS = {
     { key = "keep", text = L["Keep"] },
 }
 B.TAB_PAD = 14                                 -- room either side of a tab's name
-B.TAB_ENDS = 26                                -- room at each end of the row of tabs for LB and RB
+B.TAB_ENDS = 34                                -- room at each end of the row of tabs for LB and RB (their icons)
 -- The Market's verdicts (M.Verdict) under Sell and Keep
 B.SOLD = { vendor = true, auction = true }
 B.KEPT = { keep = true, equip = true, skill = true, craft = true, quest = true }
@@ -101,7 +104,7 @@ local function Showing(r, on) if on then r:Show() else r:Hide() end end
 ---------------------------------------------------------------------------
 -- How the window orders what you carry (each filter keeps the order)
 ns.RegisterSetting({
-    key = "bagOrder", kind = "number", default = 1, min = 1, max = 3, command = "bagorder",
+    key = "bagOrder", kind = "number", default = 2, min = 1, max = 3, command = "bagorder",
     section = "Bags, bank and vendor",
     choices = { "Smart", "By type", "As in your bags" },
     label = "Bag window: order",
@@ -110,7 +113,16 @@ ns.RegisterSetting({
 })
 B.ORDER_NAMES = { L["Smart"], L["By type"], L["As in your bags"] }
 B.ORDERS = { "smart", "type", "bags" }
-function B.OrderMode() return B.ORDERS[ns.db and tonumber(ns.db.bagOrder) or 1] or "smart" end
+function B.OrderMode() return B.ORDERS[ns.db and tonumber(ns.db.bagOrder) or 2] or "type" end
+-- The first tab's name: everything, "Sorted" by type, else "All"
+function B.FirstTab() return B.OrderMode() == "type" and L["Sorted"] or L["All"] end
+-- By type became the window's order of its own on 2026-12-13; Smart was the old one: those who had it, as
+-- nearly all did by not choosing, are moved to By type once (one who wants Smart back chooses it again)
+ns.RegisterSaved("bagOrderSorted", function(done)
+    if done then return true end
+    if ns.db and tonumber(ns.db.bagOrder) == 1 then ns.db.bagOrder = 2 end
+    return true
+end)
 
 -- What an item is, for the filters, by its class (Enum.ItemClass): weapons and armor are equipment; potions,
 -- food, scrolls, ammunition and enchantments consumables; cloth, ore, herbs, gems, reagents and recipes trade
@@ -1223,6 +1235,7 @@ local function Ring(parent)
 end
 
 local function Width() return B.PAD * 2 + B.COLS * B.STEP - B.GAP end
+B.FLOOR = 44                  -- the least room under the window's buttons' line (the experience bar's, and some)
 
 -- Where the window sits: its top right corner (so it fills top to bottom, never growing upward), where you
 -- dragged it or by default. With the bank in it, two spots side by side: the bank on the left, your bags on the
@@ -1239,8 +1252,14 @@ local function Place()
     local pos = db and db.bagTop
     B.spot:ClearAllPoints()
     B.spot:SetWidth(Num(Try(frame.GetWidth, frame)) or 400)
-    if pos then B.spot:SetPoint("TOPRIGHT", UIParent, "BOTTOMRIGHT", pos.x, pos.y)
-    else B.spot:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -60, -100) end
+    -- its top, from the screen's bottom; raised when the window and its buttons' line under it would run off the
+    -- bottom (the user, 2026-12-13: the line was cut off). The place you chose is kept as it is
+    local screenH = Num(Try(UIParent.GetHeight, UIParent)) or 768
+    local x, top = pos and pos.x or -60, pos and pos.y or (screenH - 100)
+    local tall = (Num(Try(frame.GetHeight, frame)) or 0) + 4 + (Num(Try(frame.tab.GetHeight, frame.tab)) or 30)
+    top = math.min(screenH, math.max(top, tall + B.FLOOR))
+    B.top = top
+    B.spot:SetPoint("TOPRIGHT", UIParent, "BOTTOMRIGHT", x, top)
     frame:ClearAllPoints()
     if B.hosting and B.bankOpen and B.view == "bank" then
         frame:SetPoint("TOPRIGHT", B.spot, "TOPLEFT", -B.BANK_GAP, 0)
@@ -1406,7 +1425,11 @@ local function Build()
     frame.legend = ns.FontString(frame.tab, 10, "LEFT")
     frame.legend:SetPoint("TOPLEFT", frame.tab, "TOPLEFT", B.PAD, -8)
     frame.legend:SetPoint("TOPRIGHT", frame.tab, "TOPRIGHT", -B.PAD, -8)
-    if frame.legend.SetWordWrap then frame.legend:SetWordWrap(true) end
+    if frame.legend.SetWordWrap then frame.legend:SetWordWrap(false) end
+    frame.legendProbe = ns.FontString(frame.tab, 10, "LEFT")      -- (measures a row, unseen: B.SetLegend)
+    frame.legendProbe:SetPoint("TOPLEFT", frame.tab, "TOPLEFT", 0, 0)
+    frame.legendProbe:SetAlpha(0)
+    if frame.legendProbe.SetWordWrap then frame.legendProbe:SetWordWrap(false) end
     frame.sel = Ring(frame)
     frame.sel:SetFrameLevel((frame:GetFrameLevel() or 1) + 20)
     frame.sel:Hide()
@@ -1669,7 +1692,20 @@ end
 
 -- The buttons' line under the window: only what the buttons do here, each with its own button's icon, in the
 -- same order everywhere: X, A, Y, B
+-- The buttons' icons in the line: as tall as its text (the game's own art for a stick is taller: R3's arrow ran off
+-- the bottom, the user, 2026-12-13)
+function B.KeySize()
+    local probe = frame and frame.legendProbe
+    if not probe then return 0 end
+    ns.SetFontScale(probe, 1)
+    probe:SetText("Ag")
+    local h = Num(Try(probe.GetStringHeight, probe)) or 0
+    return h > 0 and math.floor(h + 0.5) or 0
+end
+
 function B:Legend()
+    local size = B.KeySize()
+    local function Key(key) return ns.KeyText and ns.KeyText(key, size) or key end
     local parts = {}
     local function add(key, text) parts[#parts + 1] = Key(key) .. " " .. text end
     if InCombatLockdown() then
@@ -1715,19 +1751,48 @@ function B:Legend()
     end
     add("PAD4", L["More"]); add("PAD2", L["Close"])
     add("PADRSTICK", L["Sort"])                                       -- (R3: a quick sort, as it always was)
-    if self.bankOpen then add("PADBACK", self.view == "bank" and L["Bags"] or L["Bank"]) end
     local text = table.concat(parts, "   ")
+    -- the second row: where the controller goes from here (the bank or your bags, the window beside)
+    local swap = self.bankOpen and (Key("PADBACK") .. " " .. (self.view == "bank" and L["Bags"] or L["Bank"]) .. "   ") or ""
     if self.bankOpen and B.hosting then
-        text = text .. "\n" .. GREY .. Key("PADLTRIGGER") .. " " .. L["Bank"] .. "   " .. Key("PADRTRIGGER") .. " "
+        text = text .. "\n" .. swap .. GREY .. Key("PADLTRIGGER") .. " " .. L["Bank"] .. "   " .. Key("PADRTRIGGER") .. " "
             .. L["Bags"] .. "|r"
     elseif self.bankOpen and Shown(rawget(_G, "BankFrame")) then
         local _, known = B.GameFocus()
         local words = (self.view == "bank" and not known) and L["%s or %s: back to bags"] or L["%s or %s: to the bank"]
-        text = text .. "\n" .. GREY .. words:format(Key("PADLTRIGGER"), Key("PADRTRIGGER")) .. "|r"
+        text = text .. "\n" .. swap .. GREY .. words:format(Key("PADLTRIGGER"), Key("PADRTRIGGER")) .. "|r"
+    elseif swap ~= "" then
+        text = text .. "\n" .. swap
     elseif B.OtherWindow() then
         text = text .. "\n" .. GREY .. B.ToOther():format(Key("PADLTRIGGER"), Key("PADRTRIGGER")) .. "|r"
     end
     return text
+end
+
+-- The buttons' line under the window: two rows at most (what you can do here; where the controller goes from
+-- here), each kept on one line, its type made smaller when a row is too long (never below B.LEGEND_LEAST of its
+-- size), and the tab always two rows tall: the window stays where it is as the line changes (the user,
+-- 2026-12-13: the line wrapped to a third row at the bank and moved the window)
+B.LEGEND_LEAST = 0.72
+B.LEGEND_PAD = 24             -- room round its two rows: 8 above, the rest below
+function B.SetLegend(text)
+    if not frame then return end
+    local fs, probe = frame.legend, frame.legendProbe
+    local rows = {}
+    for row in ((text or "") .. "\n"):gmatch("(.-)\n") do rows[#rows + 1] = row end
+    if #rows > 2 then rows = { rows[1], table.concat(rows, "   ", 2) } end
+    local room = (Num(Try(frame.tab.GetWidth, frame.tab)) or Width()) - B.PAD * 2
+    ns.SetFontScale(probe, 1)
+    local widest = 0
+    for _, row in ipairs(rows) do
+        probe:SetText(row)
+        widest = math.max(widest, Num(Try(probe.GetStringWidth, probe)) or 0)
+    end
+    local k = (widest > room and room > 0) and math.max(B.LEGEND_LEAST, room / widest) or 1
+    ns.SetFontScale(fs, k)
+    fs:SetText(table.concat(rows, "\n"))
+    probe:SetText("Ag\nAg")
+    frame.tab:SetHeight((Num(Try(probe.GetStringHeight, probe)) or 28) + B.LEGEND_PAD)
 end
 
 function B:Selected()
@@ -1835,7 +1900,7 @@ function B.DrawTabs(f, st)
     local wide, at = {}, 1
     for k, i in ipairs(offered) do
         local tab, filter = row.tabs[i], B.FILTERS[i]
-        local text = filter.text
+        local text = filter.key == "all" and B.FirstTab() or filter.text
         if i == chosen then text = GOLD .. text .. "|r " .. GREY .. (counts[filter.key] or 0) .. "|r" end
         tab.text:SetText(text)
         wide[k] = math.ceil((Num(Try(tab.text.GetStringWidth, tab.text)) or 60) + B.TAB_PAD)
@@ -1898,7 +1963,7 @@ function B:FightLayout()
         local e = list[i]
         if e then Paint(b, e, B.litBag, self.dim and self.dim[i] or false) end
     end
-    frame.legend:SetText(self:Legend())
+    B.SetLegend(self:Legend())
     self:Mark()
     ns.Note("bags: in a fight, slot %d of %d%s", self.index, #list, (self.at and self.at[self.index]) and "" or " (not drawn)")
 end
@@ -1945,9 +2010,7 @@ function B:Layout()
     self.bagList = self.read and self.read.bags or {}
     self.bagIndex = ns.Clamp(self.bagIndex, 1, math.max(1, #self.bagList))
     DrawFace(frame, self, gridH, total, viewH)
-    frame.legend:SetText(self:Legend())
-    local legendH = Num(Try(frame.legend.GetStringHeight, frame.legend)) or 14
-    frame.tab:SetHeight(legendH + 16)
+    B.SetLegend(self:Legend())
     Place()
     if other then
         local f = Beside()
@@ -2218,6 +2281,9 @@ end
 -- items?"), an item's details. Ours steps aside and takes its buttons back as it goes.
 function B.Yield()
     if ns.Dialog and ns.Dialog.visible then return true end
+    -- a window of the HUD's opened over the bags (the Field Guide from the menu) has the controller; closed, the
+    -- bags have it again, as they were (the user, 2026-12-13: back out of the guide, back to the bags)
+    if ns.Engaged and ns.Engaged() then return true end
     local info = ns.ItemInfo and ns.ItemInfo.frame
     return Shown(info) or B.GameBusy() ~= nil
 end
@@ -2504,7 +2570,7 @@ function B:Pointed(button)
             self.index, self.zone, self.padTip = i, "grid", true
             self:Mark()
             self:Bind()
-            frame.legend:SetText(self:Legend())
+            B.SetLegend(self:Legend())
             self:Tip(true)                               -- (the game's tooltip, put beside the window)
             B.CoverOver(button)                          -- (the mouse's clicks: the secure cover's)
             return
@@ -2815,6 +2881,12 @@ function B:Choices()
     end
     if self.merchantOpen and ns.Vendor and ns.Vendor.SmartSell then
         add(L["Sell advised items"], function() ns.Vendor:SmartSell() end)
+    end
+    if ns.Guide and ns.Guide.active and ns.GuideWindow then     -- (the way in from your bags, with the controller)
+        add(L["Field Guide"], function()                       -- (over the bags, which wait behind it: B.Yield)
+            ns.GuideWindow:Open()
+            self:Bind()
+        end)
     end
     return out
 end
@@ -3229,7 +3301,7 @@ events:SetScript("OnEvent", ns.Protect(function(_, event, who, what)
         B.fightStarting = nil
         if B.menu then B.menu = nil; if frame then frame.menu:Hide() end end
         B:CancelDestroy()
-        if B.open and frame then frame.legend:SetText(B:Legend()) end
+        if B.open and frame then B.SetLegend(B:Legend()) end
     elseif event == "PLAYER_REGEN_ENABLED" then
         B.Secure:SetAttribute("combatbound", nil)
         if B.fightOff then                                       -- (the fight is over: ours again)

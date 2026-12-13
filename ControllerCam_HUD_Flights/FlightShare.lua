@@ -117,7 +117,7 @@ if ns.Comm then
         elseif kind == "a" then F.Asked() end
     end)
 end
-C_Timer.After(F.ASK_LOGIN, function() F.Ask() end)
+C_Timer.After(F.ASK_LOGIN, function() if G and G.Mend then G.Mend() end; F.Ask() end)
 
 -- A run recorded on your board: followed from here, so the game's own file stays as it is
 if G and G.Record then

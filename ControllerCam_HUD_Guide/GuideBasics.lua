@@ -111,10 +111,41 @@ function B.Rows()
     }
 end
 
+-- With mouse and keyboard: the same parts, said as they are used there (no controller button is named)
+local MOUSE = {
+    guide = { sub = L["Type /cchud guide to open it"],
+              points = { L["Type /cchud guide, or give Field Guide a key in the game's Options > Keybindings, under AddOns."],
+                         L["Click a tab to turn to its page, and turn the mouse wheel to move down the list. Press Esc to close it."] } },
+    bags = { sub = L["Sort them and move what you point at, with keys of your own"],
+             points = { L["Give Sort your bags, Quick move and Item actions keys in Options > Keybindings, under AddOns."],
+                        L["At a vendor, the bank, a trade or the mailbox, point at an item and press your Quick move key. One press sells or banks it, with no menu."],
+                        L["With your Item actions key you can try an item on, mark it, see its details or destroy it."] },
+             lore = false },
+    talk = { points = { L["You and the NPC face each other, with their words, what the quest asks and its rewards on one screen."],
+                        L["Scroll long text with the mouse wheel. The game's window still works underneath."] } },
+    dungeons = { sub = L["A Dungeons button on the world map"],
+                 points = { L["Open the world map and click Dungeons along the top: the dungeons of the zone you look at, each with its map and bosses."],
+                            L["Click World map, or close the map, to go back; the game's map is unchanged."],
+                            L["Inside a dungeon, the world map opens on its map, at the floor you were on."] } },
+    fishing = { sub = L["With a pole in your hands, click the prompt to cast"],
+                points = { L["With a fishing pole in your hands, click the prompt, or press your Interact key, to cast. To hook the fish, press Interact or right-click the float."],
+                           L["With an Interact key, press it twice quickly to put bait on the pole."],
+                           L["Click the line under the prompt to put the pole away and take your weapons back."] } },
+}
+
+local function ForInput(row)
+    local mouse = not ns.IsGamepadUI() and MOUSE[row.key]
+    if not mouse then return row end
+    row.sub, row.points = mouse.sub or row.sub, mouse.points or row.points
+    if mouse.lore == false then row.lore = nil end
+    return row
+end
+
 S.basics = {
     List = function()
         local out = {}
         for _, row in ipairs(B.Rows()) do
+            row = ForInput(row)
             if Off(row.switch) then row.sub = row.sub .. "     " .. L["(off)"] end
             out[#out + 1] = row
         end
@@ -126,7 +157,8 @@ S.basics = {
         return { name = row.name, icon = row.icon, facts = facts, lore = row.lore }
     end,
     Summary = function()
-        return L["What the HUD adds to the controller, and why. This page is always the Field Guide's last tab."]
+        return ns.ByInput(L["What the HUD adds to the controller, and why. This page is always the Field Guide's last tab."],
+            L["What the HUD adds to the game, and why. This page is always the Field Guide's last tab."])
     end,
     -- Y, on every row: the HUD's options, as the gear at the top does (the page orders nothing, so Y is free here).
     -- A does nothing on this page: its rows only teach

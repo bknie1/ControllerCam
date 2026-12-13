@@ -778,6 +778,7 @@ ns.RegisterSetting({
 })
 UF.MOOD = { [1] = "danger", [2] = "caution", [3] = "health" }      -- unhappy, content, happy: ns.colors
 UF.FOOD = "Interface\\Icons\\INV_Misc_Food_14"
+UF.FACES = "Interface\\PetPaperDollFrame\\UI-PetHappiness"      -- (happy, content, unhappy, left to right)
 
 -- 1 unhappy, 2 content, 3 happy; nil when there is nothing to say
 function UF.PetMood()
@@ -801,12 +802,16 @@ local function UpdateMood(f)
     local c = C[UF.MOOD[mood]]
     f.mood:SetColorTexture(c[1], c[2], c[3], mood == 3 and 0.55 or 0.95)    -- happy: there, but quiet
     f.mood:Show()
-    if mood == 1 then
+    if mood == 1 then                                  -- unhappy: food, feed it
         f.moodIcon:SetTexture(UF.FOOD)
-        f.moodIcon:Show()
-    else
-        f.moodIcon:Hide()
+        f.moodIcon:SetTexCoord(0, 1, 0, 1)
+        f.moodIcon:SetAlpha(1)
+    else                                               -- else the game's own face for the mood
+        f.moodIcon:SetTexture(UF.FACES)
+        f.moodIcon:SetTexCoord(mood == 3 and 0 or 0.1875, mood == 3 and 0.1875 or 0.375, 0, 0.359375)
+        f.moodIcon:SetAlpha(mood == 3 and 0.75 or 1)
     end
+    f.moodIcon:Show()
 end
 UF.UpdateMood = UpdateMood
 
@@ -1575,8 +1580,10 @@ end
 ns.RegisterSetting({
     key = "sleepy", kind = "boolean", default = true, command = "sleepy", section = "Frames",
     label = "Sleepy while resting",
-    tip = "in an inn or a city, once you have stood still for about a minute, your frame dozes: little z's drift up from it and a soft moonlit glow breathes round it (a step or a fight wakes it)",
+    tip = "in an inn or a city, faint little z's drift up from your frame; stand still for about a minute and it dozes: the z's grow brighter and a soft moonlit glow breathes round it (a step or a fight wakes it)",
 })
+UF.LIGHT = 0.45                  -- the z's while you rest awake (at an inn, in a city, on the move): fainter
+-- (the user, 2026-12-13: the game's rest icon on the bars was harsh and static; the drifting z's say it instead)
 UF.MOON = { 0.70, 0.74, 1.00 }  -- moonlight
 UF.Z_LIFE = 3.3                  -- seconds for a z to rise and fade
 UF.Z_FROM, UF.Z_TO = 9, 18       -- its size as it starts and as it fades
@@ -1610,6 +1617,17 @@ function UF.Dozing()
     return f
 end
 
+-- The frame that rests awake (an inn or a city, out of a fight): faint z's, no glow; or nil
+function UF.Resting()
+    if not (ns.db and ns.db.sleepy) then return nil end
+    local f = UF.frames.vertical
+    if not (f and f.on) then f = UF.frames.player end
+    if not (f and f.on and f.health and f.visual) then return nil end
+    if ns.Yes(UnitAffectingCombat("player")) then return nil end
+    if not (IsResting and ns.Yes(IsResting())) then return nil end
+    return f
+end
+
 -- Standing still since when (nil while moving; a speed the game does not say counts as still)
 function UF.Still()
     local ok, v = pcall(GetUnitSpeed or function() return 0 end, "player")
@@ -1618,20 +1636,26 @@ function UF.Still()
     else UF.stillSince = UF.stillSince or GetTime() end
 end
 
-function UF.Doze(f)
+-- f: the frame the z's drift from (nil: none); deep: it dozes (the glow, the z's bright), else it rests awake
+function UF.Doze(f, deep)
+    deep = (f and deep) and true or false
     local was = sleep.f
-    if was and was ~= f and was.sleepGlow then was.sleepGlow:Hide() end
-    sleep.f = f
+    if was and (was ~= f or not deep) and was.sleepGlow then was.sleepGlow:Hide() end
+    local wasDeep = sleep.deep and was == f
+    sleep.f, sleep.deep = f, deep
     if not f then sleep:Hide(); return end
+    sleep:Show()
+    if not deep then return end
     if not f.sleepGlow then f.sleepGlow = AddGlow(f.visual, f.health, UF.MOON, 12) end
     f.sleepGlow:SetAlpha(0.2)
     f.sleepGlow:Show()
-    sleep:Show()
-    UF.dozes = UF.dozes + 1
-    ns.Note("unit frames: resting, %s dozes", f.key)
+    if not wasDeep then
+        UF.dozes = UF.dozes + 1
+        ns.Note("unit frames: resting, %s dozes", f.key)
+    end
 end
 
-local function Drift(z, f, p, calm)
+local function Drift(z, f, p, calm, light)
     local size = math.floor(UF.Z_FROM + (UF.Z_TO - UF.Z_FROM) * p + 0.5)
     if z.drawn ~= size then
         z.drawn = size
@@ -1644,7 +1668,99 @@ local function Drift(z, f, p, calm)
     if calm then a = 0.8
     elseif p < 0.15 then a = p / 0.15 * 0.9
     else a = (1 - (p - 0.15) / 0.85) * 0.9 end
-    z:SetAlpha(math.max(0, a))
+    z:SetAlpha(math.max(0, a) * (light or 1))
+end
+
+---------------------------------------------------------------------------
+-- Your marks. The game draws them on its own player frame, which yours takes the place of (faded out, its pet's
+-- frame with it), so yours says them its own way, with no badge or icon (the user, 2026-12-13: the game's icons
+-- on the bars were harsh and static): at rest, the drifting z's (above); your group in a raid, a word over your
+-- bars, in its own light so it shows while the bars have faded; flagged for PvP, a faint glow of your side's
+-- colour round your bars, gone while the fight's glow is on. Leading the group and a ready check's answers are
+-- on the game's party frames. The pet's mood is drawn with the pet bar.
+---------------------------------------------------------------------------
+ns.RegisterSetting({
+    key = "playerMarks", kind = "boolean", default = true, command = "playermarks", section = "Frames",
+    label = "Marks over your bars",
+    tip = "over your health, your group's number in a raid; flagged for PvP, a faint glow round your bars, Alliance blue or Horde red",
+})
+UF.MARK = 14                     -- a mark's size
+UF.SIDE_GLOW = { Alliance = { 0.25, 0.5, 1 }, Horde = { 1, 0.18, 0.12 }, FFA = { 1, 0.72, 0.2 } }
+UF.SIDE_GLOW_ALPHA = 0.22
+
+local marks = CreateFrame("Frame", "ControllerCamHUD_Marks", UIParent)
+marks:SetSize(1, UF.MARK)
+marks:SetFrameStrata("MEDIUM")
+marks:Hide()
+marks.group = ns.FontString(marks, 9, "LEFT")
+marks.group:Hide()
+UF.marks = marks
+
+local function Ask(fn, ...)
+    if not fn then return nil end
+    local ok, v = pcall(fn, ...)
+    if ok then return ns.Plain(v) end
+end
+
+-- What there is to mark now: { pvp = "Horde" | "Alliance" | "FFA", group = 3 }
+function UF.MarksNow()
+    local now = {}
+    if Ask(UnitIsPVPFreeForAll, "player") then now.pvp = "FFA"
+    elseif Ask(UnitIsPVP, "player") then
+        local side = Ask(UnitFactionGroup, "player")
+        if side == "Horde" or side == "Alliance" then now.pvp = side end
+    end
+    local index = Ask(IsInRaid) and Ask(UnitInRaid, "player")
+    if type(index) == "number" and GetRaidRosterInfo then
+        local ok, _, _, group = pcall(GetRaidRosterInfo, index)
+        group = ok and ns.Plain(group)
+        if type(group) == "number" then now.group = group end
+    end
+    return now
+end
+
+-- Drawn over the vertical bars (from their right, the cast timer's side kept clear) or the player bar (from its
+-- left)
+function UF.ShowMarks()
+    local f = UF.frames.vertical
+    if not (f and f.on) then f = UF.frames.player end
+    for _, other in pairs(UF.frames) do                      -- (the side's glow: on your bars in use only)
+        if other ~= f and other.sideGlow then other.sideGlow:Hide() end
+    end
+    if not (ns.db and ns.db.playerMarks and f and f.on and f.health) or UF.fake then
+        marks:Hide()
+        if f and f.sideGlow then f.sideGlow:Hide() end
+        return
+    end
+    local upright = f.key == "vertical"
+    if marks.f ~= f then
+        marks.f = f
+        marks:ClearAllPoints()
+        if upright then marks:SetPoint("BOTTOMRIGHT", f.power, "TOPRIGHT", 0, 4)
+        else marks:SetPoint("BOTTOMLEFT", f.health, "TOPLEFT", 0, 4) end
+    end
+    local now, x, any = UF.MarksNow(), 0, false
+    local side = now.pvp and not Ask(UnitAffectingCombat, "player") and UF.SIDE_GLOW[now.pvp]
+    if side then
+        if not f.sideGlow then f.sideGlow = AddGlow(f.visual, f.health, side, 10) end
+        f.sideGlow:SetVertexColor(side[1], side[2], side[3], 1)
+        f.sideGlow:SetAlpha(UF.SIDE_GLOW_ALPHA)
+        f.sideGlow.side = now.pvp
+        f.sideGlow:Show()
+    elseif f.sideGlow then
+        f.sideGlow:Hide()
+    end
+    local point, way = upright and "BOTTOMRIGHT" or "BOTTOMLEFT", upright and -1 or 1
+    if now.group then
+        marks.group:SetText(("%s %d"):format(_G.GROUP or "Group", now.group))
+        marks.group:ClearAllPoints()
+        marks.group:SetPoint(point, marks, point, way * (x + 2), 1)
+        marks.group:Show()
+        any = true
+    else
+        marks.group:Hide()
+    end
+    if any then marks:Show() else marks:Hide() end
 end
 
 local doze = CreateFrame("Frame")
@@ -1654,18 +1770,21 @@ doze:SetScript("OnUpdate", ns.Protect(function(_, dt)
     if dozeLook >= 0.5 then                                  -- (a look at the world twice a second)
         dozeLook = 0
         UF.Still()
-        local f = UF.Dozing()
-        if f ~= sleep.f then UF.Doze(f) end
+        local deep = UF.Dozing()
+        local f = deep or UF.Resting()
+        if f ~= sleep.f or (deep ~= nil) ~= (sleep.deep or false) then UF.Doze(f, deep ~= nil) end
+        UF.ShowMarks()
     end
     local f = sleep.f
     if not f then return end
     local now = GetTime()
     local calm = ns.Calm() and true or false
+    local light = not sleep.deep and UF.LIGHT or nil
     for i, z in ipairs(sleep.z) do
         local p = calm and (0.2 + (i - 1) * 0.3) or ((now / UF.Z_LIFE + (i - 1) / 3) % 1)   -- one after another
-        Drift(z, f, p, calm)
+        Drift(z, f, p, calm, light)
     end
-    if f.sleepGlow then
+    if sleep.deep and f.sleepGlow then
         f.sleepGlow:SetAlpha(calm and 0.25 or (0.15 + 0.2 * (0.5 + 0.5 * math.sin(now * 2 * math.pi / UF.BREATH))))
     end
 end))

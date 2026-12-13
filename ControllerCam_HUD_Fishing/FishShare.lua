@@ -113,10 +113,42 @@ local function Better(r, than)
     return r.w > than.w
 end
 
+-- Records kept from before names were whole are under a first name alone. A record under the whole name takes over
+-- the one under its first name (the same angler), keeping the better of the two
+local function TakeOver(r)
+    local recs = S.Saved().recs
+    local first = ns.Comm and ns.Comm.First(r.who)
+    if not first or first == r.who then return end
+    local bare = { kind = r.kind, who = first, id = r.id, map = r.map, d = r.d }
+    local old = recs[S.Key(bare)]
+    if not old then return end
+    recs[S.Key(bare)] = nil
+    old.who = r.who
+    local key = S.Key(old)
+    if not recs[key] or Better(old, recs[key]) then recs[key] = old end
+end
+
+-- Your own records from then, to your whole name (done once your whole name is known)
+function S.Mend()
+    local me = Me()
+    if not (me and ns.db and me:find(" ", 1, true)) or S.mended == me then return end
+    S.mended = me
+    local first, mine = ns.Comm.First(me), {}
+    local recs = S.Saved().recs
+    for _, r in pairs(recs) do
+        if r.who == first then mine[#mine + 1] = r end
+    end
+    for _, r in ipairs(mine) do
+        TakeOver({ kind = r.kind, who = me, id = r.id, map = r.map, d = r.d })
+        r.via = nil
+    end
+end
+
 -- Keep a record. A catch from its angler replaces a copy passed on; a copy never replaces what came first-hand.
 -- True when it was news.
 function S.Put(r)
     local recs = S.Saved().recs
+    TakeOver(r)
     local key = S.Key(r)
     local had = recs[key]
     if had then
@@ -246,6 +278,7 @@ end
 ---------------------------------------------------------------------------
 function S.Landed(id, name, weight, stars, map, water)
     if not (weight and stars and map) then return end
+    S.Mend()
     local me = Me()
     if not me then return end
     if water and water ~= "" then S.Saved().zones[map] = water end
@@ -271,6 +304,7 @@ end
 -- What is heard
 ---------------------------------------------------------------------------
 function S.Heard(text, sender)
+    S.Mend()
     local me = Me()
     for _, piece in ipairs(ns.Comm.Pieces(text)) do
         local r = S.Decode(piece)
@@ -360,7 +394,7 @@ if ns.Comm then
         elseif kind == "a" then S.Asked(rest) end
     end)
 end
-C_Timer.After(S.ASK_LOGIN, function() if S.On() then S.Ask(true) end end)   -- (late, so logins do not crowd it)
+C_Timer.After(S.ASK_LOGIN, function() S.Mend(); if S.On() then S.Ask(true) end end)   -- (late, so logins do not crowd it)
 
 ns.RegisterSetting({
     key = "guildFish", kind = "boolean", default = true, command = "guildfish", section = "Fishing",
@@ -389,6 +423,7 @@ local function Count(board)
 end
 
 function S.Rows()
+    S.Mend()
     local out = {}
     local week = S.Week(S.Today())
     local n, kinds = Count(S.Leaders(nil, week))

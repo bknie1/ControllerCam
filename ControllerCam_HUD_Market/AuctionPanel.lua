@@ -502,7 +502,16 @@ local function KeyName(key)
 end
 
 local function Letter(key) return ns.PadIcons and ns.PadIcons.Letter and ns.PadIcons.Letter(key) or nil end
+-- With mouse and keyboard no button is pressed: every action is clicked
+local function Mouse() return ns.IsGamepadUI ~= nil and not ns.IsGamepadUI() end
+
 local function KeyText(key)
+    if Mouse() then                                          -- (the button's own words, as it says them)
+        if key == "PADLSHOULDER" then return "|cffffffff" .. L["Read all prices"] .. "|r" end
+        if key == "PADRSHOULDER" then
+            return "|cffffffff" .. (ns.db.ahShowKept and L["Hide kept"] or L["Show kept"]) .. "|r"
+        end
+    end
     local letter = Letter(key)
     return letter and ("|cffffffff" .. letter .. "|r") or KeyName(key)
 end
@@ -641,6 +650,17 @@ local function Chip(parent, key, onClick)
     b.label = ns.FontString(b, 11, "LEFT")
     b.label:SetPoint("LEFT", b.rim, "RIGHT", 6, 0)
     OneLine(b.label)
+    -- with mouse and keyboard it is drawn as a button: outlined, and no controller button on it
+    b.frame = {}
+    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }) do
+        local t = b:CreateTexture(nil, "BORDER")
+        t:SetPoint(side[1], b, side[1], 0, 0)
+        t:SetPoint(side[2], b, side[2], 0, 0)
+        if side[2] == "TOPRIGHT" and side[1] == "TOPLEFT" then t:SetHeight(1) else t:SetWidth(1) end
+        t:SetColorTexture(BRASS[1], BRASS[2], BRASS[3], 0.55)
+        t:Hide()
+        b.frame[#b.frame + 1] = t
+    end
     b:SetScript("OnClick", ns.Protect(function(self)
         if key == "PAD1" and AP.PadClick() then AP:Key("PAD1", "cursor")    -- (the game's cursor pressing it: AP.Aim)
         elseif self.on then onClick() end
@@ -648,6 +668,26 @@ local function Chip(parent, key, onClick)
     b:SetScript("OnEnter", ns.Protect(function(self) self.lit:Show() end))
     b:SetScript("OnLeave", ns.Protect(function(self) self.lit:Hide() end))
     return b
+end
+
+-- A chip that goes both ways gets a "-" and a "+" at its ends, to be clicked (FitChip): step(-1), step(1)
+local function Stepper(b, step)
+    b.step = step
+    for _, way in ipairs({ { "less", -1, "-", "LEFT", 3 }, { "more", 1, "+", "RIGHT", -3 } }) do
+        local n = CreateFrame("Button", nil, b)
+        n.back = n:CreateTexture(nil, "BACKGROUND")
+        n.back:SetAllPoints(n)
+        n.back:SetColorTexture(BRASS[1], BRASS[2], BRASS[3], 0.3)
+        n.text = ns.FontString(n, 13, "CENTER")
+        n.text:SetPoint("CENTER", n, "CENTER", 0, 0)
+        n.text:SetText(way[3])
+        n:SetPoint(way[4], b, way[4], way[5], 0)
+        n:SetScript("OnClick", ns.Protect(function() if b.on then step(way[2]) end end))
+        n:SetScript("OnEnter", ns.Protect(function(self) self.back:SetColorTexture(BRASS[1], BRASS[2], BRASS[3], 0.6) end))
+        n:SetScript("OnLeave", ns.Protect(function(self) self.back:SetColorTexture(BRASS[1], BRASS[2], BRASS[3], 0.3) end))
+        n:Hide()
+        b[way[1]] = n
+    end
 end
 
 -- What a chip says it does, and whether it can now
@@ -669,6 +709,18 @@ local function FitChip(b)
             if not letter then icons = KeyName(b.key) end
         end
         local d = math.floor(LineH(b.letter) + 5 + 0.5)
+        local mouse = Mouse()
+        if mouse then letter, icons = nil, nil end
+        for _, t in ipairs(b.frame) do if mouse then t:Show() else t:Hide() end end
+        local ends = b.step and (d + 6) or 0                   -- (the "-" and the "+", with either way of playing)
+        if b.step then
+            for _, n in ipairs({ b.less, b.more }) do
+                n:SetSize(d, d)
+                n:Show()
+            end
+        end
+        b.rim:ClearAllPoints()
+        b.rim:SetPoint("LEFT", b, "LEFT", 4 + ends, 0)         -- (the controller's button stands after the "-")
         local w = d
         if not letter and not icons then                     -- the mouse's only: no button to name
             w = 0
@@ -691,9 +743,9 @@ local function FitChip(b)
         end
         if letter then b.rim:SetAlpha(1) end
         b.label:ClearAllPoints()                             -- (from the chip's edge: a picture's size never moves them)
-        b.label:SetPoint("LEFT", b, "LEFT", 4 + w + 6, 0)
+        b.label:SetPoint("LEFT", b, "LEFT", 4 + w + 6 + ends, 0)
         local text = b.label.GetStringWidth and b.label:GetStringWidth()
-        local width = math.floor(4 + w + 6 + (type(text) == "number" and text or 60) + 10 + 0.5)
+        local width = math.floor(4 + w + 6 + (type(text) == "number" and text or 60) + 10 + 2 * ends + 0.5)
         local h = d + 6
         b:SetSize(width, h)
         b.wide = width
@@ -701,6 +753,11 @@ local function FitChip(b)
 end
 
 local function LayoutBar(bar, chips)
+    if Mouse() then                                          -- (the pages' names along the top are clicked)
+        local kept = {}
+        for _, b in ipairs(chips) do if b ~= view.pages then kept[#kept + 1] = b end end
+        chips = kept
+    end
     local x, tall = 0, 0
     for _, b in ipairs(view.allChips or {}) do b:Hide() end
     for _, b in ipairs(chips) do
@@ -1004,7 +1061,7 @@ function AP.AimBags()
         end
         AP.bagsPutAt = nil
     end
-    local state = open and ((AP.BagsHavePad() and "pad") or "open") or nil
+    local state = open and not Mouse() and ((AP.BagsHavePad() and "pad") or "open") or nil
     if state ~= AP.bagsState then                            -- (the Broker's line says it)
         AP.bagsState = state
         if view and view:IsShown() then AP:Refresh() end
@@ -1176,9 +1233,31 @@ local function BuildView()
     view.tabs = ns.FontString(view, 12, "RIGHT")              -- the pages, the one shown in gold
     view.tabs:SetPoint("TOPRIGHT", view, "TOPRIGHT", -(SIDE + 4), -12)
     OneLine(view.tabs)
+    view.tabMeasure = ns.FontString(view, 12, "LEFT")          -- never seen: measures a page's name
+    view.tabMeasure:SetPoint("TOPLEFT", view, "TOPLEFT", 0, 0)
+    view.tabMeasure:SetAlpha(0)
     view.pageText = ns.FontString(view, 11, "RIGHT")
-    view.pageText:SetPoint("TOPRIGHT", view.tabs, "BOTTOMRIGHT", 0, -4)
+    view.pageText:SetPoint("TOPRIGHT", view.tabs, "BOTTOMRIGHT", -18, -4)
     view.pageText:SetTextColor(unpack(C.muted))
+    -- the page before and the page after, on each side of the page's number: clicked (the wheel goes a line at a
+    -- time; with a controller the cursor turns the page as it goes past the last line)
+    for _, way in ipairs({ { "pageBack", -1, "<", "RIGHT", "LEFT", -2 }, { "pageOn", 1, ">", "LEFT", "RIGHT", 2 } }) do
+        local b = CreateFrame("Button", nil, view)
+        b:SetSize(16, 16)
+        b:SetPoint(way[4], view.pageText, way[5], way[6], 0)
+        b.back = b:CreateTexture(nil, "BACKGROUND")
+        b.back:SetAllPoints(b)
+        b.back:SetColorTexture(1, 0.82, 0.3, 0.16)
+        b.back:Hide()
+        b.text = ns.FontString(b, 12, "CENTER")
+        b.text:SetPoint("CENTER", b, "CENTER", 0, 0)
+        b.text:SetText(way[3])
+        b:SetScript("OnClick", ns.Protect(function() AP:TurnPage(way[2]) end))
+        b:SetScript("OnEnter", ns.Protect(function(self) self.back:Show() end))
+        b:SetScript("OnLeave", ns.Protect(function(self) self.back:Hide() end))
+        b:Hide()
+        view[way[1]] = b
+    end
 
     for i = 1, MAX_ROWS do
         local r = CreateFrame("Button", nil, view)
@@ -1206,7 +1285,14 @@ local function BuildView()
         r.trend = ns.FontString(r, 10, "RIGHT")
         r.trend:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -8, 3)
         -- point at a row to choose it (the pane follows); press it to post it
-        r:SetScript("OnEnter", ns.Protect(function(self) if self.at then AP:Choose(self.at) end end))
+        -- (with a mouse, passing over only lights it: on the way to a button nothing else is chosen)
+        r:SetScript("OnEnter", ns.Protect(function(self)
+            if not self.at then return end
+            if Mouse() then self.hl:Show() else AP:Choose(self.at) end
+        end))
+        r:SetScript("OnLeave", ns.Protect(function(self)
+            if Mouse() and self.at ~= AP.index then self.hl:Hide() end
+        end))
         r:SetScript("OnClick", ns.Protect(function(self)
             if not self.at then return end
             if AP.index ~= self.at then AP:Choose(self.at)
@@ -1240,6 +1326,9 @@ local function BuildView()
         if b.RegisterForClicks then b:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
         b:SetScript("OnClick", ns.Protect(function(self, button) if self.on then act(button ~= "RightButton") end end))
     end
+    Stepper(view.price, function(way) AP:Price(way) end)
+    Stepper(view.priceBig, function(way) AP:Price(way, true) end)
+    Stepper(view.sheetAmount, function(way) AP:Amounts(way) end)
     sale.chips = { view.price, view.priceBig, view.sheetAmount, view.saleDuration, view.advised, view.salePost,
                    view.saleCancel }
     view.strategy = Chip(view.bar, "PAD3", function() AP:Strategy() end)
@@ -1272,6 +1361,10 @@ local function BuildView()
     view.xKind = Chip(view.bar, "PAD4", function() AP:Pad("PAD4") end)      -- and which kind of trade
     view.amount = Chip(view.bar, "PADDRIGHT", function() AP:Amounts(1) end)   -- (d-pad left: one fewer)
     view.amount.glyph = "<>"                                  -- the d-pad, left and right, on every controller
+    Stepper(view.amount, function(way) AP:Amounts(way) end)
+    for _, b in ipairs({ view.buyAmount, view.xAmount }) do
+        Stepper(b, function(way) AP:Pad(way < 0 and "PADDLEFT" or "PADDRIGHT") end)
+    end
     -- each page's actions, in their order along the bottom
     AP.CHIPS = {
         sell = { view.post, view.amount, view.strategy, view.duration, view.scan, view.kept, view.mark,
@@ -1329,6 +1422,10 @@ local function BuildView()
         if AP.SECURE[key] and AP.bagsAim then AP.bagsPutAt = Now() end   -- (this press clicked the bags' close)
         if AP.WATCHED[key] then AP:Key(key, "binding") else AP:Pad(key) end
     end, function() AP:HideView() end, AP.SECURE)
+    if view.EnableMouseWheel then view:EnableMouseWheel(true) end   -- the wheel goes down the list
+    view:SetScript("OnMouseWheel", ns.Protect(function(_, delta)
+        if not (AP.sheet or AP.xsheet) then AP:Choose((AP.index or 1) - delta) end
+    end))
     view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway(); AP.SetLayer(); AP.Aim() end))
     view:SetScript("OnHide", ns.Protect(function()
         AP.keys:Set(false)
@@ -1812,7 +1909,8 @@ function AP.DrawSale(e, foot)
     sale.note:ClearAllPoints()
     sale.note:SetPoint("BOTTOMLEFT", sale, "BOTTOMLEFT", pad, by + ph + 6)
     sale.note:SetWidth(W - pad * 2)
-    sale.note:SetText(L["Nothing is posted until you press A."])
+    sale.note:SetText(Mouse() and L["Nothing is posted until you click the post button."]
+        or L["Nothing is posted until you press A."])
     local bottom = H - (by + ph + 6 + LineH(sale.note) + 10)     -- (how far down the rest may go)
     -- the controls, a line each, LB RB beside the d-pad's price where it fits
     local cw = 0
@@ -1877,7 +1975,7 @@ function AP.DrawSale(e, foot)
             { fx, fy + fh + 10, fw },                                -- under its figures
             { pad, (stacked and (fy + fh + 10) or controlsEnd + 8), stacked and fw or cw },   -- under the controls
         }
-        if not stacked and rest >= 2 * 240 + pad then                -- a column of its own
+        if not stacked and rest >= 2 * 230 + pad then                -- a column of its own
             local half = math.floor((rest - pad) / 2)
             sale.facts:ClearAllPoints()
             sale.facts:SetPoint("TOPLEFT", sale, "TOPLEFT", fx, -fy)
@@ -2169,7 +2267,9 @@ local function ShowHousePane(e)
             facts[#facts + 1] = GREY .. (wait and L["The next bell can ring in %d min, when you read the auction house."]:format(math.ceil(wait / 60))
                 or L["The next bell rings when you read the auction house."]) .. "|r"
             if not (next(db.held) or next(db.shorts) or #db.puts > 0 or db.trades) and X.Price("sky") then
-                said[#said + 1] = GOLD .. L["To begin, choose a house on the board below and press A to trade a share of it."] .. "|r"
+                said[#said + 1] = GOLD .. (Mouse()
+                    and L["To begin, choose a house on the board below and click %s to trade a share of it."]:format(L["Trade"])
+                    or L["To begin, choose a house on the board below and press A to trade a share of it."]) .. "|r"
             end
         end
         for _, line in ipairs(X.News()) do said[#said + 1] = line end   -- what happened at the last bell
@@ -2564,6 +2664,7 @@ function AP:Draw()
     view.tabs:SetWidth(0)
     view.tabs:SetText(AP.TabsText(mode))
     view.tabsWide = view.tabs.GetStringWidth and tonumber(view.tabs:GetStringWidth()) or nil
+    AP.TabButtons(mode)
     FitMotto()
     FitRows()                                                -- (the actions as last laid out)
     local per = AP.perPage
@@ -2574,7 +2675,9 @@ function AP:Draw()
     for _ in pairs(ns.db.auction or {}) do seen = seen + 1 end
     local read = ns.db.auctionReadAt or 0
     local Shop = ns.AuctionShop
-    view.status:SetText((AP.sheet and L["Posting %s: set your price, how many and how long, then press A to post it."]:format(ItemName(chosen)))
+    local posting = Mouse() and L["Posting %s: set your price, how many and how long, then click the post button."]
+        or L["Posting %s: set your price, how many and how long, then press A to post it."]
+    view.status:SetText((AP.sheet and posting:format(ItemName(chosen)))
         or (mode == "exchange" and (AP.lessons and ns.Exchange.BookSays() or ns.Exchange.Says()))
         or (mode == "book" and AP.BookSays(list)) or (mode == "mine" and AP.MineSays(list))
         or (mode == "buy" and Shop.Says(list)) or AP.Sales(worth, #list - worth, #list))
@@ -2609,7 +2712,12 @@ function AP:Draw()
         AP.tapeText = ns.db.ahTicker and (exchange and ns.Exchange.TapeText() or AP.TapeText(AP.Tape(AP.bagIds))) or ""
     end
     view.pageText:SetText(pages > 1 and ("%d / %d"):format(AP.page, pages) or "")
+    AP.pages = pages
+    for _, b in ipairs({ view.pageBack, view.pageOn }) do
+        if pages > 1 then b:Show() else b:Hide() end
+    end
     local pageW = view.pageText.GetStringWidth and tonumber(view.pageText:GetStringWidth()) or 0
+    if pages > 1 then pageW = pageW + 40 end                   -- (and the arrows on each side)
     view.status:SetWidth(math.max(100, (AP.noteWide or 400) - math.max(60, pageW + 12)))
     for i, r in ipairs(AP.rows) do
         local at = (AP.page - 1) * per + i
@@ -2838,6 +2946,9 @@ function AP.MineWhy(e)
                 ns.MoneyColored(low), ns.MoneyColored(o.each))
         end
         if cheapest then return L["Yours are the cheapest up, so buyers see them first: leave them up."] end
+        if Mouse() then
+            return L["No other seller's price read yet: read all prices to see whether anyone asks less."]
+        end
         return L["No other seller's price read yet: read all prices (LB) to see whether anyone asks less."]
     end
     if not b then return nil end
@@ -3079,6 +3190,14 @@ end
 ---------------------------------------------------------------------------
 -- Choosing
 ---------------------------------------------------------------------------
+-- The page before (-1) or after (1) of a long list: the cursor on its first line, round from the last to the first
+function AP:TurnPage(way)
+    local per, pages = self.perPage or 1, self.pages or 1
+    if pages <= 1 then return end
+    local page = ((self.page or 1) - 1 + way) % pages + 1
+    self:Choose((page - 1) * per + 1)
+end
+
 function AP:Choose(at)
     local n = #(self.list or {})
     if n == 0 then return end
@@ -3192,6 +3311,45 @@ AP.PAGE_NAMES = { buy = "Buy", sell = "Your bags", mine = "Your auctions", book 
 function AP.PageName(mode) return L[AP.PAGE_NAMES[mode] or "Your bags"] end
 
 -- Along the top: every page by name, the one shown in gold
+-- The pages' names along the top are buttons: one laid over each name, from the right edge (the line is
+-- right-aligned), with a controller as much as with a mouse.
+function AP.TabButtons(mode)
+    AP.tabs = AP.tabs or {}
+    for _, b in pairs(AP.tabs) do b:Hide() end
+    local function Width(text)
+        view.tabMeasure:SetText(text)
+        local w = view.tabMeasure.GetStringWidth and tonumber(view.tabMeasure:GetStringWidth())
+        return (w and w > 0) and w or 8 * #text
+    end
+    local modes, after, gap = AP.Modes(), 0, Width("  ·  ")
+    for i = #modes, 1, -1 do
+        local m = modes[i]
+        local b = AP.tabs[m]
+        if not b then
+            b = CreateFrame("Button", nil, view)
+            b.over = b:CreateTexture(nil, "BACKGROUND")      -- (a soft light behind the name under the cursor)
+            b.over:SetAllPoints(b)
+            b.over:SetColorTexture(BRASS[1], BRASS[2], BRASS[3], 0.2)
+            b.over:Hide()
+            b:SetScript("OnEnter", ns.Protect(function(self) self.over:Show() end))
+            b:SetScript("OnLeave", ns.Protect(function(self) self.over:Hide() end))
+            b:SetScript("OnClick", ns.Protect(function()
+                if AP.mode == m then return end
+                AP.sheet = nil
+                AP:Page(1, m)
+            end))
+            AP.tabs[m] = b
+        end
+        local w = Width(AP.PageName(m))
+        b:ClearAllPoints()
+        b:SetPoint("TOPRIGHT", view.tabs, "TOPRIGHT", -after, 5)           -- (as tall as the words, and a little)
+        b:SetPoint("BOTTOMRIGHT", view.tabs, "BOTTOMRIGHT", -after, -5)
+        b:SetWidth(w)
+        b:Show()
+        after = after + w + gap
+    end
+end
+
 function AP.TabsText(mode)
     local parts = {}
     for i, m in ipairs(AP.Modes()) do

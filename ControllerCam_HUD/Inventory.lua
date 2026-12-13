@@ -653,7 +653,7 @@ function I:Keys()
     ClearOverrideBindings(owner)
     if move or hold then SetOverrideBindingClick(owner, true, I.KEY, "ControllerCamHUD_StickKey", "LeftButton")
     elseif sort then SetOverrideBinding(owner, true, I.KEY, "CCHUD_SORT") end
-    if hold and not ns.db.actionsTold then            -- (said once: nothing on screen tells of a hold)
+    if hold and ns.IsGamepadUI() and not ns.db.actionsTold then   -- (said once: nothing on screen tells of a hold)
         ns.db.actionsTold = true
         ns.Say(L["Hold R3 on an item to try it on, mark it, see its details or destroy it. The game's bags have no buttons for these."])
     end

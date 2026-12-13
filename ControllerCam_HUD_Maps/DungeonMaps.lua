@@ -2308,17 +2308,14 @@ function M.DrawHints(d)
         view.hint:SetWidth(math.max(w - 2 * M.EDGE - left - 230, 120))
         return ns.Hints(view.hint, items, M.Press)
     end
-    -- in a dungeon the line is a small bar in the middle: as wide as its words, whichever way they are drawn
-    local pad = ns.IsGamepadUI and ns.IsGamepadUI()
-    view.hint:SetWidth(pad and 0 or 600)
+    -- in a dungeon the line is a small bar in the middle: as wide as its buttons
+    view.hint:SetWidth(600)
     local line = ns.Hints(view.hint, items, M.Press)
-    if not pad then
-        local wide = 0
-        for _, chip in ipairs(view.hint.hintChips or {}) do
-            if chip:IsShown() then wide = wide + (chip:GetWidth() or 0) + 6 end
-        end
-        view.hint:SetWidth(math.max(wide - 6, 1))
+    local wide = 0
+    for _, chip in ipairs(view.hint.hintChips or {}) do
+        if chip:IsShown() then wide = math.max(wide, (chip.x or 0) + (chip:GetWidth() or 0)) end
     end
+    view.hint:SetWidth(math.max(wide, 1))
     return line
 end
 

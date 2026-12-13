@@ -642,7 +642,8 @@ function BP.Said()
     if v.phase == "bet" then
         if s and s.flag == "o" then return L["You are out of tokens: you watch the rest of this match."] end
         if s and s.flag == "b" then return L["Your toss-in is down. Waiting for the others."] end
-        if s and s.flag == "w" then return L["Set your toss-in with the d-pad, then press A to put it down."] end
+        if s and s.flag == "w" then return ns.ByInput(L["Set your toss-in with the d-pad, then press A to put it down."],
+            L["Set your toss-in with %s and %s, then put it down."]:format(L["More"], L["Fewer"])) end
     end
     if h and h.watching and (v.phase == "done" or v.phase == "over" or v.phase == "play" or v.phase == "house") then
         if h.phase == "done" then return L["You sat this hand out."] end

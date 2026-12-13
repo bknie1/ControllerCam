@@ -85,6 +85,13 @@ function F.Clock(seconds)
     return ("%d:%02d"):format(math.floor(seconds / 60), seconds % 60)
 end
 
+-- A flight's length for the take-off line: "3m52s", "45s"
+function F.Span(seconds)
+    seconds = math.max(0, math.floor((seconds or 0) + 0.5))
+    if seconds < 60 then return ("%ds"):format(seconds) end
+    return ("%dm%02ds"):format(math.floor(seconds / 60), seconds % 60)
+end
+
 local function Plain(v) if ns.IsSecret(v) then return nil end return v end
 local function Ask(fn, ...)
     if type(fn) ~= "function" then return nil end
@@ -500,6 +507,18 @@ local function Say(text)
     if not (ns.Chat and ns.Chat.Line and ns.Chat.Line("flight", text)) then ns.Say(text) end
 end
 
+-- The realm's clock `seconds` from now, "14:32", or nil where the game does not say what it is
+function F.Arrival(seconds)
+    local h, m
+    if type(GetGameTime) == "function" then
+        local ok, hh, mm = pcall(GetGameTime)
+        h, m = ok and Plain(hh), ok and Plain(mm)
+    end
+    if type(h) ~= "number" or type(m) ~= "number" then return nil end
+    local at = (h * 60 + m + math.floor((seconds or 0) / 60 + 0.5)) % (24 * 60)
+    return ("%02d:%02d"):format(math.floor(at / 60), at % 60)
+end
+
 function F.Start(resumed)
     if F.flight or not F.running then return end
     local now = GetTime()
@@ -520,10 +539,16 @@ function F.Start(resumed)
     if not resumed then
         ns.db.flightNow = { from = fl.from, to = fl.to, at = time(), dist = fl.dist, map = fl.map, mount = fl.mount,
                             stops = fl.stops }
-        if fl.to and fl.guess then
-            Say(L["%s: about %s, a guess from the distance"]:format(fl.to, F.Clock(fl.eta)))
+        local land = fl.eta and F.Arrival(fl.eta)
+        local span = fl.eta and F.Span(fl.eta)
+        if fl.to and land and fl.guess then                -- (when you land, on the realm's clock, and how long)
+            Say(L["Flying to %s - ETA %s server time (%s, a guess from the distance)"]:format(fl.to, land, span))
+        elseif fl.to and land then
+            Say(L["Flying to %s - ETA %s server time (%s)"]:format(fl.to, land, span))
+        elseif fl.to and fl.eta and fl.guess then
+            Say(L["Flying to %s (%s, a guess from the distance)"]:format(fl.to, span))
         elseif fl.to and fl.eta then
-            Say(L["%s: about %s"]:format(fl.to, F.Clock(fl.eta)))
+            Say(L["Flying to %s (%s)"]:format(fl.to, span))
         elseif fl.to then
             Say(L["%s: first flight on this route, time unknown"]:format(fl.to))
         else

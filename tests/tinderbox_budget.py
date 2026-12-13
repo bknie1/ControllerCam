@@ -55,6 +55,8 @@ SPECIAL = ("seal", "judge", "trap", "formUp", "school", "reckon", "roll", "pack"
 def value(c):
     """A card's points, or None when it is too special for the price list (Seals, Judgement, traps...)."""
     g = lambda k: c[k] if c[k] is not None else 0
+    if c["rollTable"]:                            # (a die picks its effect: the faces' average)
+        return sum(value(face) for face in c["rollTable"].values()) / 6.0
     if any(c[k] for k in ("seal", "judge", "trap", "reckon", "roll")):
         return None
     attack = g("attack")
@@ -154,6 +156,8 @@ def main():
             groups.append(("Goblin trade (coin)", list(s.cards.values())))
     for b in D.BANDS.values():
         groups.append(("Band: %s" % b.key.title(), list(b.cards.values())))
+    groups.append(("Goods (common)", [g.key for g in D.GOODS.values()]))
+    groups.append(("Goods (draft)", [k for st in D.SETS.values() if st.key == "goods" for k in st.cards.values()]))
     groups.append(("Borrowed skills", ["gnollshout", "troggwall", "net", "tunnelcurse", "tiderenew", "tidestream",
                                        "shank", "firebomb"]))
     flagged = []

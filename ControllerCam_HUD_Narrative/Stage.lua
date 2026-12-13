@@ -44,7 +44,8 @@ G.NARROW = 240                   -- a line narrower than this: one column, not t
 -- themselves, by ns.StoryShade: they set their own alpha as they go)
 G.FADE = { "ObjectiveTrackerFrame", "QuestWatchFrame", "WatchFrame", "ControllerCamHUD_FarmList",
            "ControllerCamHUD_Compass", "PlayerFrame", "PetFrame", "ControllerCamHUD_player", "ControllerCamHUD_pet",
-           "ControllerCamHUD_vertical", "ControllerCamHUD_vpet", "PartyFrame", "CompactPartyFrame" }
+           "ControllerCamHUD_vertical", "ControllerCamHUD_vpet", "ControllerCamHUD_Marks", "PartyFrame",
+           "CompactPartyFrame" }
 G.FADING = 0.6                   -- seconds to fade them away
 G.BACK = 0.4                     -- and to bring them back once the story is over (a fight: at once)
 G.WIDE = 360                     -- a line is at most this wide
@@ -446,6 +447,7 @@ local since = 0
 local Tick = ns.Protect(function(_, dt)
     local now = G.now
     if not now then driver:SetScript("OnUpdate", nil); return end
+    if ns.InBattleground() then G.Stop("battleground"); return end   -- (one being told as you go in: stops)
     local script, t = now.script, GetTime()
     since = since + (dt or 0)
     local look = since >= 0.3
@@ -493,7 +495,7 @@ end)
 -- Returns whether it began. Nothing while another is being told, in a fight, or with the narrative off.
 function G.Play(script)
     if not (N.On() and type(script) == "table" and script.lines and #script.lines > 0) then return false end
-    if G.now or Fighting() then return false end
+    if G.now or Fighting() or ns.InBattleground() then return false end   -- (never in a battleground)
     G.Layout()
     G.now = { script = script, i = 0, pattern = G.PatternOf(script) }
     G.now.letGo = ns.KeyHeld(G.HOLD_KEY)                   -- (held already: not a hold to skip this one)

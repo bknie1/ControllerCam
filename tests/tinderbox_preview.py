@@ -332,7 +332,8 @@ def main(argv):
     e.mock.units.player["class"] = "SHAMAN"
     D, W, U = e.ns.Duel, e.ns.DuelWindow, e.ns.TableUI
     e.lua.execute("""local D = ControllerCamHUD.ns.Duel
-        for _, k in ipairs({ 'wolfpack', 'raptor', 'whelps', 'imp' }) do D.Mine().owned[k] = 1 end""")
+        for _, k in ipairs({ 'wolfpack', 'raptor', 'whelps', 'imp', 'trollsweat', 'gnollpaw', 'jujupower' }) do
+            D.Mine().owned[k] = 1 end""")
     D.Bring("wolfpack"); D.Bring("raptor")
 
     def shot(name):
@@ -360,6 +361,9 @@ def main(argv):
     shot("lobby")
     press("PADRSHOULDER")
     shot("deck")
+    press("PADDUP")                                      # the sort: by name, the tabs become letters
+    shot("sorted")
+    press("PADDDOWN")                                    # (back to the kinds, on the class tab)
     press("PADLSHOULDER")
     press("PAD1")                                        # practice
 

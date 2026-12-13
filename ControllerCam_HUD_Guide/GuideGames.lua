@@ -379,9 +379,18 @@ end
 
 local MY_LORE = {
     me = L["Add me on MyPlace. Press A for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in."],
+    meMouse = L["Add me on MyPlace. Click it for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in."],
     share = L["On: other players see your favourite games, your high scores and the characters you linked. Off: they see only that you have the HUD, its version and the games it can play, which a game at a table needs."],
     fav = L["Your favourite games show on your MyPlace."],
     char = L["Linked characters show on each other's MyPlace as one player's. Your characters are linked only here, or by a guild note such as “alt of Remy”."],
+}
+
+-- With mouse and keyboard the row is clicked
+local LORE_MOUSE = {
+    duel = L["Click it to open it. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them."],
+    poker = L["Click it to open it. Play against NPC players, or open a table for your party or guild."],
+    blackjack = L["Click it to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally."],
+    dice = L["Click it to open it. Play against goblins, or open a table for your party or guild."],
 }
 
 ---------------------------------------------------------------------------
@@ -411,24 +420,26 @@ S.games = {
             local who = Players(row.game.key)
             return { name = row.name, icon = row.icon, facts = GameFacts(row.game), head = L["Players who play it"],
                      where = #who > 0 and table.concat(who, ", ") or Muted(L["None heard yet."]),
-                     lore = LORE[row.game.key] }
+                     lore = ns.ByInput(LORE[row.game.key], LORE_MOUSE[row.game.key] or LORE[row.game.key]) }
         elseif row.kind == "me" then
             return { name = row.name, icon = row.icon, facts = MyFacts(), head = L["The same on all your characters"],
                      aside = Aside(ns.MyPlace.Me(), ns.MyPlace.Read(ns.MyPlace.Shared()), true),
                      where = L["Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns."],
-                     lore = MY_LORE.me }
+                     lore = ns.ByInput(MY_LORE.me, MY_LORE.meMouse) }
         elseif row.kind == "share" or row.kind == "fav" or row.kind == "char" then
             return { name = row.name, icon = row.icon, facts = row.sub, head = L["The same on all your characters"],
-                     where = MY_LORE[row.kind], lore = MY_LORE.me }
+                     where = MY_LORE[row.kind], lore = ns.ByInput(MY_LORE.me, MY_LORE.meMouse) }
         elseif row.kind == "ask" then
             return { name = row.name, icon = row.icon,
-                     facts = L["Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."],
+                     facts = ns.ByInput(L["Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."],
+                         L["Click it to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."]),
                      lore = L["A HUD also sends a hello when its player joins your group, or logs in while you are on."] }
         end
         local p = row.peer
         local shown = p and p.profile and not p.profile.private and not ns.Comm.Ignored(row.who) and p.profile or nil
         return { name = row.name, icon = row.icon, facts = PlayerFacts(row), aside = Aside(row.who, shown),
-                 lore = row.peer and L["Press A to ask their HUD to answer. The answer appears in chat, with the route it took."] or nil }
+                 lore = row.peer and ns.ByInput(L["Press A to ask their HUD to answer. The answer appears in chat, with the route it took."],
+                     L["Click it to ask their HUD to answer. The answer appears in chat, with the route it took."]) or nil }
     end,
     Summary = function(list, filter, page)
         local M = ns.Comm

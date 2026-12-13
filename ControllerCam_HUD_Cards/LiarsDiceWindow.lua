@@ -35,6 +35,8 @@ W.SEAT = { most = 210, gap = 8, pad = 6 }
 W.THEIRS = { most = 36, least = 14, gap = 3, cup = 1.9 }
 W.ROOM = 12             -- between the seats, the middle and your dice
 W.ASIDE = 24            -- between your dice and what is written beside them
+-- The table everything is laid out for; on a larger screen it is all drawn larger, as one (dice, cups and words)
+W.TABLE = { w = 760, h = 430 }
 
 local frame
 
@@ -52,7 +54,8 @@ function W.Press(key) W:Pad(key) end
 ---------------------------------------------------------------------------
 local function Build()
     frame = U.Window("ControllerCamHUD_LiarsDiceWindow", L["Fibber's Bones"], W, function() W:Clock() end)
-    local body = frame.body
+    local body = CreateFrame("Frame", nil, frame.body)      -- (the table's own space: scaled as one, W:Layout)
+    frame.table = body
     U.Leather(frame)                                        -- (a leather table on a wooden window)
 
     -- the other players, across the top
@@ -83,7 +86,7 @@ local function Build()
     frame.pick = U.Text(body, "call", "LEFT")
     frame.how = U.Text(body, "note", "LEFT")
     if frame.how.SetWordWrap then frame.how:SetWordWrap(true) end
-    frame.chips = frame.score.left
+    frame.chips = U.Text(body, "head", "LEFT")            -- (the table's own, so it is scaled with the rest)
 
     -- whose turn (in the header, at the right)
     frame.turn = U.Text(frame, "name", "RIGHT")
@@ -94,7 +97,7 @@ local function Build()
 end
 
 ---------------------------------------------------------------------------
--- Laying out, in the table's own space (frame.body): the seats across the top, your dice along the bottom with
+-- Laying out, in the table's own space (frame.table): the seats across the top, your dice along the bottom with
 -- the bid you are setting beside them, and the standing bid in the middle of what is left. Everything is sized
 -- from the table's size and the height its words have now, so it holds at any size of screen and of text.
 ---------------------------------------------------------------------------
@@ -102,7 +105,12 @@ local function Tall(fs) return K.Height(fs, (fs.baseSize or 12) * 1.25) end
 local function Said(fs) return (fs:GetText() or "") ~= "" end
 
 function W:Layout()
-    local body, bw, bh = frame.body, frame.bodyW, frame.bodyH
+    local k = math.max(1, math.min(U.STAGE_SCALE[2], frame.bodyW / W.TABLE.w, frame.bodyH / W.TABLE.h))
+    local body, bw, bh = frame.table, frame.bodyW / k, frame.bodyH / k
+    body:SetScale(k)
+    body:ClearAllPoints()
+    body:SetPoint("TOPLEFT", frame.body, "TOPLEFT", 0, 0)
+    body:SetSize(bw, bh)
     local S = U.SEAM
     local x0, room = S, bw - 2 * S
 
@@ -174,7 +182,7 @@ function W:Layout()
         fs:SetPoint("TOP", body, "TOPLEFT", bw / 2, -y)
         if Said(fs) then y = y + Tall(fs) + 4 end
     end
-    W.bannerY = (frame.headH or 0) + U.GAP + (top + bottom) / 2          -- (a banner: over the middle)
+    W.bannerY = (frame.headH or 0) + U.GAP + k * (top + bottom) / 2      -- (a banner: over the middle)
 end
 
 ---------------------------------------------------------------------------
@@ -304,14 +312,18 @@ function W:Refresh()
     end
     local who, bid, status = "", "", ""
     if not t and not grouped then
-        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party or a guild to play with your friends."]
+        status = ns.ByInput(L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party or a guild to play with your friends."],
+            L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Choose below how many goblins play. Join a party or a guild to play with your friends."])
     elseif not t then
-        status = L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."]
+        status = ns.ByInput(L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."],
+            L["No table is open. Open one below for your party, or for your guild when you are in no party. Each player sits down with a click."])
     elseif not seated then
-        status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
+        status = ns.ByInput(L["%s's table: %s. Press A to sit down."],
+            L["%s's table: %s. Click below to sit down."]):format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if D.Hosting() then
-            status = #names >= 2 and L["Everyone sitting down plays. Press A to roll the first round."]
+            status = #names >= 2 and ns.ByInput(L["Everyone sitting down plays. Press A to roll the first round."],
+            L["Everyone sitting down plays. Roll the first round when you are ready."])
                 or L["Waiting for players to sit down."]
         else
             status = L["Waiting for %s to roll."]:format(t.host)

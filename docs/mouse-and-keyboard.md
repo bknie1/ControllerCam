@@ -1,6 +1,6 @@
 # Mouse and keyboard
 
-ControllerCam: HUD is built around a controller, and most of it also works with mouse and keyboard. This is the short version, for 1.6.21 and later. If the HUD does not appear, turn on **Also in the mouse & keyboard UI** in its options (`/cchud config`).
+ControllerCam: HUD is built around a controller, and its windows also work with mouse and keyboard. This is the short version, for 1.6.22 and later. If the HUD does not appear, turn on **Also in the mouse & keyboard UI** in its options (`/cchud config`).
 
 ## Set your keys
 
@@ -23,9 +23,9 @@ Also worth a key, under the same heading: the quest item above your bars, sortin
 
 ## In a window
 
-- The buttons along the foot do what the window offers. Click them.
+- The words and buttons along the foot do what the window offers. Click them, whether they show controller buttons or not.
 - **Esc** closes it.
-- In the Field Guide, click a tab to change page and turn the mouse wheel to scroll the list.
+- In the Field Guide, click a tab to change page, turn the mouse wheel to move down the list, and click a letter to jump to it.
 
 ## Games
 
@@ -33,9 +33,18 @@ Also worth a key, under the same heading: the quest item above your bars, sortin
 2. Play alone straight away, or click **Open a table** to play with others. The table is for your party, or for your guild when you are in no party.
 3. To join, open the same game and click **Sit down**.
 
-In Tinderbox, click a card to pick it up and click it again to play it.
+In Tinderbox, click **Draft cards** or **Your deck** along the top. There, left-click a card to add it and right-click to take it out. In a match, click a card to pick it up and click it again to play it. Turn the mouse wheel to go through your cards.
 
-Some lines inside the game windows still name controller buttons, such as "Press A". Click the matching button at the foot.
+## The auction house (the Broker)
+
+- Click a page's name along the top to change page.
+- Click a row to choose it and click it again to use it. The wheel goes up and down the list.
+- Amounts and prices have a **-** and a **+**.
+- **Back** closes the Broker, as does leaving the auction house.
+
+## The farm list
+
+Click the **Farm** heading to choose from the list, then click an entry and the buttons under it. Click the heading again when you are done.
 
 ## Fishing
 

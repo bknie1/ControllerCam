@@ -1871,9 +1871,9 @@ function LV:Refresh()
     if not (frame and frame:IsShown()) then return end
     local plan = self.plan
     local bank = self.mode == "bank"
-    -- an entry is chosen (lit, its detail shown): with the controller while the plan has its buttons, with the
-    -- mouse once a row has been pointed at
-    local picking = self.focus or (self.pointed and not ns.IsGamepadUI()) or false
+    -- an entry is chosen (lit, its detail shown): with the controller while the plan has its buttons, or once a
+    -- row has been pointed at
+    local picking = self.focus or self.pointed or false
     self.entries = bank and BankEntries(self.read) or Entries(plan, self.read)
     local n = #self.entries
     while self.entries[self.index] and self.entries[self.index].head do self.index = self.index + 1 end

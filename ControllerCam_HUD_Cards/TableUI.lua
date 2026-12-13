@@ -134,7 +134,7 @@ end
 ---------------------------------------------------------------------------
 -- The window: its back and gold edge, the title band, the foot with the buttons' line, the band of chips or
 -- score (frame.score.left, .right and .note above it) and the banner. U.Window(name, title, W, clock): clock
--- runs every half second while it is open (a turn's seconds). Every table fills the screen beside the chat, in
+-- runs every half second while it is open (a turn's seconds). Every table fills the screen, in
 -- bands (U.Bands). A game lays itself out in the body (Tinderbox: frame.bodyW, frame.bodyH), or puts its things on
 -- a stage (U.Stage: poker, Blackjack) that is laid out once at U.WIDTH by U.HEIGHT and scaled to the body. Either
 -- way a change to the window's size or scale here reaches every game without touching it.
@@ -437,16 +437,15 @@ end
 --           everything out inside it (frame.bodyW, frame.bodyH), and nothing it draws reaches past it
 --   footer: a gold rule, then the line of what the buttons do. It grows with that line (a second row of words to
 --           click, larger text), and the body ends above it: a game's cards never run into it
--- The window takes the screen, less U.EDGE at each edge, but never the game's chat: it goes beside, above or below
--- the chat window (its tabs and the box you type in too), whichever leaves it more room, so chat can still be read
--- and typed into (Enter) while it is open. Never less than U.MIN (on a small screen it then covers the chat) nor
--- more than U.MAX. U.Fit(frame) sizes it (when it opens); U.Footer(frame) after the buttons' line is written.
+-- The window takes the whole screen, less U.EDGE at each edge, over the chat: a table is what you are looking at. The
+-- chat still comes through: the table drops below it while you type, and the newest party line shows in the footer.
+-- "Card games: table size" (ns.db.tableSize) draws the whole window smaller, in the middle of the screen. Never laid
+-- out smaller than U.MIN. U.Fit(frame) sizes it (when it opens); U.Footer(frame) after the buttons' line is written.
 ---------------------------------------------------------------------------
 U.PAD, U.GAP, U.EDGE = 22, 12, 12
 U.SCORE_H = 40          -- the band of chips or score, at the foot of the body (a stage stays above it)
 U.STAGE_SCALE = { 0.5, 2 }   -- how far a stage is scaled, at least and at most
-U.MIN, U.MAX = { w = 760, h = 520 }, { w = 1800, h = 1100 }
-U.CHAT_TABS = 26        -- the chat's tabs, above its window
+U.MIN = { w = 760, h = 520 }
 
 local function Plain(v) return type(v) == "number" and not (ns.IsSecret and ns.IsSecret(v)) and v or nil end
 
@@ -497,7 +496,8 @@ function U.PlaceStage(frame)
     if not (stage and frame.bodyW) then return end
     local top, bottom = frame.stageRows[1], frame.stageRows[2]
     local w, h = frame.bodyW, frame.bodyH - U.SCORE_H
-    local sc = math.max(U.STAGE_SCALE[1], math.min(U.STAGE_SCALE[2], w / U.WIDTH, h / (bottom - top)))
+    local wide = math.max(U.WIDTH, frame.stageWide or 0)      -- (a row wider than the stage counts too)
+    local sc = math.max(U.STAGE_SCALE[1], math.min(U.STAGE_SCALE[2], w / wide, h / (bottom - top)))
     stage:SetScale(sc)
     local extra = math.max(0, (h - (bottom - top) * sc) / 2)  -- (centred, in the body's units)
     stage:ClearAllPoints()
@@ -505,55 +505,16 @@ function U.PlaceStage(frame)
     frame.stageScale = sc
 end
 
--- Where the game's chat is, in the screen's units: left, bottom, right, top of the chat window with its tabs above
--- it and the box you type in; nil when it is hidden or cannot be read
-function U.ChatRect()
-    local chat = DEFAULT_CHAT_FRAME or ChatFrame1
-    if not (chat and chat.IsShown and chat:IsShown()) then return nil end
-    local l, b, r, t
-    local function Add(f, above)
-        if not (f and f.GetLeft) then return end
-        local ok, fl, fb, fr, ft = pcall(function() return f:GetLeft(), f:GetBottom(), f:GetRight(), f:GetTop() end)
-        if not ok then return end
-        fl, fb, fr, ft = Plain(fl), Plain(fb), Plain(fr), Plain(ft)
-        if not (fl and fb and fr and ft) then return end
-        local okS, sc = pcall(function() return f:GetEffectiveScale() / UIParent:GetEffectiveScale() end)
-        sc = okS and Plain(sc) or 1
-        fl, fb, fr, ft = fl * sc, fb * sc, fr * sc, (ft + (above or 0)) * sc
-        l, b = l and math.min(l, fl) or fl, b and math.min(b, fb) or fb
-        r, t = r and math.max(r, fr) or fr, t and math.max(t, ft) or ft
-    end
-    Add(chat, U.CHAT_TABS)
-    Add(chat.editBox or _G.ChatFrame1EditBox)
-    if not l then return nil end
-    return l, b, r, t
-end
-
 function U.Fit(frame)
     local okW, sw = pcall(UIParent.GetWidth, UIParent)
     local okH, sh = pcall(UIParent.GetHeight, UIParent)
     sw = okW and Plain(sw) or 1366
     sh = okH and Plain(sh) or 768
-    local E = U.EDGE
-    local room = { E, E, sw - E, sh - E }               -- (left, bottom, right, top: where the window may go)
-    local cl, cb, cr, ct = U.ChatRect()
-    if frame.full then cl = nil end                     -- (a game that takes the whole screen: Tinderbox)
-    local most = frame.full and { w = sw, h = sh } or U.MAX
-    if cl then                                          -- (beside the chat, or above or below it: the most room)
-        local best, most = nil, 0
-        for _, r in ipairs({ { cr + E, E, sw - E, sh - E }, { E, E, cl - E, sh - E },
-                             { E, ct + E, sw - E, sh - E }, { E, E, sw - E, cb - E } }) do
-            local w, h = r[3] - r[1], r[4] - r[2]
-            local area = math.min(w, U.MAX.w) * math.min(h, U.MAX.h)
-            if w >= U.MIN.w and h >= U.MIN.h and area > most then best, most = r, area end
-        end
-        room = best or room                             -- (no room beside it: over it)
-    end
-    local w = math.floor(math.max(U.MIN.w, math.min(most.w, room[3] - room[1])))
-    local h = math.floor(math.max(U.MIN.h, math.min(most.h, room[4] - room[2])))
+    local w = math.floor(math.max(U.MIN.w, sw - 2 * U.EDGE))
+    local h = math.floor(math.max(U.MIN.h, sh - 2 * U.EDGE))
+    frame:SetScale(math.max(0.5, math.min(1, tonumber(ns.db and ns.db.tableSize) or 1)))
     frame:ClearAllPoints()
-    frame:SetPoint("CENTER", UIParent, "BOTTOMLEFT", math.floor((room[1] + room[3]) / 2),
-        math.floor((room[2] + room[4]) / 2))
+    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
     frame:SetSize(w, h)
     frame.w, frame.h = w, h
     frame.headH = U.PAD * 0.7 + K.Height(frame.title, 22) + 10

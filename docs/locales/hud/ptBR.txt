@@ -80,6 +80,8 @@ Jogo de voo: sons
 sons do jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam no seu volume de efeitos sonoros
 Jogos de cartas
 Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo ou guilda, e cada jogador se senta com um toque. Numa mesa com outros jogadores, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina
+Jogos de cartas: tamanho da mesa
+quanto da tela as mesas de cartas e dados ocupam, em porcentagem; com 100 elas a preenchem
 Jogos de cartas: sons
 sons do jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa de um grupo, um sino quando você ganha e uma nota surda quando perde. Tocam no seu volume de efeitos sonoros
 Mapas de masmorras
@@ -127,7 +129,9 @@ o nome completo de um jogador nos quadros de unidade e nas placas de nome, com s
 Vida na barra do alvo
 a vida restante (12.3k) e a porcentagem nas barras do alvo e do foco; um alvo compacto mostra só a porcentagem
 Sonolento ao descansar
-numa estalagem ou cidade, depois de ficar parado cerca de um minuto, seu quadro cochila: pequenos z sobem dele e um suave brilho de lua respira ao redor (um passo ou um combate o acorda)
+numa estalagem ou cidade, zês tênues sobem do seu quadro; fique parado cerca de um minuto e ele cochila: os zês ficam mais claros e um suave brilho de luar respira ao redor (um passo ou um combate o acorda)
+Marcas sobre suas barras
+sobre a sua vida, o número do seu grupo na raide; marcado para JxJ, um brilho tênue ao redor das barras, azul da Aliança ou vermelho da Horda
 Alvo
 Alvo do alvo
 Foco
@@ -706,6 +710,7 @@ Suas barras não podem ser mudadas em combate. Tente de novo depois.
 Primeiro solte o que você está segurando.
 Não foi possível colocar a macro “Quest Item” na sua barra.
 O item de missão está na sua barra, página %d: %s.
+O item de missão foi para a página %d: %s. Numa forma ou aura, a barra de postura do jogo ocupa os botões onde ele estava.
 O item de missão já está na sua barra, página %d: %s.
 Clique direito: o próximo item de missão
 Item de missão: aperte %s para usar %s, no seu alvo quando precisa de um. É um botão da sua barra de controle, então funciona em combate também.
@@ -1203,7 +1208,7 @@ compara o que está na tela com as configurações (check all lista cada linha)
 salva uma descrição da interface de controle deste cliente (para solução de problemas)
 mostrar esta lista
 os últimos erros no HUD, guardados também após recarregar (para relatá-los)
-Tudo
+Organizado
 Armadura
 Armas
 Consumíveis
@@ -1213,6 +1218,7 @@ Melhorias
 Inteligente
 Por tipo
 Como nas bolsas
+Tudo
 Equipamento
 Reagentes
 Outros
@@ -1351,14 +1357,19 @@ Sua vez: %d para igualar, %d s
 Sua vez: %d s
 Vez de %s, %d s
 Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo ou guilda para jogar com seus amigos.
+Briga por cinco cartas comuns contra jogadores PNJ, por fichas. Escolha abaixo quantos se sentam com você. Entre num grupo ou numa guilda para jogar com seus amigos.
 Nenhuma mesa aberta. Aperte A para abrir uma para o seu grupo, ou para a sua guilda quando não estiver em um grupo. Cada jogador se senta com um toque.
+Nenhuma mesa está aberta. Abra uma abaixo para seu grupo, ou para sua guilda quando não estiver em grupo. Cada jogador se senta com um clique.
 Mesa de %s: %s. Aperte A para se sentar.
+Mesa de %s: %s. Clique abaixo para se sentar.
 Todos que se sentam jogam. Aperte A para dar a primeira mão.
+Todos os sentados jogam. Dê a primeira mão quando estiverem prontos.
 Esperando os jogadores se sentarem.
 Esperando %s dar as cartas.
 Embaralhando com o número lacrado de cada lugar.
 %s está com todas as fichinhas.
 Suas fichinhas acabaram. Aperte A para iniciar um novo jogo, com %d fichinhas para cada um.
+Suas fichas acabaram. Comece um jogo novo abaixo, com %d fichas para cada um.
 mão %d
 Contra PNJs, entradas iniciais %d e %d%s
 Mesa de %s, entradas iniciais %d e %d%s
@@ -1445,6 +1456,7 @@ Sentando…
 Suas fichinhas acabaram: você assiste ao resto desta partida.
 Sua entrada está na mesa. Esperando os outros.
 Ajuste a entrada com o direcional, depois aperte A para colocá-la na mesa.
+Defina sua aposta com %s e %s, depois coloque-a.
 Você ficou de fora desta mão.
 Vinte e Dois do Goblin
 Fora
@@ -1456,6 +1468,7 @@ O goblin: %d à mostra
 O goblin
 A bolsa do goblin: %d
 Escolha sua entrada com o direcional, depois aperte A para dar as cartas.
+Defina sua aposta com %s e %s, depois dê as cartas.
 Os outros jogam suas mãos.
 O goblin compra até vencer a melhor mão de pé, ou estourar.
 %d fichinhas e a moeda da sorte
@@ -1489,7 +1502,9 @@ rodada %d
 Contra goblins
 Mesa de %s
 Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo ou guilda para jogar com seus amigos.
+Aposte nos ossos sob todos os copos, ou chame a última aposta de lorota. Os uns são curingas. Escolha abaixo quantos goblins jogam. Entre num grupo ou numa guilda para jogar com seus amigos.
 Todos que se sentam jogam. Aperte A para rolar a primeira rodada.
+Todos os sentados jogam. Role a primeira rodada quando estiverem prontos.
 Esperando %s rolar.
 Rolando com o número lacrado de cada lugar.
 Seu lance
@@ -1589,11 +1604,22 @@ Maldição do Túnel
 Corrente Curativa
 Estocada Sinistra
 Bomba de Fogo
+Olho de Murloc
+Pata de Gnoll
+Vela Grande
+Coração de Worg Descolorido
+Presa Escalpo Sangrento
+Tanino de Ogro
+Saco de Bolinhas de Gude
+Frasco de Mojo Grande
+Poder Juju
+Suor de Troll
 Julgado: %d de ataque
 Julgado: %d de ataque; seus ataques causam %d a mais neste turno
 Julgado: cura %d
 Julgado: +%d de energia, compre %d
 Julgado: %d de ataque; ele perde %d de energia no próximo turno
+Role um dado:
 Totem da Terra
 Totem do Fogo
 Totem da Água
@@ -1756,6 +1782,8 @@ A última carta que você descartou volta para a sua mão
 Sua fortaleza se recupera do que ela causa
 Joga uma carta aleatória do deck dele por você, de graça
 Uma vez por partida
+Conta como Murloc
+Fica entre os turnos
 Nova carta de Tinderbox: %s.
 Ganhe %d brasas ou alcance o nível %d
 Ganhe %d brasas
@@ -1773,14 +1801,23 @@ Ganha-se derrotando %d %s (%d até agora)
 kobolds
 gnolls
 troggs
+trolls
+worgs
+trolls Escalpo Sangrento
+ogros Gordok
+trolls Atal'ai
+furbolgs Invernágua
 Derrote %d %s
 Ou: %s com uma cidade goblin
 Derrote um elite, raro ou chefe entre os %s, ou %d deles
+Tinderbox: vocês têm versões diferentes do ControllerCam. Os dois precisam da mais nova para jogar.
 Partida de Tinderbox %d: foi jogada uma carta que o jogador não tinha.
 Partida de Tinderbox %d: o HUD do anfitrião permitiu uma carta que quebra as regras.
 Sua vez no Tinderbox.
 %s abriu uma mesa de Tinderbox. Digite /cchud tinderbox para sentar.
 Boneco-alvo
+Classe
+Draft
 Jogar contra o Boneco-alvo
 Tirar do draft
 Pôr no draft
@@ -1814,7 +1851,7 @@ Nenhum mascote em jogo.
 Já há uma armadilha armada.
 Moedas insuficientes para esta carta.
 Nenhum achado para gastar.
-No máximo seis cartas de bando em um baralho.
+Cartas comuns são no máximo metade do seu baralho.
 Chegando %d
 Chegando %d (%d investidas)
 Todo ataque erra
@@ -1925,10 +1962,10 @@ Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, 
 %d de %d brasas para %s
 +%d brasas
 Carta nova: %s
-Entre num grupo ou guilda para jogar contra um amigo.
-Aperte %s para jogar contra o Boneco-alvo.
-%s para abrir uma.
 Nenhuma mesa aberta.
+Aperte %s para jogar contra o Boneco-alvo.
+Entre num grupo ou guilda para jogar contra um amigo.
+%s para abrir uma.
 %s para sentar.
 Mesa de %s: %s.
 %s para começar.
@@ -1942,22 +1979,29 @@ A partida termina empatada.
 %s vence a partida.
 Treino
 partida %d, turno %d
-Baralho: %d de ataque, %d de bloqueio, %d de habilidade.
-%d de %d cartas na coleção. No draft: %d de %d:
+Baralho: %d cartas, até %d a mais do draft.
+Classe %d, comuns %d.
+Você leva %d a cada draft: %d escolhidas, o resto ao acaso.
 Ative o Guia de campo para ganhar cartas.
+%d de ataque, %d de bloqueio, %d de habilidade.
 Cartas do draft:
-Cartas do draft
-Seu baralho
 Partida %d: cada jogada bateu com os baralhos lacrados
 Partida %d: as jogadas não bateram com os baralhos lacrados
 Pega por %s
 Trazida por %s
+No draft
 No baralho x%d
 No baralho
-No draft
 Brasas %d
 Continuar
 Escolher carta
+Clique com o esquerdo para pôr uma carta, com o direito para tirar
+Cartas anteriores
+Cartas seguintes
+Ordem: tipo
+Ordem: nome
+Ordem: energia
+Sua partida de treino contra o Boneco-alvo está como você deixou.
 abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo ou guilda. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
@@ -2159,6 +2203,8 @@ Onde
 Pegos aqui: %d
 Tipos encontrados aqui: %d
 Sua. Aperte %s para usá-la.
+Seu. Clique em %s para usar.
+Usar esta isca
 As iscas são para o jogo de pesca, que está desligado (/cchud fishgame on).
 Por nome
 Por preço
@@ -2166,7 +2212,6 @@ Por preço
 Águas onde você pescou: %d
 Isca em uso: %s
 Nada pego ainda. Leve uma vara até a água.
-Usar esta isca
 Entrar no placar da sua guilda
 Suas capturas, suas iscas e o placar da sua guilda ficam na página Peixes do Guia de campo. O Guia de campo está desligado: ligue-o nas opções do HUD para vê-los.
 Guia de campo: página Peixes
@@ -2195,8 +2240,10 @@ destino desconhecido
 estimado pela distância
 primeiro voo nesta rota: aprendendo a duração
 pousando
-%s: cerca de %s, estimado pela distância
-%s: cerca de %s
+Voando para %s - chegada %s no horário do servidor (%s, estimado pela distância)
+Voando para %s - chegada %s no horário do servidor (%s)
+Voando para %s (%s, estimado pela distância)
+Voando para %s (%s)
 %s: primeiro voo nesta rota, tempo desconhecido
 Em voo, destino desconhecido
 %s: tempo de voo aprendido, %s
@@ -2457,10 +2504,10 @@ ontem
 [Guia de campo] %s: entrada completa
 [Guia de campo] %s: você sabe mais
 Novidades do guia de campo
-uma linha no chat quando você aprende algo novo para o seu Guia de campo: a espécie e o lar de uma criatura, seus hábitos, o que ela carrega, um lugar novo. Guardada até a luta acabar
-o que é e onde vive
+uma linha no chat quando você aprende algo novo para o seu Guia de campo: o tipo e o lar de uma criatura, seus hábitos, seu saque, um lugar novo. Espera o combate acabar
+seu tipo e lar
 seus hábitos
-o que carrega
+seu saque
 mais da história deles
 Elite
 Raro
@@ -2496,7 +2543,7 @@ aqui
 Parte %d de %d da história deles
 Lança: %s
 Derrotá-las mudou sua reputação: %s
-Carregava, de %d que você saqueou: %s
+Saqueado de %d: %s
 Tirado do seu corpo: %s
 Vista pela última vez
 %s Próxima página
@@ -2532,7 +2579,7 @@ Conhecidos: %d, %d deles visitados por você
 Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
 conhecida por completo
 parte %d da história deles
-agora conhecido: %s
+aprendido: %s
 %d derrotadas: %s
 encontrado: %s e mais %d
 encontrado: %s
@@ -2639,9 +2686,14 @@ Não compartilhado: outros jogadores só veem que %s tem o HUD, a versão dele e
 Seu HUD: versão %s.
 A conexão com os HUDs de outros jogadores está desligada, então ninguém pode ver seu MyPlace.
 Me adiciona no MyPlace. Aperte A para ver suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais personagens seus estão vinculados. Seu grupo vê uma mudança logo depois; sua guilda, no seu próximo login.
+Ponha-me no MyPlace. Clique para ver suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais dos seus personagens estão vinculados. Seu grupo vê a mudança logo depois; sua guilda, no próximo acesso.
 Ligado: outros jogadores veem seus jogos favoritos, seus recordes e os personagens que você vinculou. Desligado: só veem que você tem o HUD, a versão dele e os jogos que ele joga, que um jogo de mesa precisa.
 Seus jogos favoritos aparecem no seu MyPlace.
 Personagens vinculados aparecem no MyPlace uns dos outros como de um só jogador. Seus personagens só são vinculados aqui, ou por uma nota da guilda como “alt de Remy”.
+Clique para abrir. Jogue contra o Boneco-alvo, ou abra uma mesa para seu grupo ou sua guilda. Você ganha cartas de criatura ao derrotar criaturas, como o seu Guia de campo as conta.
+Clique para abrir. Jogue contra jogadores PNJ, ou abra uma mesa para seu grupo ou sua guilda.
+Clique para abrir. O goblin sempre dá as cartas e joga para vencer você. Faça uma lição para aprender a contar.
+Clique para abrir. Jogue contra goblins, ou abra uma mesa para seu grupo ou sua guilda.
 jogos
 jogadores
 Perguntar quem está por perto
@@ -2651,8 +2703,10 @@ Ninguém ouvido ainda.
 Igual em todos os seus personagens
 Compartilhamento, jogos favoritos e personagens vinculados. Os recordes são desta conta, exceto as cartas de criatura, que cada personagem ganha.
 Aperte A para pedir a cada HUD ao alcance que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador é adicionado a esta lista.
+Clique para pedir resposta a todo HUD ao alcance: seu grupo, sua guilda e jogadores próximos. Cada resposta aparece no bate-papo, e o jogador entra nesta lista.
 Um HUD também envia um olá quando o jogador dele entra no seu grupo, ou entra no jogo enquanto você está online.
 Aperte A para pedir ao HUD dele que responda. A resposta aparece no chat, com o caminho que percorreu.
+Clique para pedir que o HUD dele responda. A resposta aparece no bate-papo, com o caminho que fez.
 A conexão com os HUDs de outros jogadores está desligada: ligue-a nas opções para ver outros jogadores aqui.
 Jogadores com o HUD ouvidos: %d (%d recentemente).  Você está em %s.
 um grupo e uma guilda
@@ -2709,9 +2763,25 @@ Opções > AddOns > ControllerCam > HUD
 Cada parte do HUD tem ali seu interruptor. Uma parte que você desliga não é carregada após o próximo recarregamento, então não custa nada.
 Onde o jogo tem uma configuração própria, o HUD usa essa, então os menus do jogo e os do HUD sempre combinam.
 Abra-as com a engrenagem no topo do Guia de campo, ou com /cchud config.
+Digite /cchud guide para abrir
+Digite /cchud guide, ou dê ao Guia de campo uma tecla em Opções > Teclas de atalho, em AddOns.
+Clique numa aba para abrir sua página e gire a roda do mouse para descer na lista. Esc o fecha.
+Organize e mova o que você aponta, com teclas suas
+Dê teclas a "Organize suas bolsas", "Movimento rápido" e "Ações do item" em Opções > Teclas de atalho, em AddOns.
+No comerciante, no banco, numa troca ou na caixa de correio, aponte um item e aperte sua tecla de Movimento rápido. Um toque vende ou guarda, sem menu.
+Com sua tecla de Ações do item, você pode experimentar um item, marcá-lo, ver os detalhes ou destruí-lo.
+Role textos longos com a roda do mouse. A janela do jogo continua funcionando por baixo.
+Um botão "Masmorras" no mapa-múndi
+Abra o mapa-múndi e clique em "Masmorras" no alto: as masmorras da zona que você vê, cada uma com mapa e chefes.
+Clique em "Mapa-múndi", ou feche o mapa, para voltar; o mapa do jogo não muda.
+Com uma vara nas mãos, clique no aviso para lançar
+Com uma vara de pescar nas mãos, clique no aviso, ou aperte sua tecla de Interagir, para lançar. Para fisgar, aperte Interagir ou clique com o botão direito na boia.
+Com uma tecla de Interagir, aperte duas vezes rápido para pôr isca na vara.
+Clique na linha abaixo do aviso para guardar a vara e pegar suas armas de volta.
 (desligado)
 Desligado nas suas opções.
 O que o HUD acrescenta ao controle, e por quê. Esta página é sempre a última aba do Guia de campo.
+O que o HUD acrescenta ao jogo, e por quê. Esta página é sempre a última aba do Guia de campo.
 Opções
 Segure Select para abrir o Guia de campo
 segure o botão voltar (Select) por meio segundo, ou aperte-o com Start, para abrir ou fechar o Guia de campo. O botão mantém a função do jogo: um toque curto funciona como sempre
@@ -2756,13 +2826,21 @@ os sons de livro do jogo quando o Guia de campo abre, fecha e vira uma página, 
 abrir ou fechar o guia de campo: as criaturas que você encontrou, os lugares por onde passou, cada peixe, erva, minério e couro, onde é encontrado e quanto rende, e o que vale o seu tempo; com parte de um nome, ele abre nesse item, criatura ou lugar
 Não há espaço vazio nas suas barras de controle. A macro do Guia de campo está nas suas macros: coloque onde quiser.
 Este jogo não tem barras de controle para o Guia de campo. Abra-o com a macro ou a tecla de atalho dele.
+Nenhum botão livre nas suas barras de ação. A macro do Guia de campo está nas suas macros: coloque onde quiser.
+Nenhuma barra de ação à vista para pôr o Guia de campo. Abra-o pelas bolsas, com /cchud guide ou com o atalho dele.
 Não há espaço para outra macro, então o Guia de campo ainda não tem botão.
 Não foi possível colocar o Guia de campo na sua barra.
+O Guia de campo já está na sua barra de ação, em %s.
+O Guia de campo já está na sua barra de ação.
+O Guia de campo está na sua barra de ação, em %s.
+O Guia de campo está na sua barra de ação.
 O Guia de campo está na sua barra, página %d: %s.
 O Guia de campo já está na sua barra, página %d: %s.
 Botão do guia de campo na sua barra
-uma vez em cada personagem, uma macro do guia de campo vai para o primeiro espaço vazio das suas barras de controle; nada é movido nem sobrescrito, e se você tirá-la, ela continua fora (/cchud guidebar a coloca de novo)
-coloca o botão do Guia de campo no primeiro espaço vazio das suas barras de controle (nada é movido nem sobrescrito)
+uma vez por personagem, uma macro do Guia de campo vai para o primeiro espaço livre das suas barras do controle, ou com mouse e teclado para as barras de ação visíveis; nada é movido nem substituído, e se você tirar ela não volta (/cchud guidebar põe de novo)
+Botão do Guia de campo nas bolsas
+com mouse e teclado, um botão do Guia de campo na janela de bolsas: abra as bolsas e clique nele (com controle, fica no menu da janela de bolsas, Y)
+põe o botão do Guia de campo no primeiro espaço livre das barras do controle, ou com mouse e teclado nas barras de ação (nada é movido nem substituído)
 Salão dos Thanes
 Ruínas de Lordaeron
 Sítio de Escavação: Pantanal
@@ -2912,13 +2990,22 @@ Custa %d%% menos que os %s de costume: boa hora para comprar, se precisar.
 Custa %d%% mais que os %s de costume: compre só se precisar agora; costuma ser mais barato.
 Mais ou menos os %s de costume: um preço justo.
 Ainda sem preço habitual: ele é calculado a partir de cada dia em que você lê os preços da casa.
+Clique de novo para ver todos os leilões dele, o mais barato primeiro.
 Aperte A para ver todos os leilões dele, o mais barato primeiro.
+Você compra os mais baratos primeiro: escolha quantos com - e +, e veja o preço antes de pagar.
 Você compra primeiro os mais baratos: escolha quantos com o direcional, e você vê o preço antes de pagar.
+Arremate agora ou dê um lance: com um lance, é seu se ninguém der mais antes do fim.
 Aperte A para arrematar agora, ou X para dar um lance: é seu se ninguém der mais antes do fim.
 Só lances: é seu se ninguém der mais antes do fim.
+Clique em %s para tirar dos seus favoritos.
+Tirar favorito
+Clique em %s para pôr nos seus favoritos, a primeira linha da página de compra, e comprar de novo depressa.
+Pôr nos favoritos
 Aperte RB para tirá-lo dos seus favoritos.
 Aperte RB para pô-lo nos seus favoritos, a primeira linha da página Comprar, para comprar de novo depressa.
 A casa de leilões deste cliente não pode ser navegada daqui.
+Escolha um tipo de mercadoria, ou clique em %s para buscar por nome.
+Buscar
 Escolha um tipo de mercadoria ou aperte Y para buscar pelo nome.
 %s: escolha um tipo, ou a primeira linha para tudo.
 Perguntando à casa...
@@ -2931,7 +3018,6 @@ Não há mais nada à venda.
 %s: %d à venda, os mais baratos primeiro.
 Favoritos
 Comprado antes
-Buscar
 Perguntando o preço à casa...
 Não comprar
 Você tem %s: não é suficiente.
@@ -3241,6 +3327,9 @@ peça menos, ou anuncie menos de cada vez
 Pare de anunciar
 os depósitos custam mais do que rende
 o resto ainda pode estar à venda
+Ler todos os preços
+Ocultar guardados
+Mostrar guardados
 O Corretor
 Mercado
 O controle está nas suas bolsas. Aperte o direcional para guardá-las e usar o Mercado de novo.
@@ -3256,6 +3345,7 @@ Cada visita uma vela: verde fechou mais alto, vermelho mais baixo
 Ainda sem histórico de preços: leia a Casa de Leilões por alguns dias.
 Só um dia de preços até agora: a linha cresce a cada dia que você visita a casa de leilões.
 Vendendo
+Nada é anunciado até você clicar no botão de anunciar.
 Nada é anunciado até você apertar A.
 Pediria %s cada
 Peço %s cada, %s pelos %d que você solta; %d ficam com você
@@ -3302,6 +3392,7 @@ Cartel Bondebico
 Venda a descoberto e puts estão liberadas para você.
 O próximo sino pode tocar em %d min, quando você ler a casa de leilões.
 O próximo sino toca quando você lê a casa de leilões.
+Para começar, escolha uma casa no quadro abaixo e clique em %s para negociar uma cota dela.
 Para começar, escolha uma casa no quadro abaixo e aperte A para negociar uma ação dela.
 Preço
 em %d produtos
@@ -3358,6 +3449,7 @@ Nada anunciado daqui ainda: o que você anuncia pelo Mercado é contado, e o que
 Seu livro, amigo, o melhor primeiro: %d de %d vendem bem.
 Suas vendas, o melhor primeiro: %d de %d vendem bem.
 Cerca de %s ganhos ao todo.
+Anunciando %s: defina o preço, a quantidade e a duração, depois clique no botão de anunciar.
 Anunciar %s: escolha preço, quantidade e duração, depois aperte A para anunciar.
 Um quadro de treino: nada aqui mexe na sua conta de verdade.
 Só dinheiro de brincadeira: fichas não compram nada fora deste quadro.
@@ -3365,9 +3457,6 @@ Nada anunciado daqui ainda.
 Nenhum leilão seu está ativo, e você não tem lances.
 Venda rápida
 Paciente
-Ler todos os preços
-Ocultar guardados
-Mostrar guardados
 Páginas
 Linha
 Velas
@@ -3398,6 +3487,7 @@ outra pessoa
 Vendeu. O dinheiro chega à sua caixa de correio, menos a taxa da casa; nada a fazer aqui.
 Outro vendedor pede %s, menos que seus %s, e os compradores levam primeiro o mais barato. Cancele e anuncie de novo abaixo do preço dele se valer perder o depósito; ou espere, e o seu vende quando os dele acabarem.
 Os seus são os mais baratos, então os compradores os veem primeiro: deixe-os.
+Nenhum preço de outro vendedor lido ainda: leia todos os preços para ver se alguém pede menos.
 Nenhum preço de outro vendedor lido ainda: leia todos os preços (LB) para ver se alguém pede menos.
 Você tem o maior lance: se ninguém der mais antes do fim, o item chega pelo correio.
 Alguém deu um lance maior, e seu dinheiro volta pelo correio. Dê outro lance só se ainda valer a pena.
@@ -3429,8 +3519,6 @@ Sugerido: %s (%s).
 Ver os leilões
 Comprar %d por %s
 Arrematar por %s
-Tirar favorito
-Pôr nos favoritos
 %s: não está mais marcado para a casa de leilões
 %s: marcado para vender na casa de leilões
 Aqui só dá para comprar.
@@ -3683,6 +3771,7 @@ Leve o bastante para o vento. Bom.
 Nem um espaço sobrando. O lixo renderia %s: vender abre espaço.
 Nem um espaço sobrando. O que não vou usar na estrada pode esperar no banco.
 Lixo: %d, vale %s aqui. X para vender o que escolhi, ou Venda esperta para tudo.
+Tralha: %d, valendo %s aqui. Clique com o botão direito numa para vender, ou use Venda esperta para tudo.
 %d destes são do banco: guardo mais iguais lá, ou eu os marquei. Depositar, e lá vão eles.
 Só restam %d espaços. O lixo renderia %s em qualquer vendedor.
 Só restam %d espaços. Hora de vender ou guardar algumas coisas.

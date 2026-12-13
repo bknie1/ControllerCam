@@ -264,6 +264,9 @@ G.BOLT_WARN, G.BOLT_LIFE, G.BOLT_HIT = 0.8, 0.25, 8   -- lightning: flashes this
 -- cleared, so each player sets the sky to their own liking as they play.
 G.PICKUP_EVERY = { 22, 34 }
 G.PICKUP_REACH = 12
+G.PICKUP_SLIDE = 90                -- a power-up inside a treetop or a zeppelin you would bump slides out, up or
+                                   -- down, this fast (units a second): one you can't reach is no offer (the
+                                   -- user, 2026-12-13: they came on top of zeppelins)
 G.SHIELD_TIME = 8
 G.PACE_STEP, G.PACE_MIN, G.PACE_MAX = 0.1, 0.6, 2.0
 G.PACE_SPEED = 0.5                 -- a step moves the sky only half as much (110%: 5% faster); the rest is how many
@@ -1164,6 +1167,27 @@ function G.Touches(t, y, pad, x)
     return (dx / a) ^ 2 + (dy / b) ^ 2 < 1
 end
 
+-- Where a power-up at (x, y) is clear of what you would bump (a treetop; a zeppelin not your side's; their
+-- raider): the nearest height in the lane, above or below, or nil where it is clear already
+function G.ClearOf(list, x, y)
+    local mine = G.Sides()
+    for _, t in ipairs(list) do
+        if t and not t.down and t.x and t.w and not (t.kind == "zeppelin" and t.side == mine)
+                and G.Touches(t, y, 0, x) then
+            local lo, hi = G.PICKUP_REACH, G.H - G.PICKUP_REACH
+            if t.kind == "tree" then
+                return math.min(hi, t.top + G.REACH + 2)
+            end
+            local b = (t.h or t.w) * 0.3 + G.REACH + 2
+            local up, down = t.y + b, t.y - b
+            local best = math.abs(up - y) <= math.abs(down - y) and up or down
+            if best > hi then best = down elseif best < lo then best = up end
+            return math.max(lo, math.min(hi, best))
+        end
+    end
+    return nil
+end
+
 -- Is this point on a zeppelin's envelope (or a drake's body)?
 local function OnEnvelope(z, x, y, pad)
     local a, b = z.w * 0.45 + (pad or 0), z.h * 0.32 + (pad or 0)
@@ -1412,8 +1436,31 @@ function G.GuildName()
     return ok and Text(Plain(name)) or nil
 end
 
+-- Runs kept from before names were whole say the first name alone: yours take your whole name (once it is known),
+-- a guildmate's the whole name of who sent them
+function G.Mend()
+    local C, db = ns.Comm, ns.db
+    if not (C and db) then return end
+    local me = C.Me()
+    if me and me:find(" ", 1, true) then
+        local first = C.First(me)
+        for _, r in ipairs(db.flightGameBoard or {}) do
+            if r.from == "you" and r.character == first then
+                r.character = me
+                if r.name == first then r.name = me end
+            end
+        end
+    end
+    for _, r in ipairs(db.flightGameGuild or {}) do
+        if r.from and r.character ~= r.from and r.character == C.First(r.from) then
+            r.character, r.name = r.from, r.from
+        end
+    end
+end
+
 -- Your runs, as they are kept: each whole in itself, ready to be sent as it is
 function G.Mine()
+    G.Mend()
     return ns.db and ns.db.flightGameBoard or {}
 end
 
@@ -1425,15 +1472,21 @@ function G.TakeRuns(from, runs, guild)
     from, guild = Text(from), Text(guild) or G.GuildName()
     if not from or from == "you" or type(runs) ~= "table" or not ns.db then return 0 end
     local kept, added = ns.db.flightGameGuild, {}
+    local C = ns.Comm
+    local function Same(a, b) return a == b or (C ~= nil and C.Same(a, b)) end
     for _, r in ipairs(runs) do
         local e = G.Entry(r)
         if e then
             e.from, e.guild = from, guild
+            -- (an older HUD names its own runs by the first name: the sender's whole name is on the message)
+            if C and e.character ~= from and e.character == C.First(from) then e.character, e.name = from, from end
             local seen = false
             for _, k in ipairs(kept) do
-                if k.from == from and k.character == e.character and k.date == e.date and k.rounds == e.rounds
+                if Same(k.from, from) and Same(k.character, e.character) and k.date == e.date and k.rounds == e.rounds
                         and k.score == e.score then
                     seen = true
+                    if #from > #k.from then k.from = from end                    -- (the whole names, now known)
+                    if #(e.character or "") > #(k.character or "") then k.character, k.name = e.character, e.name end
                     break
                 end
             end
@@ -1453,6 +1506,7 @@ end
 
 -- The board as it is shown: your runs and your guildmates' (of the guild you are in now), ranked together
 function G.Board()
+    G.Mend()
     local list = {}
     for _, r in ipairs(G.Mine()) do list[#list + 1] = r end
     local guild = G.GuildName()
@@ -2458,9 +2512,20 @@ function G:Step(dt)
             end
         end
     end
+    local solid = self.things
+    if self.boss and not self.boss.down then
+        solid = {}
+        for k, t in ipairs(self.things) do solid[k] = t end
+        solid[#solid + 1] = self.boss
+    end
     for i = #self.pickups, 1, -1 do
         local p = self.pickups[i]
         p.x = p.x - G.SPEED * dt
+        local to = G.ClearOf(solid, p.x, p.y)                  -- (inside what you would bump: out it slides)
+        if to then
+            local step = G.PICKUP_SLIDE * dt
+            p.y = (math.abs(to - p.y) <= step) and to or (p.y + (to > p.y and step or -step))
+        end
         if p.gone then
             table.remove(self.pickups, i)
         elseif not down and math.abs(p.x - me) < G.PICKUP_REACH and math.abs(p.y - self.y) < G.PICKUP_REACH then

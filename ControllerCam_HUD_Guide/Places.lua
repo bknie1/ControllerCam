@@ -115,6 +115,7 @@ function P.Listen(on)
                              "PLAYER_CONTROL_GAINED" }) do
             pcall(events.RegisterEvent, events, e)
         end
+        if ns.Guide and ns.Guide.Unwide then ns.Guide.Unwide() end   -- (once: Guide.lua, G.Wide)
         P.Visit(true)
     end
 end

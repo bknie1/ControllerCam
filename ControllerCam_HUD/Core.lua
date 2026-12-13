@@ -256,6 +256,32 @@ function ns.Engaged()
     return nil
 end
 
+-- In a battleground or an arena: no story, thought or remark of the HUD's begins there, and one being told stops
+-- (the user, 2026-12-13: "No stories in PvP ever", in battlegrounds). Asked every way the game may answer it
+function ns.InBattleground()
+    local okI, inside, kind = pcall(rawget(_G, "IsInInstance") or function() end)
+    if okI and ns.Plain(inside) and (kind == "pvp" or kind == "arena") then return true end
+    local inBg = rawget(_G, "UnitInBattleground")
+    if type(inBg) == "function" then
+        local ok, n = pcall(inBg, "player")
+        if ok and ns.Plain(n) then return true end
+    end
+    local pvp = rawget(_G, "C_PvP")
+    for _, name in ipairs({ "IsBattleground", "IsArena" }) do
+        local fn = type(pvp) == "table" and pvp[name]
+        if type(fn) == "function" then
+            local ok, yes = pcall(fn)
+            if ok and ns.Plain(yes) == true then return true end
+        end
+    end
+    local arena = rawget(_G, "IsActiveBattlefieldArena")
+    if type(arena) == "function" then
+        local ok, yes = pcall(arena)
+        if ok and ns.Plain(yes) then return true end
+    end
+    return false
+end
+
 function ns.IsSecret(v)
     return type(issecretvalue) == "function" and issecretvalue(v) or false
 end
@@ -566,6 +592,12 @@ function ns.IsGamepadUI()
     return ns.InputMode() == "gamepad"
 end
 
+-- A line for a controller, or the one for mouse and keyboard (nothing is pressed there: it is clicked)
+function ns.ByInput(pad, mouse)
+    if ns.IsGamepadUI() then return pad end
+    return mouse
+end
+
 function ns.ShouldRun()
     return ns.db ~= nil and ns.db.enabled and (ns.db.always or ns.IsGamepadUI())
 end
@@ -837,6 +869,8 @@ local function BuildDialog()
     f:SetPoint("CENTER", UIParent, "CENTER", 0, 120)
     f:SetFrameStrata("FULLSCREEN_DIALOG")                    -- (over the Market, which covers the game's bags)
     f:EnableMouse(true)
+    if f.EnableMouseWheel then f:EnableMouseWheel(true) end   -- the wheel goes down a long list
+    f:SetScript("OnMouseWheel", ns.Protect(function(_, delta) Dialog.Pick(-delta) end))
     f.back = f:CreateTexture(nil, "BACKGROUND")
     f.back:SetAllPoints(f)
     f.back:SetColorTexture(0.03, 0.04, 0.07, 0.94)

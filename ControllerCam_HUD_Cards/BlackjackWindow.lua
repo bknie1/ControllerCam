@@ -321,7 +321,8 @@ function W:Refresh()
     Seats(h)
     local said = ""
     if not h then
-        said = not B.Over() and (L["Set your toss-in with the d-pad, then press A to deal."] .. "\n" .. B.Rules()) or ""
+        said = not B.Over() and (ns.ByInput(L["Set your toss-in with the d-pad, then press A to deal."],
+            L["Set your toss-in with %s and %s, then deal."]:format(L["More"], L["Fewer"])) .. "\n" .. B.Rules()) or ""
     elseif h.phase == "play" and h.coin then
         said = L["The Lucky Coin took a card back."]
     elseif h.phase == "seats" then

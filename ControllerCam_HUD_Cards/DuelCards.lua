@@ -54,13 +54,13 @@ D.CARDS = {
     -- the classes'
     shieldwall   = { cost = 2, hold = true, block = 12, spell = 871, name = "Shield Wall", icon = ICONS .. "Ability_Warrior_ShieldWall" },
     execute      = { cost = 1, attack = 6, finish = 12, spell = 5308, name = "Execute", icon = ICONS .. "INV_Sword_48" },
-    aimedshot    = { cost = 2, attack = 11, pierce = 3, spell = 19434, name = "Aimed Shot", icon = ICONS .. "INV_Spear_07" },
-    pet          = { cost = 2, banner = true, pet = true, each = 3, spell = 883, name = "Call Pet",
+    aimedshot    = { cost = 2, attack = 12, pierce = 3, spell = 19434, name = "Aimed Shot", icon = ICONS .. "INV_Spear_07" },
+    pet          = { cost = 2, banner = true, pet = true, each = 4, spell = 883, name = "Call Pet",
                      icon = ICONS .. "Ability_Hunter_BeastCall" },
     backstab     = { cost = 0, attack = 4, opener = true, cp = 1, spell = 53, name = "Backstab", icon = ICONS .. "Ability_BackStab" },
     -- the Rogue's Stealth and the cards that need it (the start of the Rogue's forty)
     stealth      = { cost = 0, stealth = true, spell = 1784, name = "Stealth", icon = ICONS .. "Ability_Stealth" },
-    ambush       = { cost = 2, attack = 8, needsStealth = true, cp = 2, spell = 8676, name = "Ambush",
+    ambush       = { cost = 2, attack = 10, needsStealth = true, cp = 2, spell = 8676, name = "Ambush",
                      icon = ICONS .. "Ability_Rogue_Ambush" },
     cheapshot    = { cost = 0, attack = 1, daze = 1, needsStealth = true, cp = 2, spell = 1833, name = "Cheap Shot",
                      icon = ICONS .. "Ability_CheapShot" },
@@ -127,7 +127,7 @@ D.CARDS = {
     blink            = { cost = 0, evade = 1, school = "arcane", spell = 1953, name = "Blink", icon = ICONS .. "Spell_Arcane_Blink" },
     managem          = { cost = 0, energy = 2, exhaust = true, spell = 759, name = "Conjure Mana Agate", icon = ICONS .. "INV_Misc_Gem_Emerald_01" },
     frostbolt        = { cost = 1, attack = 4, magic = true, chill = 1, school = "frost", spell = 116, name = "Frostbolt", icon = ICONS .. "Spell_Frost_FrostBolt02" },
-    fireblast        = { cost = 1, attack = 5, magic = true, school = "fire", spell = 2136, name = "Fire Blast", icon = ICONS .. "Spell_Fire_Fireball" },
+    fireblast        = { cost = 1, attack = 4, magic = true, school = "fire", spell = 2136, name = "Fire Blast", icon = ICONS .. "Spell_Fire_Fireball" },
     scorch           = { cost = 1, attack = 3, magic = true, pierce = 2, school = "fire", spell = 2948, name = "Scorch", icon = ICONS .. "Spell_Fire_SoulBurn" },
     slowfall         = { cost = 1, evade = 1, draw = 1, school = "arcane", spell = 130, name = "Slow Fall", icon = ICONS .. "Spell_Magic_FeatherFall" },
     counterspell     = { cost = 1, counter = 2, school = "arcane", spell = 2139, name = "Counterspell", icon = ICONS .. "Spell_Frost_IceShock" },
@@ -241,7 +241,7 @@ D.CARDS = {
     feedpet        = { cost = 0, petUp = 1, spell = 6991, name = "Feed Pet", icon = ICONS .. "Ability_Hunter_BeastTraining" },
     scorpid        = { cost = 0, chill = 3, spell = 3043, name = "Scorpid Sting", icon = ICONS .. "Ability_Hunter_CriticalShot" },
     arcaneshot     = { cost = 1, attack = 4, magic = true, spell = 3044, name = "Arcane Shot", icon = ICONS .. "Ability_ImpalingBolt" },
-    raptorstrike   = { cost = 1, attack = 5, spell = 2973, name = "Raptor Strike", icon = ICONS .. "Ability_MeleeDamage" },
+    raptorstrike   = { cost = 1, attack = 6, spell = 2973, name = "Raptor Strike", icon = ICONS .. "Ability_MeleeDamage" },
     serpentsting   = { cost = 1, attack = 1, sting = 2, stingTurns = 3, spell = 1978, name = "Serpent Sting", icon = ICONS .. "Ability_Hunter_Quickshot" },
     concussive     = { cost = 1, attack = 2, daze = 1, spell = 5116, name = "Concussive Shot", icon = ICONS .. "Spell_Frost_Stun" },
     wingclip       = { cost = 1, attack = 3, chill = 2, spell = 2974, name = "Wing Clip", icon = ICONS .. "Ability_Rogue_Trip" },
@@ -281,9 +281,9 @@ D.CARDS = {
     sentry           = { cost = 0, banner = true, lasts = 5, totem = "air", draw = 1, spell = 6495, name = "Sentry Totem", icon = ICONS .. "Spell_Nature_RemoveCurse" },
     searing          = { cost = 1, banner = true, lasts = 5, totem = "fire", each = 2, magic = true, spell = 3599, name = "Searing Totem", icon = ICONS .. "Spell_Fire_SearingTotem" },
     healingstream    = { cost = 1, banner = true, lasts = 5, totem = "water", heal = 2, spell = 5394, name = "Healing Stream Totem", icon = ICONS .. "INV_Spear_04" },
-    earthshock       = { cost = 1, attack = 3, magic = true, shock = true, element = "earth", elementUp = 2, spell = 8042, name = "Earth Shock", icon = ICONS .. "Spell_Nature_EarthShock" },
-    flameshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "fire", elementUp = 2, venom = 2, turns = 2, spell = 8050, name = "Flame Shock", icon = ICONS .. "Spell_Fire_FlameShock" },
-    frostshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "water", elementUp = 2, chill = 2, spell = 8056, name = "Frost Shock", icon = ICONS .. "Spell_Frost_FrostShock" },
+    earthshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "earth", elementUp = 1, spell = 8042, name = "Earth Shock", icon = ICONS .. "Spell_Nature_EarthShock" },
+    flameshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "fire", elementUp = 1, venom = 2, turns = 2, spell = 8050, name = "Flame Shock", icon = ICONS .. "Spell_Fire_FlameShock" },
+    frostshock       = { cost = 1, attack = 2, magic = true, shock = true, element = "water", elementUp = 1, chill = 2, spell = 8056, name = "Frost Shock", icon = ICONS .. "Spell_Frost_FrostShock" },
     lightningshield  = { cost = 1, banner = true, lasts = 3, thorns = 2, spell = 324, name = "Lightning Shield", icon = ICONS .. "Spell_Nature_LightningShield" },
     rockbiter        = { cost = 1, banner = true, aura = true, weapon = true, sharpen = 1, spell = 8017, name = "Rockbiter Weapon", icon = ICONS .. "Spell_Nature_RockBiter" },
     lesserwave       = { cost = 1, mend = 5, spell = 8004, name = "Lesser Healing Wave", icon = ICONS .. "Spell_Nature_HealingWaveLesser" },
@@ -313,12 +313,12 @@ D.CARDS = {
     manatide         = { cost = 4, banner = true, totem = "water", lasts = 3, mana = 2, spell = 16190, name = "Mana Tide Totem", icon = ICONS .. "Spell_Frost_SummonWaterElemental" },
     fireelemental    = { cost = 5, banner = true, totem = "fire", lasts = 3, each = 6, magic = true, name = "Fire Elemental Totem", icon = ICONS .. "Spell_Fire_Volcano" },
     -- the Paladin's forty (docs/tinderbox/cards.md): Seals and Judgement, Auras, Blessings, and the Divine cards
-    seal         = { cost = 1, banner = true, seal = true, sharpen = 1, judged = { attack = 7 }, spell = 21084, name = "Seal of Righteousness", icon = ICONS .. "Ability_ThunderBolt" },
+    seal         = { cost = 1, banner = true, seal = true, sharpen = 1, judged = { attack = 6 }, spell = 21084, name = "Seal of Righteousness", icon = ICONS .. "Ability_ThunderBolt" },
     crusader     = { cost = 1, banner = true, seal = true, cheap = 1, judged = { attack = 3, crusade = 2 }, spell = 21082, name = "Seal of the Crusader", icon = ICONS .. "Spell_Holy_HolySmite" },
     seallight    = { cost = 1, banner = true, seal = true, lightMend = 1, judged = { mend = 6 }, spell = 20165, name = "Seal of Light", icon = ICONS .. "Spell_Holy_HealingAura" },
     sealwisdom   = { cost = 1, banner = true, seal = true, firstDraw = 1, judged = { energy = 1, draw = 1 }, spell = 20166, name = "Seal of Wisdom", icon = ICONS .. "Spell_Holy_RighteousnessAura" },
     sealjustice  = { cost = 2, banner = true, seal = true, chillOn = 1, judged = { attack = 3, daze = 1 }, spell = 20164, name = "Seal of Justice", icon = ICONS .. "Spell_Holy_SealOfWrath" },
-    sealcommand  = { cost = 2, banner = true, seal = true, echo = 2, judged = { attack = 9 }, spell = 20375, name = "Seal of Command", icon = ICONS .. "Ability_Warrior_InnerRage" },
+    sealcommand  = { cost = 2, banner = true, seal = true, echo = 2, judged = { attack = 8 }, spell = 20375, name = "Seal of Command", icon = ICONS .. "Ability_Warrior_InnerRage" },
     judgement    = { cost = 1, judge = true, bare = 3, spell = 20271, name = "Judgement", icon = ICONS .. "Spell_Holy_RighteousFury" },
     devotion     = { cost = 1, banner = true, aura = true, harden = 1, spell = 465, name = "Devotion Aura", icon = ICONS .. "Spell_Holy_DevotionAura" },
     retribution  = { cost = 1, banner = true, aura = true, thorns = 1, spell = 7294, name = "Retribution Aura", icon = ICONS .. "Spell_Holy_AuraOfLight" },
@@ -414,7 +414,7 @@ D.CARDS = {
     -- find spent, if you hold one: each die rolled twice, the best kept). hurl: all your block thrown as attack
     tunneler     = { cost = 1, attack = 2, gain = { finds = 1 }, kinFind = 1, tribe = "kobold", icon = ICONS .. "INV_Pick_02" },
     miner        = { cost = 1, block = 5, gain = { finds = 1 }, tribe = "kobold", icon = ICONS .. "INV_Ore_Copper_01" },
-    geomancer    = { cost = 1, attack = 5, kin = 1, tribe = "kobold", icon = ICONS .. "Spell_Fire_FlameBolt" },
+    geomancer    = { cost = 1, attack = 4, kin = 1, tribe = "kobold", icon = ICONS .. "Spell_Fire_FlameBolt" },
     candletrade  = { cost = 0, pay = { finds = 1 }, draw = 2, tribe = "kobold",
                      icon = ICONS .. "INV_Torch_Lit" },
     prospector   = { cost = 1, roll = 1, attack = 2, findRoll = true, tribe = "kobold",
@@ -423,7 +423,7 @@ D.CARDS = {
                      icon = ICONS .. "Spell_Fire_SealOfFire" },
     runt         = { cost = 0, attack = 1, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_Hunter_Pet_Hyena" },
     gnollbrute   = { cost = 1, attack = 4, kin = 1, tribe = "gnoll", icon = ICONS .. "Ability_MeleeDamage" },
-    packleader   = { cost = 2, attack = 7, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
+    packleader   = { cost = 2, attack = 6, kin = 2, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_DecisiveStrike" },
     rally        = { cost = 0, orders = 1, tribe = "gnoll", icon = ICONS .. "Ability_Warrior_WarriorScream" },
     mauler       = { cost = 2, attack = 4, multi = 2, tribe = "gnoll", icon = ICONS .. "Ability_Whirlwind" },
     hoggercharge = { cost = 3, attack = 4, kinMatch = 2, exhaust = true, tribe = "gnoll", icon = ICONS .. "Ability_BullRush" },
@@ -450,6 +450,20 @@ D.CARDS = {
                      icon = ICONS .. "INV_Spear_04" },
     shank        = { cost = 1, attack = 4, pack = 2, icon = ICONS .. "Spell_Shadow_RitualOfSacrifice" },
     firebomb     = { cost = 1, attack = 3, venom = 1, turns = 2, tribe = "goblin", icon = ICONS .. "INV_Misc_Bomb_05" },
+    -- Goods (docs/tinderbox/items.md): what the world's creatures carry. The everyday ones are common cards for your
+    -- own deck (D.GOODS); the odd ones are brought to the draft. rollTable: a die of six picks what the card does,
+    -- one effect for each face
+    murloceye    = { cost = 0, draw = 1, tribe = "murloc", icon = ICONS .. "INV_Misc_Eye_01" },
+    gnollpaw     = { cost = 1, attack = 4, gain = { coin = 1 }, icon = ICONS .. "INV_Misc_MonsterClaw_04" },
+    largecandle  = { cost = 1, block = 2, draw = 1, gain = { finds = 1 }, icon = ICONS .. "INV_Misc_Candle_01" },
+    worgheart    = { cost = 1, mend = 5, cleanse = true, icon = ICONS .. "INV_Misc_Organ_02" },
+    bloodtusk    = { cost = 1, attack = 3, venom = 1, turns = 2, icon = ICONS .. "INV_Misc_Bone_06" },
+    ogretannin   = { cost = 1, evade = 1, block = 2, icon = ICONS .. "INV_Potion_08" },
+    marbles      = { cost = 1, chill = 4, draw = 1, icon = ICONS .. "INV_Misc_Ammo_Bullet_01" },
+    bigmojo      = { cost = 2, venom = 2, turns = 3, draw = 1, icon = ICONS .. "INV_Potion_12" },
+    jujupower    = { cost = 1, fury = 6, icon = ICONS .. "INV_Misc_MonsterScales_11" },
+    trollsweat   = { cost = 1, icon = ICONS .. "INV_Potion_15", rollTable = {
+        { hurt = 2, draw = 1 }, { mend = 5 }, { mend = 5 }, { block = 6 }, { block = 6 }, { attack = 9 } } },
 }
 -- A class's two cards in the deck you start with (with four Strikes and four Guards: attack, block, ability)
 D.CLASS = {
@@ -477,6 +491,8 @@ D.SETS = {
     -- source later (the goblin towns' standing, the Exchange)
     { key = "trade", tid = 9, words = "goblin", cards = { "mrglcoin", "caravan", "bribe", "plunder", "bruiser",
         "charter", "boom", "crash", "blackmarket", "payday" }, ranks = { 1, 1, 1, 1, 1, 2, 2, 2, 2, 3 } },
+    -- odd goods, each earned by defeating its own kind (D.KILL_CARDS)
+    { key = "goods", tid = 7, cards = { "trollsweat" } },
 }
 D.SET_OF = {}
 D.CREATURE = {}            -- every creature card, in set order (the cards brought to the draft)
@@ -490,10 +506,9 @@ end
 D.MARKET_CARDS = D.CREATURE   -- (what a Black Market can sell: every card brought to a draft)
 
 -- Mercenary bands: kinds of lesser creatures, each a few cards for your own deck (docs/tinderbox/mercenaries.md).
--- D.BAND_MOST band cards in a deck at most; bands may mix, but Kin only counts a card's own band, so one band
--- does more. A band's cards are earned by defeating its kind, as the
+-- Common cards (the bands, and more later) are half a deck at most (D.CleanCore); bands may mix, but Kin only
+-- counts a card's own band, so one band does more. A band's cards are earned by defeating its kind, as the
 -- Field Guide counts them (need: defeats for each card in turn); its kind is told by name (D.KIN_WORDS)
-D.BAND_MOST = 6
 D.BANDS = {
     { key = "kobold", cards = { "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle", "net",
       "tunnelcurse" }, need = { 3, 3, 5, 10, 15, 25, 10, 10 } },
@@ -510,6 +525,20 @@ for _, band in ipairs(D.BANDS) do
         D.BAND_CARDS[#D.BAND_CARDS + 1] = key
     end
 end
+-- Everyday goods: common cards as the bands' are (in their list, after them: a deck's code stays as it was), each
+-- earned by defeating so many of the kind that carries it
+D.GOODS = {
+    { key = "murloceye", kind = "murloc", need = 10 }, { key = "gnollpaw", kind = "gnoll", need = 10 },
+    { key = "largecandle", kind = "kobold", need = 10 }, { key = "worgheart", kind = "worg", need = 15 },
+    { key = "bloodtusk", kind = "bloodscalp", need = 15 }, { key = "marbles", kind = "kobold", need = 15 },
+    { key = "jujupower", kind = "winterfall", need = 15 }, { key = "bigmojo", kind = "atalai", need = 25 },
+    { key = "ogretannin", kind = "gordok", need = 25 },
+}
+for _, good in ipairs(D.GOODS) do
+    D.BAND_OF[good.key] = { key = good.kind, goods = true }
+    D.CARDS[good.key].need = good.need
+    D.BAND_CARDS[#D.BAND_CARDS + 1] = good.key
+end
 -- What a murloc is called, in the game's languages (a murloc is a humanoid: its name tells it from the rest)
 D.MURLOC_WORDS = { "murloc", "múrloc", "мурлок", "멀록", "鱼人", "魚人" }
 -- A kind's name in the game's languages, as a creature's name holds it (lower case)
@@ -518,6 +547,9 @@ D.KIN_WORDS = {
     kobold = { "kobold", "kóbold", "кобольд", "코볼트", "狗头人", "狗頭人" },
     gnoll = { "gnoll", "гнолл", "놀 ", "豺狼人" },
     trogg = { "trogg", "трогг", "트로그", "穴居人" },
+    troll = { "troll ", "тролль", "트롤", "食人妖",
+              (GetLocale and GetLocale() ~= "zhTW") and "巨魔" or nil },   -- (in zhTW 巨魔 is an ogre)
+    worg = { "worg ", "ворг ", "워그", "座狼" },
 }
 -- Kinds whose names don't say what they are, hand-gathered (the game's English names: clans and places)
 D.KIN_NAMES = {
@@ -525,12 +557,15 @@ D.KIN_NAMES = {
               "redridge mystic", "redridge basher", "redridge alpha", "redridge thrasher", "hogger" },
     kobold = { "tunnel rat " },
     trogg = { "rockjaw ", "stonesplinter ", "stonevault " },
+    troll = { "bloodscalp ", "skullsplitter ", "witherbark ", "vilebranch ", "frostmane ", "sandfury ", "atal'ai ",
+              "smolderthorn ", "mossflayer ", "gurubashi ", "hakkari ", "darkspear " },
+    bloodscalp = { "bloodscalp " }, gordok = { "gordok " }, atalai = { "atal'ai " }, winterfall = { "winterfall " },
 }
 -- Where a card comes from (docs/tinderbox/mercenaries.md, Sources): only the game's own record of you (defeats,
 -- reputation, quests, level), never another HUD game's. KILL_CARDS: defeats of a kind (told by name, as a band's
 -- are), so many for the card. Standing: the goblin towns' (Booty Bay, Gadgetzan, Ratchet, Everlook), the card's
 -- rank reached at Friendly, Honored or Revered with any of them, read from the game's own reputation
-D.KILL_CARDS = { mrglcoin = { kind = "murloc", need = 5 } }
+D.KILL_CARDS = { mrglcoin = { kind = "murloc", need = 5 }, trollsweat = { kind = "troll", need = 10 } }
 D.GOBLIN_TOWNS = { 21, 369, 470, 577 }
 D.STANDING_FOR = { 5, 6, 7 }           -- (Friendly, Honored, Revered: a rank 1, 2, 3 card)
 
@@ -657,14 +692,11 @@ end
 function D.CleanCore(class, core)
     local allowed, out, n = {}, {}, {}
     for _, key in ipairs(D.Codes(class)) do allowed[key] = true end
-    local banded = 0                                 -- (band cards: D.BAND_MOST at most, of any bands)
     for _, key in ipairs(core or {}) do
-        local c, b = D.CARDS[key], D.BAND_OF[key]
-        local fits = not b or banded < D.BAND_MOST
-        if allowed[key] and c and fits and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
+        local c = D.CARDS[key]
+        if allowed[key] and c and (n[key] or 0) < D.MostCopies(key) and #out < D.CORE_MAX then
             out[#out + 1] = key
             n[key] = (n[key] or 0) + 1
-            if b then banded = banded + 1 end
         end
     end
     local fill = 0
@@ -672,7 +704,47 @@ function D.CleanCore(class, core)
         out[#out + 1] = fill % 2 == 0 and "strike" or "guard"
         fill = fill + 1
     end
-    return out
+    -- common cards: half the deck at most (the last ones over it become Strikes and Guards). The class cards come
+    -- first, then the common ones, as a deck travels (D.CoreCode)
+    local class, common = {}, {}
+    for _, key in ipairs(out) do
+        if D.Group(key) == "common" and #common < math.floor(#out / 2) then common[#common + 1] = key
+        elseif D.Group(key) == "common" then
+            class[#class + 1] = fill % 2 == 0 and "strike" or "guard"
+            fill = fill + 1
+        else class[#class + 1] = key end
+    end
+    for _, key in ipairs(common) do class[#class + 1] = key end
+    return class
+end
+
+---------------------------------------------------------------------------
+-- The three kinds of card, by where they go (docs/tinderbox/deck.md): "class" (Strike, Guard, your class's road:
+-- your own deck, your class only), "common" (the mercenary bands: your own deck, any class), "draft" (the creature
+-- sets and the Goblin trade: brought to each match's draft)
+---------------------------------------------------------------------------
+D.GROUPS = { "class", "common", "draft" }
+function D.Group(key)
+    if D.SET_OF[key] then return "draft" end
+    if D.BAND_OF[key] then return "common" end
+    return "class"
+end
+
+-- A deck's kinds: { class = n, common = n, draft = n, all = n }
+function D.Shares(list)
+    local n = { class = 0, common = 0, draft = 0, all = 0 }
+    for _, key in ipairs(list or {}) do
+        local g = D.Group(key)
+        n[g], n.all = n[g] + 1, n.all + 1
+    end
+    return n
+end
+
+-- How many of the draft's cards a deck can take: a quarter of the match deck at most, the class cards still half of
+-- it, D.BRING at most
+function D.DraftRoom(core)
+    local n = D.Shares(core)
+    return math.max(0, math.min(D.BRING, math.floor(n.all / 3), 2 * n.class - n.all))
 end
 
 -- The core you start with: four Strikes, four Guards and the class's two
@@ -717,6 +789,9 @@ local NAMES = {
     earthcaller = "Trogg Earthcaller", stonevault = "Stonevault Rush",
     net = "Net", tunnelcurse = "Curse of the Tunnel", tidestream = "Healing Stream", shank = "Sinister Shank",
     firebomb = "Firebomb",
+    murloceye = "Murloc Eye", gnollpaw = "Gnoll Paw", largecandle = "Large Candle", worgheart = "Discolored Worg Heart",
+    bloodtusk = "Bloodscalp Tusk", ogretannin = "Ogre Tannin", marbles = "Bag of Marbles", bigmojo = "Flask of Big Mojo",
+    jujupower = "Juju Power", trollsweat = "Troll Sweat",
 }
 D.NAMES = NAMES
 -- (the names through L, so each is translated: the list in one place)
@@ -732,7 +807,9 @@ local SAID = {
     L["You No Take Candle!"], L["Gnoll Runt"], L["Gnoll Brute"], L["Gnoll Packleader"], L["Rally the Pack"],
     L["Gnoll Mauler"], L["Hogger's Charge"], L["Stonesplinter Trogg"], L["Trogg Tunneler"], L["Throw Rock"],
     L["Trogg Brute"], L["Trogg Earthcaller"], L["Stonevault Rush"], L["Net"], L["Curse of the Tunnel"],
-    L["Healing Stream"], L["Sinister Shank"], L["Firebomb"],
+    L["Healing Stream"], L["Sinister Shank"], L["Firebomb"], L["Murloc Eye"], L["Gnoll Paw"], L["Large Candle"],
+    L["Discolored Worg Heart"], L["Bloodscalp Tusk"], L["Ogre Tannin"], L["Bag of Marbles"], L["Flask of Big Mojo"],
+    L["Juju Power"], L["Troll Sweat"],
 }
 local SAID_OF = {}
 do
@@ -742,7 +819,9 @@ do
         "petboar", "petcat", "mrglcoin", "caravan", "charter", "boom", "crash", "bribe", "blackmarket", "plunder",
         "bruiser", "payday", "tunneler", "miner", "geomancer", "candletrade", "prospector", "candle", "runt",
         "gnollbrute", "packleader", "rally", "mauler", "hoggercharge", "splinter", "troggdigger", "throwrock",
-        "troggbrute", "earthcaller", "stonevault", "net", "tunnelcurse", "tidestream", "shank", "firebomb" }
+        "troggbrute", "earthcaller", "stonevault", "net", "tunnelcurse", "tidestream", "shank", "firebomb",
+        "murloceye", "gnollpaw", "largecandle", "worgheart", "bloodtusk", "ogretannin", "marbles", "bigmojo",
+        "jujupower", "trollsweat" }
     for i, key in ipairs(order) do SAID_OF[key] = SAID[i] end
 end
 
@@ -796,10 +875,21 @@ local function Now(line, printed, now)
 end
 
 function D.Text(key, now)
-    local c = D.CARDS[key]
+    local c = type(key) == "table" and key or D.CARDS[key]      -- (or a card's own fields: a die face's)
     if not c then return "" end
     local parts = {}
     local function Add(s) parts[#parts + 1] = s end
+    if c.rollTable then                                   -- (a die picks: each face's effect, faces alike together)
+        Add(L["Roll a die:"])
+        local i = 1
+        while i <= 6 do
+            local words = D.Text(c.rollTable[i]):gsub("\n", ", ")
+            local j = i
+            while j < 6 and D.Text(c.rollTable[j + 1]):gsub("\n", ", ") == words do j = j + 1 end
+            Add(("%s: %s"):format(i == j and tostring(i) or (i .. "-" .. j), words))
+            i = j + 1
+        end
+    end
     local TOTEM = { earth = L["Earth Totem"], fire = L["Fire Totem"], water = L["Water Totem"], air = L["Air Totem"] }
     if c.seal then Add(L["Seal"]) elseif c.aspect then Add(L["Aspect"]) elseif c.form then Add(L["Form"])
     elseif c.totem then Add(TOTEM[c.totem]) elseif c.weapon then Add(L["Weapon"])
@@ -990,7 +1080,20 @@ function D.Text(key, now)
     if c.leech then Add(L["Your Stronghold mends what it deals"]) end
     if c.steal then Add(L["Plays a random card of their deck for you, free"]) end
     if c.exhaust then Add(L["Once a match"]) end
+    if type(key) == "string" and D.BAND_OF[key] and D.BAND_OF[key].goods and c.tribe == "murloc" then
+        Add(L["Counts as a Murloc"])
+    end
+    if type(key) == "string" and D.Kept(key) then Add(L["Kept between turns"]) end
     return table.concat(parts, "\n")
+end
+
+-- Does it stay in your hand when your turn ends? A card says so (kept = true, or false), and without a word the ones
+-- that wait for something else do: Stealth, combo points, your pet, their Stronghold low enough
+function D.Kept(key)
+    local c = D.CARDS[key]
+    if not c then return false end
+    if c.kept ~= nil then return c.kept end
+    return (c.needsStealth or c.finisher or c.command or c.finish) and true or false
 end
 
 ---------------------------------------------------------------------------
@@ -1318,7 +1421,9 @@ end
 
 -- A card not earned yet, as its face shows it: the goal that earns it and how far along you are ("Defeat 25
 -- beasts", "12 / 25"), and nothing of the card itself
-local BAND_WORDS = { kobold = L["kobolds"], gnoll = L["gnolls"], trogg = L["troggs"] }
+local BAND_WORDS = { kobold = L["kobolds"], gnoll = L["gnolls"], trogg = L["troggs"], murloc = L["murlocs"],
+    troll = L["trolls"], worg = L["worgs"], bloodscalp = L["Bloodscalp trolls"], gordok = L["Gordok ogres"],
+    atalai = L["Atal'ai trolls"], winterfall = L["Winterfall furbolgs"] }
 local function StandingName(id)
     local name = _G and _G["FACTION_STANDING_LABEL" .. id]
     return type(name) == "string" and name ~= "" and name or ({ [5] = "Friendly", [6] = "Honored", [7] = "Revered" })[id]
@@ -1328,7 +1433,7 @@ function D.Goal(key)
     local kill = D.KILL_CARDS[key]
     if kill then
         local n = D.BandProgress({ key = kill.kind })
-        return L["Defeat %d %s"]:format(kill.need, SET_WORDS[kill.kind] or kill.kind),
+        return L["Defeat %d %s"]:format(kill.need, SET_WORDS[kill.kind] or BAND_WORDS[kill.kind] or kill.kind),
             ("%d / %d"):format(math.min(n, kill.need), kill.need)
     end
     local goal, progress = Goal(key)

@@ -546,7 +546,18 @@ local function Build()
         r.ring:SetVertexColor(unpack(W.ink.gilt))
         W.Plain(r.name)
         W.Plain(r.sub)
-        r:SetScript("OnEnter", ns.Protect(function(self) if self.at then W:Choose(self.at) end end))
+        -- With a mouse, passing over a row only lights it (on the way to a button nothing else is chosen), except
+        -- where a click does the thing at once (Games): there the pane follows, to be read before clicking
+        r.over = r:CreateTexture(nil, "BACKGROUND")
+        r.over:SetAllPoints(r)
+        r.over:SetColorTexture(1, 0.82, 0.3, 0.12)
+        r.over:Hide()
+        r:SetScript("OnEnter", ns.Protect(function(self)
+            if not self.at then return end
+            local S = Source()
+            if ns.IsGamepadUI() or (S and S.click) then W:Choose(self.at) else self.over:Show() end
+        end))
+        r:SetScript("OnLeave", ns.Protect(function(self) self.over:Hide() end))
         r:SetScript("OnClick", ns.Protect(function(self) if self.at then W:Click(self.at) end end))
         W.rows[i] = r
         return r
@@ -1671,6 +1682,7 @@ function W:Refresh()
         strip = table.concat(parts, " ")
     end
     frame.letters:SetText(strip)
+    self:LetterButtons(strip)
     if strip ~= "" then frame.letterBand:Show() else frame.letterBand:Hide() end
     Plinth()
     -- what moved: a page turned comes in as one; else the light glides to the chosen row and, where another
@@ -1720,6 +1732,48 @@ function W:MarkLetter(at, glide)
     end)
 end
 
+-- With a mouse the letters along the top are buttons: one laid over each letter that has an entry, placed as the
+-- letters are drawn, with a controller as much as with a mouse.
+function W:LetterButtons(strip)
+    frame.letterClicks = frame.letterClicks or {}
+    for _, b in ipairs(frame.letterClicks) do b:Hide() end
+    if strip == "" then return end
+    local function Wide(text)
+        frame.measure:SetText(text)
+        local ok, v = pcall(frame.measure.GetStringWidth, frame.measure)
+        v = ok and ns.Plain(v)
+        return (type(v) == "number" and v > 0) and v or 7 * #text
+    end
+    local first = {}
+    for i = #(self.list or {}), 1, -1 do first[(self.list[i].name or ""):sub(1, 1):upper()] = i end
+    local upto, n = {}, 0
+    for c = 65, 90 do
+        local letter = string.char(c)
+        upto[#upto + 1] = letter
+        if first[letter] then
+            n = n + 1
+            local b = frame.letterClicks[n]
+            if not b then
+                b = CreateFrame("Button", nil, frame.letters:GetParent())
+                b.over = b:CreateTexture(nil, "BACKGROUND")
+                b.over:SetAllPoints(b)
+                b.over:SetColorTexture(1, 0.82, 0.3, 0.2)
+                b.over:Hide()
+                b:SetScript("OnEnter", ns.Protect(function(btn) btn.over:Show() end))
+                b:SetScript("OnLeave", ns.Protect(function(btn) btn.over:Hide() end))
+                b:SetScript("OnClick", ns.Protect(function(btn) W:Choose(btn.at) end))
+                frame.letterClicks[n] = b
+            end
+            local one = Wide(letter)
+            b.letter, b.at = letter, first[letter]
+            b:ClearAllPoints()
+            b:SetPoint("CENTER", frame.letters, "LEFT", Wide(table.concat(upto, " ")) - one / 2, 0)
+            b:SetSize(one + 6, 18)
+            b:Show()
+        end
+    end
+end
+
 -- A hint clicked with the mouse: what its button does (ns.Hints, PadIcons.lua)
 function W.Press(key) W:Pad(key) end
 
@@ -1729,9 +1783,14 @@ function W:Hint()
     local S = Source()
     local hint = { { "PADDUP", L["Choose"], mouse = false }, { "PADRSHOULDER", L["Page"], mouse = false } }
     local function Add(key, words) hint[#hint + 1] = { key, words } end
+    -- (with the mouse the letters themselves are clicked: no "Letter" button)
+    local function AddNext()
+        Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
+        if not self.byPrice then hint[#hint].mouse = false end
+    end
     if S then
         if S.orders and not (S.Ordered and not S.Ordered(self.filter)) then
-            Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
+            AddNext()
             Add("PAD4", self.byPrice and S.orders[1] or S.orders[2])
         end
         if S.filters then Add("PAD3", L["Show: %s"]:format(S.filters[W.NextFilter(self.page, self.filter)])) end
@@ -1747,7 +1806,7 @@ function W:Hint()
         return hint
     end
     if self.page ~= "money" then
-        Add("PADDRIGHT", self.byPrice and L["Further"] or L["Letter"])
+        AddNext()
         Add("PAD4", self.byPrice and L["By name"] or L["By price"])
         Add("PAD3", L["Show: %s"]:format(W.FILTERS[W.NextFilter(self.page, self.filter)]))
     end
@@ -1761,11 +1820,11 @@ function W:Choose(at)
     self:Refresh()
 end
 
--- A row clicked: chosen; and with the mouse, on a page whose rows are things to do (Games), done at once
+-- A row clicked: chosen; and on a page whose rows are things to do (Games), done at once
 function W:Click(at)
     self:Choose(at)
     local S = Source()
-    if S and S.click and not ns.IsGamepadUI() then self:Pad("PAD1") end
+    if S and S.click then self:Pad("PAD1") end
 end
 
 -- The mouse's wheel: the list moves three rows a notch (the chosen row stays on screen); in a story, its pages turn

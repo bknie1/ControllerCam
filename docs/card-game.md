@@ -36,7 +36,7 @@ for the user to accept or change.
 1. Draw until you hold 5 cards.
 2. **Proposal:** your block from last turn falls away, and your lasting effects act.
 3. Spend 3 energy on cards, in any order. Attacks hit as they are played.
-4. **Proposal:** cards left in hand are kept (up to 7) instead of discarded. A hand can then be built up, which suits
+4. **Not taken (see Built):** cards left in hand are kept (up to 7) instead of discarded. A hand can then be built up, which suits
    a game this short.
 5. End the turn.
 
@@ -121,7 +121,8 @@ binding). It is under the same switch as poker, now named "Card games with your 
   icon, so the names come in the player's language.
 - **Rules as built**, with the open points decided:
   - 40-health Strongholds, 3 energy, a hand of 5. The attacker draws to 6 on their first turn.
-  - Cards left in hand stay there, and each turn draws up to 5.
+  - **User (2026-12-13):** your hand is discarded when your turn ends, except cards marked **Kept** (the ones that
+    wait for Stealth, combo points, a pet or a low Stronghold). Each turn draws up to 5.
   - Block lasts until the start of its owner's next turn.
   - Banner costs: Seal and Renew 1, Stoneskin Totem 1, Call Pet and Rejuvenation 2.
   - Backstab can only be played as the turn's first card.
@@ -184,8 +185,9 @@ practice), `DuelBot.lua` (the training dummy) and `DuelWindow.lua`.
   for good per character (`ns.db.cardCollection`), whatever the journal forgets. The HUD looks again after each
   fight and says a new card in chat. With the Field Guide off nothing is counted; the window says so.
 - **The draft.** Each player brings up to 5 earned cards (X in the window, between matches). The pool is all of
-  them, and the players pick in snake order (A, B, B, A, ...), the attacker first, 20 s a pick (a pick let run out
-  takes the first card left). The drafted cards join the 10-card starter deck, so a deck is 10 to 20 cards. Every
+  them, and the players pick in snake order (A, B, B, A, ...), the attacker first, 20 s a pick. Since 2026-12-13
+  (rules 3, `docs/tinderbox/deck.md`) each pick can be a pass (X), a pick let run out passes, a deck takes a quarter
+  of the match deck at most, and the draft ends on two passes in a row: nothing is forced into anyone's deck. Every
   card goes home with its owner. With nothing brought, the draft is skipped.
 - **Practice against the training dummy.** A plays it when you are not in a party (Y when you are). It runs on your
   HUD alone through the same moves as a guest: its own sealed deck you cannot see, its picks and plays, and its

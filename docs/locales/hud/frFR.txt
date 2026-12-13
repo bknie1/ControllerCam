@@ -80,6 +80,8 @@ Jeu de vol : sons
 des sons du jeu dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués au volume de vos effets sonores
 Jeux de cartes
 Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe ou ta guilde, et chaque joueur s'y assoit d'une pression. À une table à plusieurs, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie
+Jeux de cartes : taille de la table
+la part de l’écran que prennent les tables de cartes et de dés, en pourcentage ; à 100 elles le remplissent
 Jeux de cartes : sons
 des sons du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués au volume de tes effets sonores
 Cartes des donjons
@@ -127,7 +129,9 @@ le nom complet d'un joueur sur les cadres d'unité et les barres de nom, nom de 
 Santé sur la barre de la cible
 la santé restante (12.3k) et le pourcentage sur les barres de la cible et de la focalisation ; une cible compacte n'affiche que le pourcentage
 Somnolent au repos
-dans une auberge ou une ville, une fois resté immobile environ une minute, ton cadre somnole : de petits z s'en élèvent et une douce lueur de lune respire autour (un pas ou un combat le réveille)
+dans une auberge ou une ville, de petits z pâles montent de votre cadre ; restez immobile environ une minute et il s'assoupit : les z s'éclairent et une douce lueur de lune respire autour (un pas ou un combat le réveille)
+Marques au-dessus de vos barres
+au-dessus de votre santé, le numéro de votre groupe en raid ; marqué JcJ, une faible lueur autour de vos barres, bleu de l'Alliance ou rouge de la Horde
 Cible
 Cible de la cible
 Focalisation
@@ -706,6 +710,7 @@ Vos barres ne peuvent pas être modifiées en combat. Réessayez après.
 Posez d'abord ce que vous tenez.
 L'objet de quête n'a pas pu être placé sur votre barre.
 L'objet de quête est sur votre barre, page %d : %s.
+L'objet de quête a été déplacé page %d : %s. En forme ou avec une aura, la barre de posture du jeu prend les boutons où il se trouvait.
 L'objet de quête est déjà sur votre barre, page %d : %s.
 Clic droit : l'objet de quête suivant
 Objet de quête : appuyez sur %s pour utiliser %s, sur votre cible quand il en faut une. C'est un bouton de votre barre de manette, il marche donc aussi en combat.
@@ -1203,7 +1208,7 @@ comparer ce qui est à l'écran avec les réglages (check liste chaque ligne)
 enregistrer une description de l'interface manette de ce client (pour le dépannage)
 afficher cette liste
 les dernières erreurs du HUD, gardées aussi après un rechargement (pour les signaler)
-Tout
+Trié
 Armure
 Armes
 Consommables
@@ -1213,6 +1218,7 @@ Améliorations
 Malin
 Par type
 Comme dans vos sacs
+Tout
 Équipement
 Composants
 Autres
@@ -1351,14 +1357,19 @@ Joue à la prochaine main
 À toi : %d s
 À %s de jouer, %d s
 Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe ou une guilde pour jouer avec tes amis.
+Une querelle autour de cinq cartes communes contre des joueurs PNJ, pour des jetons. Choisissez ci-dessous combien s'assoient avec vous. Rejoignez un groupe ou une guilde pour jouer avec vos amis.
 Aucune table n'est ouverte. Appuie sur A pour en ouvrir une pour ton groupe, ou pour ta guilde si tu n'es dans aucun groupe. Chaque joueur s'assoit d'une pression.
+Aucune table n'est ouverte. Ouvrez-en une ci-dessous pour votre groupe, ou pour votre guilde si vous n'êtes dans aucun groupe. Chaque joueur s'assied d'un clic.
 Table de %s : %s. Appuie sur A pour t'asseoir.
+Table de %s : %s. Cliquez ci-dessous pour vous asseoir.
 Tous ceux qui sont assis jouent. Appuie sur A pour donner la première main.
+Tous ceux qui sont assis jouent. Distribuez la première main quand vous êtes prêts.
 En attente que des joueurs s'assoient.
 En attente que %s donne.
 Mélange avec le nombre scellé de chaque place.
 %s a tous les jetons.
 Tu n'as plus de jetons. Appuie sur A pour lancer une nouvelle partie, avec %d jetons chacun.
+Vous n'avez plus de jetons. Lancez une nouvelle partie ci-dessous, avec %d jetons chacun.
 main %d
 Contre des PNJ, enjeux d'ouverture %d et %d%s
 Table de %s, enjeux d'ouverture %d et %d%s
@@ -1445,6 +1456,7 @@ Tu t'assieds…
 Tu n'as plus de jetons : tu regardes le reste de cette partie.
 Ton enjeu est posé. On attend les autres.
 Règle ton enjeu avec le d-pad, puis appuie sur A pour le poser.
+Réglez votre mise avec %s et %s, puis posez-la.
 Tu n'as pas joué cette main.
 Vingt-Deux du gobelin
 Éliminé
@@ -1456,6 +1468,7 @@ Le gobelin : %d visible
 Le gobelin
 Bourse du gobelin : %d
 Règle ton enjeu avec le d-pad, puis appuie sur A pour distribuer.
+Réglez votre mise avec %s et %s, puis distribuez.
 Les autres jouent leurs mains.
 Le gobelin tire jusqu'à battre la meilleure main en jeu, ou jusqu'à sauter.
 %d jetons et la pièce porte-bonheur
@@ -1489,7 +1502,9 @@ manche %d
 Contre des gobelins
 Table de %s
 Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe ou une guilde pour jouer avec tes amis.
+Enchérissez sur les osselets sous tous les gobelets, ou dites que la dernière enchère est un bobard. Les uns sont des jokers. Choisissez ci-dessous combien de gobelins jouent. Rejoignez un groupe ou une guilde pour jouer avec vos amis.
 Tous ceux qui sont assis jouent. Appuie sur A pour lancer la première manche.
+Tous ceux qui sont assis jouent. Lancez la première manche quand vous êtes prêts.
 En attente que %s lance.
 Lancer avec le nombre scellé de chaque place.
 Votre offre
@@ -1589,11 +1604,22 @@ Malédiction du tunnel
 Courant de soins
 Surin pernicieux
 Bombe incendiaire
+Œil de murloc
+Patte de gnoll
+Grande chandelle
+Cœur de worg décoloré
+Défense de Scalp-rouge
+Tanin d'ogre
+Sac de billes
+Flacon de grand mojo
+Puissance juju
+Sueur de troll
 Jugé : %d d'attaque
 Jugé : %d d'attaque ; tes attaques font %d de plus ce tour
 Jugé : soigne %d
 Jugé : +%d d'énergie, pioche %d
 Jugé : %d d'attaque ; il perd %d d'énergie au prochain tour
+Lancez un dé :
 Totem de terre
 Totem de feu
 Totem d’eau
@@ -1756,6 +1782,8 @@ Ta dernière carte défaussée revient dans ta main
 Ta forteresse se répare de ce qu'elle inflige
 Joue pour toi une carte au hasard de son deck, gratuitement
 Une fois par partie
+Compte comme un murloc
+Reste entre les tours
 Nouvelle carte Tinderbox : %s.
 Gagnez %d braises ou atteignez le niveau %d
 Gagne %d braises
@@ -1773,14 +1801,23 @@ S'obtient en battant %d %s (%d jusqu'ici)
 kobolds
 gnolls
 troggs
+des trolls
+des worgs
+trolls Scalp-rouge
+ogres Gordok
+trolls Atal'ai
+furbolgs Tombe-hiver
 Vaincs %d %s
 Ou : %s auprès d'une ville gobeline
 Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux
+Tinderbox : vous avez des versions différentes de ControllerCam. Il vous faut à tous les deux la dernière pour jouer.
 Partie de Tinderbox %d : une carte a été jouée que son joueur n'avait pas.
 Partie de Tinderbox %d : le HUD de l'hôte a laissé passer une carte contraire aux règles.
 À toi de jouer à Tinderbox.
 %s a ouvert une table de Tinderbox. Tape /cchud tinderbox pour t'asseoir.
 Mannequin cible
+Classe
+Draft
 Jouer contre le Mannequin cible
 Retirer du draft
 Ajouter au draft
@@ -1814,7 +1851,7 @@ Aucun familier en jeu.
 Un piège est déjà posé.
 Pas assez de pièces pour cette carte.
 Aucune trouvaille à dépenser.
-Six cartes de bande dans un deck au plus.
+Les cartes communes font au plus la moitié de votre deck.
 En approche %d
 En approche %d (%d coups)
 Toute attaque rate
@@ -1925,10 +1962,10 @@ Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %
 %d braises sur %d pour %s
 +%d braises
 Nouvelle carte : %s
-Rejoins un groupe ou une guilde pour jouer contre un ami.
-%s pour jouer contre le Mannequin cible.
-%s pour en ouvrir une.
 Aucune table ouverte.
+%s pour jouer contre le Mannequin cible.
+Rejoins un groupe ou une guilde pour jouer contre un ami.
+%s pour en ouvrir une.
 %s pour t'asseoir.
 Table de %s : %s.
 %s pour commencer.
@@ -1942,22 +1979,29 @@ La partie se termine à égalité.
 %s gagne la partie.
 Entraînement
 partie %d, tour %d
-Deck : %d d'attaque, %d de blocage, %d de capacité.
-%d cartes sur %d dans la collection. Draft : %d sur %d :
+Deck : %d cartes, jusqu'à %d de plus du draft.
+Classe %d, communes %d.
+Vous apportez %d cartes à chaque draft : %d choisies, le reste au hasard.
 Active le Guide de terrain pour obtenir des cartes.
+%d d'attaque, %d de blocage, %d de capacité.
 Cartes du draft :
-Cartes du draft
-Ton deck
 Partie %d : chaque coup correspondait aux decks scellés
 Partie %d : les coups ne correspondaient pas aux decks scellés
 Prise par %s
 Apportée par %s
+Au draft
 Dans le deck x%d
 Dans le deck
-Au draft
 Braises %d
 Continuer
 Choisir une carte
+Clic gauche pour ajouter une carte, clic droit pour la retirer
+Cartes précédentes
+Cartes suivantes
+Tri : type
+Tri : nom
+Tri : énergie
+Votre partie d'entraînement contre le Mannequin cible est comme vous l'avez laissée.
 ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe ou ta guilde. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
@@ -2159,6 +2203,8 @@ Où
 Pris ici : %d
 Espèces trouvées ici : %d
 À vous. Appuyez sur %s pour l'utiliser.
+À vous. Cliquez sur %s pour l'utiliser.
+Utiliser ce leurre
 Les leurres sont pour le jeu de pêche, qui est désactivé (/cchud fishgame on).
 Par nom
 Par prix
@@ -2166,7 +2212,6 @@ Par prix
 Eaux pêchées : %d
 Leurre en service : %s
 Rien de pris pour l'instant. Emportez une canne au bord de l'eau.
-Utiliser ce leurre
 Rejoindre le classement de ta guilde
 Vos prises, vos leurres et le classement de votre guilde sont à la page Poissons du Guide de terrain. Le Guide de terrain est désactivé : activez-le dans les options du HUD pour les voir.
 Guide de terrain : page Poissons
@@ -2195,8 +2240,10 @@ destination inconnue
 estimé d'après la distance
 premier vol sur cette route : apprentissage de sa durée
 atterrissage
-%s : environ %s, estimé d'après la distance
-%s : environ %s
+Vol vers %s - arrivée %s heure du serveur (%s, estimé d'après la distance)
+Vol vers %s - arrivée %s heure du serveur (%s)
+Vol vers %s (%s, estimé d'après la distance)
+Vol vers %s (%s)
 %s : premier vol sur ce trajet, durée inconnue
 En vol, destination inconnue
 %s : durée du vol apprise, %s
@@ -2457,10 +2504,10 @@ hier
 [Guide de terrain] %s : entrée complète
 [Guide de terrain] %s : vous en savez plus
 Nouvelles du guide de terrain
-une ligne dans la discussion quand vous apprenez quelque chose de nouveau pour votre Guide de terrain : l'espèce et le territoire d'une créature, ses habitudes, ce qu'elle porte, un nouveau lieu. Retenue jusqu'à la fin d'un combat
-ce qu'elle est et où elle vit
+une ligne dans la discussion quand vous apprenez quelque chose de nouveau pour votre Guide de terrain : l'espèce et le repaire d'une créature, ses habitudes, son butin, un nouveau lieu. Attend la fin d'un combat
+son espèce et son repaire
 ses habitudes
-ce qu'elle porte
+son butin
 la suite de leur histoire
 Élite
 Rare
@@ -2496,7 +2543,7 @@ ici
 Partie %d sur %d de leur histoire
 Lance : %s
 Les vaincre a changé votre réputation : %s
-Portait, sur %d que vous avez fouillées : %s
+Fouillé sur %d : %s
 Pris sur son corps : %s
 Vue pour la dernière fois
 %s Page suivante
@@ -2532,7 +2579,7 @@ Connus : %d, dont %d visités par vous
 Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
 entièrement connue
 partie %d de leur histoire
-désormais connu : %s
+appris : %s
 %d vaincues : %s
 trouvé : %s et %d de plus
 trouvé : %s
@@ -2639,9 +2686,14 @@ Non partagé : les autres joueurs voient seulement que %s a le HUD, sa version e
 Ton HUD : version %s.
 La liaison avec les HUD des autres joueurs est désactivée, donc personne ne peut voir ton MyPlace.
 Ajoute-moi sur MyPlace. Appuie sur A pour tes choix sous cette ligne : le partager ou non, tes jeux préférés, et lesquels de tes personnages sont liés. Ton groupe voit un changement peu après ; ta guilde, à ta prochaine connexion.
+Inscrivez-moi sur MyPlace. Cliquez dessus pour vos choix sous cette ligne : partager ou non, vos jeux favoris et lesquels de vos personnages sont liés. Votre groupe voit un changement aussitôt ; votre guilde, à votre prochaine connexion.
 Activé : les autres joueurs voient tes jeux préférés, tes records et les personnages que tu as liés. Désactivé : ils voient seulement que tu as le HUD, sa version et les jeux qu'il sait jouer, ce dont une partie à table a besoin.
 Tes jeux préférés apparaissent sur ton MyPlace.
 Les personnages liés apparaissent sur le MyPlace les uns des autres comme ceux d'un même joueur. Tes personnages ne sont liés qu'ici, ou par une note de guilde comme « reroll de Remy ».
+Cliquez dessus pour l'ouvrir. Jouez contre le Mannequin cible, ou ouvrez une table pour votre groupe ou votre guilde. Vous gagnez des cartes de créature en vainquant des créatures, comme votre Guide de terrain les compte.
+Cliquez dessus pour l'ouvrir. Jouez contre des joueurs PNJ, ou ouvrez une table pour votre groupe ou votre guilde.
+Cliquez dessus pour l'ouvrir. Le gobelin distribue toujours, et joue pour vous battre. Prenez une leçon pour apprendre à compter.
+Cliquez dessus pour l'ouvrir. Jouez contre des gobelins, ou ouvrez une table pour votre groupe ou votre guilde.
 jeux
 joueurs
 Demander qui est là
@@ -2651,8 +2703,10 @@ Personne d'entendu pour l'instant.
 Pareil sur tous tes personnages
 Le partage, les jeux préférés et les personnages liés. Les records sont ceux de ce compte, sauf les cartes de créature, que chaque personnage obtient.
 Appuie sur A pour demander à chaque HUD à portée de répondre : ton groupe, ta guilde et les joueurs proches de toi. Chaque réponse s'affiche dans la discussion, et le joueur est ajouté à cette liste.
+Cliquez dessus pour demander une réponse à tous les HUD à portée : votre groupe, votre guilde et les joueurs proches. Chaque réponse apparaît dans la discussion, et le joueur est ajouté à cette liste.
 Un HUD envoie aussi un salut quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
 Appuie sur A pour demander à son HUD de répondre. La réponse s'affiche dans la discussion, avec le chemin qu'elle a pris.
+Cliquez dessus pour demander à son HUD de répondre. La réponse apparaît dans la discussion, avec le chemin qu'elle a pris.
 La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
 Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
 un groupe et une guilde
@@ -2709,9 +2763,25 @@ Options > AddOns > ControllerCam > HUD
 Chaque partie du HUD y a son interrupteur. Une partie désactivée n'est plus chargée après le prochain rechargement, elle ne coûte donc rien.
 Là où le jeu a son propre réglage, le HUD l'utilise, pour que les menus du jeu et ceux du HUD soient toujours d'accord.
 Ouvrez-les avec l'engrenage en haut du Guide de terrain, ou avec /cchud config.
+Tapez /cchud guide pour l'ouvrir
+Tapez /cchud guide, ou donnez au Guide de terrain une touche dans Options > Raccourcis clavier, sous AddOns.
+Cliquez sur un onglet pour ouvrir sa page, et tournez la molette pour descendre dans la liste. Échap le ferme.
+Triez et déplacez ce que vous visez, avec vos propres touches
+Donnez une touche à « Trier vos sacs », « Déplacement rapide » et « Actions d'objet » dans Options > Raccourcis clavier, sous AddOns.
+Chez un marchand, à la banque, dans un échange ou à la boîte aux lettres, pointez un objet et appuyez sur votre touche de Déplacement rapide. Une pression le vend ou le range, sans menu.
+Avec votre touche d'Actions d'objet, vous pouvez essayer un objet, le marquer, voir ses détails ou le détruire.
+Faites défiler les longs textes avec la molette. La fenêtre du jeu fonctionne toujours en dessous.
+Un bouton « Donjons » sur la carte du monde
+Ouvrez la carte du monde et cliquez sur « Donjons » en haut : les donjons de la zone affichée, chacun avec sa carte et ses boss.
+Cliquez sur « Carte du monde », ou fermez la carte, pour revenir ; la carte du jeu ne change pas.
+Une canne en main, cliquez sur l'invite pour lancer
+Une canne à pêche en main, cliquez sur l'invite, ou appuyez sur votre touche Interagir, pour lancer. Pour ferrer, appuyez sur Interagir ou faites un clic droit sur le flotteur.
+Avec une touche Interagir, appuyez deux fois vite pour mettre un appât sur la canne.
+Cliquez sur la ligne sous l'invite pour ranger la canne et reprendre vos armes.
 (désactivé)
 Désactivé dans vos options.
 Ce que le HUD ajoute à la manette, et pourquoi. Cette page est toujours le dernier onglet du Guide de terrain.
+Ce que le HUD ajoute au jeu, et pourquoi. Cette page est toujours le dernier onglet du Guide de terrain.
 Options
 Maintenir Select pour ouvrir le Guide de terrain
 maintenez le bouton retour (Select) une demi-seconde, ou appuyez dessus avec Start, pour ouvrir ou fermer le Guide de terrain. Le bouton garde son raccourci du jeu : une pression brève fonctionne comme d'habitude
@@ -2756,13 +2826,21 @@ les sons de livre du jeu quand le Guide de terrain s'ouvre, se ferme et tourne u
 ouvrir ou fermer le guide de terrain : les créatures rencontrées, les lieux parcourus, chaque poisson, herbe, minerai et cuir, où le trouver et ce qu'il rapporte, et ce qui vaut votre temps ; avec un morceau de nom, il s'ouvre sur cet objet, cette créature ou ce lieu
 Aucun emplacement libre sur vos barres de manette. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
 Ce jeu n'a pas de barres de manette où placer le Guide de terrain. Ouvrez-le avec sa macro ou son raccourci.
+Aucun bouton libre sur vos barres d'action. La macro du Guide de terrain est dans vos macros : placez-la où vous voulez.
+Aucune barre d'action visible où placer le Guide de terrain. Ouvrez-le depuis vos sacs, avec /cchud guide ou avec son raccourci.
 Plus de place pour une autre macro : le Guide de terrain n'a pas encore de bouton.
 Le Guide de terrain n'a pas pu être placé sur votre barre.
+Le Guide de terrain est déjà sur votre barre d'action, sur %s.
+Le Guide de terrain est déjà sur votre barre d'action.
+Le Guide de terrain est sur votre barre d'action, sur %s.
+Le Guide de terrain est sur votre barre d'action.
 Le Guide de terrain est sur votre barre, page %d : %s.
 Le Guide de terrain est déjà sur votre barre, page %d : %s.
 Bouton du guide de terrain sur votre barre
-une fois par personnage, une macro du guide de terrain va dans le premier emplacement libre de vos barres de manette ; rien n'y est déplacé ni écrasé, et si vous la retirez, elle reste retirée (/cchud guidebar la remet)
-place le bouton du Guide de terrain dans le premier emplacement libre de vos barres de manette (rien n'y est déplacé ni écrasé)
+une fois par personnage, une macro du Guide de terrain va sur le premier emplacement libre de vos barres de manette, ou avec souris et clavier sur les barres d'action visibles ; rien n'est déplacé ni remplacé, et si vous la retirez elle ne revient pas (/cchud guidebar la remet)
+Bouton du Guide de terrain sur vos sacs
+avec souris et clavier, un bouton du Guide de terrain sur votre fenêtre de sacs : ouvrez vos sacs et cliquez dessus (avec une manette, il est dans le menu de la fenêtre des sacs, Y)
+place le bouton du Guide de terrain sur le premier emplacement libre de vos barres de manette, ou avec souris et clavier sur vos barres d'action (rien n'est déplacé ni remplacé)
 Salle des Thanes
 Ruines de Lordaeron
 Site de fouilles : Les Paluns
@@ -2912,13 +2990,22 @@ Il coûte %d%% de moins que ses %s habituels : bon moment pour acheter, si vous 
 Il coûte %d%% de plus que ses %s habituels : n'achetez que si vous en avez besoin maintenant ; il est d'habitude moins cher.
 Environ ses %s habituels : un prix correct.
 Pas encore de prix habituel connu : il est calculé à partir de chaque jour où vous lisez les prix de l'hôtel.
+Cliquez à nouveau pour voir toutes ses enchères, la moins chère en premier.
 Appuyez sur A pour voir toutes ses enchères, la moins chère d'abord.
+Vous achetez d'abord les moins chers : choisissez la quantité avec - et +, et vous voyez le prix avant de payer.
 Vous achetez d'abord les moins chers : choisissez combien avec la croix, et vous voyez le prix avant de payer.
+Achetez-le tout de suite ou enchérissez : avec une enchère, il est à vous si personne n'enchérit plus avant la fin.
 Appuyez sur A pour l'acheter tout de suite, ou sur X pour enchérir à la place : il est à vous si personne ne surenchérit avant la fin.
 Offres seulement : il est à vous si personne ne surenchérit avant la fin.
+Cliquez sur %s pour le retirer de vos favoris.
+Retirer des favoris
+Cliquez sur %s pour l'ajouter à vos favoris, la première ligne de la page d'achat, et le racheter rapidement.
+Ajouter aux favoris
 Appuyez sur RB pour le retirer de vos favoris.
 Appuyez sur RB pour l'ajouter à vos favoris, la première ligne de la page Acheter, pour le racheter vite.
 L'hôtel des ventes de ce client ne peut pas être parcouru d'ici.
+Choisissez un type de marchandise, ou cliquez sur %s pour chercher par nom.
+Chercher
 Choisissez un type de marchandise, ou appuyez sur Y pour chercher par nom.
 %s : choisissez un type, ou la première ligne pour tout.
 Interrogation de l'hôtel...
@@ -2931,7 +3018,6 @@ Il n'y en a plus en vente.
 %s : %d en vente, les moins chers d'abord.
 Favoris
 Déjà acheté
-Chercher
 Demande du prix à l'hôtel...
 Ne pas acheter
 Vous avez %s : pas assez.
@@ -3241,6 +3327,9 @@ demandez moins, ou mettez-en moins à la fois
 À ne plus mettre en vente
 les dépôts coûtent plus que ce que ça rapporte
 le reste est peut-être encore en vente
+Lire tous les prix
+Masquer le gardé
+Montrer le gardé
 Le Courtier
 Marché
 La manette est sur vos sacs. Appuyez sur la croix pour les ranger et utiliser de nouveau le Marché.
@@ -3256,6 +3345,7 @@ Une bougie par visite : vert clôturé plus haut, rouge plus bas
 Pas encore d'historique des prix : lisez l'hôtel des ventes quelques jours.
 Un seul jour de prix pour l'instant: la ligne s'allonge chaque jour où vous passez à l'hôtel des ventes.
 Mise en vente
+Rien n'est mis en vente tant que vous n'avez pas cliqué sur le bouton de mise en vente.
 Rien n'est mis en vente tant que vous n'appuyez pas sur A.
 Demanderait %s pièce
 Je demande %s l'unité, %s pour les %d que tu lâches ; %d restent avec toi
@@ -3302,6 +3392,7 @@ Cartel Gentepression
 La vente à découvert et les puts vous sont ouverts.
 La prochaine cloche peut sonner dans %d min, quand vous lirez l'hôtel des ventes.
 La prochaine cloche sonne quand vous lisez l'hôtel des ventes.
+Pour commencer, choisissez une maison sur le tableau ci-dessous et cliquez sur %s pour en négocier une part.
 Pour commencer, choisissez une maison sur le tableau ci-dessous et appuyez sur A pour en négocier une part.
 Prix
 sur %d marchandises
@@ -3358,6 +3449,7 @@ Rien mis en vente d'ici pour l'instant : ce que vous mettez en vente depuis le M
 Ton livre, l'ami, le meilleur d'abord : %d sur %d se vendent bien.
 Vos ventes, le meilleur d'abord : %d sur %d se vendent bien.
 Environ %s gagnés en tout.
+Mise en vente de %s : fixez votre prix, la quantité et la durée, puis cliquez sur le bouton de mise en vente.
 Mise en vente de %s : choisissez le prix, la quantité et la durée, puis appuyez sur A pour la mettre en vente.
 Un tableau d'entraînement : rien ici ne touche à votre vrai compte.
 Argent fictif uniquement : les jetons n'achètent rien hors de ce tableau.
@@ -3365,9 +3457,6 @@ Rien mis en vente d'ici pour l'instant.
 Aucune de vos enchères n'est en vente, et vous n'avez aucune offre.
 Vente rapide
 Patient
-Lire tous les prix
-Masquer le gardé
-Montrer le gardé
 Pages
 Ligne
 Bougies
@@ -3398,6 +3487,7 @@ quelqu'un d'autre
 Vendu. L'argent arrive dans votre boîte aux lettres, moins la part de l'hôtel ; rien à faire ici.
 Un autre vendeur demande %s, moins que vos %s, et les acheteurs prennent d'abord le moins cher. Annulez et remettez-la en vente sous son prix si cela vaut la caution perdue ; ou attendez, et la vôtre partira une fois les siennes vendues.
 Les vôtres sont les moins chères, les acheteurs les voient en premier : laissez-les.
+Aucun prix d'un autre vendeur lu pour l'instant : lisez tous les prix pour voir si quelqu'un demande moins.
 Aucun prix d'un autre vendeur lu : lisez tous les prix (LB) pour voir si quelqu'un demande moins.
 Vous êtes le meilleur enchérisseur : si personne ne surenchérit avant la fin, l'objet vous arrive par courrier.
 Quelqu'un a offert plus, votre argent revient par courrier. N'enchérissez à nouveau que si cela en vaut encore la peine.
@@ -3429,8 +3519,6 @@ Suggéré : %s (%s).
 Voir ses enchères
 Acheter %d pour %s
 Acheter pour %s
-Retirer des favoris
-Ajouter aux favoris
 %s: n'est plus marqué pour l'hôtel des ventes
 %s: marqué à vendre à l'hôtel des ventes
 Seul l'achat est possible ici.
@@ -3683,6 +3771,7 @@ Assez léger pour le vent. Bien.
 Plus une place de libre. La camelote rapporterait %s : la vendre fait de la place.
 Plus une place de libre. Ce dont je n'ai pas besoin en route peut attendre à la banque.
 Camelote : %d, %s ici. X pour vendre celle que j'ai choisie, ou Vente futée pour tout.
+Camelote : %d, qui vaut %s ici. Clic droit sur l'une pour la vendre, ou Vente futée pour le tout.
 %d d'entre eux vont à la banque : j'en garde déjà là-bas, ou je les ai marqués. Déposer, et ils y vont.
 Plus que %d places. La camelote rapporterait %s chez n'importe quel marchand.
 Plus que %d places. Il est temps de vendre ou de déposer quelques affaires.

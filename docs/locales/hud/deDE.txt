@@ -80,6 +80,8 @@ Flugspiel: Klänge
 Klänge aus dem Spiel im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen in deiner Lautstärke für Soundeffekte
 Kartenspiele
 Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe oder Gilde, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels
+Kartenspiele: Tischgröße
+wie viel vom Bildschirm die Karten- und Würfeltische einnehmen, in Prozent; bei 100 füllen sie ihn
 Kartenspiele: Klänge
 Geräusche aus dem Spiel an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Gruppentisch dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen in deiner Lautstärke für Soundeffekte
 Dungeonkarten
@@ -127,7 +129,9 @@ der volle Name eines Spielers auf den Einheitenfenstern und Namensplaketten, mit
 Gesundheit auf der Zielleiste
 die verbleibende Gesundheit (12.3k) und der Prozentwert auf Ziel- und Fokusleiste; ein kompaktes Ziel zeigt nur den Prozentwert
 Schläfrig beim Ausruhen
-in einem Gasthaus oder einer Stadt döst dein Rahmen, sobald du etwa eine Minute stillgestanden hast: kleine z steigen von ihm auf, und ein sanfter Mondschein atmet um ihn (ein Schritt oder ein Kampf weckt ihn)
+in einem Gasthaus oder einer Stadt steigen schwache kleine z's von deinem Rahmen auf; steh etwa eine Minute still, und er döst: die z's werden heller, und ein sanftes Mondlicht atmet um ihn (ein Schritt oder ein Kampf weckt ihn)
+Zeichen über Euren Leisten
+über deiner Gesundheit die Nummer deiner Gruppe im Schlachtzug; für PvP markiert, ein schwaches Leuchten um deine Leisten, Allianzblau oder Hordenrot
 Ziel
 Ziel des Ziels
 Fokus
@@ -706,6 +710,7 @@ Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
 Legt erst ab, was Ihr in der Hand haltet.
 Das Makro „Quest Item“ konnte nicht auf Eure Leiste gelegt werden.
 Der Questgegenstand liegt auf Eurer Leiste, Seite %d: %s.
+Der Questgegenstand ist auf Seite %d gewandert: %s. In einer Gestalt oder Aura übernimmt die Haltungsleiste des Spiels die Tasten, auf denen er lag.
 Der Questgegenstand liegt schon auf Eurer Leiste, Seite %d: %s.
 Rechtsklick: der nächste Questgegenstand
 Questgegenstand: Drückt %s, um %s zu benutzen, an Eurem Ziel, wenn er eins braucht. Er ist eine Taste auf Eurer Gamepad-Leiste und geht darum auch im Kampf.
@@ -1203,7 +1208,7 @@ gleiche das Angezeigte mit den Einstellungen ab (check listet jede Zeile auf)
 eine Beschreibung der Gamepad-Oberfläche dieses Clients speichern (zur Fehlersuche)
 diese Liste anzeigen
 die letzten Fehler im HUD, auch nach einem Neuladen erhalten (um sie zu melden)
-Alle
+Sortiert
 Rüstung
 Waffen
 Verbrauchbares
@@ -1213,6 +1218,7 @@ Verbesserungen
 Clever
 Nach Art
 Wie in den Taschen
+Alle
 Ausrüstung
 Reagenzien
 Sonstiges
@@ -1351,14 +1357,19 @@ Du bist dran: %d zum Mitgehen, %d s
 Du bist dran: %d s
 %s ist dran, %d s
 Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe oder Gilde bei, um mit Freunden zu spielen.
+Zank um fünf gemeinsame Karten gegen NPC-Spieler, um Marken. Wähle unten, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe oder Gilde bei, um mit deinen Freunden zu spielen.
 Kein Tisch ist offen. Drücke A, um einen für deine Gruppe zu eröffnen, oder für deine Gilde, wenn du in keiner Gruppe bist. Jeder setzt sich mit einem Tastendruck dazu.
+Kein Tisch ist offen. Öffne unten einen für deine Gruppe, oder für deine Gilde, wenn du in keiner Gruppe bist. Jeder Spieler setzt sich mit einem Klick dazu.
 Tisch von %s: %s. Drücke A, um dich dazuzusetzen.
+Tisch von %s: %s. Klicke unten, um dich zu setzen.
 Wer sitzt, spielt mit. Drücke A, um die erste Hand zu geben.
+Alle, die sitzen, spielen mit. Gib die erste Hand, wenn ihr bereit seid.
 Warte darauf, dass sich Spieler setzen.
 Warte darauf, dass %s gibt.
 Gemischt mit der versiegelten Zahl jedes Platzes.
 %s hat alle Marken.
 Du hast keine Marken mehr. Drücke A, um ein neues Spiel zu starten, mit je %d Marken.
+Du hast keine Marken mehr. Beginne unten ein neues Spiel, mit je %d Marken.
 Hand %d
 Gegen NSC-Spieler, Eröffnungseinwürfe %d und %d%s
 Tisch von %s, Eröffnungseinwürfe %d und %d%s
@@ -1445,6 +1456,7 @@ Du setzt dich…
 Du hast keine Marken mehr: Du schaust beim Rest dieser Partie zu.
 Dein Einwurf liegt. Warten auf die anderen.
 Stelle deinen Einwurf mit dem Steuerkreuz ein, dann drücke A, um ihn hinzulegen.
+Lege deinen Einsatz mit %s und %s fest und setze ihn dann.
 Diese Hand hast du ausgesetzt.
 Goblin-Zweiundzwanzig
 Raus
@@ -1456,6 +1468,7 @@ Der Goblin: %d offen
 Der Goblin
 Beutel des Goblins: %d
 Stelle deinen Einwurf mit dem Steuerkreuz ein, dann drücke A, um zu geben.
+Lege deinen Einsatz mit %s und %s fest und gib dann die Karten.
 Die anderen spielen ihre Hände.
 Der Goblin zieht, bis er die beste stehende Hand schlägt oder sich überkauft.
 %d Marken und die Glücksmünze
@@ -1489,7 +1502,9 @@ Runde %d
 Gegen Goblins
 Tisch von %s
 Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe oder Gilde bei, um mit deinen Freunden zu spielen.
+Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Wähle unten, wie viele Goblins mitspielen. Tritt einer Gruppe oder Gilde bei, um mit deinen Freunden zu spielen.
 Wer sitzt, spielt mit. Drücke A, um die erste Runde zu werfen.
+Alle, die sitzen, spielen mit. Würfle die erste Runde, wenn ihr bereit seid.
 Warte darauf, dass %s wirft.
 Geworfen wird mit der versiegelten Zahl jedes Platzes.
 Dein Gebot
@@ -1589,11 +1604,22 @@ Fluch des Tunnels
 Heilende Strömung
 Finsterer Stich
 Feuerbombe
+Murlocauge
+Gnollpfote
+Große Kerze
+Verfärbtes Worgherz
+Blutskalpstoßzahn
+Ogergerbstoff
+Beutel mit Murmeln
+Fläschchen mit großem Mojo
+Juju-Macht
+Trollschweiß
 Gerichtet: %d Angriff
 Gerichtet: %d Angriff; deine Angriffe machen diesen Zug %d mehr
 Gerichtet: heilt %d
 Gerichtet: +%d Energie, ziehe %d
 Gerichtet: %d Angriff; sie verlieren %d Energie im nächsten Zug
+Wirf einen Würfel:
 Erdtotem
 Feuertotem
 Wassertotem
@@ -1756,6 +1782,8 @@ Deine zuletzt abgelegte Karte kommt zurück auf deine Hand
 Deine Festung heilt, was sie anrichtet
 Spielt eine zufällige Karte ihres Decks für dich, kostenlos
 Einmal pro Partie
+Zählt als Murloc
+Bleibt zwischen Zügen
 Neue Tinderbox-Karte: %s.
 Verdiene %d Glut oder erreiche Stufe %d
 Verdiene %d Glut
@@ -1773,14 +1801,23 @@ Verdient durch den Sieg über %d %s (bisher %d)
 Kobolde
 Gnolle
 Troggs
+Trolle
+Worgs
+Trolle der Blutskalpe
+Gordok-Oger
+Atal'ai-Trolle
+Winterfell-Furbolgs
 Besiege %d %s
 Oder: %s bei einer Goblinstadt
 Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen
+Tinderbox: Ihr habt verschiedene Versionen von ControllerCam. Zum Spielen braucht ihr beide die neueste.
 Tinderbox-Partie %d: Eine Karte wurde gespielt, die ihr Spieler nicht hatte.
 Tinderbox-Partie %d: Das HUD des Gastgebers hat eine Karte zugelassen, die gegen die Regeln verstößt.
 Du bist dran bei Tinderbox.
 %s hat einen Tinderbox-Tisch eröffnet. Gib /cchud tinderbox ein, um dich hinzusetzen.
 Zielattrappe
+Klasse
+Draft
 Gegen die Zielattrappe spielen
 Aus dem Draft nehmen
 Zum Draft
@@ -1814,7 +1851,7 @@ Kein Begleiter im Spiel.
 Es ist schon eine Falle gestellt.
 Nicht genug Münzen für diese Karte.
 Kein Fund zum Ausgeben.
-Höchstens sechs Bandenkarten in einem Deck.
+Gewöhnliche Karten sind höchstens die Hälfte deines Decks.
 Eingehend %d
 Eingehend %d (%d Hiebe)
 Jeder Angriff verfehlt
@@ -1925,10 +1962,10 @@ Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spiel
 %d von %d Glut für %s
 +%d Glut
 Neue Karte: %s
-Tritt einer Gruppe oder Gilde bei, um gegen Freunde zu spielen.
-%s: gegen die Zielattrappe spielen.
-%s öffnet einen.
 Kein Tisch offen.
+%s: gegen die Zielattrappe spielen.
+Tritt einer Gruppe oder Gilde bei, um gegen Freunde zu spielen.
+%s öffnet einen.
 %s: hinsetzen.
 Tisch von %s: %s.
 %s: starten.
@@ -1942,22 +1979,29 @@ Die Partie endet unentschieden.
 %s gewinnt die Partie.
 Übung
 Partie %d, Zug %d
-Deck: %d Angriff, %d Block, %d Fähigkeit.
-%d von %d Karten in der Sammlung. Im Draft: %d von %d:
+Deck: %d Karten, bis zu %d mehr aus dem Draft.
+Klasse %d, gewöhnlich %d.
+Du bringst %d zu jedem Draft mit: %d gewählt, der Rest zufällig.
 Schalte den Feldführer ein, um Karten zu verdienen.
+%d Angriff, %d Block, %d Fähigkeit.
 Draft-Pool:
-Draft-Karten
-Dein Deck
 Partie %d: jeder Zug passte zu den versiegelten Decks
 Partie %d: die Züge passten nicht zu den versiegelten Decks
 Genommen von %s
 Mitgebracht von %s
+Im Draft
 Im Deck x%d
 Im Deck
-Im Draft
 Glut %d
 Weiter
 Karte wählen
+Linksklick fügt eine Karte hinzu, Rechtsklick nimmt sie heraus
+Frühere Karten
+Spätere Karten
+Sortieren: Art
+Sortieren: Name
+Sortieren: Energie
+Dein Übungskampf gegen die Zielattrappe ist so, wie du ihn verlassen hast.
 Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe oder Gilde. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
@@ -2159,6 +2203,8 @@ Wo
 Hier gefangen: %d
 Hier gefundene Arten: %d
 Gehört dir. Drücke %s, um ihn zu benutzen.
+Deiner. Klicke auf %s, um ihn zu benutzen.
+Diesen Köder nehmen
 Die Köder sind für das Angelspiel, und das ist aus (/cchud fishgame on).
 Nach Name
 Nach Preis
@@ -2166,7 +2212,6 @@ Nach Preis
 Befischte Gewässer: %d
 Köder in Gebrauch: %s
 Noch nichts gefangen. Nimm eine Angel mit ans Wasser.
-Diesen Köder nehmen
 Der Bestenliste deiner Gilde beitreten
 Deine Fänge, deine Köder und die Bestenliste deiner Gilde stehen auf der Seite Fische des Feldführers. Der Feldführer ist aus: Schalte ihn in den Optionen des HUD ein, um sie zu sehen.
 Feldführer: Seite Fische
@@ -2195,8 +2240,10 @@ Ziel unbekannt
 geschätzt nach der Entfernung
 erster Flug auf dieser Route: die Flugzeit wird gelernt
 Landung
-%s: etwa %s, geschätzt nach der Entfernung
-%s: etwa %s
+Flug nach %s - Ankunft %s Serverzeit (%s, geschätzt nach der Entfernung)
+Flug nach %s - Ankunft %s Serverzeit (%s)
+Flug nach %s (%s, geschätzt nach der Entfernung)
+Flug nach %s (%s)
 %s: erster Flug auf dieser Strecke, Zeit unbekannt
 Im Flug, Ziel unbekannt
 %s: Flugzeit gelernt, %s
@@ -2457,10 +2504,10 @@ gestern
 [Feldführer] %s: Eintrag vollständig
 [Feldführer] %s: mehr erfahren
 Neues im Feldführer
-eine Zeile im Chat, wenn Ihr etwas Neues für Euren Feldführer lernt: Art und Heimat einer Kreatur, ihre Gewohnheiten, was sie bei sich trägt, einen neuen Ort. Bis zum Ende eines Kampfes zurückgehalten
-was es ist und wo es lebt
+eine Zeile im Chat, wenn du etwas Neues für deinen Feldführer lernst: Art und Heimat einer Kreatur, ihre Gewohnheiten, ihre Beute, einen neuen Ort. Wartet, bis ein Kampf vorbei ist
+seine Art und Heimat
 seine Gewohnheiten
-was es bei sich trägt
+seine Beute
 mehr über ihre Geschichte
 Elite
 Selten
@@ -2496,7 +2543,7 @@ hier
 Teil %d von %d ihrer Geschichte
 Wirkt: %s
 Sie zu besiegen änderte Euren Ruf: %s
-Bei sich, von %d, die Ihr geplündert habt: %s
+Geplündert von %d: %s
 Von seinem Körper genommen: %s
 Zuletzt gesehen
 %s Nächste Seite
@@ -2532,7 +2579,7 @@ Bekannt: %d, davon %d von Euch besucht
 Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
 ganz bekannt
 Teil %d ihrer Geschichte
-jetzt bekannt: %s
+gelernt: %s
 %d besiegt: %s
 gefunden: %s und %d weitere
 gefunden: %s
@@ -2639,9 +2686,14 @@ Nicht geteilt: Andere Spieler sehen nur, dass %s das HUD hat, seine Version und 
 Dein HUD: Version %s.
 Die Verbindung zu den HUDs anderer Spieler ist aus, daher kann niemand deinen MyPlace sehen.
 Add me on MyPlace. Drücke A für deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe sieht eine Änderung kurz danach, deine Gilde bei deinem nächsten Einloggen.
+Trag mich auf MyPlace ein. Klicke darauf für deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe sieht eine Änderung kurz darauf; deine Gilde, wenn du dich das nächste Mal anmeldest.
 An: Andere Spieler sehen deine Lieblingsspiele, deine Bestwerte und die Charaktere, die du verknüpft hast. Aus: Sie sehen nur, dass du das HUD hast, seine Version und die Spiele, die es spielen kann; das braucht ein Spiel am Tisch.
 Deine Lieblingsspiele erscheinen in deinem MyPlace.
 Verknüpfte Charaktere erscheinen im MyPlace der anderen als die eines Spielers. Deine Charaktere werden nur hier verknüpft oder durch eine Gildennotiz wie „Twink von Remy“.
+Klicke darauf, um es zu öffnen. Spiele gegen die Zielattrappe oder öffne einen Tisch für deine Gruppe oder Gilde. Du verdienst Kreaturenkarten, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
+Klicke darauf, um es zu öffnen. Spiele gegen NPC-Spieler oder öffne einen Tisch für deine Gruppe oder Gilde.
+Klicke darauf, um es zu öffnen. Der Goblin gibt immer und spielt, um dich zu schlagen. Nimm eine Lektion und lerne mitzuzählen.
+Klicke darauf, um es zu öffnen. Spiele gegen Goblins oder öffne einen Tisch für deine Gruppe oder Gilde.
 Spiele
 Spieler
 Fragen, wer in der Nähe ist
@@ -2651,8 +2703,10 @@ Noch niemand gehört.
 Gleich auf all deinen Charakteren
 Teilen, Lieblingsspiele und verknüpfte Charaktere. Die Bestwerte gehören zu diesem Account, außer Kreaturenkarten, die jeder Charakter selbst verdient.
 Drücke A, um jedes HUD in Reichweite um Antwort zu bitten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
+Klicke darauf, um jedes HUD in Reichweite um Antwort zu bitten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler wird dieser Liste hinzugefügt.
 Ein HUD sendet auch einen Gruß, wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
 Drücke A, um ihr HUD um Antwort zu bitten. Die Antwort erscheint im Chat, mit dem Weg, den sie genommen hat.
+Klicke darauf, um sein HUD um Antwort zu bitten. Die Antwort erscheint im Chat, mit dem Weg, den sie nahm.
 Die Verbindung zu den HUDs anderer Spieler ist aus: Schalte sie in den Optionen ein, um hier andere Spieler zu sehen.
 Spieler mit dem HUD gehört: %d (%d kürzlich).  Du bist in %s.
 einer Gruppe und einer Gilde
@@ -2709,9 +2763,25 @@ Optionen > AddOns > ControllerCam > HUD
 Jeder Teil des HUD hat dort einen Schalter. Ein Teil, den du ausschaltest, wird nach dem nächsten Neuladen nicht mehr geladen und kostet nichts.
 Wo das Spiel eine eigene Einstellung hat, nutzt das HUD diese, damit die Menüs des Spiels und des HUD immer übereinstimmen.
 Öffne sie mit dem Zahnrad oben im Feldführer oder mit /cchud config.
+Gib /cchud guide ein, um ihn zu öffnen
+Gib /cchud guide ein, oder gib dem Feldführer unter AddOns in den Optionen > Tastaturbelegung eine Taste.
+Klicke auf einen Reiter, um seine Seite zu öffnen, und drehe das Mausrad, um in der Liste nach unten zu gehen. Esc schließt ihn.
+Sortieren und das Gezeigte verschieben, mit eigenen Tasten
+Gib „Taschen sortieren“, „Schnelles Verschieben“ und „Gegenstandsaktionen“ unter AddOns in den Optionen > Tastaturbelegung eine Taste.
+Beim Händler, an der Bank, beim Handel oder am Briefkasten: Zeige auf einen Gegenstand und drücke deine Taste für schnelles Verschieben. Ein Druck verkauft oder verwahrt ihn, ohne Menü.
+Mit deiner Taste für Gegenstandsaktionen kannst du einen Gegenstand anprobieren, markieren, Details ansehen oder ihn zerstören.
+Scrolle lange Texte mit dem Mausrad. Das Fenster des Spiels arbeitet darunter weiter.
+Ein Knopf „Dungeons“ auf der Weltkarte
+Öffne die Weltkarte und klicke oben auf „Dungeons“: die Dungeons der betrachteten Zone, jeder mit Karte und Bossen.
+Klicke auf „Weltkarte“ oder schließe die Karte, um zurückzugehen; die Karte des Spiels bleibt unverändert.
+Mit einer Angel in der Hand: Klicke auf den Hinweis, um auszuwerfen
+Mit einer Angelrute in der Hand klickst du auf den Hinweis oder drückst deine Interaktionstaste, um auszuwerfen. Zum Anschlagen drücke Interagieren oder rechtsklicke den Schwimmer.
+Mit einer Interaktionstaste: Drücke sie zweimal schnell, um einen Köder an die Angel zu hängen.
+Klicke auf die Zeile unter dem Hinweis, um die Angel wegzulegen und deine Waffen zurückzunehmen.
 (aus)
 In deinen Optionen ausgeschaltet.
 Was das HUD dem Controller hinzufügt, und warum. Diese Seite ist immer der letzte Reiter des Feldführers.
+Was das HUD dem Spiel hinzufügt und warum. Diese Seite ist immer der letzte Reiter des Feldführers.
 Optionen
 Select halten, um den Feldführer zu öffnen
 halte die Zurück-Taste (Select) eine halbe Sekunde oder drücke sie mit Start, um den Feldführer zu öffnen oder zu schließen. Die Taste behält ihre Belegung im Spiel: ein kurzer Druck funktioniert wie gewohnt
@@ -2756,13 +2826,21 @@ die Buchklänge des Spiels, wenn der Feldführer sich öffnet, schließt und ein
 den Feldführer öffnen oder schließen: die Kreaturen, denen Ihr begegnet seid, die Orte, die Ihr bereist habt, jeder Fisch, jedes Kraut, Erz und Leder, wo es zu finden ist und was es einbringt, und was Eure Zeit wert ist; mit einem Teil eines Namens öffnet er sich bei diesem Gegenstand, dieser Kreatur oder diesem Ort
 Kein freier Platz auf Euren Gamepad-Leisten. Das Feldführer-Makro liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
 Dieses Spiel hat keine Gamepad-Leisten für den Feldführer. Öffne ihn mit seinem Makro oder seiner Tastenbelegung.
+Kein freier Platz auf Euren Aktionsleisten. Das Makro des Feldführers ist in Euren Makros: Legt es, wohin Ihr wollt.
+Keine Aktionsleiste in Sicht für den Feldführer. Öffnet ihn aus Euren Taschen, mit /cchud guide oder mit seiner Tastenbelegung.
 Kein Platz für ein weiteres Makro, daher hat der Feldführer noch keine Taste.
 Der Feldführer konnte nicht auf Eure Leiste gelegt werden.
+Der Feldführer ist schon auf Eurer Aktionsleiste, auf %s.
+Der Feldführer ist schon auf Eurer Aktionsleiste.
+Der Feldführer ist jetzt auf Eurer Aktionsleiste, auf %s.
+Der Feldführer ist jetzt auf Eurer Aktionsleiste.
 Der Feldführer liegt auf Eurer Leiste, Seite %d: %s.
 Der Feldführer liegt schon auf Eurer Leiste, Seite %d: %s.
 Feldführer-Taste auf Eurer Leiste
-einmal pro Charakter kommt ein Feldführer-Makro auf den ersten freien Platz Eurer Gamepad-Leisten; nichts darauf wird verschoben oder überschrieben, und nehmt Ihr es herunter, bleibt es unten (/cchud guidebar legt es wieder hin)
-legt die Feldführer-Taste auf den ersten freien Platz Eurer Gamepad-Leisten (nichts darauf wird verschoben oder überschrieben)
+einmal pro Charakter kommt ein Makro des Feldführers auf den ersten freien Platz Eurer Controllerleisten, mit Maus und Tastatur auf die sichtbaren Aktionsleisten; nichts darauf wird verschoben oder überschrieben, und nehmt Ihr es weg, bleibt es weg (/cchud guidebar legt es wieder hin)
+Feldführer-Taste an Euren Taschen
+mit Maus und Tastatur eine Feldführer-Taste an deinem Taschenfenster: Taschen öffnen und anklicken (mit einem Controller ist er im Menü des Taschenfensters, Y)
+legt die Taste des Feldführers auf den ersten freien Platz Eurer Controllerleisten, mit Maus und Tastatur auf Eure Aktionsleisten (nichts darauf wird verschoben oder überschrieben)
 Halle der Thane
 Ruinen von Lordaeron
 Ausgrabungsstätte: Sumpfland
@@ -2912,13 +2990,22 @@ Es kostet %d%% weniger als die üblichen %s: ein guter Zeitpunkt zum Kaufen, wen
 Es kostet %d%% mehr als die üblichen %s: Kauf nur, wenn du es jetzt brauchst; meist ist es günstiger.
 Etwa die üblichen %s: ein fairer Preis.
 Noch kein üblicher Preis bekannt: Er wird aus jedem Tag ermittelt, an dem du die Preise des Auktionshauses liest.
+Klicke noch einmal darauf, um alle Auktionen davon zu sehen, die günstigste zuerst.
 Drücke A, um jede Auktion davon zu sehen, die günstigste zuerst.
+Du kaufst die günstigsten zuerst: Wähle die Menge mit - und +, und du siehst den Preis, bevor du bezahlst.
 Du kaufst die günstigsten zuerst: Wähle die Menge mit dem Steuerkreuz, und du siehst den Preis, bevor du zahlst.
+Kauf es sofort oder biete stattdessen: Mit einem Gebot gehört es dir, wenn bis zum Ende niemand mehr bietet.
 Drücke A, um es sofort zu kaufen, oder X, um stattdessen zu bieten: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
 Nur Gebote: Es gehört dir, wenn bis zum Ende niemand mehr bietet.
+Klicke auf %s, um es aus deinen Favoriten zu nehmen.
+Favorit entfernen
+Klicke auf %s, um es zu deinen Favoriten hinzuzufügen, der ersten Zeile der Kaufseite, damit du es schnell wieder kaufen kannst.
+Favorit hinzufügen
 Drücke RB, um es aus deinen Favoriten zu entfernen.
 Drücke RB, um es deinen Favoriten hinzuzufügen, der ersten Zeile der Kaufen-Seite, um es schnell wieder zu kaufen.
 Das Auktionshaus dieses Clients lässt sich von hier aus nicht durchsuchen.
+Wähle eine Warenart oder klicke auf %s, um nach Namen zu suchen.
+Suchen
 Wähle eine Warenart oder drücke Y, um nach Namen zu suchen.
 %s: Wähle eine Art oder die erste Zeile für alles.
 Frage das Auktionshaus...
@@ -2931,7 +3018,6 @@ Davon ist nichts mehr im Angebot.
 %s: %d zu verkaufen, die günstigsten zuerst.
 Favoriten
 Schon gekauft
-Suchen
 Frage das Auktionshaus nach dem Preis...
 Nicht kaufen
 Du hast %s: nicht genug.
@@ -3241,6 +3327,9 @@ verlange weniger oder stell weniger auf einmal ein
 Nicht mehr einstellen
 die Einlagen kosten mehr, als es einbringt
 der Rest läuft vielleicht noch
+Alle Preise lesen
+Behaltenes verbergen
+Behaltenes zeigen
 Der Makler
 Markt
 Der Controller ist bei deinen Taschen. Drücke das Steuerkreuz, um sie wegzuräumen und wieder den Markt zu nutzen.
@@ -3256,6 +3345,7 @@ Jeder Besuch eine Kerze: grün höher geschlossen, rot tiefer
 Noch keine Preisgeschichte: lies das Auktionshaus an ein paar Tagen.
 Erst ein Tag Preise: Die Linie wächst mit jedem Tag, an dem du das Auktionshaus besuchst.
 Verkaufen
+Nichts wird eingestellt, bevor du auf den Einstellen-Knopf klickst.
 Nichts wird eingestellt, bis du A drückst.
 Würde %s pro Stück verlangen
 Verlange %s pro Stück, %s für die %d, die du abgibst; %d bleiben bei dir
@@ -3302,6 +3392,7 @@ Dampfdruckkartell
 Leerverkäufe und Puts stehen dir offen.
 Die nächste Glocke kann in %d Min. läuten, wenn du das Auktionshaus liest.
 Die nächste Glocke läutet, wenn du das Auktionshaus liest.
+Wähle zum Start unten auf der Tafel ein Haus und klicke auf %s, um einen Anteil davon zu handeln.
 Wähle zum Anfang unten auf der Tafel ein Haus und drücke A, um einen Anteil daran zu handeln.
 Preis
 über %d Waren
@@ -3358,6 +3449,7 @@ Von hier wurde noch nichts eingestellt: Was du im Markt einstellst, wird gezähl
 Dein Buch, Freund, das Beste zuerst: %d von %d verkaufen sich gut.
 Deine Verkäufe, das Beste zuerst: %d von %d verkaufen sich gut.
 Insgesamt etwa %s verdient.
+Du stellst %s ein: Lege Preis, Menge und Dauer fest und klicke dann auf den Einstellen-Knopf.
 %s einstellen: Wähle Preis, Menge und Dauer, dann drücke A, um es einzustellen.
 Eine Übungstafel: Nichts hier berührt dein echtes Konto.
 Nur Spielgeld: Marken kaufen nichts außerhalb dieser Tafel.
@@ -3365,9 +3457,6 @@ Von hier wurde noch nichts eingestellt.
 Keine deiner Auktionen läuft, und du hast keine Gebote.
 Schnellverkauf
 Geduldig
-Alle Preise lesen
-Behaltenes verbergen
-Behaltenes zeigen
 Seiten
 Linie
 Kerzen
@@ -3398,6 +3487,7 @@ jemand anderes
 Verkauft. Das Geld kommt in deinen Briefkasten, abzüglich des Anteils des Auktionshauses; hier ist nichts zu tun.
 Ein anderer Verkäufer verlangt %s, weniger als deine %s, und Käufer nehmen zuerst das Günstigste. Brich ab und stelle es unter seinem Preis neu ein, wenn das den verlorenen Einsatz wert ist; oder warte, dann verkaufen sich deine, sobald seine weg sind.
 Deine sind die günstigsten, Käufer sehen sie zuerst: Lass sie drin.
+Noch kein Preis eines anderen Verkäufers gelesen: Lies alle Preise, um zu sehen, ob jemand weniger verlangt.
 Noch kein Preis anderer Verkäufer gelesen: Lies alle Preise (LB), um zu sehen, ob jemand weniger verlangt.
 Du bietest am meisten: Bietet bis zum Ende niemand mehr, kommt es per Post zu dir.
 Jemand hat mehr geboten, dein Geld kommt per Post zurück. Biete nur erneut, wenn es dir das noch wert ist.
@@ -3429,8 +3519,6 @@ Vorschlag: %s (%s).
 Auktionen ansehen
 %d für %s kaufen
 Sofort kaufen für %s
-Favorit entfernen
-Favorit hinzufügen
 %s: nicht mehr fürs Auktionshaus markiert
 %s: zum Verkauf im Auktionshaus markiert
 Hier steht nur Kaufen offen.
@@ -3683,6 +3771,7 @@ Leicht genug für den Wind. Gut.
 Kein Platz mehr frei. Der Plunder brächte %s: verkaufen schafft Platz.
 Kein Platz mehr frei. Was ich unterwegs nicht brauche, kann in der Bank warten.
 Plunder: %d, hier %s wert. X verkauft das Gewählte, oder Schlau verkaufen für alles.
+Ramsch: %d, hier %s wert. Rechtsklicke einen, um ihn zu verkaufen, oder nimm „Schlau verkaufen“ für alles.
 %d davon gehören in die Bank: dort habe ich schon mehr davon, oder ich habe sie markiert. Einlagern, und rein damit.
 Nur noch %d Plätze frei. Der Plunder brächte bei jedem Händler %s.
 Nur noch %d Plätze frei. Zeit, ein paar Sachen zu verkaufen oder einzulagern.

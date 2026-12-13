@@ -270,7 +270,9 @@ local function LureEntry(row)
     local G, lure = ns.FishGame, row.lure
     local state
     if row.using then state = Gold() .. L["In use"] .. "|r"
-    elseif row.yours then state = L["Yours. Press %s to use it."]:format(ns.KeyText and ns.KeyText("PAD1") or "A")
+    elseif row.yours then
+        state = ns.ByInput(L["Yours. Press %s to use it."]:format(ns.KeyText and ns.KeyText("PAD1") or "A"),
+            L["Yours. Click %s to use it."]:format(L["Use this lure"]))
     else state = Grey() .. (G.Earned(row.lureKey) or "") .. "|r" end
     if not ns.db.fishGame then
         state = state .. "\n" .. Grey() .. L["The lures are for the fishing game, which is off (/cchud fishgame on)."] .. "|r"

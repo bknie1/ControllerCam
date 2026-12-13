@@ -253,7 +253,22 @@ function G.Known(id)
     return total, here, nearest, most
 end
 
--- Where you stand: the place's key and its name
+-- A map of a whole land (a continent, the world), not of a zone: the game answers with one where it has no map of
+-- the zone (in a cave, at sea, in some dungeons, for a moment as you come in), and every such place was once
+-- filed under it, named after the last zone it was (the user, 2026-12-13: Kalimdor's map 1414 became "Warsong
+-- Gulch", with Wailing Caverns' creatures and Elder Rise in it). Its type, else these known ones
+G.WIDE = { [946] = true, [947] = true, [1414] = true, [1415] = true }
+G.ZONE_TYPE = 3                                     -- (Enum.UIMapType: 0 cosmic, 1 world, 2 continent, 3 zone)
+function G.Wide(map)
+    if type(map) ~= "number" then return false end
+    local ok, info = false, nil
+    if C_Map and C_Map.GetMapInfo then ok, info = pcall(C_Map.GetMapInfo, map) end
+    local kind = ok and type(info) == "table" and tonumber(Plain(info.mapType))
+    if kind then return kind < G.ZONE_TYPE end
+    return G.WIDE[map] or false
+end
+
+-- Where you stand: the place's key and its name (the zone's name for a key where the game's map is a land's)
 function G.Here()
     local name = Plain(GetRealZoneText and GetRealZoneText()) or Plain(GetZoneText and GetZoneText())
     name = (type(name) == "string" and name ~= "") and name or nil
@@ -261,9 +276,42 @@ function G.Here()
     if C_Map and C_Map.GetBestMapForUnit then
         local ok, id = pcall(C_Map.GetBestMapForUnit, "player")
         id = ok and Plain(id)
-        if type(id) == "number" then map = id end
+        if type(id) == "number" and not G.Wide(id) then map = id end
     end
     return map or name, name
+end
+
+-- What was filed under a land's map is taken out, once: there is no knowing which zone each part was from
+-- (places, the places within them, the creatures seen there, what was gathered there)
+function G.Unwide()
+    local db = ns.db
+    if not db or db.guideUnwide then return 0 end
+    local gone = 0
+    local function Strip(t)
+        if type(t) ~= "table" then return end
+        for k in pairs(t) do
+            if G.Wide(k) then t[k] = nil; gone = gone + 1 end
+        end
+    end
+    local seen = Seen()
+    for _, places in pairs(seen.items) do Strip(places) end
+    for _, places in pairs(seen.zones) do Strip(places) end
+    for _, maps in pairs(seen.spots or {}) do Strip(maps) end
+    Strip(seen.names)
+    local J = ns.GuideJournal
+    local data = J and J.Data()
+    if type(data) == "table" then
+        Strip(data.places)
+        for _, char in pairs(type(data.chars) == "table" and data.chars or {}) do
+            if type(char) == "table" then Strip(char.places) end
+        end
+        for _, e in pairs(type(data.beasts) == "table" and data.beasts or {}) do
+            if type(e) == "table" then Strip(e.maps) end
+        end
+    end
+    db.guideUnwide = true
+    if gone > 0 then ns.Note(("field guide: %d records filed under a land's map taken out"):format(gone)) end
+    return gone
 end
 
 function G.Note(id, count)

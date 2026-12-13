@@ -23,8 +23,9 @@ S.INSTANCE_ICON = "Interface\\Icons\\INV_Misc_Key_03"
 S.TOP = 3                    -- places shown for a creature
 S.LIVES = 6                  -- creatures shown for a place
 S.SUBS = 14                  -- places within shown for a zone
--- what each milestone teaches (the last: "known fully"); every one also opens a part of its story
-S.STEP_WORDS = { L["what it is and where it lives"], L["its habits"], L["what it carries"], L["more of their story"],
+-- what each milestone teaches (the last: "known fully"); every one also opens a part of its story. Plain nouns
+-- (the user, 2026-12-13: "now known: what it carries" read badly)
+S.STEP_WORDS = { L["its kind and home"], L["its habits"], L["its loot"], L["more of their story"],
                  L["more of their story"] }
 S.LIKENESSES = 12            -- kin shown in turn beside a kin's entry, at most
 S.RANKS = { elite = L["Elite"], rare = L["Rare"], rareelite = L["Rare elite"], worldboss = L["Boss"] }
@@ -218,7 +219,7 @@ function S.CreatureDetail(row)
         local carried = {}
         for _, l in ipairs(Most(e.loot, 5, ns.Guide.Name)) do carried[#carried + 1] = ("%s (%d)"):format(l.name, l.n) end
         if #carried > 0 then
-            lore[#lore + 1] = L["Carried, of %d you looted: %s"]:format(e.looted, table.concat(carried, ", "))
+            lore[#lore + 1] = L["Looted from %d: %s"]:format(e.looted, table.concat(carried, ", "))
         end
         local body = {}
         for _, l in ipairs(Most(e.body, 3, ns.Guide.Name)) do body[#body + 1] = ("%s (%d)"):format(l.name, l.n) end
@@ -236,7 +237,7 @@ function S.StoryText(story, shown, habits)
     local out = {}
     for i = 1, math.min(shown, #story) do out[#out + 1] = story[i] end
     if shown < #story then
-        out[#out + 1] = Muted(L["%s Next Page"]:format(ns.KeyText and ns.KeyText("PAD1") or "A")) .. "\n"
+        out[#out + 1] = Muted(L["%s Next Page"]:format(ns.ByInput(ns.KeyText and ns.KeyText("PAD1") or "A", ">>"))) .. "\n"
     elseif story.locked then
         out[#out + 1] = story.locked
     end
@@ -485,7 +486,7 @@ local function Milestone(n, key)
     else
         local parts = B.LoreOf(key)
         what = (parts and parts[n.step]) and L["part %d of their story"]:format(n.step)
-            or L["now known: %s"]:format(S.STEP_WORDS[n.step] or "?")
+            or L["learned %s"]:format(S.STEP_WORDS[n.step] or "?")
     end
     if n.count then return L["%d kills: %s"]:format(n.count, what) end
     return what

@@ -425,7 +425,8 @@ function N.BagWords(s)
         return L["Not a slot to spare. Anything I won't need on the road can wait in the bank."]
     end
     if s.vendor and (s.junk or 0) > 0 then
-        return L["Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot."]:format(s.junk,
+        return ns.ByInput(L["Junk: %d, worth %s here. X to sell the one I've picked, or Smart sell for the lot."],
+            L["Junk: %d, worth %s here. Right-click one to sell it, or Smart sell for the lot."]):format(s.junk,
             money(s.junkWorth or 0)), true
     end
     if (s.bank or 0) > 0 then

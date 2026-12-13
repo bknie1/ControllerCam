@@ -58,14 +58,14 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 
 | card | cost | points | budget | share | |
 |---|---|---|---|---|---|
-| Call Pet | 2 | 20.0 | 9.0 | 222% | over |
-| Aimed Shot | 2 | 12.5 | 9.0 | 139% | over |
+| Call Pet | 2 | 24.0 | 9.0 | 267% | over |
+| Aimed Shot | 2 | 13.5 | 9.0 | 150% | over |
 | Freezing Trap | 1 | special | 5.5 | | |
 | Arcane Shot | 1 | 4.0 | 5.5 | 73% | under |
 | Serpent Sting | 1 | 4.6 | 5.5 | 84% |  |
 | Aspect of the Hawk | 1 | 6.0 | 5.5 | 109% |  |
 | Disengage | 0 | 3.0 | 2.0 | 150% | over |
-| Raptor Strike | 1 | 5.0 | 5.5 | 91% |  |
+| Raptor Strike | 1 | 6.0 | 5.5 | 109% |  |
 | Hunter's Mark | 0 | 4.0 | 2.0 | 200% | over |
 | Concussive Shot | 1 | 4.5 | 5.5 | 82% |  |
 | Explosive Trap | 2 | special | 9.0 | | |
@@ -106,7 +106,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Fireball | 2 | 12.0 | 9.0 | 133% | over |
 | Frost Nova | 1 | 5.4 | 5.5 | 98% |  |
 | Frostbolt | 1 | 4.6 | 5.5 | 84% |  |
-| Fire Blast | 1 | 5.0 | 5.5 | 91% |  |
+| Fire Blast | 1 | 4.0 | 5.5 | 73% | under |
 | Arcane Intellect | 0 | 2.5 | 2.0 | 125% |  |
 | Frost Armor | 1 | 7.2 | 5.5 | 131% | over |
 | Counterspell | 1 | 5.0 | 5.5 | 91% |  |
@@ -243,7 +243,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Sinister Strike | 1 | 6.5 | 5.5 | 118% |  |
 | Eviscerate | 1 | 11.0 | 4.5 | 244% | over |
 | Stealth | 0 | 1.5 | 2.0 | 75% |  |
-| Ambush | 2 | 11.0 | 7.5 | 147% | over |
+| Ambush | 2 | 13.0 | 7.5 | 173% | over |
 | Gouge | 1 | 6.0 | 5.5 | 109% |  |
 | Slice and Dice | 1 | 12.0 | 4.5 | 267% | over |
 | Instant Poison | 1 | 4.8 | 5.5 | 87% |  |
@@ -287,7 +287,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Stoneskin Totem | 1 | 10.0 | 5.5 | 182% | over |
 | Searing Totem | 1 | 10.0 | 5.5 | 182% | over |
 | Healing Stream Totem | 1 | 8.0 | 5.5 | 145% | over |
-| Earth Shock | 1 | 3.0 | 5.5 | 55% | under |
+| Earth Shock | 1 | 2.0 | 5.5 | 36% | under |
 | Ghost Wolf | 0 | 3.0 | 2.0 | 150% | over |
 | Lightning Shield | 1 | 7.2 | 5.5 | 131% | over |
 | Rockbiter Weapon | 1 | 6.0 | 5.5 | 109% |  |
@@ -345,7 +345,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 |---|---|---|---|---|---|
 | Kobold Tunneler | 1 | 5.0 | 5.5 | 91% |  |
 | Kobold Miner | 1 | 6.0 | 5.5 | 109% |  |
-| Kobold Geomancer | 1 | 6.0 | 5.5 | 109% |  |
+| Kobold Geomancer | 1 | 5.0 | 5.5 | 91% |  |
 | Candle Trade | 0 | 5.0 | 3.5 | 143% | over |
 | Kobold Prospector | 1 | special | 5.5 | | |
 | You No Take Candle! | 2 | 10.0 | 9.0 | 111% |  |
@@ -359,7 +359,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Gnoll Runt | 0 | 2.0 | 2.0 | 100% |  |
 | Gnoll Brute | 1 | 5.0 | 5.5 | 91% |  |
 | Rally the Pack | 0 | 2.0 | 2.0 | 100% |  |
-| Gnoll Packleader | 2 | 9.0 | 9.0 | 100% |  |
+| Gnoll Packleader | 2 | 8.0 | 9.0 | 89% |  |
 | Gnoll Mauler | 2 | 8.0 | 9.0 | 89% |  |
 | Hogger's Charge | 3 | 10.0 | 12.5 | 80% |  |
 | Battle Shout | 0 | 2.0 | 2.0 | 100% |  |
@@ -375,6 +375,26 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 | Trogg Earthcaller | 2 | 10.4 | 9.0 | 116% |  |
 | Stonevault Rush | 3 | 13.7 | 12.5 | 110% |  |
 | Shield Wall | 1 | 5.4 | 5.5 | 98% |  |
+
+## Goods (common)
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Murloc Eye | 0 | 2.5 | 2.0 | 125% |  |
+| Gnoll Paw | 1 | 5.0 | 5.5 | 91% |  |
+| Large Candle | 1 | 5.8 | 5.5 | 105% |  |
+| Discolored Worg Heart | 1 | 5.5 | 5.5 | 100% |  |
+| Bloodscalp Tusk | 1 | 4.8 | 5.5 | 87% |  |
+| Bag of Marbles | 1 | 4.9 | 5.5 | 89% |  |
+| Juju Power | 1 | 5.4 | 5.5 | 98% |  |
+| Flask of Big Mojo | 2 | 7.9 | 9.0 | 88% |  |
+| Ogre Tannin | 1 | 4.8 | 5.5 | 87% |  |
+
+## Goods (draft)
+
+| card | cost | points | budget | share | |
+|---|---|---|---|---|---|
+| Troll Sweat | 1 | 4.8 | 5.5 | 87% |  |
 
 ## Borrowed skills
 
@@ -397,6 +417,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Desperate Prayer (Priest): 320%, over
 - Tiger's Fury (Druid): 300%, over
 - Conjure Mana Agate (Mage): 300%, over
+- Call Pet (Hunter): 267%, over
 - Slice and Dice (Rogue): 267%, over
 - Boar Companion (Hunter): 258%, over
 - Innervate (Druid): 250%, over
@@ -404,7 +425,6 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Power Infusion (Priest): 250%, over
 - Stoneclaw Totem (Shaman): 245%, over
 - Eviscerate (Rogue): 244%, over
-- Call Pet (Hunter): 222%, over
 - Lay on Hands (Paladin): 210%, over
 - Hunter's Mark (Hunter): 200%, over
 - Flare (Hunter): 200%, over
@@ -426,6 +446,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Inner Focus (Priest): 175%, over
 - Nature's Swiftness (Shaman): 175%, over
 - Thorns (Druid): 175%, over
+- Ambush (Rogue): 173%, over
 - Chain Heal (Shaman): 27%, under
 - Hibernate (Druid): 29%, under
 - Relentless Strikes (Rogue): 32%, under
@@ -436,6 +457,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Chain Lightning (Shaman): 33%, under
 - Hex of Weakness (Priest): 35%, under
 - Frostbrand Weapon (Shaman): 36%, under
+- Earth Shock (Shaman): 36%, under
 - Rebirth (Druid): 38%, under
 - Bestial Wrath (Hunter): 38%, under
 - Faerie Fire (Druid): 38%, under
@@ -462,6 +484,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Reincarnation (Shaman): 48%, under
 - Master of Deception (Rogue): 49%, under
 - Mend Pet (Hunter): 49%, under
+- Aimed Shot (Hunter): 150%, over
 - Disengage (Hunter): 150%, over
 - Blink (Mage): 150%, over
 - Frostbite (Mage): 50%, under
@@ -474,7 +497,6 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Shadow Word: Pain (Priest): 147%, over
 - Polymorph (Mage): 53%, under
 - Shadow Protection (Priest): 53%, under
-- Ambush (Rogue): 147%, over
 - earthelemental (Shaman): 146%, over
 - Repentance (Paladin): 54%, under
 - Barkskin (Druid): 55%, under
@@ -482,7 +504,6 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Divine Protection (Paladin): 55%, under
 - Shadowguard (Priest): 55%, under
 - Healing Stream Totem (Shaman): 145%, over
-- Earth Shock (Shaman): 55%, under
 - Vile Poisons (Rogue): 55%, under
 - Tranquilizing Shot (Hunter): 56%, under
 - Shoot (Mage): 56%, under
@@ -505,7 +526,6 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Holy Nova (Priest): 60%, under
 - Lethality (Rogue): 60%, under
 - Consecration (Paladin): 61%, under
-- Aimed Shot (Hunter): 139%, over
 - Hammer of Justice (Paladin): 61%, under
 - Blessing of Sacrifice (Paladin): 61%, under
 - Dispel Magic (Priest): 61%, under
@@ -556,6 +576,7 @@ Made by `tests/tinderbox_budget.py`. A card of cost c may give 2.0 + 3.5 c point
 - Cat Form (Druid): 73%, under
 - Claw (Druid): 73%, under
 - Arcane Shot (Hunter): 73%, under
+- Fire Blast (Mage): 73%, under
 - Scorch (Mage): 73%, under
 - Amplify Magic (Mage): 73%, under
 - Devotion Aura (Paladin): 73%, under

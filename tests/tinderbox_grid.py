@@ -59,13 +59,16 @@ DECKS = [
      ["earthshock", "flameshock", "frostshock", "bolt", "bolt", "stormstrike", G, G, "searing", "rockbiter"]),
     ("Priest shadow 4/4/2", "PRIEST",
      ["shadowform", "mindblast", "mindblast", "swpain", "mindflay", G, G, "shield", "fade", "innerfocus"]),
-    # with a mercenary band (six of its cards, the rest the class's start)
+    # with a mercenary band (six of its cards: half the deck, the common cards' most; the rest the class's)
     ("Warrior + gnolls", "WARRIOR",
-     [S, G, G, G, "runt", "runt", "gnollbrute", "gnollbrute", "rally", "packleader"]),
+     [S, S, G, G, G, "execute", "runt", "runt", "gnollbrute", "gnollbrute", "rally", "packleader"]),
     ("Rogue + kobolds", "ROGUE",
-     [S, S, G, G, "tunneler", "miner", "geomancer", "geomancer", "candletrade", "candle"]),
+     [S, S, S, G, G, "backstab", "tunneler", "miner", "geomancer", "geomancer", "candletrade", "candle"]),
     ("Priest + troggs", "PRIEST",
-     [S, S, G, G, "splinter", "troggdigger", "troggdigger", "throwrock", "troggbrute", "earthcaller"]),
+     [S, S, S, G, G, "shield", "splinter", "troggdigger", "troggdigger", "throwrock", "troggbrute", "earthcaller"]),
+    # with goods (docs/tinderbox/items.md): five of them, half the deck
+    ("Mage + goods", "MAGE",
+     [S, G, G, "fireball", "frostnova", "gnollpaw", "jujupower", "worgheart", "marbles", "largecandle"]),
 ]
 
 

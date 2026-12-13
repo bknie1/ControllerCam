@@ -149,6 +149,17 @@ local function Build()
     frame.count = ns.FontString(frame, 9, "RIGHT")
     frame.count:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -8, -7)
     frame.count:SetTextColor(unpack(C.muted))
+    frame.head = CreateFrame("Button", nil, frame)          -- its heading, clicked: manage the list, or be done
+    frame.head:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+    frame.head:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -2, -2)
+    frame.head:SetHeight(19)
+    frame.head.over = frame.head:CreateTexture(nil, "BACKGROUND")
+    frame.head.over:SetAllPoints(frame.head)
+    frame.head.over:SetColorTexture(1, 0.82, 0.3, 0.15)
+    frame.head.over:Hide()
+    frame.head:SetScript("OnEnter", ns.Protect(function() frame.head.over:Show() end))
+    frame.head:SetScript("OnLeave", ns.Protect(function() frame.head.over:Hide() end))
+    frame.head:SetScript("OnClick", ns.Protect(function() F:Manage(not F.managing) end))
     for i = 1, F.ROWS do
         local r = CreateFrame("Frame", nil, frame)
         r:SetSize(WIDTH - 8, ROW - 1)
@@ -166,7 +177,7 @@ local function Build()
         r.name:SetPoint("RIGHT", r, "RIGHT", -52, 0)
         r.have = ns.FontString(r, 9, "RIGHT")
         r.have:SetPoint("RIGHT", r, "RIGHT", -3, 0)
-        -- with the mouse, while the list is managed, a click chooses the entry (it lets clicks through otherwise)
+        -- while the list is managed, a click chooses the entry (it lets clicks through otherwise)
         r:SetScript("OnMouseUp", ns.Protect(function(self)
             if F.managing and self.at then F.index = self.at; F:Refresh() end
         end))
@@ -266,7 +277,7 @@ function F:Refresh()
             if e.done then r.have:SetTextColor(0.49, 0.84, 0.56) else r.have:SetTextColor(unpack(C.text)) end
             if self.managing and top + i - 1 == self.index then r.hl:Show() else r.hl:Hide() end
             r.at = top + i - 1
-            r:EnableMouse(self.managing and not ns.IsGamepadUI())
+            r:EnableMouse(self.managing)
             r:Show()
         else
             r:Hide()
