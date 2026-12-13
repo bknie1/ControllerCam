@@ -216,7 +216,7 @@ local function Group()
     for i = 1, raid and 40 or 4 do
         local unit = (raid and "raid" or "party") .. i
         if UnitExists and UnitExists(unit) then
-            local name = ns.Comm.Short(UnitName(unit))
+            local name = ns.Comm.UnitFull(unit)
             if name and not (ns.IsSecret and ns.IsSecret(name)) then out[name] = true end
         end
     end
@@ -234,7 +234,7 @@ end
 local function PlayerRows()
     local out, M = {}, ns.Comm
     if not M then return out end
-    local me = M.Short(UnitName and UnitName("player"))
+    local me = M.Me()
     local group = Group()
     for name, p in pairs(M.peers) do
         if name ~= me then
@@ -436,7 +436,7 @@ S.games = {
             text = L["Talking to other players' HUDs is off: switch it on in the options to see other players here."]
         else
             local heard, fresh = 0, 0
-            local me = M.Short(UnitName and UnitName("player"))
+            local me = M.Me()
             for name in pairs(M.peers) do
                 if name ~= me then
                     heard = heard + 1

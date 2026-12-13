@@ -34,7 +34,6 @@ P.DRAW = 0.25           -- the map is drawn again this often while it is open
 P.TRIANGLE = "Interface\\AddOns\\ControllerCam_HUD\\Media\\arrow_up"
 
 local function Now() return GetTime and GetTime() or 0 end
-local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) end
 
 function P.Joined() return ns.db ~= nil and ns.db.guildMap ~= false end
 function P.On() return P.Joined() and ns.db.comm ~= false and ns.Comm ~= nil and ns.Comm.InGuild() end

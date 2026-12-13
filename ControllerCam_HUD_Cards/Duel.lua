@@ -61,7 +61,7 @@ D.STORE_ORDER = { "coin", "finds" }
 D.MARKET_TURNS = 4      -- turns a Market card lasts (both players' turns: two of each)
 
 local function Now() return GetTime and GetTime() or 0 end
-local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player")) end
+local function Me() return ns.Comm and ns.Comm.Me() or (UnitName and UnitName("player")) end
 local C = D.CARDS
 
 ---------------------------------------------------------------------------

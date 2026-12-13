@@ -25,7 +25,7 @@ local L = ns.L
 
 local P = {
     MAX_ALTS = 9,           -- characters a profile names at most
-    MAX_NAME = 48,          -- bytes of a name (12 letters, each up to 4 bytes)
+    MAX_NAME = 97,          -- bytes of a name (two parts of 12 letters, each up to 4 bytes, and a space)
     MAX_SCORE = 999999,     -- a number another HUD says is never shown bigger than this
     SAY_AGAIN = 5,          -- seconds after a change before your group is told
     ROSTER_EVERY = 30,      -- seconds the guild notes are read again at most
@@ -61,7 +61,9 @@ function P.Favourite(key)
 end
 function P.Linked(name)
     local d = P.Db()
-    return d ~= nil and name ~= nil and d.linked[name] == true
+    if d == nil or name == nil then return false end
+    local first = ns.Comm and ns.Comm.First(name)                          -- (a link made before names were whole)
+    return d.linked[name] == true or (first ~= nil and d.linked[first] == true)
 end
 
 -- A change is told to your group a moment later (the guild hears it at your next login: it is spoken to rarely)
@@ -92,6 +94,8 @@ function P.SetLinked(name, on)
     local d = P.Db()
     if not (d and name) then return end
     d.linked[name] = on and true or nil
+    local first = ns.Comm and ns.Comm.First(name)
+    if first and first ~= name then d.linked[first] = nil end
     P.Changed()
 end
 
@@ -103,8 +107,16 @@ function P.Characters()
     if me then out[1], seen[me] = me, true end
     local rest = {}
     for key in pairs(ns.db and type(ns.db.inventory) == "table" and ns.db.inventory or {}) do
-        local name = ns.Comm and ns.Comm.Short(key)
-        if name and not seen[name] then seen[name] = true; rest[#rest + 1] = name end
+        -- a record is kept by the first name (Inventory.lua): the whole name is the one noted when that
+        -- character was last played
+        local name = ns.Comm and ns.Comm.Name(key)
+        local rec = ns.db.inventory[key]
+        if name and type(rec) == "table" and type(rec.full) == "string" and ns.Comm.First(rec.full) == name then
+            name = rec.full
+        end
+        if me and ns.Comm.First(name) == ns.Comm.First(me) then
+            if type(rec) == "table" and me:find(" ", 1, true) then rec.full = me end
+        elseif name and not seen[name] then seen[name] = true; rest[#rest + 1] = name end
     end
     table.sort(rest)
     for _, name in ipairs(rest) do out[#out + 1] = name end
@@ -187,7 +199,7 @@ end
 ---------------------------------------------------------------------------
 -- On the wire
 ---------------------------------------------------------------------------
-local function Word(v) return (tostring(v):gsub("[;,:+%^%c|`~%s]", "")) end
+local function Word(v) return (tostring(v):gsub("[;,:+%^%c|`~]", ""):gsub("%s+", " "):match("^ ?(.-) ?$")) end
 
 -- Your profile as it is shared (whether or not you share it)
 function P.Shared()
@@ -262,7 +274,8 @@ end
 ---------------------------------------------------------------------------
 -- Guild notes: "alt of Remy", read from the game's roster
 ---------------------------------------------------------------------------
-P.NOTES = { "^alt of (%S+)", "^(%S+)'s alt", "^(%S+)s alt", "^alt[%s:%-]+(%S+)", "^(%S+) alt$" }
+P.NOTES = { "^alt of (%S+ %S+)", "^(%S+ %S+)'s alt", "^alt[%s:%-]+(%S+ %S+)",
+            "^alt of (%S+)", "^(%S+)'s alt", "^(%S+)s alt", "^alt[%s:%-]+(%S+)", "^(%S+) alt$" }
 
 -- The mains a public note may name, as written ("remy", lower case), the likeliest first: "alt of Remy", "Remy's
 -- alt", "Remys alt", "alt: Remy", "Remy alt". The guild's roster says which is a member.
@@ -293,9 +306,13 @@ function P.GuildMains()
     local names, notes = {}, {}
     for i = 1, math.min(n, 1000) do
         local got, name, _, _, _, _, _, note = pcall(GetGuildRosterInfo, i)
-        name = got and M.Short(name)
+        name = got and M.Name(name)
         if name then
             names[name:lower()] = name
+            local first = M.First(name):lower()                     -- (the first name, while one member has it)
+            if first ~= name:lower() then
+                if names[first] == nil then names[first] = name elseif names[first] ~= name then names[first] = false end
+            end
             note = ns.Plain(note)
             if type(note) == "string" and note ~= "" then notes[name] = note end
         end
@@ -312,8 +329,9 @@ end
 -- The guild notes' word on a player: the main they are an alt of, and the alts that name them
 function P.GuildWord(name)
     local mains = P.GuildMains()
+    local first = ns.Comm and ns.Comm.First(name)          -- (should the roster give a first name alone)
     local alts = {}
-    for alt, main in pairs(mains) do if main == name then alts[#alts + 1] = alt end end
+    for alt, main in pairs(mains) do if main == name or main == first then alts[#alts + 1] = alt end end
     table.sort(alts)
-    return mains[name], alts
+    return mains[name] or (first and mains[first]), alts
 end

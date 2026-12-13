@@ -41,7 +41,7 @@ S.DAYS_BACK = 400       -- a catch older than this many days is not taken
 S.REMARK = 60           -- a guildmate's record at your water is said at most once in this many seconds
 
 local function Now() return GetTime and GetTime() or 0 end
-local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) end
+local function Me() return ns.Comm and ns.Comm.Me() end
 local GOLD, GREY = "|cffffd24d", "|cff9aa3b5"
 
 -- Joined (the option), and able to talk to the guild now
@@ -408,8 +408,12 @@ function S.Rows()
     return out
 end
 
-local function Who(name) return name == Me() and L["you"] or name end
-function S.IsMe(name) return name ~= nil and name == Me() end
+-- (your own records from before names were whole are kept by the first name)
+function S.IsMe(name)
+    local me = name ~= nil and Me()
+    return me and (name == me or name == ns.Comm.First(me)) or false
+end
+local function Who(name) return S.IsMe(name) and L["you"] or name end
 
 local function Rated(r)
     return ("|T%s:0|t %d/12 %s"):format(ns.FishLog.STAR, S.StarSum(r.s), Who(r.who))

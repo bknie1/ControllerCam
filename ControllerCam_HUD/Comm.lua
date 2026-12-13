@@ -78,16 +78,61 @@ local function Log(line)
     ns.Note("comm: %s", line)
 end
 
--- A name as the game gives it ("Remy-Forever"; on Forever a guild message comes from "Remy Nightbreeze", a space
--- before what follows), plainly ("Remy"): nil when it is secret or not a name
-function M.Short(name)
+-- A player on this client is "First Last", and both parts are the name: two players share a first name, and a
+-- whisper to the first name alone reaches no one. The game writes it with a space, with a hyphen ("Norkus-Sunstrider"),
+-- or in two parts (UnitName); all three are read as the one name. A realm, where a client names one, is no part of
+-- it. nil when it is secret or not a name.
+local function Realm()
+    local realm = GetNormalizedRealmName and ns.Plain(GetNormalizedRealmName())
+    return type(realm) == "string" and realm or ""
+end
+function M.Name(name, last)
     if type(name) ~= "string" or ns.IsSecret(name) then return nil end
-    return name:match("^([^%-%s]+)") or nil
+    local realm = Realm()
+    if type(last) == "string" and not ns.IsSecret(last) and last ~= "" and last ~= realm then
+        local ending = name:sub(-(#last + 1))
+        if name ~= last and ending ~= " " .. last and ending ~= "-" .. last then name = name .. " " .. last end
+    end
+    if realm ~= "" and #name > #realm + 1 and name:sub(-(#realm + 1)) == "-" .. realm then name = name:sub(1, -(#realm + 2)) end
+    name = name:gsub("%-", " "):gsub("%s+", " "):match("^%s*(.-)%s*$")
+    return name ~= "" and name or nil
 end
 
--- Your own name, plainly. Our own messages come back from the server under it, and are never another player's.
+function M.First(name) return type(name) == "string" and name:match("^%S+") or nil end
+
+-- The same player? Equal names, or one of them is the other's first name alone (all the game gave, that time)
+function M.Same(a, b)
+    if not (a and b) then return false end
+    if a == b then return true end
+    if not a:find(" ", 1, true) then return a == M.First(b) end
+    if not b:find(" ", 1, true) then return b == M.First(a) end
+    return false
+end
+
+-- A unit's whole name: the two parts of UnitName, and by the unit's GUID where those give the first alone
+function M.UnitFull(unit)
+    if not UnitName then return nil end
+    local ok, name, last = pcall(UnitName, unit)
+    if not ok then return nil end
+    local full = M.Name(name, last)
+    if full and not full:find(" ", 1, true) and GetUnitName then          -- (UnitName can leave the last name out)
+        local okG, whole = pcall(GetUnitName, unit, true)
+        whole = okG and M.Name(whole) or nil
+        if whole and M.First(whole) == full then full = whole end
+    end
+    if full and not full:find(" ", 1, true) and ns.NameByGUID then
+        local first, second = ns.NameByGUID(unit)
+        if first and second then full = M.Name(first, second) or full end
+    end
+    return full
+end
+
+-- Your own name, whole. Our own messages come back from the server under it, and are never another player's: what
+-- the server calls you (M.self, read off our own copy) is taken over what the unit says.
 local function Me()
-    return M.Short(UnitName and UnitName("player"))
+    local mine = M.UnitFull("player")
+    if M.self and mine and M.Same(mine, M.self) then return M.self end
+    return mine
 end
 M.Me = Me
 
@@ -138,7 +183,7 @@ function M.InGroup(name)
     local n = raid and 40 or 4
     for i = 1, n do
         local unit = (raid and "raid" or "party") .. i
-        if UnitExists and UnitExists(unit) and M.Short(UnitName(unit)) == name then return true end
+        if UnitExists and UnitExists(unit) and M.Same(M.UnitFull(unit), name) then return true end
     end
     return false
 end
@@ -269,6 +314,7 @@ Pump = function()
         end
     end
 end
+M.wire = {}                     -- a player's name, to the one the server wrote it as
 M.waiting = {}                  -- what we sent to a group or the guild, waiting for the server's copy back to us
 
 -- Send a body under a topic. channel: "PARTY", "RAID", "GUILD", "WHISPER" (with target), or "GROUP" (your raid or
@@ -287,7 +333,7 @@ function M.Send(topic, body, channel, target, opts)
     elseif channel == "GUILD" then
         if not M.InGuild() then return false, "no guild" end
     elseif channel == "WHISPER" then
-        target = M.Short(target)
+        target = M.Name(target)
         if not target then return false, "no one" end
         if target == Me() then return false, "yourself" end
         if not (M.InGroup(target) or M.Has(target)) then
@@ -316,7 +362,7 @@ function M.Send(topic, body, channel, target, opts)
         end
     end
     for i, text in ipairs(pieces) do
-        M.queue[#M.queue + 1] = { text = text, channel = channel, target = target, topic = topic, at = now, replace = replace,
+        M.queue[#M.queue + 1] = { text = text, channel = channel, target = target and (M.wire[target] or target), topic = topic, at = now, replace = replace,
             part = #pieces > 1 and i or nil, parts = #pieces > 1 and #pieces or nil,
             echo = channel ~= "WHISPER" and i == 1, inside = opts and opts.inside }
     end
@@ -367,10 +413,11 @@ function M.OnMessage(prefix, text, channel, sender)
         return
     end
     if type(text) ~= "string" or type(channel) ~= "string" then return end
-    local who = M.Short(sender)
+    local who = M.Name(sender)
     if not who then return end
-    if who == Me() then                                  -- our own, back from the server: it went out
-        local key = channel .. "\0" .. text
+    local key, mine = channel .. "\0" .. text, Me()
+    if who == mine or (M.waiting[key] and M.Same(who, mine)) then     -- our own, back from the server: it went out
+        if who:find(" ", 1, true) then M.self = who end
         local at = M.waiting[key]
         if at then
             M.waiting[key] = nil
@@ -380,6 +427,7 @@ function M.OnMessage(prefix, text, channel, sender)
         end
         return
     end
+    M.wire[who] = sender                                  -- (a whisper goes back to the name as the server wrote it)
     local version, topic, body, id, i, n = M.Read(text)
     if not version then return end
     if version <= M.VERSION and M.peers[who] then M.peers[who].seen = Now() end
@@ -667,9 +715,10 @@ function M.Ping(name, alone)
     for _, ch in ipairs(alone and {} or { M.GroupChannel() or false, M.InGuild() and "GUILD" or false, "SAY", "YELL" }) do
         if ch and M.Send("ping", stamp, ch) then sent[#sent + 1] = ch end
     end
-    if name and M.Short(name) == Me() then name = nil end                    -- (yourself: never one of the others)
+    name = name and M.Name(name)
+    if name and M.Same(name, Me()) then name = nil end                       -- (yourself: never one of the others)
     if name then
-        M.peers[M.Short(name) or name] = M.peers[M.Short(name) or name] or { games = {}, version = "?", seen = Now() }
+        M.peers[name] = M.peers[name] or { games = {}, version = "?", seen = Now() }
         if M.Send("ping", stamp, "WHISPER", name) then sent[#sent + 1] = "WHISPER " .. name end
     end
     ns.Say(L["Asked the HUDs in reach to reply: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
@@ -678,7 +727,7 @@ end
 
 ns.RegisterCommand("comm", function(arg, msg)
     local word, rest = (arg or ""):match("^(%S*)%s*(.-)$")
-    rest = type(msg) == "string" and msg:match("^%s*%S+%s+%S+%s+(%S+)") or rest     -- (the name as typed, not lowered)
+    rest = type(msg) == "string" and msg:match("^%s*%S+%s+%S+%s+(.-)%s*$") or rest   -- (the name as typed, both parts)
     if word == "ping" then
         M.Ping(rest ~= "" and rest or nil)
         return

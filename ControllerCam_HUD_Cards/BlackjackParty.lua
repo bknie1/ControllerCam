@@ -41,7 +41,7 @@ BP.KEEP = 4             -- shoes whose seen cards are kept, to be checked
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me()
-    return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player"))
+    return ns.Comm and ns.Comm.Me() or (UnitName and UnitName("player"))
 end
 
 local function Split(text, sep)

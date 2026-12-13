@@ -1396,7 +1396,7 @@ local function Who()
     local name, class
     if type(UnitName) == "function" then
         local ok, n = pcall(UnitName, "player")
-        name = ok and Plain(n) or nil
+        name = ns.Comm and ns.Comm.Me() or (ok and Plain(n)) or nil
     end
     if type(UnitClass) == "function" then
         local ok, _, file = pcall(UnitClass, "player")
@@ -1966,7 +1966,7 @@ function G:KeepRaid(r)
     local best = G.RaidBest()
     if best and best.score >= r.score then return false end
     ns.db.flightGameBombing = { score = r.score, wrecked = r.wrecked, of = r.built, date = time and time() or 0,
-                                character = UnitName and UnitName("player") or nil }
+                                character = (Who()) }
     return true
 end
 

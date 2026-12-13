@@ -87,10 +87,9 @@ end
 
 -- Someone you know: never filtered
 local function Known(author, guid)
-    local name = author and author:match("^([^-]+)")
+    local name = author and ns.Comm and ns.Comm.Name(author)
     if not name then return false end
-    local me = UnitName("player")
-    if not ns.IsSecret(me) and name == me then return true end
+    if ns.Comm.Same(name, ns.Comm.Me()) then return true end
     local ok, inGroup = pcall(function() return UnitInParty(name) or UnitInRaid(name) end)
     if ok and inGroup then return true end
     if guid and C_FriendList and C_FriendList.IsFriend then

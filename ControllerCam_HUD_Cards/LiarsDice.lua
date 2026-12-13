@@ -47,7 +47,7 @@ D.LEAVE_ASK = 5         -- in a game, a second press within this many seconds le
 
 local function Now() return GetTime and GetTime() or 0 end
 local function Me()
-    return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) or (UnitName and UnitName("player"))
+    return ns.Comm and ns.Comm.Me() or (UnitName and UnitName("player"))
 end
 
 local PHASE = { wait = "w", seal = "s", bid = "b", show = "d", over = "o" }

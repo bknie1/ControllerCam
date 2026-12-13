@@ -43137,7 +43137,7 @@ class Comm(unittest.TestCase):
         self.assertTrue(e.C.Send("t", "x", "WHISPER", "Remy"))             # in your group
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.17;derby=1", "GUILD", "Kel-Forever")
         self.assertTrue(e.C.Send("t", "y", "WHISPER", "Kel-Forever"))      # a HUD heard
-        self.assertEqual(self.sent(e), [("WHISPER", "1^t^x", "Remy"), ("WHISPER", "1^t^y", "Kel")])
+        self.assertEqual(self.sent(e), [("WHISPER", "1^t^x", "Remy"), ("WHISPER", "1^t^y", "Kel-Forever")])   # as written
         self.assertTrue(e.C.Plays("Kel", "derby"))
         self.assertFalse(e.C.Plays("Kel", "derby", 2))
         self.assertFalse(e.C.Plays("Remy", "derby"))                       # no HUD heard from Remy yet
@@ -43182,7 +43182,7 @@ class Comm(unittest.TestCase):
         self.assertIn("PARTY, GUILD, SAY, YELL, WHISPER Remy", out)
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^ping^3.0", "GUILD", "Kel-Forever")   # Kel's ping: answered
         e.mock.advance(30)
-        self.assertIn(("WHISPER", "1^pong^3.0;GUILD;open world", "Kel"), self.sent(e))
+        self.assertIn(("WHISPER", "1^pong^3.0;GUILD;open world", "Kel-Forever"), self.sent(e))
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^pong^%s;WHISPER;open world" % e.mock.time, "WHISPER", "Remy-Forever")
         report = e.cmd("comm")
         self.assertIn("Remy heard your WHISPER ping", report)
@@ -44186,17 +44186,18 @@ class GuideGames(unittest.TestCase):
     # our own guild message back as "Name Nightbreeze" (a space, not "-"), so it was not known as ours.
     def test_your_own_message_back_is_you_and_your_row_is_myplace(self):
         e = Env(modules=list(self.MODULES))
+        e.mock.units.player.realm = "Nightbreeze"                             # (the game's two parts of your name)
         C = e.ns.Comm
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;fish=1;x", "GUILD", "Ghostlight Nightbreeze")
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;fish=1", "GUILD", "Kel Nightbreeze")
-        self.assertIsNone(C.peers["Ghostlight"])
-        self.assertIsNotNone(C.peers["Kel"])                                  # another's, under their plain name
-        self.assertEqual(C.Short("Kel Nightbreeze"), "Kel")
+        self.assertIsNone(C.peers["Ghostlight Nightbreeze"])
+        self.assertIsNotNone(C.peers["Kel Nightbreeze"])                      # another's, under both their names
+        self.assertEqual(C.Name("Kel Nightbreeze"), "Kel Nightbreeze")
         W = self.games(e)
         names = self.names(W)
-        self.assertNotIn("Ghostlight", names)
-        self.assertLess(names.index("MyPlace: Ghostlight"), names.index("Ask who is around"))
-        self.assertIn("Kel", names)
+        self.assertNotIn("Ghostlight Nightbreeze", names)
+        self.assertLess(names.index("MyPlace: Ghostlight Nightbreeze"), names.index("Ask who is around"))
+        self.assertIn("Kel Nightbreeze", names)
         C.Ping("Ghostlight")                                                  # (yourself: never asked as another)
         self.assertIsNone(C.peers["Ghostlight"])
         self.assertEqual(e.errors(), [])
@@ -44324,12 +44325,12 @@ class GuideGames(unittest.TestCase):
         # what another HUD says is read with care: unknown games, huge numbers and odd names are left out
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^9.9.9;duel=1;f:duel+gold+duel,d:99999999999+2,b:5+x+1,a:Ka|cff;x+Lo,z:1",
                     "GUILD", "Bo Nightbreeze")
-        p = e.ns.Comm.peers["Bo"].profile
+        p = e.ns.Comm.peers["Bo Nightbreeze"].profile
         self.assertEqual(list(p.fav.values()), ["duel"])
         self.assertEqual(p.duel.won, P.MAX_SCORE)
         self.assertIsNone(p.blackjack)
         W = self.games(e)
-        row = self.choose(W, "Bo")
+        row = self.choose(W, "Bo Nightbreeze")
         self.assertNotIn("Kel", row.sub)                                       # (the alt link kept light)
         W.Refresh(W)
         facts = plain(W.frame.facts.text)
@@ -44343,9 +44344,9 @@ class GuideGames(unittest.TestCase):
         self.choose(W, "Ask who is around")
         W.Refresh(W)
         self.assertFalse(aside.shown)
-        e.lua.execute("C_FriendList = { IsIgnored = function(name) return name == 'Lo' end }")
+        e.lua.execute("C_FriendList = { IsIgnored = function(name) return name == 'Lo Nightbreeze' end }")
         e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.19;;f:poker", "GUILD", "Lo Nightbreeze")
-        self.assertIsNone(e.ns.Comm.peers["Lo"].profile)                    # your ignore list: not kept
+        self.assertIsNone(e.ns.Comm.peers["Lo Nightbreeze"].profile)                    # your ignore list: not kept
         self.choose(W, "MyPlace: Ghostlight")
         W.Refresh(W)
         self.assertEqual(plain(W.frame.aside.text), "Your other characters: Tal.")
@@ -44381,14 +44382,26 @@ class Party:
         for n, name in enumerate(self.names):
             e = Env(modules=list(modules))
             e.lua.eval(self.WIRE)(e.mock)
-            e.mock.units.player.name = name
+            e.mock.units.player.name, e.mock.units.player.realm = self.parts(name)
             others = [o for o in self.names if o != name]
             for i, other in enumerate(others):
-                e.mock.units["party%d" % (i + 1)] = e.lua.table(name=other, health=500, healthMax=500, level=25)
+                first, last = self.parts(other)
+                e.mock.units["party%d" % (i + 1)] = e.lua.table(name=first, realm=last, health=500, healthMax=500,
+                                                               level=25)
             e.ns.Comm.tokens = e.ns.Comm.BURST
             rng = random.Random(seed * 100 + n)
             e.ns.Table.random = lambda a=None, b=None, rng=rng: rng.randint(a, b) if b is not None else rng.random()
             self.envs[name] = e
+
+    @staticmethod
+    def parts(name):
+        first, _, last = name.partition(" ")
+        return first, last or None
+
+    @staticmethod
+    def sender(name):
+        """As the server writes a sender: the two names, or this mock's realm after a lone one."""
+        return name if " " in name else name + "-Forever"
 
     def __getitem__(self, name):
         return self.envs[name]
@@ -44407,9 +44420,9 @@ class Party:
                     for other, o in self.envs.items():
                         if other == name or name not in self.names or other not in self.names:
                             continue
-                        if m.kind == "WHISPER" and m.target != other:
+                        if m.kind == "WHISPER" and m.target != self.sender(other) and m.target != other:
                             continue
-                        o.mock.fire("CHAT_MSG_ADDON", "CCHUD", m.text, m.kind, name + "-Forever")
+                        o.mock.fire("CHAT_MSG_ADDON", "CCHUD", m.text, m.kind, self.sender(name))
 
     def run(self, seconds, step=0.5):
         t = 0.0
@@ -44431,6 +44444,84 @@ class Party:
                         e.mock.units[unit] = None
             e.mock.fire("GROUP_ROSTER_UPDATE")
         self.names.remove(name)
+
+
+class FullNames(unittest.TestCase):
+    """A player on this client is "First Last". The user, 2026-12-12: the HUD asked for Norkus Sunstrider as
+    "Norkus", saw them online and could not reach them."""
+
+    def make(self):
+        return Comm().make(guild=True, party=False)
+
+    def test_one_name_however_the_game_writes_it(self):
+        e = self.make()
+        C = e.C
+        for written in ("Norkus Sunstrider", "Norkus-Sunstrider", "Norkus  Sunstrider"):
+            self.assertEqual(C.Name(written), "Norkus Sunstrider", written)
+        self.assertEqual(C.Name("Norkus", "Sunstrider"), "Norkus Sunstrider")     # (the two parts of UnitName)
+        self.assertEqual(C.Name("Norkus Sunstrider", "Sunstrider"), "Norkus Sunstrider")
+        self.assertEqual(C.Name("Remy-Forever"), "Remy")                          # (a realm, where one is named)
+        self.assertEqual(C.Name("Norkus"), "Norkus")
+        self.assertTrue(C.Same("Norkus", "Norkus Sunstrider"))
+        self.assertFalse(C.Same("Norkus Dawnstrider", "Norkus Sunstrider"))
+
+    def test_a_guildmate_is_known_and_whispered_by_both_names(self):
+        e = self.make()
+        C = e.C
+        for who in ("Norkus Sunstrider", "Norkus Dawnstrider"):                   # two players, one first name
+            e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.21;derby=1", "GUILD", who)
+        self.assertEqual(sorted(C.peers.keys()), ["Norkus Dawnstrider", "Norkus Sunstrider"])
+        e.mock.addonSent = e.lua.table()
+        self.assertTrue(C.Send("t", "x", "WHISPER", "Norkus Sunstrider"))
+        e.update(3, 0.5)
+        self.assertIn("Norkus Sunstrider", [m.target for m in e.mock.addonSent.values()])
+        e.cmd("comm ping Norkus Sunstrider")                                      # (both names, as typed)
+        e.update(3, 0.5)
+        self.assertEqual(sorted(C.peers.keys()), ["Norkus Dawnstrider", "Norkus Sunstrider"])
+        self.assertEqual(e.errors(), [])
+
+    def test_your_own_copy_is_yours_when_the_unit_gives_the_first_name_alone(self):
+        e = self.make()
+        C = e.C
+        self.assertTrue(C.Send("hi", "1.6.21;", "GUILD"))
+        e.update(2, 0.5)
+        text = [m.text for m in e.mock.addonSent.values()][0]
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", text, "GUILD", "Ghostlight Graves")
+        self.assertEqual(list(C.peers.keys()), [])                                # not another player,
+        self.assertEqual(C.Me(), "Ghostlight Graves")                             # and now your whole name
+
+    def test_a_guest_sees_their_own_cards_at_a_table(self):
+        """The user's friend sat down and could not see their cards: the cards go by whisper, and the whisper
+        asked for "Norkus"."""
+        party = Party(("Takulah Tinytusk", "Norkus Sunstrider"))
+        host, guest = party["Takulah Tinytusk"], party["Norkus Sunstrider"]
+        for e, key in ((host, "PAD1"), (guest, "PAD1")):
+            e.cmd("poker")
+            W = e.ns.PokerWindow
+            W.Pad(W, key)                                                     # open a table; sit down
+            party.run(3)
+        W = host.ns.PokerWindow
+        W.Pad(W, "PAD1")                                                      # deal
+        party.run(10)
+        for e in (host, guest):
+            self.assertEqual(len("".join(e.ns.Poker.mine.cards.values())), 4)
+        self.assertEqual(host.errors() + guest.errors(), [])
+
+    def test_a_party_with_two_part_names_sits_down_and_plays(self):
+        party = Party(("Norkus Sunstrider", "Ghostlight Graves"))
+        host, guest = party["Norkus Sunstrider"], party["Ghostlight Graves"]
+        self.assertEqual(host.ns.Comm.Me(), "Norkus Sunstrider")
+        W = host.ns.BlackjackWindow
+        host.cmd("blackjack")
+        W.Pad(W, "PAD3")                                                          # X: a table for the party
+        party.run(2)
+        self.assertIn("Norkus Sunstrider opened", "\n".join(guest.mock.printed.values()))
+        G = guest.ns.BlackjackWindow
+        guest.cmd("blackjack")
+        G.Pad(G, "PAD3")                                                          # X: sit down
+        party.run(3)
+        self.assertEqual(list(host.ns.Table.at.seats.values()), ["Norkus Sunstrider", "Ghostlight Graves"])
+        self.assertEqual(host.errors() + guest.errors(), [])
 
 
 class TableGames(unittest.TestCase):

@@ -327,7 +327,7 @@ function U.Heard(event, text, sender)
     if not secret and (type(text) ~= "string" or text == "") then return end
     if U.Typing() then return end
     local hidden = ns.IsSecret(sender)
-    local name = (not hidden and type(sender) == "string") and sender:match("^([^-]+)") or nil
+    local name = (not hidden and type(sender) == "string") and (ns.Comm and ns.Comm.Name(sender) or sender) or nil
     local heard = { event = event, text = text, secret = secret, name = name, hidden = hidden, sender = sender }
     for _, f in ipairs(U.windows) do
         if f:IsShown() then U.ChatLine(f, heard) end

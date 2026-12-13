@@ -40,7 +40,7 @@ T.ASK_EVERY = 10        -- "what tables are open?" at most this often
 T.KEEP_SEALS = 4        -- the last few deals' numbers are kept, to be checked when they are shown
 
 local function Now() return GetTime and GetTime() or 0 end
-local function Me() return ns.Comm and ns.Comm.Short(UnitName and UnitName("player")) end
+local function Me() return ns.Comm and ns.Comm.Me() end
 T.random = nil          -- (tests: a stand-in for math.random)
 
 ---------------------------------------------------------------------------
