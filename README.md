@@ -147,6 +147,8 @@ Profile names can be typed in part (`/ccam use cla`) or quoted (`/ccam use "Town
 
 The download has a second, optional addon: **ControllerCam: HUD**, a controller interface for the Gamepad UI. The first time it loads it asks whether you want it (**Camera + HUD**) or the camera alone (**Camera only**), and does nothing until you answer; `/cchud on` and `/cchud off` change your mind later. Once on, it runs while the Gamepad UI is in use (the setting [InputSwap](https://github.com/bknie1/InputSwap) switches) and steps aside in the mouse and keyboard UI. Turning it off, or removing it, leaves the game as it was. The design rules are in [docs/DESIGN.md](docs/DESIGN.md).
 
+Playing with mouse and keyboard? See the [mouse and keyboard guide](docs/mouse-and-keyboard.md).
+
 | Part | What it does |
 | --- | --- |
 | Unit frames | Slim player, pet, target, target-of-target and focus frames: class colours, a damage trail, hit flashes, low-health pulse, combat glow. Drag them in the game's Edit Mode. |
