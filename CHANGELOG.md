@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.21
+
+A hotfix for playing alongside other players, and for mouse and keyboard. Everyone playing together needs this version: it does not match names with 1.6.20.
+
+ControllerCam: HUD
+
+**Playing alongside other players**
+- Fixed: names are first and last name everywhere. The HUD asked for players by first name alone, so the game answered "No player named ... is currently playing", you could not see your own cards in a game, and two players with one first name were mixed up.
+- **Games with your guild.** When you are in no party, a game you open is for your guild. In a party it is for your party, as before.
+
+**Mouse and keyboard**
+- The hints along the foot of the HUD's windows are now buttons.
+- In the Field Guide, clicking a game opens it, and the mouse wheel scrolls the list.
+- Amounts and player counts in games have their own More and Fewer buttons.
+
 ## 1.6.20
 
 A large update. It has been tested outside the game only, so please report what you find.
