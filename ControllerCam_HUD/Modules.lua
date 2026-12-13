@@ -315,7 +315,7 @@ ns.RegisterSetting({
 ns.RegisterSetting({
     key = "cardTable", kind = "boolean", default = true, command = "cardtable", section = "Quests, chat and map",
     label = "Card games",
-    tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party table the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",
+    tip = "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party or guild, and each player sits down with a press. At a table with others the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",
 })
 
 ns.RegisterSetting({

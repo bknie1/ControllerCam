@@ -79,7 +79,7 @@ el tamaño con que se dibuja el juego de vuelo en el centro de la pantalla, en p
 Juego de vuelo: sonidos
 sonidos del juego en el juego de vuelo: monedas al atrapar a un jinete, una trampa que se cierra cuando una red alcanza algo sin derribarlo, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan al volumen de Efectos de sonido
 Juegos de cartas
-Pelea de cinco cartas, Veintidós del goblin, Huesos del embustero y Tinderbox, por fichas, nunca por oro: /cchud squabble, /cchud twentytwo, /cchud bones y /cchud tinderbox (o sus atajos de teclado). Solo, juega a la Pelea de cinco cartas contra PNJ, al Veintidós del goblin contra un goblin, a los Huesos del embustero contra goblins y a Tinderbox contra el Muñeco de tiro; o abre una mesa para tu grupo, y cada jugador se sienta con una pulsación. En la mesa de un grupo, las cartas se barajan a partir de números sellados y el HUD de cada jugador los comprueba al terminar la partida
+Pelea de cinco cartas, Veintidós del goblin, Huesos del embustero y Tinderbox, por fichas, nunca por oro: /cchud squabble, /cchud twentytwo, /cchud bones y /cchud tinderbox (o sus atajos de teclado). Solo, juega a la Pelea de cinco cartas contra PNJ, al Veintidós del goblin contra un goblin, a los Huesos del embustero contra goblins y a Tinderbox contra el Muñeco de tiro; o abre una mesa para tu grupo o hermandad, y cada jugador se sienta con una pulsación. En una mesa con más jugadores, las cartas se barajan a partir de números sellados y el HUD de cada jugador los comprueba al terminar la partida
 Juegos de cartas: sonidos
 sonidos del juego en las mesas de cartas: un roce cuando se reparten o se juegan las cartas, monedas cuando entran las fichas, un tictac cuando te toca en la mesa de un grupo, una campanilla cuando ganas y una nota sorda cuando pierdes. Suenan al volumen de Efectos de sonido
 Mapas de mazmorras
@@ -1318,7 +1318,7 @@ Pareja: %s
 Carta alta: %s
 Te toca en la mesa de la Pelea de cinco cartas.
 Las cartas de la mano %d no coinciden con los números sellados de la mesa. El HUD del repartidor las cambió.
-%s ha abierto una mesa de la Pelea de cinco cartas para tu grupo. Abre la Pelea de cinco cartas (/cchud squabble) para sentarte.
+%s ha abierto una mesa de la Pelea de cinco cartas. Abre la Pelea de cinco cartas (/cchud squabble) para sentarte.
 Jugar contra un PNJ
 Jugar contra %d PNJ
 Abrir una mesa
@@ -1350,11 +1350,11 @@ Le toca a %s
 Te toca: %d para igualar, %d s
 Te toca: %d s
 Le toca a %s, %d s
-Pelea por cinco cartas comunes contra PNJ, por fichas. Pulsa izquierda y derecha para elegir cuántos se sientan contigo. Únete a un grupo para jugar con tus amigos.
-No hay ninguna mesa abierta en tu grupo. Pulsa A para abrir una; se avisa a tu grupo, y cada jugador se sienta con una pulsación.
+Pelea por cinco cartas comunes contra PNJ, por fichas. Pulsa izquierda y derecha para elegir cuántos se sientan contigo. Únete a un grupo o a una hermandad para jugar con tus amigos.
+No hay ninguna mesa abierta. Pulsa A para abrir una para tu grupo, o para tu hermandad si no estás en un grupo. Cada jugador se sienta con una pulsación.
 Mesa de %s: %s. Pulsa A para sentarte.
 Juegan todos los que se sientan. Pulsa A para repartir la primera mano.
-Esperando a que tu grupo se siente.
+Esperando a que se sienten los jugadores.
 Esperando a que %s reparta.
 Barajando con el número sellado de cada asiento.
 %s tiene todas las fichas.
@@ -1374,7 +1374,7 @@ Ganas %d
 Cantidad
 Arriba y abajo: %d más o menos; izquierda y derecha: %d
 Cuántos PNJ
-abre o cierra la mesa de la Pelea de cinco cartas: una pelea por cinco cartas comunes por fichas (nunca oro), contra 1 a 4 PNJ o con tu grupo. Abre una mesa y se avisa a tu grupo; cada jugador se sienta con una pulsación
+abre o cierra la mesa de la Pelea de cinco cartas: una pelea por cinco cartas comunes por fichas (nunca oro), contra 1 a 4 PNJ o con tu grupo o hermandad. Abre una mesa y se les avisa; cada jugador se sienta con una pulsación
 La Horda ha pagado %d de tu deuda con el goblin.
 La Alianza ha pagado %d de tu deuda con el goblin.
 Tus amigos han pagado %d de tu deuda con el goblin.
@@ -1434,7 +1434,7 @@ Gana
 Empate
 Pierde
 Se pasa
-%s ha abierto una mesa del Veintidós del goblin para tu grupo. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.
+%s ha abierto una mesa del Veintidós del goblin. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.
 Te toca en la mesa del Veintidós del goblin.
 Las cartas del saco %d no coinciden con los números sellados de la mesa. El HUD del repartidor las cambió.
 Sentándote…
@@ -1464,10 +1464,10 @@ Tu puesta: %d
 El goblin gana la partida
 Pierdes %d
 Un empate
-abre o cierra el Veintidós del goblin contra el goblin, por fichas (nunca oro): un goblin reparte y juega para ganarte, y un natural paga 3 a 2. Vacía la bolsa del goblin para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador te enseña a llevar la cuenta. Solo se guardan tus fichas
+abre o cierra el Veintidós del goblin contra el goblin, por fichas (nunca oro): un goblin reparte y juega para ganarte, y un natural paga 3 a 2. Vacía la bolsa del goblin para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo o hermandad (X). El entrenador te enseña a llevar la cuenta. Solo se guardan tus fichas
 Te toca en la mesa de los Huesos del embustero.
 Los huesos de la ronda %d no coinciden con los números sellados de la mesa. El HUD del anfitrión los cambió.
-%s ha abierto una mesa de los Huesos del embustero para tu grupo. Abre los Huesos del embustero (/cchud bones) para sentarte.
+%s ha abierto una mesa de los Huesos del embustero. Abre los Huesos del embustero (/cchud bones) para sentarte.
 Sin fichas: recibes un montón nuevo de %d.
 Jugar contra un goblin
 Jugar contra %d goblins
@@ -1485,7 +1485,7 @@ Huesos del embustero
 ronda %d
 Contra goblins
 Mesa de %s
-Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Pulsa izquierda y derecha para elegir cuántos goblins juegan. Únete a un grupo para jugar con tus amigos.
+Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Pulsa izquierda y derecha para elegir cuántos goblins juegan. Únete a un grupo o a una hermandad para jugar con tus amigos.
 Juegan todos los que se sientan. Pulsa A para tirar la primera ronda.
 Esperando a que %s tire.
 Tirando con el número sellado de cada asiento.
@@ -1521,7 +1521,7 @@ Pierdes un hueso
 Todos los demás pierden un hueso
 %s pierde un hueso
 %s gana la partida
-abre o cierra los Huesos del embustero, por fichas (nunca oro): todos tiran cinco huesos bajo un cubilete y pujan por todos juntos, los unos son comodines, y se puede decir que una puja es un embuste. Juega contra 1 a 4 goblins, o abre una mesa para tu grupo; cada jugador se sienta con una pulsación
+abre o cierra los Huesos del embustero, por fichas (nunca oro): todos tiran cinco huesos bajo un cubilete y pujan por todos juntos, los unos son comodines, y se puede decir que una puja es un embuste. Juega contra 1 a 4 goblins, o abre una mesa para tu grupo o hermandad; cada jugador se sienta con una pulsación
 Golpe
 Guardia
 Manada de lobos
@@ -1923,7 +1923,7 @@ Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d,
 %d de %d brasas para %s
 +%d brasas
 Carta nueva: %s
-Únete a un grupo para jugar contra un amigo.
+Únete a un grupo o a una hermandad para jugar contra un amigo.
 Pulsa %s para jugar contra el Muñeco de tiro.
 %s para abrir una.
 No hay mesa abierta.
@@ -1956,7 +1956,7 @@ En el draft
 Brasas %d
 Continuar
 Elegir carta
-abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez a veinte cartas y las cartas que tomaron en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro, o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
+abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez a veinte cartas y las cartas que tomaron en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro, o abre una mesa para tu grupo o hermandad. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo
 Arriba
 Abajo
 N
@@ -2552,10 +2552,10 @@ un susurro
 cerca
 Aún sin jugar
 %d ganadas, %d perdidas
-Contra jugadores PNJ o tu grupo
+Contra jugadores PNJ o amigos
 Fichas %d, deuda con el goblin %d
 Fichas %d, sin deuda con el goblin
-Contra goblins, o tu grupo
+Contra goblins o amigos
 Fichas %d, partidas ganadas %d de %d
 Tu mejor marca: %d rondas
 Récords en la clasificación: %d
@@ -2569,15 +2569,15 @@ Cartas de criatura ganadas: %d de %d.
 Cartas de criatura ganadas: %d.
 %s contra %s, %d turnos
 el muñeco de tiro
-Cinco cartas comunes, por fichas, nunca por oro: contra 1 a 4 PNJ, o en la mesa de tu grupo.
+Cinco cartas comunes, por fichas, nunca por oro: contra 1 a 4 PNJ, o en una mesa con tu grupo o hermandad.
 Fichas %d (lo máximo que tuviste: %d). Deuda con el goblin: %d.
 Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.
 Fichas %d (lo máximo que tuviste: %d). Sin deuda con el goblin.
 Partidas ganadas: %d de %d.
-Contra el goblin, por fichas, nunca por oro: vacía su bolsa para ganar la partida. Solo, o en la mesa de tu grupo.
+Contra el goblin, por fichas, nunca por oro: vacía su bolsa para ganar la partida. Solo, o en una mesa con tu grupo o hermandad.
 Logros: %d de %d
 Fichas %d (lo máximo que tuviste: %d). Partidas ganadas %d de %d.
-Cinco huesos bajo un cubilete cada uno, los unos comodines, por fichas, nunca por oro: contra 1 a 4 goblins, o en la mesa de tu grupo.
+Cinco huesos bajo un cubilete cada uno, los unos comodines, por fichas, nunca por oro: contra 1 a 4 goblins, o en una mesa con tu grupo o hermandad.
 Aún no hay partidas. Juega al juego de vuelo durante un vuelo.
 Tuya: %d rondas, %s
 Tu mejor bombardeo: %d de oro, %d de %d destruidos.
@@ -2585,10 +2585,10 @@ Tu mejor bombardeo: %d de oro, %d de %d destruidos.
 Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medida que llegan.
 %s: %s, %.1f lb
 un pez
-Pulsa A para abrirlo. Juega contra el muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.
-Pulsa A para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo.
+Pulsa A para abrirlo. Juega contra el muñeco de tiro o abre una mesa para tu grupo o hermandad. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.
+Pulsa A para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo o hermandad.
 Pulsa A para abrirlo. El goblin siempre reparte, y juega para ganarte. Toma una lección para aprender a llevar la cuenta.
-Pulsa A para abrirlo. Juega contra goblins, o abre una mesa para tu grupo.
+Pulsa A para abrirlo. Juega contra goblins, o abre una mesa para tu grupo o hermandad.
 Juega al juego de vuelo durante un vuelo. Las mejores partidas de tu hermandad aparecen mientras vuelan.
 Tu mejor captura de cada tipo se envía a tu hermandad, y las suyas a ti. El resto está en la página Peces.
 HUD %s, oído por %s, %s

@@ -519,7 +519,7 @@ end
 function D.OnSat() if D.Refresh then D.Refresh() end end
 function D.CanSeat() return not D.practice end
 function D.Invite(host)
-    return L["%s opened a Fibber's Bones table for your party. Open Fibber's Bones (/cchud bones) to sit down."]:format(host)
+    return L["%s opened a Fibber's Bones table. Open Fibber's Bones (/cchud bones) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -694,7 +694,7 @@ end
 -- What A, X and Y do now: { a = { text, fn }, x = ..., y = ... }
 function D.Choices()
     local out = {}
-    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local grouped = T.Reach()
     local t = D.Table()
     local v = D.view
     local n = D.Bots()

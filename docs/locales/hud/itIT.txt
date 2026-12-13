@@ -79,7 +79,7 @@ quanto grande viene disegnato il gioco di volo al centro dello schermo, in perce
 Gioco di volo: suoni
 suoni del gioco nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano al volume degli effetti sonori
 Giochi di carte
-Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita
+Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo o la tua gilda, e ogni giocatore si siede con una pressione. A un tavolo con altri giocatori le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita
 Giochi di carte: suoni
 suoni del gioco ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo di un gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano al volume degli effetti sonori
 Mappe delle spedizioni
@@ -1318,7 +1318,7 @@ Coppia: %s
 Carta alta: %s
 Tocca a te al tavolo di Battibecco a Cinque Carte.
 Le carte della mano %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.
-%s ha aperto un tavolo di Battibecco a Cinque Carte per il tuo gruppo. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.
+%s ha aperto un tavolo di Battibecco a Cinque Carte. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.
 Gioca contro un PNG
 Gioca contro %d PNG
 Apri un tavolo
@@ -1350,11 +1350,11 @@ Tocca a %s
 Tocca a te: %d per seguire, %d s
 Tocca a te: %d s
 Tocca a %s, %d s
-Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.
-Nessun tavolo è aperto nel tuo gruppo. Premi A per aprirne uno; il tuo gruppo viene avvisato, e ognuno si siede con una pressione.
+Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
+Nessun tavolo è aperto. Premi A per aprirne uno per il tuo gruppo, o per la tua gilda se non sei in un gruppo. Ognuno si siede con una pressione.
 Tavolo di %s: %s. Premi A per sederti.
 Gioca chiunque sia seduto. Premi A per distribuire la prima mano.
-In attesa che il tuo gruppo si sieda.
+In attesa che i giocatori si siedano.
 In attesa che %s distribuisca.
 Mescolo con il numero sigillato di ogni posto.
 %s ha tutti i gettoni.
@@ -1374,7 +1374,7 @@ Vinci %d
 Importo
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
-apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione
+apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo o la tua gilda. Apri un tavolo e vengono avvisati; ogni giocatore si siede con una pressione
 L'Orda ha pagato %d del tuo debito con il goblin.
 L'Alleanza ha pagato %d del tuo debito con il goblin.
 I tuoi amici hanno pagato %d del tuo debito con il goblin.
@@ -1434,7 +1434,7 @@ Vince
 Pareggio
 Perde
 Sballato
-%s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.
+%s ha aperto un tavolo di Ventidue del Goblin. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.
 Tocca a te al tavolo di Ventidue del Goblin.
 Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.
 Ti stai sedendo…
@@ -1464,10 +1464,10 @@ Hai svuotato la borsa del goblin!
 Il goblin vince la partita
 Perdi %d
 Pareggio
-apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Vengono salvati solo i tuoi gettoni
+apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo o la tua gilda (X). L'allenatore insegna a tenere la conta. Vengono salvati solo i tuoi gettoni
 Tocca a te al tavolo di Ossi del Bugiardo.
 Gli ossi del giro %d non corrispondono ai numeri sigillati del tavolo. L'HUD di chi ospita li ha cambiati.
-%s ha aperto un tavolo di Ossi del Bugiardo per il tuo gruppo. Apri Ossi del Bugiardo (/cchud bones) per sederti.
+%s ha aperto un tavolo di Ossi del Bugiardo. Apri Ossi del Bugiardo (/cchud bones) per sederti.
 Senza gettoni: ricevi una nuova pila di %d.
 Gioca contro un goblin
 Gioca contro %d goblin
@@ -1485,7 +1485,7 @@ Ossi del Bugiardo
 giro %d
 Contro i goblin
 Tavolo di %s
-Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo per giocare con i tuoi amici.
+Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.
 Gioca chiunque sia seduto. Premi A per tirare il primo giro.
 In attesa che %s tiri.
 Tiro con il numero sigillato di ogni posto.
@@ -1521,7 +1521,7 @@ Perdi un osso
 Tutti gli altri perdono un osso
 %s perde un osso
 %s vince la partita
-apri o chiudi Ossi del Bugiardo, per gettoni (mai oro): tutti tirano cinque ossi sotto un bicchiere e fanno offerte su tutti insieme, gli uno sono jolly, e un'offerta può essere chiamata frottola. Gioca contro 1-4 goblin, o apri un tavolo per il tuo gruppo; ogni giocatore si siede con una pressione
+apri o chiudi Ossi del Bugiardo, per gettoni (mai oro): tutti tirano cinque ossi sotto un bicchiere e fanno offerte su tutti insieme, gli uno sono jolly, e un'offerta può essere chiamata frottola. Gioca contro 1-4 goblin, o apri un tavolo per il tuo gruppo o la tua gilda; ogni giocatore si siede con una pressione
 Colpo
 Guardia
 Branco di lupi
@@ -1923,7 +1923,7 @@ Finisci una partita per guadagnarle: Manichino bersaglio %d, vinta %d; un giocat
 %d braci su %d per %s
 +%d braci
 Nuova carta: %s
-Unisciti a un gruppo per giocare contro un amico.
+Unisciti a un gruppo o a una gilda per giocare contro un amico.
 Premi %s per giocare contro il Manichino bersaglio.
 %s per aprirne uno.
 Nessun tavolo aperto.
@@ -1956,7 +1956,7 @@ Nel draft
 Braci %d
 Continua
 Scegli una carta
-apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo
+apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo o la tua gilda. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo
 In alto
 In basso
 N
@@ -2552,10 +2552,10 @@ un sussurro
 nelle vicinanze
 Non ancora giocato
 %d vinte, %d perse
-Contro giocatori PNG o il tuo gruppo
+Contro giocatori PNG o amici
 Gettoni %d, debito con il goblin %d
 Gettoni %d, nessun debito con il goblin
-Contro i goblin o il tuo gruppo
+Contro i goblin o amici
 Gettoni %d, partite vinte %d su %d
 Il tuo record: %d round
 Record in classifica: %d
@@ -2569,15 +2569,15 @@ Carte creatura ottenute: %d su %d.
 Carte creatura ottenute: %d.
 %s contro %s, %d turni
 il manichino bersaglio
-Cinque carte comuni, per gettoni, mai oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.
+Cinque carte comuni, per gettoni, mai oro: contro 1-4 giocatori PNG, o a un tavolo con il tuo gruppo o la tua gilda.
 Gettoni %d (il massimo che hai avuto: %d). Debito con il goblin: %d.
 La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.
 Gettoni %d (il massimo che hai avuto: %d). Nessun debito con il goblin.
 Partite vinte: %d su %d.
-Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la partita. Da solo o al tavolo del tuo gruppo.
+Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la partita. Da solo o a un tavolo con il tuo gruppo o la tua gilda.
 Imprese: %d su %d
 Gettoni %d (il massimo che hai avuto: %d). Partite vinte %d su %d.
-Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o al tavolo del tuo gruppo.
+Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o a un tavolo con il tuo gruppo o la tua gilda.
 Ancora nessuna partita. Gioca al gioco di volo durante un volo.
 Tue: %d round, %s
 Il tuo miglior bombardamento: %d oro, %d su %d distrutti.
@@ -2585,10 +2585,10 @@ Il tuo miglior bombardamento: %d oro, %d su %d distrutti.
 Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.
 %s: %s, %.1f lb
 un pesce
-Premi A per aprirlo. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
-Premi A per aprirlo. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.
+Premi A per aprirlo. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo o la tua gilda. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.
+Premi A per aprirlo. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo o la tua gilda.
 Premi A per aprirlo. Il goblin distribuisce sempre e gioca per batterti. Segui una lezione per imparare a tenere la conta.
-Premi A per aprirlo. Gioca contro i goblin o apri un tavolo per il tuo gruppo.
+Premi A per aprirlo. Gioca contro i goblin o apri un tavolo per il tuo gruppo o la tua gilda.
 Gioca al gioco di volo durante un volo. Le migliori partite dei tuoi compagni di gilda compaiono mentre volano.
 La tua cattura migliore di ogni specie viene inviata alla tua gilda, e le loro a te. Il resto è nella pagina Pesci.
 HUD %s, sentito tramite %s, %s

@@ -79,7 +79,7 @@ o tamanho com que o jogo de voo é desenhado no meio da tela, em porcentagem (10
 Jogo de voo: sons
 sons do jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam no seu volume de efeitos sonoros
 Jogos de cartas
-Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina
+Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo ou guilda, e cada jogador se senta com um toque. Numa mesa com outros jogadores, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina
 Jogos de cartas: sons
 sons do jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa de um grupo, um sino quando você ganha e uma nota surda quando perde. Tocam no seu volume de efeitos sonoros
 Mapas de masmorras
@@ -1318,7 +1318,7 @@ Par: %s
 Carta alta: %s
 Sua vez na mesa de Briga de Cinco Cartas.
 As cartas da mão %d não batem com os números lacrados da mesa. O HUD de quem dá as cartas as mudou.
-%s abriu uma mesa de Briga de Cinco Cartas para o seu grupo. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.
+%s abriu uma mesa de Briga de Cinco Cartas. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.
 Jogar contra um PNJ
 Jogar contra %d PNJs
 Abrir uma mesa
@@ -1350,11 +1350,11 @@ Vez de %s
 Sua vez: %d para igualar, %d s
 Sua vez: %d s
 Vez de %s, %d s
-Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo para jogar com seus amigos.
-Nenhuma mesa aberta no seu grupo. Aperte A para abrir uma; seu grupo é avisado, e cada jogador se senta com um toque.
+Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo ou guilda para jogar com seus amigos.
+Nenhuma mesa aberta. Aperte A para abrir uma para o seu grupo, ou para a sua guilda quando não estiver em um grupo. Cada jogador se senta com um toque.
 Mesa de %s: %s. Aperte A para se sentar.
 Todos que se sentam jogam. Aperte A para dar a primeira mão.
-Esperando seu grupo se sentar.
+Esperando os jogadores se sentarem.
 Esperando %s dar as cartas.
 Embaralhando com o número lacrado de cada lugar.
 %s está com todas as fichinhas.
@@ -1374,7 +1374,7 @@ Você ganha %d
 Valor
 Cima e baixo: %d a mais ou a menos; esquerda e direita: %d
 Quantos PNJs
-abre ou fecha a mesa de Briga de Cinco Cartas: uma briga por cinco cartas comuns, por fichinhas (nunca por ouro), contra 1 a 4 jogadores PNJ ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque
+abre ou fecha a mesa de Briga de Cinco Cartas: uma briga por cinco cartas comuns, por fichinhas (nunca por ouro), contra 1 a 4 jogadores PNJ ou com o seu grupo ou guilda. Abra uma mesa e eles são avisados; cada jogador se senta com um toque
 A Horda pagou %d da sua dívida com o goblin.
 A Aliança pagou %d da sua dívida com o goblin.
 Seus amigos pagaram %d da sua dívida com o goblin.
@@ -1434,7 +1434,7 @@ Ganha
 Empate
 Perde
 Estourou
-%s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.
+%s abriu uma mesa de Vinte e Dois do Goblin. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.
 Sua vez na mesa de Vinte e Dois do Goblin.
 As cartas do saco %d não batem com os números selados da mesa. O HUD do carteador as mudou.
 Sentando…
@@ -1464,10 +1464,10 @@ Você esvaziou a bolsa do goblin!
 O goblin vence a partida
 Você perde %d
 Um empate
-abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só as suas fichinhas ficam salvas
+abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo ou guilda (X). O treinador ensina a manter a contagem. Só as suas fichinhas ficam salvas
 Sua vez na mesa de Ossos do Mentiroso.
 Os ossos da rodada %d não batem com os números lacrados da mesa. O HUD do anfitrião os mudou.
-%s abriu uma mesa de Ossos do Mentiroso para o seu grupo. Abra Ossos do Mentiroso (/cchud bones) para se sentar.
+%s abriu uma mesa de Ossos do Mentiroso. Abra Ossos do Mentiroso (/cchud bones) para se sentar.
 Sem fichinhas: você recebe uma nova pilha de %d.
 Jogar contra um goblin
 Jogar contra %d goblins
@@ -1485,7 +1485,7 @@ Ossos do Mentiroso
 rodada %d
 Contra goblins
 Mesa de %s
-Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo para jogar com seus amigos.
+Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo ou guilda para jogar com seus amigos.
 Todos que se sentam jogam. Aperte A para rolar a primeira rodada.
 Esperando %s rolar.
 Rolando com o número lacrado de cada lugar.
@@ -1521,7 +1521,7 @@ Você perde um osso
 Todos os outros perdem um osso
 %s perde um osso
 %s vence o jogo
-abre ou fecha Ossos do Mentiroso, por fichinhas (nunca ouro): todos rolam cinco ossos sob um copo e dão lances sobre todos juntos, os uns são curingas, e um lance pode ser chamado de lorota. Jogue contra 1 a 4 goblins, ou abra uma mesa para o seu grupo; cada jogador se senta com um toque
+abre ou fecha Ossos do Mentiroso, por fichinhas (nunca ouro): todos rolam cinco ossos sob um copo e dão lances sobre todos juntos, os uns são curingas, e um lance pode ser chamado de lorota. Jogue contra 1 a 4 goblins, ou abra uma mesa para o seu grupo ou guilda; cada jogador se senta com um toque
 Golpe
 Guarda
 Matilha de lobos
@@ -1923,7 +1923,7 @@ Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, 
 %d de %d brasas para %s
 +%d brasas
 Carta nova: %s
-Entre num grupo para jogar contra um amigo.
+Entre num grupo ou guilda para jogar contra um amigo.
 Aperte %s para jogar contra o Boneco-alvo.
 %s para abrir uma.
 Nenhuma mesa aberta.
@@ -1956,7 +1956,7 @@ No draft
 Brasas %d
 Continuar
 Escolher carta
-abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta
+abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo ou guilda. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta
 Em cima
 Embaixo
 N
@@ -2552,10 +2552,10 @@ um sussurro
 por perto
 Ainda não jogado
 %d vitórias, %d derrotas
-Contra jogadores PNJ ou seu grupo
+Contra jogadores PNJ ou amigos
 Fichinhas %d, dívida com o goblin %d
 Fichinhas %d, sem dívida com o goblin
-Contra goblins ou seu grupo
+Contra goblins ou amigos
 Fichinhas %d, jogos vencidos %d de %d
 Seu melhor: %d rodadas
 Recordes no placar: %d
@@ -2569,15 +2569,15 @@ Cartas de criatura ganhas: %d de %d.
 Cartas de criatura ganhas: %d.
 %s contra %s, %d turnos
 o boneco-alvo
-Cinco cartas comuns, por fichinhas, nunca ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.
+Cinco cartas comuns, por fichinhas, nunca ouro: contra 1 a 4 jogadores PNJ, ou numa mesa com o seu grupo ou guilda.
 Fichinhas %d (o máximo que você teve: %d). Dívida com o goblin: %d.
 Sua facção paga a dívida enquanto você fica longe da mesa: tudo em um mês.
 Fichinhas %d (o máximo que você teve: %d). Sem dívida com o goblin.
 Partidas vencidas: %d de %d.
-Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a partida. Sozinho ou na mesa do seu grupo.
+Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a partida. Sozinho ou numa mesa com o seu grupo ou guilda.
 Conquistas: %d de %d
 Fichinhas %d (o máximo que você teve: %d). Jogos vencidos %d de %d.
-Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou na mesa do seu grupo.
+Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou numa mesa com o seu grupo ou guilda.
 Nenhuma partida ainda. Jogue o jogo de voo durante um voo.
 Suas: %d rodadas, %s
 Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
@@ -2585,10 +2585,10 @@ Seu melhor bombardeio: %d de ouro, %d de %d destruídos.
 Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.
 %s: %s, %.1f lb
 um peixe
-Aperte A para abrir. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
-Aperte A para abrir. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.
+Aperte A para abrir. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo ou guilda. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.
+Aperte A para abrir. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo ou guilda.
 Aperte A para abrir. O goblin sempre distribui e joga para te vencer. Faça uma aula para aprender a manter a contagem.
-Aperte A para abrir. Jogue contra goblins ou abra uma mesa para o seu grupo.
+Aperte A para abrir. Jogue contra goblins ou abra uma mesa para o seu grupo ou guilda.
 Jogue o jogo de voo durante um voo. As melhores partidas da sua guilda aparecem enquanto eles voam.
 Sua melhor pesca de cada tipo é enviada para a sua guilda, e as deles para você. O resto está na página Peixes.
 HUD %s, ouvido por %s, %s

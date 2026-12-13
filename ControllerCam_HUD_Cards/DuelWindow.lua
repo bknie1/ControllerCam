@@ -1337,11 +1337,11 @@ local function Earned(e)
 end
 
 local function Status(t, v, f, names)
-    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local grouped = ns.Table.Reach()
     local kind = D.Row()
     if not t then
         if kind == "cards" and not grouped then
-            return Lines(L["Join a party to play a friend."], Prompt("PAD1", L["Press %s to play the Target Dummy."]))
+            return Lines(L["Join a party or a guild to play a friend."], Prompt("PAD1", L["Press %s to play the Target Dummy."]))
         end
         local open = Prompt("PAD1", L["%s to open one."])
         return Lines(L["No table open."] .. (open and (" " .. open) or ""), Prompt("PAD4", L["Press %s to play the Target Dummy."]))
@@ -1351,7 +1351,7 @@ local function Status(t, v, f, names)
     elseif not v or v.phase == "wait" then
         if D.Hosting() then
             return #names >= 2 and (Prompt("PAD1", L["%s to start."]) or L["Ready to start."])
-                or L["Waiting for your party to sit down."]
+                or L["Waiting for players to sit down."]
         end
         return L["Waiting for %s to start the match."]:format(t.host)
     elseif v.phase == "seal" then
@@ -1642,5 +1642,5 @@ end
 function ControllerCamHUD_Duel() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_DUEL = L["Tinderbox"]
 ns.RegisterCommand("tinderbox", function() W:Toggle() end, "/cchud tinderbox",
-    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them")
+    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them")
 ns.RegisterCommand("duel", function() W:Toggle() end)    -- (its first name, still understood; not in the help)

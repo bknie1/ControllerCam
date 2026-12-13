@@ -422,7 +422,7 @@ function BP.OnSat(t)
 end
 function BP.CanSeat() return true end
 function BP.Invite(host)
-    return L["%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down."]:format(host)
+    return L["%s opened a Goblin's Twenty-Two table. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -660,7 +660,7 @@ function BP.Offer()
         if #t.seats < (t.max or BP.SEATS) then return { L["Sit down"], function() return T.Sit(t.host) end } end
         return nil
     end
-    if ns.Comm and ns.Comm.GroupChannel() then
+    if T.Reach() then
         return { L["Open a table"], function() return T.Open(BP.GAME) end }
     end
 end

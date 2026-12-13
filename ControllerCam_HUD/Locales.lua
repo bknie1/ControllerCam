@@ -88,7 +88,7 @@ local ENGLISH = {
     "Flight game: sounds",  -- 79
     "sounds from the game in the flight game: coins as a rider is netted, a trap shutting as a net lands on something it does not bring down, a chime as a round is cleared, a dull note as you are shot down, and a flourish at the flight's end. They play at your Sound Effects volume",  -- 80
     "Card games",  -- 81
-    "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party, and each player sits down with a press. At a party table the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",  -- 82
+    "Five Card Squabble, Goblin's Twenty-Two, Fibber's Bones and Tinderbox, for tokens, never gold: /cchud squabble, /cchud twentytwo, /cchud bones and /cchud tinderbox (or their key bindings). Play Five Card Squabble against NPC players, Goblin's Twenty-Two against a goblin, Fibber's Bones against goblins and Tinderbox against the Target Dummy, alone; or open a table for your party or guild, and each player sits down with a press. At a table with others the cards are shuffled from sealed numbers, and every player's HUD checks them when the game ends",  -- 82
     "Card games: sounds",  -- 83
     "sounds from the game at the card tables: a rustle as cards are dealt or played, coins as tokens go in, a tick when it is your turn at a party table, a chime when you win and a dull note when you lose. They play at your Sound Effects volume",  -- 84
     "Dungeon maps",  -- 85
@@ -1327,7 +1327,7 @@ local ENGLISH = {
     "High card: %s",  -- 1318
     "Your turn at the Five Card Squabble table.",  -- 1319
     "The cards of hand %d do not match the table's sealed numbers. The dealer's HUD changed them.",  -- 1320
-    "%s opened a Five Card Squabble table for your party. Open Five Card Squabble (/cchud squabble) to sit down.",  -- 1321
+    "%s opened a Five Card Squabble table. Open Five Card Squabble (/cchud squabble) to sit down.",  -- 1321
     "Play against one NPC player",  -- 1322
     "Play against %d NPC players",  -- 1323
     "Open a table",  -- 1324
@@ -1359,11 +1359,11 @@ local ENGLISH = {
     "Your turn: %d to match, %d s",  -- 1350
     "Your turn: %d s",  -- 1351
     "%s to act, %d s",  -- 1352
-    "Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party to play with your friends.",  -- 1353
-    "No table is open in your party. Press A to open one; your party is told, and each player sits down with a press.",  -- 1354
+    "Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party or a guild to play with your friends.",  -- 1353
+    "No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press.",  -- 1354
     "%s's table: %s. Press A to sit down.",  -- 1355
     "Everyone sitting down plays. Press A to deal the first hand.",  -- 1356
-    "Waiting for your party to sit down.",  -- 1357
+    "Waiting for players to sit down.",  -- 1357
     "Waiting for %s to deal.",  -- 1358
     "Shuffling with every seat's sealed number.",  -- 1359
     "%s has every token.",  -- 1360
@@ -1383,7 +1383,7 @@ local ENGLISH = {
     "Amount",  -- 1374
     "Up and down: %d more or less; left and right: %d",  -- 1375
     "How many NPC players",  -- 1376
-    "open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press",  -- 1377
+    "open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party or guild. Open a table and they are told; each player sits down with a press",  -- 1377
     "The Horde paid %d of your debt to the goblin.",  -- 1378
     "The Alliance paid %d of your debt to the goblin.",  -- 1379
     "Your friends paid %d of your debt to the goblin.",  -- 1380
@@ -1443,7 +1443,7 @@ local ENGLISH = {
     "Tie",  -- 1434
     "Loses",  -- 1435
     "Bust",  -- 1436
-    "%s opened a Goblin's Twenty-Two table for your party. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.",  -- 1437
+    "%s opened a Goblin's Twenty-Two table. Open Goblin's Twenty-Two (/cchud twentytwo) to sit down.",  -- 1437
     "Your turn at the Goblin's Twenty-Two table.",  -- 1438
     "The cards of sack %d do not match the table's sealed numbers. The dealer's HUD changed them.",  -- 1439
     "Sitting down…",  -- 1440
@@ -1473,10 +1473,10 @@ local ENGLISH = {
     "The goblin wins the match",  -- 1464
     "You lose %d",  -- 1465
     "A tie",  -- 1466
-    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Only your tokens are saved",  -- 1467
+    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party or guild (X). The coach teaches you to keep the tally. Only your tokens are saved",  -- 1467
     "Your turn at the Fibber's Bones table.",  -- 1468
     "The bones of round %d do not match the table's sealed numbers. The host's HUD changed them.",  -- 1469
-    "%s opened a Fibber's Bones table for your party. Open Fibber's Bones (/cchud bones) to sit down.",  -- 1470
+    "%s opened a Fibber's Bones table. Open Fibber's Bones (/cchud bones) to sit down.",  -- 1470
     "Out of tokens: you get a new stack of %d.",  -- 1471
     "Play against one goblin",  -- 1472
     "Play against %d goblins",  -- 1473
@@ -1494,7 +1494,7 @@ local ENGLISH = {
     "round %d",  -- 1485
     "Against goblins",  -- 1486
     "%s's table",  -- 1487
-    "Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party to play with your friends.",  -- 1488
+    "Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party or a guild to play with your friends.",  -- 1488
     "Everyone sitting down plays. Press A to roll the first round.",  -- 1489
     "Waiting for %s to roll.",  -- 1490
     "Rolling with every seat's sealed number.",  -- 1491
@@ -1530,7 +1530,7 @@ local ENGLISH = {
     "Everyone else loses a bone",  -- 1521
     "%s loses a bone",  -- 1522
     "%s wins the game",  -- 1523
-    "open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party; each player sits down with a press",  -- 1524
+    "open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party or guild; each player sits down with a press",  -- 1524
     "Strike",  -- 1525
     "Guard",  -- 1526
     "Wolf Pack",  -- 1527
@@ -1932,7 +1932,7 @@ local ENGLISH = {
     "%d of %d Embers for %s",  -- 1923
     "+%d Embers",  -- 1924
     "New card: %s",  -- 1925
-    "Join a party to play a friend.",  -- 1926
+    "Join a party or a guild to play a friend.",  -- 1926
     "Press %s to play the Target Dummy.",  -- 1927
     "%s to open one.",  -- 1928
     "No table open.",  -- 1929
@@ -1965,7 +1965,7 @@ local ENGLISH = {
     "Embers %d",  -- 1956
     "Continue",  -- 1957
     "Pick a card",  -- 1958
-    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them",  -- 1959
+    "open or close Tinderbox, the card game: two players, each with a deck of ten to twenty cards and the cards they took in a draft, take turns to bring down the other's Stronghold. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them",  -- 1959
     "Top",  -- 1960
     "Bottom",  -- 1961
     "N",  -- 1962
@@ -2561,10 +2561,10 @@ local ENGLISH = {
     "nearby",  -- 2552
     "Not played yet",  -- 2553
     "Won %d, lost %d",  -- 2554
-    "Against NPC players, or your party",  -- 2555
+    "Against NPC players, or friends",  -- 2555
     "Tokens %d, debt to the goblin %d",  -- 2556
     "Tokens %d, no debt to the goblin",  -- 2557
-    "Against goblins, or your party",  -- 2558
+    "Against goblins, or friends",  -- 2558
     "Tokens %d, games won %d of %d",  -- 2559
     "Your best: %d rounds",  -- 2560
     "Records on the board: %d",  -- 2561
@@ -2578,15 +2578,15 @@ local ENGLISH = {
     "Creature cards earned: %d.",  -- 2569
     "%s against %s, %d turns",  -- 2570
     "the Target Dummy",  -- 2571
-    "Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at your party's table.",  -- 2572
+    "Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at a table with your party or guild.",  -- 2572
     "Tokens %d (the most you held: %d). Debt to the goblin: %d.",  -- 2573
     "Your faction pays the debt off while you stay away from the table: all of it in a month.",  -- 2574
     "Tokens %d (the most you held: %d). No debt to the goblin.",  -- 2575
     "Matches won: %d of %d.",  -- 2576
-    "Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at your party's table.",  -- 2577
+    "Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at a table with your party or guild.",  -- 2577
     "Achievements: %d of %d",  -- 2578
     "Tokens %d (the most you held: %d). Games won %d of %d.",  -- 2579
-    "Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table.",  -- 2580
+    "Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at a table with your party or guild.",  -- 2580
     "No runs yet. Play the flight game on a flight.",  -- 2581
     "Yours: %d rounds, %s",  -- 2582
     "Your best bombing run: %d gold, %d of %d wrecked.",  -- 2583
@@ -2594,10 +2594,10 @@ local ENGLISH = {
     "No records yet. Your guildmates' best catches show here as they come in.",  -- 2585
     "%s: %s, %.1f lb",  -- 2586
     "a fish",  -- 2587
-    "Press A to open it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them.",  -- 2588
-    "Press A to open it. Play against NPC players, or open a table for your party.",  -- 2589
+    "Press A to open it. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them.",  -- 2588
+    "Press A to open it. Play against NPC players, or open a table for your party or guild.",  -- 2589
     "Press A to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally.",  -- 2590
-    "Press A to open it. Play against goblins, or open a table for your party.",  -- 2591
+    "Press A to open it. Play against goblins, or open a table for your party or guild.",  -- 2591
     "Play the flight game on a flight. Your guildmates' best runs appear as they fly.",  -- 2592
     "Your best catch of each kind is sent to your guild, and theirs to you. The rest is on the Fish page.",  -- 2593
     "HUD %s, heard by %s %s",  -- 2594
@@ -4172,7 +4172,7 @@ local TRANSLATIONS = {
         "Flugspiel: Klänge",  -- 79
         "Klänge aus dem Spiel im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen in deiner Lautstärke für Soundeffekte",  -- 80
         "Kartenspiele",  -- 81
-        "Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels",  -- 82
+        "Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe oder Gilde, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels",  -- 82
         "Kartenspiele: Klänge",  -- 83
         "Geräusche aus dem Spiel an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Gruppentisch dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen in deiner Lautstärke für Soundeffekte",  -- 84
         "Dungeonkarten",  -- 85
@@ -5411,7 +5411,7 @@ local TRANSLATIONS = {
         "Höchste Karte: %s",  -- 1318
         "Du bist am Fünf-Karten-Zank-Tisch an der Reihe.",  -- 1319
         "Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.",  -- 1320
-        "%s hat einen Fünf-Karten-Zank-Tisch für deine Gruppe eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.",  -- 1321
+        "%s hat einen Fünf-Karten-Zank-Tisch eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.",  -- 1321
         "Gegen einen NSC-Spieler spielen",  -- 1322
         "Gegen %d NSC-Spieler spielen",  -- 1323
         "Tisch eröffnen",  -- 1324
@@ -5443,11 +5443,11 @@ local TRANSLATIONS = {
         "Du bist dran: %d zum Mitgehen, %d s",  -- 1350
         "Du bist dran: %d s",  -- 1351
         "%s ist dran, %d s",  -- 1352
-        "Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.",  -- 1353
-        "In deiner Gruppe ist kein Tisch offen. Drücke A, um einen zu eröffnen; deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.",  -- 1354
+        "Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe oder Gilde bei, um mit Freunden zu spielen.",  -- 1353
+        "Kein Tisch ist offen. Drücke A, um einen für deine Gruppe zu eröffnen, oder für deine Gilde, wenn du in keiner Gruppe bist. Jeder setzt sich mit einem Tastendruck dazu.",  -- 1354
         "Tisch von %s: %s. Drücke A, um dich dazuzusetzen.",  -- 1355
         "Wer sitzt, spielt mit. Drücke A, um die erste Hand zu geben.",  -- 1356
-        "Warte darauf, dass sich deine Gruppe setzt.",  -- 1357
+        "Warte darauf, dass sich Spieler setzen.",  -- 1357
         "Warte darauf, dass %s gibt.",  -- 1358
         "Gemischt mit der versiegelten Zahl jedes Platzes.",  -- 1359
         "%s hat alle Marken.",  -- 1360
@@ -5467,7 +5467,7 @@ local TRANSLATIONS = {
         "Betrag",  -- 1374
         "Hoch und runter: %d mehr oder weniger; links und rechts: %d",  -- 1375
         "Wie viele NSC-Spieler",  -- 1376
-        "Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu",  -- 1377
+        "Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe oder Gilde. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu",  -- 1377
         "Die Horde hat %d deiner Schulden beim Goblin bezahlt.",  -- 1378
         "Die Allianz hat %d deiner Schulden beim Goblin bezahlt.",  -- 1379
         "Deine Freunde haben %d deiner Schulden beim Goblin bezahlt.",  -- 1380
@@ -5527,7 +5527,7 @@ local TRANSLATIONS = {
         "Remis",  -- 1434
         "Verliert",  -- 1435
         "Über 21",  -- 1436
-        "%s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.",  -- 1437
+        "%s hat einen Goblin-Zweiundzwanzig-Tisch eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.",  -- 1437
         "Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.",  -- 1438
         "Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.",  -- 1439
         "Du setzt dich…",  -- 1440
@@ -5557,10 +5557,10 @@ local TRANSLATIONS = {
         "Der Goblin gewinnt die Partie",  -- 1464
         "Du verlierst %d",  -- 1465
         "Ein Remis",  -- 1466
-        "Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken werden gespeichert",  -- 1467
+        "Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe oder Gilde (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken werden gespeichert",  -- 1467
         "Du bist am Flunkerknochen-Tisch an der Reihe.",  -- 1468
         "Die Knochen von Runde %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gastgebers hat sie verändert.",  -- 1469
-        "%s hat einen Flunkerknochen-Tisch für deine Gruppe eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.",  -- 1470
+        "%s hat einen Flunkerknochen-Tisch eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.",  -- 1470
         "Keine Marken mehr: Du bekommst einen neuen Stapel von %d.",  -- 1471
         "Gegen einen Goblin spielen",  -- 1472
         "Gegen %d Goblins spielen",  -- 1473
@@ -5578,7 +5578,7 @@ local TRANSLATIONS = {
         "Runde %d",  -- 1485
         "Gegen Goblins",  -- 1486
         "Tisch von %s",  -- 1487
-        "Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe bei, um mit deinen Freunden zu spielen.",  -- 1488
+        "Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe oder Gilde bei, um mit deinen Freunden zu spielen.",  -- 1488
         "Wer sitzt, spielt mit. Drücke A, um die erste Runde zu werfen.",  -- 1489
         "Warte darauf, dass %s wirft.",  -- 1490
         "Geworfen wird mit der versiegelten Zahl jedes Platzes.",  -- 1491
@@ -5614,7 +5614,7 @@ local TRANSLATIONS = {
         "Alle anderen verlieren einen Knochen",  -- 1521
         "%s verliert einen Knochen",  -- 1522
         "%s gewinnt das Spiel",  -- 1523
-        "Flunkerknochen öffnen oder schließen, um Marken (nie Gold): Alle werfen fünf Knochen unter einem Becher und bieten auf alle zusammen, Einsen sind Joker, und ein Gebot kann geflunkert genannt werden. Spiele gegen 1 bis 4 Goblins oder eröffne einen Tisch für deine Gruppe; jeder Spieler setzt sich mit einem Tastendruck",  -- 1524
+        "Flunkerknochen öffnen oder schließen, um Marken (nie Gold): Alle werfen fünf Knochen unter einem Becher und bieten auf alle zusammen, Einsen sind Joker, und ein Gebot kann geflunkert genannt werden. Spiele gegen 1 bis 4 Goblins oder eröffne einen Tisch für deine Gruppe oder Gilde; jeder Spieler setzt sich mit einem Tastendruck",  -- 1524
         "Schlag",  -- 1525
         "Abwehr",  -- 1526
         "Wolfsrudel",  -- 1527
@@ -6016,7 +6016,7 @@ local TRANSLATIONS = {
         "%d von %d Glut für %s",  -- 1923
         "+%d Glut",  -- 1924
         "Neue Karte: %s",  -- 1925
-        "Tritt einer Gruppe bei, um gegen Freunde zu spielen.",  -- 1926
+        "Tritt einer Gruppe oder Gilde bei, um gegen Freunde zu spielen.",  -- 1926
         "%s: gegen die Zielattrappe spielen.",  -- 1927
         "%s öffnet einen.",  -- 1928
         "Kein Tisch offen.",  -- 1929
@@ -6049,7 +6049,7 @@ local TRANSLATIONS = {
         "Glut %d",  -- 1956
         "Weiter",  -- 1957
         "Karte wählen",  -- 1958
-        "Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt",  -- 1959
+        "Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe oder Gilde. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt",  -- 1959
         "Oben",  -- 1960
         "Unten",  -- 1961
         "N",  -- 1962
@@ -6645,10 +6645,10 @@ local TRANSLATIONS = {
         "in der Nähe",  -- 2552
         "Noch nicht gespielt",  -- 2553
         "%d gewonnen, %d verloren",  -- 2554
-        "Gegen NSC-Spieler oder deine Gruppe",  -- 2555
+        "Gegen NSC-Spieler oder Freunde",  -- 2555
         "Marken %d, Schulden beim Goblin %d",  -- 2556
         "Marken %d, keine Schulden beim Goblin",  -- 2557
-        "Gegen Goblins oder deine Gruppe",  -- 2558
+        "Gegen Goblins oder Freunde",  -- 2558
         "Marken %d, gewonnene Spiele %d von %d",  -- 2559
         "Dein Bestes: %d Runden",  -- 2560
         "Einträge auf der Liste: %d",  -- 2561
@@ -6662,15 +6662,15 @@ local TRANSLATIONS = {
         "Verdiente Kreaturenkarten: %d.",  -- 2569
         "%s gegen %s, %d Züge",  -- 2570
         "die Zielattrappe",  -- 2571
-        "Fünf gemeinsame Karten, um Marken, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.",  -- 2572
+        "Fünf gemeinsame Karten, um Marken, nie um Gold: gegen 1 bis 4 NSC-Spieler oder an einem Tisch mit deiner Gruppe oder Gilde.",  -- 2572
         "Marken %d (am meisten: %d). Schulden beim Goblin: %d.",  -- 2573
         "Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.",  -- 2574
         "Marken %d (am meisten: %d). Keine Schulden beim Goblin.",  -- 2575
         "Gewonnene Partien: %d von %d.",  -- 2576
-        "Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.",  -- 2577
+        "Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu gewinnen. Allein oder an einem Tisch mit deiner Gruppe oder Gilde.",  -- 2577
         "Erfolge: %d von %d",  -- 2578
         "Marken %d (am meisten: %d). Gewonnene Spiele %d von %d.",  -- 2579
-        "Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder am Tisch deiner Gruppe.",  -- 2580
+        "Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder an einem Tisch mit deiner Gruppe oder Gilde.",  -- 2580
         "Noch keine Läufe. Spiele das Flugspiel während eines Flugs.",  -- 2581
         "Deiner: %d Runden, %s",  -- 2582
         "Dein bester Bombenangriff: %d Gold, %d von %d zerstört.",  -- 2583
@@ -6678,10 +6678,10 @@ local TRANSLATIONS = {
         "Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.",  -- 2585
         "%s: %s, %.1f Pfund",  -- 2586
         "ein Fisch",  -- 2587
-        "Drücke A, um es zu öffnen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.",  -- 2588
-        "Drücke A, um es zu öffnen. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.",  -- 2589
+        "Drücke A, um es zu öffnen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe oder Gilde. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.",  -- 2588
+        "Drücke A, um es zu öffnen. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe oder Gilde.",  -- 2589
         "Drücke A, um es zu öffnen. Der Goblin gibt immer und spielt, um dich zu schlagen. Nimm eine Lektion, um zu lernen, die Zählung zu führen.",  -- 2590
-        "Drücke A, um es zu öffnen. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.",  -- 2591
+        "Drücke A, um es zu öffnen. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe oder Gilde.",  -- 2591
         "Spiele das Flugspiel während eines Flugs. Die besten Läufe deiner Gildenmitglieder erscheinen, während sie fliegen.",  -- 2592
         "Dein bester Fang jeder Art wird an deine Gilde gesendet, und ihre an dich. Der Rest steht auf der Seite Fische.",  -- 2593
         "HUD %s, gehört über %s, %s",  -- 2594
@@ -8254,7 +8254,7 @@ local TRANSLATIONS = {
         "Juego de vuelo: sonidos",  -- 79
         "sonidos del juego en el juego de vuelo: monedas al atrapar a un jinete, una trampa que se cierra cuando una red alcanza algo sin derribarlo, un repique al superar una ronda, una nota sorda cuando te derriban y una fanfarria al final del vuelo. Suenan al volumen de Efectos de sonido",  -- 80
         "Juegos de cartas",  -- 81
-        "Pelea de cinco cartas, Veintidós del goblin, Huesos del embustero y Tinderbox, por fichas, nunca por oro: /cchud squabble, /cchud twentytwo, /cchud bones y /cchud tinderbox (o sus atajos de teclado). Solo, juega a la Pelea de cinco cartas contra PNJ, al Veintidós del goblin contra un goblin, a los Huesos del embustero contra goblins y a Tinderbox contra el Muñeco de tiro; o abre una mesa para tu grupo, y cada jugador se sienta con una pulsación. En la mesa de un grupo, las cartas se barajan a partir de números sellados y el HUD de cada jugador los comprueba al terminar la partida",  -- 82
+        "Pelea de cinco cartas, Veintidós del goblin, Huesos del embustero y Tinderbox, por fichas, nunca por oro: /cchud squabble, /cchud twentytwo, /cchud bones y /cchud tinderbox (o sus atajos de teclado). Solo, juega a la Pelea de cinco cartas contra PNJ, al Veintidós del goblin contra un goblin, a los Huesos del embustero contra goblins y a Tinderbox contra el Muñeco de tiro; o abre una mesa para tu grupo o hermandad, y cada jugador se sienta con una pulsación. En una mesa con más jugadores, las cartas se barajan a partir de números sellados y el HUD de cada jugador los comprueba al terminar la partida",  -- 82
         "Juegos de cartas: sonidos",  -- 83
         "sonidos del juego en las mesas de cartas: un roce cuando se reparten o se juegan las cartas, monedas cuando entran las fichas, un tictac cuando te toca en la mesa de un grupo, una campanilla cuando ganas y una nota sorda cuando pierdes. Suenan al volumen de Efectos de sonido",  -- 84
         "Mapas de mazmorras",  -- 85
@@ -9493,7 +9493,7 @@ local TRANSLATIONS = {
         "Carta alta: %s",  -- 1318
         "Te toca en la mesa de la Pelea de cinco cartas.",  -- 1319
         "Las cartas de la mano %d no coinciden con los números sellados de la mesa. El HUD del repartidor las cambió.",  -- 1320
-        "%s ha abierto una mesa de la Pelea de cinco cartas para tu grupo. Abre la Pelea de cinco cartas (/cchud squabble) para sentarte.",  -- 1321
+        "%s ha abierto una mesa de la Pelea de cinco cartas. Abre la Pelea de cinco cartas (/cchud squabble) para sentarte.",  -- 1321
         "Jugar contra un PNJ",  -- 1322
         "Jugar contra %d PNJ",  -- 1323
         "Abrir una mesa",  -- 1324
@@ -9525,11 +9525,11 @@ local TRANSLATIONS = {
         "Te toca: %d para igualar, %d s",  -- 1350
         "Te toca: %d s",  -- 1351
         "Le toca a %s, %d s",  -- 1352
-        "Pelea por cinco cartas comunes contra PNJ, por fichas. Pulsa izquierda y derecha para elegir cuántos se sientan contigo. Únete a un grupo para jugar con tus amigos.",  -- 1353
-        "No hay ninguna mesa abierta en tu grupo. Pulsa A para abrir una; se avisa a tu grupo, y cada jugador se sienta con una pulsación.",  -- 1354
+        "Pelea por cinco cartas comunes contra PNJ, por fichas. Pulsa izquierda y derecha para elegir cuántos se sientan contigo. Únete a un grupo o a una hermandad para jugar con tus amigos.",  -- 1353
+        "No hay ninguna mesa abierta. Pulsa A para abrir una para tu grupo, o para tu hermandad si no estás en un grupo. Cada jugador se sienta con una pulsación.",  -- 1354
         "Mesa de %s: %s. Pulsa A para sentarte.",  -- 1355
         "Juegan todos los que se sientan. Pulsa A para repartir la primera mano.",  -- 1356
-        "Esperando a que tu grupo se siente.",  -- 1357
+        "Esperando a que se sienten los jugadores.",  -- 1357
         "Esperando a que %s reparta.",  -- 1358
         "Barajando con el número sellado de cada asiento.",  -- 1359
         "%s tiene todas las fichas.",  -- 1360
@@ -9549,7 +9549,7 @@ local TRANSLATIONS = {
         "Cantidad",  -- 1374
         "Arriba y abajo: %d más o menos; izquierda y derecha: %d",  -- 1375
         "Cuántos PNJ",  -- 1376
-        "abre o cierra la mesa de la Pelea de cinco cartas: una pelea por cinco cartas comunes por fichas (nunca oro), contra 1 a 4 PNJ o con tu grupo. Abre una mesa y se avisa a tu grupo; cada jugador se sienta con una pulsación",  -- 1377
+        "abre o cierra la mesa de la Pelea de cinco cartas: una pelea por cinco cartas comunes por fichas (nunca oro), contra 1 a 4 PNJ o con tu grupo o hermandad. Abre una mesa y se les avisa; cada jugador se sienta con una pulsación",  -- 1377
         "La Horda ha pagado %d de tu deuda con el goblin.",  -- 1378
         "La Alianza ha pagado %d de tu deuda con el goblin.",  -- 1379
         "Tus amigos han pagado %d de tu deuda con el goblin.",  -- 1380
@@ -9609,7 +9609,7 @@ local TRANSLATIONS = {
         "Empate",  -- 1434
         "Pierde",  -- 1435
         "Se pasa",  -- 1436
-        "%s ha abierto una mesa del Veintidós del goblin para tu grupo. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.",  -- 1437
+        "%s ha abierto una mesa del Veintidós del goblin. Abre el Veintidós del goblin (/cchud twentytwo) para sentarte.",  -- 1437
         "Te toca en la mesa del Veintidós del goblin.",  -- 1438
         "Las cartas del saco %d no coinciden con los números sellados de la mesa. El HUD del repartidor las cambió.",  -- 1439
         "Sentándote…",  -- 1440
@@ -9639,10 +9639,10 @@ local TRANSLATIONS = {
         "El goblin gana la partida",  -- 1464
         "Pierdes %d",  -- 1465
         "Un empate",  -- 1466
-        "abre o cierra el Veintidós del goblin contra el goblin, por fichas (nunca oro): un goblin reparte y juega para ganarte, y un natural paga 3 a 2. Vacía la bolsa del goblin para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo (X). El entrenador te enseña a llevar la cuenta. Solo se guardan tus fichas",  -- 1467
+        "abre o cierra el Veintidós del goblin contra el goblin, por fichas (nunca oro): un goblin reparte y juega para ganarte, y un natural paga 3 a 2. Vacía la bolsa del goblin para ganar la partida; de vez en cuando se sientan jugadores PNJ contigo, o abre una mesa para tu grupo o hermandad (X). El entrenador te enseña a llevar la cuenta. Solo se guardan tus fichas",  -- 1467
         "Te toca en la mesa de los Huesos del embustero.",  -- 1468
         "Los huesos de la ronda %d no coinciden con los números sellados de la mesa. El HUD del anfitrión los cambió.",  -- 1469
-        "%s ha abierto una mesa de los Huesos del embustero para tu grupo. Abre los Huesos del embustero (/cchud bones) para sentarte.",  -- 1470
+        "%s ha abierto una mesa de los Huesos del embustero. Abre los Huesos del embustero (/cchud bones) para sentarte.",  -- 1470
         "Sin fichas: recibes un montón nuevo de %d.",  -- 1471
         "Jugar contra un goblin",  -- 1472
         "Jugar contra %d goblins",  -- 1473
@@ -9660,7 +9660,7 @@ local TRANSLATIONS = {
         "ronda %d",  -- 1485
         "Contra goblins",  -- 1486
         "Mesa de %s",  -- 1487
-        "Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Pulsa izquierda y derecha para elegir cuántos goblins juegan. Únete a un grupo para jugar con tus amigos.",  -- 1488
+        "Puja por los huesos que hay bajo todos los cubiletes, o di que la última puja es un embuste. Los unos son comodines. Pulsa izquierda y derecha para elegir cuántos goblins juegan. Únete a un grupo o a una hermandad para jugar con tus amigos.",  -- 1488
         "Juegan todos los que se sientan. Pulsa A para tirar la primera ronda.",  -- 1489
         "Esperando a que %s tire.",  -- 1490
         "Tirando con el número sellado de cada asiento.",  -- 1491
@@ -9696,7 +9696,7 @@ local TRANSLATIONS = {
         "Todos los demás pierden un hueso",  -- 1521
         "%s pierde un hueso",  -- 1522
         "%s gana la partida",  -- 1523
-        "abre o cierra los Huesos del embustero, por fichas (nunca oro): todos tiran cinco huesos bajo un cubilete y pujan por todos juntos, los unos son comodines, y se puede decir que una puja es un embuste. Juega contra 1 a 4 goblins, o abre una mesa para tu grupo; cada jugador se sienta con una pulsación",  -- 1524
+        "abre o cierra los Huesos del embustero, por fichas (nunca oro): todos tiran cinco huesos bajo un cubilete y pujan por todos juntos, los unos son comodines, y se puede decir que una puja es un embuste. Juega contra 1 a 4 goblins, o abre una mesa para tu grupo o hermandad; cada jugador se sienta con una pulsación",  -- 1524
         "Golpe",  -- 1525
         "Guardia",  -- 1526
         "Manada de lobos",  -- 1527
@@ -10098,7 +10098,7 @@ local TRANSLATIONS = {
         "%d de %d brasas para %s",  -- 1923
         "+%d brasas",  -- 1924
         "Carta nueva: %s",  -- 1925
-        "Únete a un grupo para jugar contra un amigo.",  -- 1926
+        "Únete a un grupo o a una hermandad para jugar contra un amigo.",  -- 1926
         "Pulsa %s para jugar contra el Muñeco de tiro.",  -- 1927
         "%s para abrir una.",  -- 1928
         "No hay mesa abierta.",  -- 1929
@@ -10131,7 +10131,7 @@ local TRANSLATIONS = {
         "Brasas %d",  -- 1956
         "Continuar",  -- 1957
         "Elegir carta",  -- 1958
-        "abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez a veinte cartas y las cartas que tomaron en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro, o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo",  -- 1959
+        "abre o cierra Tinderbox, el juego de cartas: dos jugadores, cada uno con un mazo de diez a veinte cartas y las cartas que tomaron en un draft, se turnan para derribar la fortaleza del otro. Juega contra el Muñeco de tiro, o abre una mesa para tu grupo o hermandad. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo",  -- 1959
         "Arriba",  -- 1960
         "Abajo",  -- 1961
         "N",  -- 1962
@@ -10727,10 +10727,10 @@ local TRANSLATIONS = {
         "cerca",  -- 2552
         "Aún sin jugar",  -- 2553
         "%d ganadas, %d perdidas",  -- 2554
-        "Contra jugadores PNJ o tu grupo",  -- 2555
+        "Contra jugadores PNJ o amigos",  -- 2555
         "Fichas %d, deuda con el goblin %d",  -- 2556
         "Fichas %d, sin deuda con el goblin",  -- 2557
-        "Contra goblins, o tu grupo",  -- 2558
+        "Contra goblins o amigos",  -- 2558
         "Fichas %d, partidas ganadas %d de %d",  -- 2559
         "Tu mejor marca: %d rondas",  -- 2560
         "Récords en la clasificación: %d",  -- 2561
@@ -10744,15 +10744,15 @@ local TRANSLATIONS = {
         "Cartas de criatura ganadas: %d.",  -- 2569
         "%s contra %s, %d turnos",  -- 2570
         "el muñeco de tiro",  -- 2571
-        "Cinco cartas comunes, por fichas, nunca por oro: contra 1 a 4 PNJ, o en la mesa de tu grupo.",  -- 2572
+        "Cinco cartas comunes, por fichas, nunca por oro: contra 1 a 4 PNJ, o en una mesa con tu grupo o hermandad.",  -- 2572
         "Fichas %d (lo máximo que tuviste: %d). Deuda con el goblin: %d.",  -- 2573
         "Tu facción paga la deuda mientras no te sientas a la mesa: toda en un mes.",  -- 2574
         "Fichas %d (lo máximo que tuviste: %d). Sin deuda con el goblin.",  -- 2575
         "Partidas ganadas: %d de %d.",  -- 2576
-        "Contra el goblin, por fichas, nunca por oro: vacía su bolsa para ganar la partida. Solo, o en la mesa de tu grupo.",  -- 2577
+        "Contra el goblin, por fichas, nunca por oro: vacía su bolsa para ganar la partida. Solo, o en una mesa con tu grupo o hermandad.",  -- 2577
         "Logros: %d de %d",  -- 2578
         "Fichas %d (lo máximo que tuviste: %d). Partidas ganadas %d de %d.",  -- 2579
-        "Cinco huesos bajo un cubilete cada uno, los unos comodines, por fichas, nunca por oro: contra 1 a 4 goblins, o en la mesa de tu grupo.",  -- 2580
+        "Cinco huesos bajo un cubilete cada uno, los unos comodines, por fichas, nunca por oro: contra 1 a 4 goblins, o en una mesa con tu grupo o hermandad.",  -- 2580
         "Aún no hay partidas. Juega al juego de vuelo durante un vuelo.",  -- 2581
         "Tuya: %d rondas, %s",  -- 2582
         "Tu mejor bombardeo: %d de oro, %d de %d destruidos.",  -- 2583
@@ -10760,10 +10760,10 @@ local TRANSLATIONS = {
         "Aún no hay récords. Las mejores capturas de tu hermandad aparecen aquí a medida que llegan.",  -- 2585
         "%s: %s, %.1f lb",  -- 2586
         "un pez",  -- 2587
-        "Pulsa A para abrirlo. Juega contra el muñeco de tiro o abre una mesa para tu grupo. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.",  -- 2588
-        "Pulsa A para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo.",  -- 2589
+        "Pulsa A para abrirlo. Juega contra el muñeco de tiro o abre una mesa para tu grupo o hermandad. Ganas cartas de criaturas derrotando criaturas, según las cuenta tu Guía de campo.",  -- 2588
+        "Pulsa A para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo o hermandad.",  -- 2589
         "Pulsa A para abrirlo. El goblin siempre reparte, y juega para ganarte. Toma una lección para aprender a llevar la cuenta.",  -- 2590
-        "Pulsa A para abrirlo. Juega contra goblins, o abre una mesa para tu grupo.",  -- 2591
+        "Pulsa A para abrirlo. Juega contra goblins, o abre una mesa para tu grupo o hermandad.",  -- 2591
         "Juega al juego de vuelo durante un vuelo. Las mejores partidas de tu hermandad aparecen mientras vuelan.",  -- 2592
         "Tu mejor captura de cada tipo se envía a tu hermandad, y las suyas a ti. El resto está en la página Peces.",  -- 2593
         "HUD %s, oído por %s, %s",  -- 2594
@@ -12336,7 +12336,7 @@ local TRANSLATIONS = {
         "Jeu de vol : sons",  -- 79
         "des sons du jeu dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués au volume de vos effets sonores",  -- 80
         "Jeux de cartes",  -- 81
-        "Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie",  -- 82
+        "Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe ou ta guilde, et chaque joueur s'y assoit d'une pression. À une table à plusieurs, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie",  -- 82
         "Jeux de cartes : sons",  -- 83
         "des sons du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués au volume de tes effets sonores",  -- 84
         "Cartes des donjons",  -- 85
@@ -13575,7 +13575,7 @@ local TRANSLATIONS = {
         "Hauteur : %s",  -- 1318
         "C'est ton tour à la table de la Querelle à cinq cartes.",  -- 1319
         "Les cartes de la main %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.",  -- 1320
-        "%s a ouvert une table de la Querelle à cinq cartes pour ton groupe. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.",  -- 1321
+        "%s a ouvert une table de la Querelle à cinq cartes. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.",  -- 1321
         "Jouer contre un PNJ",  -- 1322
         "Jouer contre %d PNJ",  -- 1323
         "Ouvrir une table",  -- 1324
@@ -13607,11 +13607,11 @@ local TRANSLATIONS = {
         "À toi : %d à égaler, %d s",  -- 1350
         "À toi : %d s",  -- 1351
         "À %s de jouer, %d s",  -- 1352
-        "Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.",  -- 1353
-        "Aucune table n'est ouverte dans ton groupe. Appuie sur A pour en ouvrir une ; ton groupe est prévenu, et chaque joueur s'assoit d'une pression.",  -- 1354
+        "Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe ou une guilde pour jouer avec tes amis.",  -- 1353
+        "Aucune table n'est ouverte. Appuie sur A pour en ouvrir une pour ton groupe, ou pour ta guilde si tu n'es dans aucun groupe. Chaque joueur s'assoit d'une pression.",  -- 1354
         "Table de %s : %s. Appuie sur A pour t'asseoir.",  -- 1355
         "Tous ceux qui sont assis jouent. Appuie sur A pour donner la première main.",  -- 1356
-        "En attente que ton groupe s'assoie.",  -- 1357
+        "En attente que des joueurs s'assoient.",  -- 1357
         "En attente que %s donne.",  -- 1358
         "Mélange avec le nombre scellé de chaque place.",  -- 1359
         "%s a tous les jetons.",  -- 1360
@@ -13631,7 +13631,7 @@ local TRANSLATIONS = {
         "Montant",  -- 1374
         "Haut et bas : %d de plus ou de moins ; gauche et droite : %d",  -- 1375
         "Combien de PNJ",  -- 1376
-        "ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression",  -- 1377
+        "ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe ou ta guilde. Ouvre une table et ils sont prévenus ; chaque joueur s'assoit d'une pression",  -- 1377
         "La Horde a payé %d de ta dette envers le gobelin.",  -- 1378
         "L'Alliance a payé %d de ta dette envers le gobelin.",  -- 1379
         "Tes amis ont payé %d de ta dette envers le gobelin.",  -- 1380
@@ -13691,7 +13691,7 @@ local TRANSLATIONS = {
         "Égalité",  -- 1434
         "Perd",  -- 1435
         "Sauté",  -- 1436
-        "%s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.",  -- 1437
+        "%s a ouvert une table du Vingt-Deux du gobelin. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.",  -- 1437
         "C'est ton tour à la table du Vingt-Deux du gobelin.",  -- 1438
         "Les cartes du sac %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.",  -- 1439
         "Tu t'assieds…",  -- 1440
@@ -13721,10 +13721,10 @@ local TRANSLATIONS = {
         "Le gobelin gagne la partie",  -- 1464
         "Tu perds %d",  -- 1465
         "Une égalité",  -- 1466
-        "ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons sont conservés",  -- 1467
+        "ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe ou ta guilde (X). Le coach t'apprend à tenir le compte. Seuls tes jetons sont conservés",  -- 1467
         "C'est ton tour à la table des Osselets du menteur.",  -- 1468
         "Les osselets de la manche %d ne correspondent pas aux nombres scellés de la table. Le HUD de l'hôte les a changés.",  -- 1469
-        "%s a ouvert une table des Osselets du menteur pour ton groupe. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.",  -- 1470
+        "%s a ouvert une table des Osselets du menteur. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.",  -- 1470
         "Plus de jetons : tu reçois une nouvelle pile de %d.",  -- 1471
         "Jouer contre un gobelin",  -- 1472
         "Jouer contre %d gobelins",  -- 1473
@@ -13742,7 +13742,7 @@ local TRANSLATIONS = {
         "manche %d",  -- 1485
         "Contre des gobelins",  -- 1486
         "Table de %s",  -- 1487
-        "Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe pour jouer avec tes amis.",  -- 1488
+        "Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe ou une guilde pour jouer avec tes amis.",  -- 1488
         "Tous ceux qui sont assis jouent. Appuie sur A pour lancer la première manche.",  -- 1489
         "En attente que %s lance.",  -- 1490
         "Lancer avec le nombre scellé de chaque place.",  -- 1491
@@ -13778,7 +13778,7 @@ local TRANSLATIONS = {
         "Tous les autres perdent un osselet",  -- 1521
         "%s perd un osselet",  -- 1522
         "%s gagne la partie",  -- 1523
-        "ouvre ou ferme les Osselets du menteur, pour des jetons (jamais d'or) : chacun lance cinq osselets sous un gobelet et fait des offres sur tous à la fois, les as sont des jokers, et une offre peut être traitée de bobard. Joue contre 1 à 4 gobelins, ou ouvre une table pour ton groupe ; chaque joueur s'assoit d'une pression",  -- 1524
+        "ouvre ou ferme les Osselets du menteur, pour des jetons (jamais d'or) : chacun lance cinq osselets sous un gobelet et fait des offres sur tous à la fois, les as sont des jokers, et une offre peut être traitée de bobard. Joue contre 1 à 4 gobelins, ou ouvre une table pour ton groupe ou ta guilde ; chaque joueur s'assoit d'une pression",  -- 1524
         "Frappe",  -- 1525
         "Garde",  -- 1526
         "Meute de loups",  -- 1527
@@ -14180,7 +14180,7 @@ local TRANSLATIONS = {
         "%d braises sur %d pour %s",  -- 1923
         "+%d braises",  -- 1924
         "Nouvelle carte : %s",  -- 1925
-        "Rejoins un groupe pour jouer contre un ami.",  -- 1926
+        "Rejoins un groupe ou une guilde pour jouer contre un ami.",  -- 1926
         "%s pour jouer contre le Mannequin cible.",  -- 1927
         "%s pour en ouvrir une.",  -- 1928
         "Aucune table ouverte.",  -- 1929
@@ -14213,7 +14213,7 @@ local TRANSLATIONS = {
         "Braises %d",  -- 1956
         "Continuer",  -- 1957
         "Choisir une carte",  -- 1958
-        "ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte",  -- 1959
+        "ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe ou ta guilde. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte",  -- 1959
         "En haut",  -- 1960
         "En bas",  -- 1961
         "N",  -- 1962
@@ -14809,10 +14809,10 @@ local TRANSLATIONS = {
         "à proximité",  -- 2552
         "Pas encore joué",  -- 2553
         "%d gagnées, %d perdues",  -- 2554
-        "Contre des joueurs PNJ ou ton groupe",  -- 2555
+        "Contre des joueurs PNJ ou des amis",  -- 2555
         "Jetons %d, dette envers le gobelin %d",  -- 2556
         "Jetons %d, aucune dette envers le gobelin",  -- 2557
-        "Contre des gobelins, ou ton groupe",  -- 2558
+        "Contre des gobelins ou des amis",  -- 2558
         "Jetons %d, parties gagnées %d sur %d",  -- 2559
         "Ton record : %d manches",  -- 2560
         "Records au tableau : %d",  -- 2561
@@ -14826,15 +14826,15 @@ local TRANSLATIONS = {
         "Cartes de créature obtenues : %d.",  -- 2569
         "%s contre %s, %d tours",  -- 2570
         "le mannequin cible",  -- 2571
-        "Cinq cartes communes, pour des jetons, jamais pour de l'or : contre 1 à 4 PNJ, ou à la table de ton groupe.",  -- 2572
+        "Cinq cartes communes, pour des jetons, jamais pour de l'or : contre 1 à 4 PNJ, ou à une table avec ton groupe ou ta guilde.",  -- 2572
         "Jetons %d (le plus que tu as eu : %d). Dette envers le gobelin : %d.",  -- 2573
         "Ta faction rembourse la dette tant que tu restes loin de la table : tout en un mois.",  -- 2574
         "Jetons %d (le plus que tu as eu : %d). Aucune dette envers le gobelin.",  -- 2575
         "Parties gagnées : %d sur %d.",  -- 2576
-        "Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour gagner la partie. Seul, ou à la table de ton groupe.",  -- 2577
+        "Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour gagner la partie. Seul, ou à une table avec ton groupe ou ta guilde.",  -- 2577
         "Hauts faits : %d sur %d",  -- 2578
         "Jetons %d (le plus que tu as eu : %d). Parties gagnées %d sur %d.",  -- 2579
-        "Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à la table de ton groupe.",  -- 2580
+        "Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à une table avec ton groupe ou ta guilde.",  -- 2580
         "Pas encore de parties. Joue au jeu de vol pendant un vol.",  -- 2581
         "Les tiennes : %d manches, %s",  -- 2582
         "Votre meilleur bombardement : %d d'or, %d sur %d détruits.",  -- 2583
@@ -14842,10 +14842,10 @@ local TRANSLATIONS = {
         "Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.",  -- 2585
         "%s : %s, %.1f lb",  -- 2586
         "un poisson",  -- 2587
-        "Appuie sur A pour l'ouvrir. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu gagnes des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.",  -- 2588
-        "Appuie sur A pour l'ouvrir. Joue contre des joueurs PNJ, ou ouvre une table pour ton groupe.",  -- 2589
+        "Appuie sur A pour l'ouvrir. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe ou ta guilde. Tu gagnes des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.",  -- 2588
+        "Appuie sur A pour l'ouvrir. Joue contre des joueurs PNJ, ou ouvre une table pour ton groupe ou ta guilde.",  -- 2589
         "Appuie sur A pour l'ouvrir. Le gobelin distribue toujours, et joue pour te battre. Prends une leçon pour apprendre à tenir le compte.",  -- 2590
-        "Appuie sur A pour l'ouvrir. Joue contre des gobelins, ou ouvre une table pour ton groupe.",  -- 2591
+        "Appuie sur A pour l'ouvrir. Joue contre des gobelins, ou ouvre une table pour ton groupe ou ta guilde.",  -- 2591
         "Joue au jeu de vol pendant un vol. Les meilleures parties de tes compagnons de guilde apparaissent pendant qu'ils volent.",  -- 2592
         "Ta meilleure prise de chaque espèce est envoyée à ta guilde, et les leurs à toi. Le reste est à la page Poissons.",  -- 2593
         "HUD %s, entendu par %s, %s",  -- 2594
@@ -16418,7 +16418,7 @@ local TRANSLATIONS = {
         "Gioco di volo: suoni",  -- 79
         "suoni del gioco nel gioco di volo: monete quando un cavaliere finisce nella rete, una trappola che scatta quando una rete colpisce qualcosa senza abbatterlo, un rintocco quando superi un round, una nota sorda quando ti abbattono e una piccola fanfara alla fine del volo. Suonano al volume degli effetti sonori",  -- 80
         "Giochi di carte",  -- 81
-        "Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo, e ogni giocatore si siede con una pressione. Al tavolo di un gruppo le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita",  -- 82
+        "Battibecco a Cinque Carte, Ventidue del Goblin, Ossi del Bugiardo e Tinderbox, per gettoni, mai per oro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (o le loro scorciatoie). Da solo giochi a Battibecco a Cinque Carte contro giocatori PNG, a Ventidue del Goblin contro un goblin, a Ossi del Bugiardo contro dei goblin e a Tinderbox contro il Manichino bersaglio; oppure apri un tavolo per il tuo gruppo o la tua gilda, e ogni giocatore si siede con una pressione. A un tavolo con altri giocatori le carte vengono mescolate da numeri sigillati, e l'HUD di ogni giocatore li controlla a fine partita",  -- 82
         "Giochi di carte: suoni",  -- 83
         "suoni del gioco ai tavoli da gioco: un fruscio quando le carte vengono date o giocate, monete quando i gettoni finiscono sul tavolo, un clic quando è il tuo turno al tavolo di un gruppo, un rintocco quando vinci e una nota sorda quando perdi. Suonano al volume degli effetti sonori",  -- 84
         "Mappe delle spedizioni",  -- 85
@@ -17657,7 +17657,7 @@ local TRANSLATIONS = {
         "Carta alta: %s",  -- 1318
         "Tocca a te al tavolo di Battibecco a Cinque Carte.",  -- 1319
         "Le carte della mano %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.",  -- 1320
-        "%s ha aperto un tavolo di Battibecco a Cinque Carte per il tuo gruppo. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.",  -- 1321
+        "%s ha aperto un tavolo di Battibecco a Cinque Carte. Apri Battibecco a Cinque Carte (/cchud squabble) per sederti.",  -- 1321
         "Gioca contro un PNG",  -- 1322
         "Gioca contro %d PNG",  -- 1323
         "Apri un tavolo",  -- 1324
@@ -17689,11 +17689,11 @@ local TRANSLATIONS = {
         "Tocca a te: %d per seguire, %d s",  -- 1350
         "Tocca a te: %d s",  -- 1351
         "Tocca a %s, %d s",  -- 1352
-        "Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo per giocare con i tuoi amici.",  -- 1353
-        "Nessun tavolo è aperto nel tuo gruppo. Premi A per aprirne uno; il tuo gruppo viene avvisato, e ognuno si siede con una pressione.",  -- 1354
+        "Battibecca su cinque carte comuni contro giocatori PNG, per gettoni. Premi sinistra e destra per scegliere quanti siedono con te. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.",  -- 1353
+        "Nessun tavolo è aperto. Premi A per aprirne uno per il tuo gruppo, o per la tua gilda se non sei in un gruppo. Ognuno si siede con una pressione.",  -- 1354
         "Tavolo di %s: %s. Premi A per sederti.",  -- 1355
         "Gioca chiunque sia seduto. Premi A per distribuire la prima mano.",  -- 1356
-        "In attesa che il tuo gruppo si sieda.",  -- 1357
+        "In attesa che i giocatori si siedano.",  -- 1357
         "In attesa che %s distribuisca.",  -- 1358
         "Mescolo con il numero sigillato di ogni posto.",  -- 1359
         "%s ha tutti i gettoni.",  -- 1360
@@ -17713,7 +17713,7 @@ local TRANSLATIONS = {
         "Importo",  -- 1374
         "Su e giù: %d in più o in meno; sinistra e destra: %d",  -- 1375
         "Quanti PNG",  -- 1376
-        "apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo. Apri un tavolo e il tuo gruppo viene avvisato; ogni giocatore si siede con una pressione",  -- 1377
+        "apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo o la tua gilda. Apri un tavolo e vengono avvisati; ogni giocatore si siede con una pressione",  -- 1377
         "L'Orda ha pagato %d del tuo debito con il goblin.",  -- 1378
         "L'Alleanza ha pagato %d del tuo debito con il goblin.",  -- 1379
         "I tuoi amici hanno pagato %d del tuo debito con il goblin.",  -- 1380
@@ -17773,7 +17773,7 @@ local TRANSLATIONS = {
         "Pareggio",  -- 1434
         "Perde",  -- 1435
         "Sballato",  -- 1436
-        "%s ha aperto un tavolo di Ventidue del Goblin per il tuo gruppo. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.",  -- 1437
+        "%s ha aperto un tavolo di Ventidue del Goblin. Apri Ventidue del Goblin (/cchud twentytwo) per sederti.",  -- 1437
         "Tocca a te al tavolo di Ventidue del Goblin.",  -- 1438
         "Le carte del sacco %d non corrispondono ai numeri sigillati del tavolo. L'HUD del mazziere le ha cambiate.",  -- 1439
         "Ti stai sedendo…",  -- 1440
@@ -17803,10 +17803,10 @@ local TRANSLATIONS = {
         "Il goblin vince la partita",  -- 1464
         "Perdi %d",  -- 1465
         "Pareggio",  -- 1466
-        "apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo (X). L'allenatore insegna a tenere la conta. Vengono salvati solo i tuoi gettoni",  -- 1467
+        "apri o chiudi Ventidue del Goblin contro il goblin, per gettoni (mai oro): un goblin distribuisce e gioca per batterti, e un naturale paga 3 a 2. Svuota la borsa del goblin per vincere la partita; ogni tanto si siedono con te dei giocatori PNG, oppure apri un tavolo per il tuo gruppo o la tua gilda (X). L'allenatore insegna a tenere la conta. Vengono salvati solo i tuoi gettoni",  -- 1467
         "Tocca a te al tavolo di Ossi del Bugiardo.",  -- 1468
         "Gli ossi del giro %d non corrispondono ai numeri sigillati del tavolo. L'HUD di chi ospita li ha cambiati.",  -- 1469
-        "%s ha aperto un tavolo di Ossi del Bugiardo per il tuo gruppo. Apri Ossi del Bugiardo (/cchud bones) per sederti.",  -- 1470
+        "%s ha aperto un tavolo di Ossi del Bugiardo. Apri Ossi del Bugiardo (/cchud bones) per sederti.",  -- 1470
         "Senza gettoni: ricevi una nuova pila di %d.",  -- 1471
         "Gioca contro un goblin",  -- 1472
         "Gioca contro %d goblin",  -- 1473
@@ -17824,7 +17824,7 @@ local TRANSLATIONS = {
         "giro %d",  -- 1485
         "Contro i goblin",  -- 1486
         "Tavolo di %s",  -- 1487
-        "Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo per giocare con i tuoi amici.",  -- 1488
+        "Fai un'offerta sugli ossi sotto tutti i bicchieri, o di' che l'ultima offerta è una frottola. Gli uno sono jolly. Premi sinistra e destra per scegliere quanti goblin giocano. Unisciti a un gruppo o a una gilda per giocare con i tuoi amici.",  -- 1488
         "Gioca chiunque sia seduto. Premi A per tirare il primo giro.",  -- 1489
         "In attesa che %s tiri.",  -- 1490
         "Tiro con il numero sigillato di ogni posto.",  -- 1491
@@ -17860,7 +17860,7 @@ local TRANSLATIONS = {
         "Tutti gli altri perdono un osso",  -- 1521
         "%s perde un osso",  -- 1522
         "%s vince la partita",  -- 1523
-        "apri o chiudi Ossi del Bugiardo, per gettoni (mai oro): tutti tirano cinque ossi sotto un bicchiere e fanno offerte su tutti insieme, gli uno sono jolly, e un'offerta può essere chiamata frottola. Gioca contro 1-4 goblin, o apri un tavolo per il tuo gruppo; ogni giocatore si siede con una pressione",  -- 1524
+        "apri o chiudi Ossi del Bugiardo, per gettoni (mai oro): tutti tirano cinque ossi sotto un bicchiere e fanno offerte su tutti insieme, gli uno sono jolly, e un'offerta può essere chiamata frottola. Gioca contro 1-4 goblin, o apri un tavolo per il tuo gruppo o la tua gilda; ogni giocatore si siede con una pressione",  -- 1524
         "Colpo",  -- 1525
         "Guardia",  -- 1526
         "Branco di lupi",  -- 1527
@@ -18262,7 +18262,7 @@ local TRANSLATIONS = {
         "%d braci su %d per %s",  -- 1923
         "+%d braci",  -- 1924
         "Nuova carta: %s",  -- 1925
-        "Unisciti a un gruppo per giocare contro un amico.",  -- 1926
+        "Unisciti a un gruppo o a una gilda per giocare contro un amico.",  -- 1926
         "Premi %s per giocare contro il Manichino bersaglio.",  -- 1927
         "%s per aprirne uno.",  -- 1928
         "Nessun tavolo aperto.",  -- 1929
@@ -18295,7 +18295,7 @@ local TRANSLATIONS = {
         "Braci %d",  -- 1956
         "Continua",  -- 1957
         "Scegli una carta",  -- 1958
-        "apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo",  -- 1959
+        "apri o chiudi Tinderbox, il gioco di carte: due giocatori, ognuno con un mazzo da dieci a venti carte e le carte prese nel draft, si alternano per abbattere la roccaforte dell'altro. Gioca contro il Manichino bersaglio o apri un tavolo per il tuo gruppo o la tua gilda. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo",  -- 1959
         "In alto",  -- 1960
         "In basso",  -- 1961
         "N",  -- 1962
@@ -18891,10 +18891,10 @@ local TRANSLATIONS = {
         "nelle vicinanze",  -- 2552
         "Non ancora giocato",  -- 2553
         "%d vinte, %d perse",  -- 2554
-        "Contro giocatori PNG o il tuo gruppo",  -- 2555
+        "Contro giocatori PNG o amici",  -- 2555
         "Gettoni %d, debito con il goblin %d",  -- 2556
         "Gettoni %d, nessun debito con il goblin",  -- 2557
-        "Contro i goblin o il tuo gruppo",  -- 2558
+        "Contro i goblin o amici",  -- 2558
         "Gettoni %d, partite vinte %d su %d",  -- 2559
         "Il tuo record: %d round",  -- 2560
         "Record in classifica: %d",  -- 2561
@@ -18908,15 +18908,15 @@ local TRANSLATIONS = {
         "Carte creatura ottenute: %d.",  -- 2569
         "%s contro %s, %d turni",  -- 2570
         "il manichino bersaglio",  -- 2571
-        "Cinque carte comuni, per gettoni, mai oro: contro 1-4 giocatori PNG, o al tavolo del tuo gruppo.",  -- 2572
+        "Cinque carte comuni, per gettoni, mai oro: contro 1-4 giocatori PNG, o a un tavolo con il tuo gruppo o la tua gilda.",  -- 2572
         "Gettoni %d (il massimo che hai avuto: %d). Debito con il goblin: %d.",  -- 2573
         "La tua fazione paga il debito finché stai lontano dal tavolo: tutto in un mese.",  -- 2574
         "Gettoni %d (il massimo che hai avuto: %d). Nessun debito con il goblin.",  -- 2575
         "Partite vinte: %d su %d.",  -- 2576
-        "Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la partita. Da solo o al tavolo del tuo gruppo.",  -- 2577
+        "Contro il goblin, per gettoni, mai oro: svuota la sua borsa per vincere la partita. Da solo o a un tavolo con il tuo gruppo o la tua gilda.",  -- 2577
         "Imprese: %d su %d",  -- 2578
         "Gettoni %d (il massimo che hai avuto: %d). Partite vinte %d su %d.",  -- 2579
-        "Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o al tavolo del tuo gruppo.",  -- 2580
+        "Cinque ossi sotto un bicchiere a testa, gli uno sono jolly, per gettoni, mai oro: contro 1-4 goblin, o a un tavolo con il tuo gruppo o la tua gilda.",  -- 2580
         "Ancora nessuna partita. Gioca al gioco di volo durante un volo.",  -- 2581
         "Tue: %d round, %s",  -- 2582
         "Il tuo miglior bombardamento: %d oro, %d su %d distrutti.",  -- 2583
@@ -18924,10 +18924,10 @@ local TRANSLATIONS = {
         "Ancora nessun record. Le migliori catture della tua gilda compaiono qui man mano che arrivano.",  -- 2585
         "%s: %s, %.1f lb",  -- 2586
         "un pesce",  -- 2587
-        "Premi A per aprirlo. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.",  -- 2588
-        "Premi A per aprirlo. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo.",  -- 2589
+        "Premi A per aprirlo. Gioca contro il manichino bersaglio o apri un tavolo per il tuo gruppo o la tua gilda. Ottieni carte creatura sconfiggendo creature, come le conta la tua Guida da campo.",  -- 2588
+        "Premi A per aprirlo. Gioca contro giocatori PNG o apri un tavolo per il tuo gruppo o la tua gilda.",  -- 2589
         "Premi A per aprirlo. Il goblin distribuisce sempre e gioca per batterti. Segui una lezione per imparare a tenere la conta.",  -- 2590
-        "Premi A per aprirlo. Gioca contro i goblin o apri un tavolo per il tuo gruppo.",  -- 2591
+        "Premi A per aprirlo. Gioca contro i goblin o apri un tavolo per il tuo gruppo o la tua gilda.",  -- 2591
         "Gioca al gioco di volo durante un volo. Le migliori partite dei tuoi compagni di gilda compaiono mentre volano.",  -- 2592
         "La tua cattura migliore di ogni specie viene inviata alla tua gilda, e le loro a te. Il resto è nella pagina Pesci.",  -- 2593
         "HUD %s, sentito tramite %s, %s",  -- 2594
@@ -20500,7 +20500,7 @@ local TRANSLATIONS = {
         "비행 게임: 소리",  -- 79
         "비행 게임에서 나는 게임의 소리: 기수를 그물로 잡으면 동전 소리, 그물이 맞았지만 쓰러뜨리지 못하면 덫이 닫히는 소리, 라운드를 클리어하면 종소리, 격추되면 둔한 소리, 비행이 끝나면 짧은 팡파르. 효과음 음량으로 재생됩니다",  -- 80
         "카드 게임",  -- 81
-        "다섯 장 다툼, 고블린의 스물둘, 허풍쟁이의 뼈주사위, Tinderbox를 토큰으로 즐깁니다(골드는 절대 아님): /cchud squabble, /cchud twentytwo, /cchud bones, /cchud tinderbox(또는 각 단축키). 혼자서 NPC 플레이어와 다섯 장 다툼을, 고블린과 고블린의 스물둘을, 고블린들과 허풍쟁이의 뼈주사위를, 표적 허수아비와 Tinderbox를 하거나, 파티를 위해 테이블을 열면 각 플레이어가 버튼 한 번으로 앉습니다. 파티 테이블에서는 봉인된 숫자로 카드를 섞고, 게임이 끝나면 모든 플레이어의 HUD가 이를 확인합니다",  -- 82
+        "다섯 장 다툼, 고블린의 스물둘, 허풍쟁이의 뼈주사위, Tinderbox를 토큰으로 즐깁니다(골드는 절대 아님): /cchud squabble, /cchud twentytwo, /cchud bones, /cchud tinderbox(또는 각 단축키). 혼자서 NPC 플레이어와 다섯 장 다툼을, 고블린과 고블린의 스물둘을, 고블린들과 허풍쟁이의 뼈주사위를, 표적 허수아비와 Tinderbox를 하거나, 파티나 길드를 위해 테이블을 열면 각 플레이어가 버튼 한 번으로 앉습니다. 여럿이 하는 테이블에서는 봉인된 숫자로 카드를 섞고, 게임이 끝나면 모든 플레이어의 HUD가 이를 확인합니다",  -- 82
         "카드 게임: 소리",  -- 83
         "카드 테이블에서 나는 게임의 소리: 카드를 돌리거나 낼 때 바스락 소리, 토큰이 들어갈 때 동전 소리, 파티 테이블에서 내 차례가 오면 똑딱 소리, 이기면 맑은 종소리, 지면 둔탁한 소리. 효과음 음량으로 재생됩니다",  -- 84
         "던전 지도",  -- 85
@@ -21739,7 +21739,7 @@ local TRANSLATIONS = {
         "하이 카드: %s",  -- 1318
         "다섯 장 다툼 테이블에서 당신 차례입니다.",  -- 1319
         "%d번째 핸드의 카드가 테이블의 봉인된 숫자와 맞지 않습니다. 딜러의 HUD가 카드를 바꿨습니다.",  -- 1320
-        "%s님이 파티를 위해 다섯 장 다툼 테이블을 열었습니다. 다섯 장 다툼(/cchud squabble)을 열어 앉으세요.",  -- 1321
+        "%s님이 다섯 장 다툼 테이블을 열었습니다. 다섯 장 다툼(/cchud squabble)을 열어 앉으세요.",  -- 1321
         "NPC 플레이어 1명과 하기",  -- 1322
         "NPC 플레이어 %d명과 하기",  -- 1323
         "테이블 열기",  -- 1324
@@ -21771,11 +21771,11 @@ local TRANSLATIONS = {
         "당신 차례: %d 맞추기, %d초",  -- 1350
         "당신 차례: %d초",  -- 1351
         "%s 님 차례, %d초",  -- 1352
-        "NPC 플레이어와 공용 카드 다섯 장을 두고 토큰으로 다툽니다. 좌우를 눌러 함께 앉을 인원을 고르세요. 친구와 하려면 파티에 들어가세요.",  -- 1353
-        "파티에 열린 테이블이 없습니다. A를 눌러 하나를 여세요. 파티에 알려지고, 각자 버튼 한 번으로 앉습니다.",  -- 1354
+        "NPC 플레이어와 공용 카드 다섯 장을 두고 토큰으로 다툽니다. 좌우를 눌러 함께 앉을 인원을 고르세요. 친구와 하려면 파티나 길드에 들어가세요.",  -- 1353
+        "열린 테이블이 없습니다. A를 눌러 파티를 위한 테이블을 여세요. 파티가 없으면 길드를 위한 테이블이 됩니다. 각자 버튼 한 번으로 앉습니다.",  -- 1354
         "%s 님의 테이블: %s. A를 눌러 앉으세요.",  -- 1355
         "앉은 사람은 모두 참여합니다. A를 눌러 첫 핸드를 돌리세요.",  -- 1356
-        "파티원이 앉기를 기다리는 중입니다.",  -- 1357
+        "플레이어가 앉기를 기다리는 중입니다.",  -- 1357
         "%s 님이 카드를 돌리기를 기다리는 중입니다.",  -- 1358
         "모든 자리의 봉인된 숫자로 섞는 중입니다.",  -- 1359
         "%s 님이 모든 토큰을 가졌습니다.",  -- 1360
@@ -21795,7 +21795,7 @@ local TRANSLATIONS = {
         "금액",  -- 1374
         "위아래: %d씩; 좌우: %d씩",  -- 1375
         "NPC 플레이어 수",  -- 1376
-        "다섯 장 다툼 테이블 열기/닫기: 공용 카드 다섯 장을 두고 토큰으로 다투는 게임(골드는 절대 아님), NPC 플레이어 1~4명과 또는 파티와 함께. 테이블을 열면 파티에 알려지고, 각 플레이어는 버튼 한 번으로 앉습니다",  -- 1377
+        "다섯 장 다툼 테이블 열기/닫기: 공용 카드 다섯 장을 두고 토큰으로 다투는 게임(골드는 절대 아님), NPC 플레이어 1~4명과 또는 파티나 길드원과 함께. 테이블을 열면 그들에게 알려지고, 각 플레이어는 버튼 한 번으로 앉습니다",  -- 1377
         "호드가 고블린에게 진 빚 %d을(를) 갚아 주었습니다.",  -- 1378
         "얼라이언스가 고블린에게 진 빚 %d을(를) 갚아 주었습니다.",  -- 1379
         "친구들이 고블린에게 진 빚 %d을(를) 갚아 주었습니다.",  -- 1380
@@ -21855,7 +21855,7 @@ local TRANSLATIONS = {
         "비김",  -- 1434
         "패배",  -- 1435
         "버스트",  -- 1436
-        "%s님이 파티를 위해 고블린의 스물둘 테이블을 열었습니다. 고블린의 스물둘(/cchud twentytwo)을 열어 앉으세요.",  -- 1437
+        "%s님이 고블린의 스물둘 테이블을 열었습니다. 고블린의 스물둘(/cchud twentytwo)을 열어 앉으세요.",  -- 1437
         "고블린의 스물둘 테이블에서 당신 차례입니다.",  -- 1438
         "자루 %d의 카드가 테이블의 봉인된 숫자와 맞지 않습니다. 딜러의 HUD가 카드를 바꿨습니다.",  -- 1439
         "자리에 앉는 중…",  -- 1440
@@ -21885,10 +21885,10 @@ local TRANSLATIONS = {
         "고블린 승리",  -- 1464
         "%d 잃음",  -- 1465
         "비김",  -- 1466
-        "고블린을 상대로 하는 고블린의 스물둘을 토큰(골드 아님)으로 열거나 닫습니다: 고블린이 카드를 돌리며 당신을 이기려 하고, 내추럴은 3 대 2로 지급합니다. 고블린의 주머니를 비우면 이번 판을 이깁니다. 가끔 NPC 플레이어가 같이 앉거나, 파티용 테이블을 열 수 있습니다(X). 코치가 셈하는 법을 가르쳐 줍니다. 내 토큰만 저장됩니다",  -- 1467
+        "고블린을 상대로 하는 고블린의 스물둘을 토큰(골드 아님)으로 열거나 닫습니다: 고블린이 카드를 돌리며 당신을 이기려 하고, 내추럴은 3 대 2로 지급합니다. 고블린의 주머니를 비우면 이번 판을 이깁니다. 가끔 NPC 플레이어가 같이 앉거나, 파티나 길드용 테이블을 열 수 있습니다(X). 코치가 셈하는 법을 가르쳐 줍니다. 내 토큰만 저장됩니다",  -- 1467
         "허풍쟁이의 뼈주사위 테이블에서 당신 차례입니다.",  -- 1468
         "%d라운드의 뼈주사위가 테이블의 봉인된 숫자와 맞지 않습니다. 방장의 HUD가 뼈주사위를 바꿨습니다.",  -- 1469
-        "%s님이 파티를 위해 허풍쟁이의 뼈주사위 테이블을 열었습니다. 허풍쟁이의 뼈주사위(/cchud bones)를 열어 앉으세요.",  -- 1470
+        "%s님이 허풍쟁이의 뼈주사위 테이블을 열었습니다. 허풍쟁이의 뼈주사위(/cchud bones)를 열어 앉으세요.",  -- 1470
         "토큰이 다 떨어졌습니다: 새 토큰 %d개를 받습니다.",  -- 1471
         "고블린 1명과 하기",  -- 1472
         "고블린 %d명과 하기",  -- 1473
@@ -21906,7 +21906,7 @@ local TRANSLATIONS = {
         "%d라운드",  -- 1485
         "고블린과 대결",  -- 1486
         "%s 님의 테이블",  -- 1487
-        "모든 컵 아래의 뼈주사위에 입찰하거나, 마지막 입찰을 허풍이라고 외치세요. 1은 와일드입니다. 좌우를 눌러 함께할 고블린 수를 고르세요. 친구들과 하려면 파티에 들어가세요.",  -- 1488
+        "모든 컵 아래의 뼈주사위에 입찰하거나, 마지막 입찰을 허풍이라고 외치세요. 1은 와일드입니다. 좌우를 눌러 함께할 고블린 수를 고르세요. 친구들과 하려면 파티나 길드에 들어가세요.",  -- 1488
         "앉은 사람은 모두 참여합니다. A를 눌러 첫 라운드를 굴리세요.",  -- 1489
         "%s 님이 굴리기를 기다리는 중입니다.",  -- 1490
         "모든 자리의 봉인된 숫자로 굴리는 중입니다.",  -- 1491
@@ -21942,7 +21942,7 @@ local TRANSLATIONS = {
         "나머지 모두가 뼈주사위 하나를 잃습니다",  -- 1521
         "%s 님이 뼈주사위 하나를 잃습니다",  -- 1522
         "%s 님이 게임에서 이겼습니다",  -- 1523
-        "허풍쟁이의 뼈주사위를 토큰(골드 아님)으로 열거나 닫습니다: 모두가 컵 아래에서 뼈주사위 다섯 개를 굴리고 전체 뼈주사위에 입찰하며, 1은 와일드이고, 입찰을 허풍이라고 외칠 수 있습니다. 고블린 1~4명과 하거나, 파티를 위해 테이블을 열면 각 플레이어가 버튼 한 번으로 앉습니다",  -- 1524
+        "허풍쟁이의 뼈주사위를 토큰(골드 아님)으로 열거나 닫습니다: 모두가 컵 아래에서 뼈주사위 다섯 개를 굴리고 전체 뼈주사위에 입찰하며, 1은 와일드이고, 입찰을 허풍이라고 외칠 수 있습니다. 고블린 1~4명과 하거나, 파티나 길드를 위해 테이블을 열면 각 플레이어가 버튼 한 번으로 앉습니다",  -- 1524
         "일격",  -- 1525
         "방어",  -- 1526
         "늑대 무리",  -- 1527
@@ -22344,7 +22344,7 @@ local TRANSLATIONS = {
         "불씨 %d/%d개: 다음 카드는 %s",  -- 1923
         "불씨 +%d",  -- 1924
         "새 카드: %s",  -- 1925
-        "친구와 대전하려면 파티에 들어가세요.",  -- 1926
+        "친구와 대전하려면 파티나 길드에 들어가세요.",  -- 1926
         "%s 버튼: 표적 허수아비와 대전",  -- 1927
         "%s 버튼: 테이블 열기",  -- 1928
         "열린 테이블이 없습니다.",  -- 1929
@@ -22377,7 +22377,7 @@ local TRANSLATIONS = {
         "불씨 %d",  -- 1956
         "계속",  -- 1957
         "카드 고르기",  -- 1958
-        "Tinderbox 카드 게임을 열거나 닫습니다: 두 플레이어가 각자 열 장에서 스무 장의 덱과 드래프트에서 가져온 카드로 번갈아 상대의 요새를 무너뜨립니다. 표적 허수아비와 하거나, 파티를 위해 테이블을 열 수 있습니다. 생물 카드는 야외 도감이 센 대로 생물을 처치하면 얻습니다",  -- 1959
+        "Tinderbox 카드 게임을 열거나 닫습니다: 두 플레이어가 각자 열 장에서 스무 장의 덱과 드래프트에서 가져온 카드로 번갈아 상대의 요새를 무너뜨립니다. 표적 허수아비와 하거나, 파티나 길드를 위해 테이블을 열 수 있습니다. 생물 카드는 야외 도감이 센 대로 생물을 처치하면 얻습니다",  -- 1959
         "위",  -- 1960
         "아래",  -- 1961
         "북",  -- 1962
@@ -22973,10 +22973,10 @@ local TRANSLATIONS = {
         "근처",  -- 2552
         "아직 안 해 봄",  -- 2553
         "%d승, %d패",  -- 2554
-        "NPC 플레이어 또는 파티와",  -- 2555
+        "NPC 플레이어 또는 친구와",  -- 2555
         "토큰 %d개, 고블린에게 진 빚 %d",  -- 2556
         "토큰 %d개, 고블린에게 빚 없음",  -- 2557
-        "고블린과, 또는 파티와",  -- 2558
+        "고블린 또는 친구와",  -- 2558
         "토큰 %d개, 이긴 판 %d / %d",  -- 2559
         "최고 기록: %d라운드",  -- 2560
         "기록판의 기록: %d",  -- 2561
@@ -22990,15 +22990,15 @@ local TRANSLATIONS = {
         "얻은 생물 카드: %d.",  -- 2569
         "%s - 상대 %s, %d턴",  -- 2570
         "표적 허수아비",  -- 2571
-        "공용 카드 다섯 장, 토큰으로만(골드는 절대 아님): NPC 플레이어 1~4명과, 또는 파티 테이블에서.",  -- 2572
+        "공용 카드 다섯 장, 토큰으로만(골드는 절대 아님): NPC 플레이어 1~4명과, 또는 파티나 길드 테이블에서.",  -- 2572
         "토큰 %d개(최고 보유: %d). 고블린에게 진 빚: %d.",  -- 2573
         "테이블을 떠나 있는 동안 진영이 빚을 갚아 줍니다. 한 달이면 전부 갚습니다.",  -- 2574
         "토큰 %d개(최고 보유: %d). 고블린에게 빚 없음.",  -- 2575
         "이긴 판: %d / %d.",  -- 2576
-        "고블린과, 토큰으로만(골드는 절대 아님): 주머니를 비우면 이번 판을 이깁니다. 혼자서, 또는 파티 테이블에서.",  -- 2577
+        "고블린과, 토큰으로만(골드는 절대 아님): 주머니를 비우면 이번 판을 이깁니다. 혼자서, 또는 파티나 길드 테이블에서.",  -- 2577
         "업적: %d / %d",  -- 2578
         "토큰 %d개(최고 보유: %d). 이긴 판 %d / %d.",  -- 2579
-        "각자 컵 아래 뼈주사위 다섯 개, 1은 와일드, 토큰으로만(골드는 절대 아님): 고블린 1~4명과, 또는 파티 테이블에서.",  -- 2580
+        "각자 컵 아래 뼈주사위 다섯 개, 1은 와일드, 토큰으로만(골드는 절대 아님): 고블린 1~4명과, 또는 파티나 길드 테이블에서.",  -- 2580
         "아직 기록 없음. 비행 중에 비행 게임을 하세요.",  -- 2581
         "내 기록: %d라운드, %s",  -- 2582
         "최고 폭격 기록: %d 골드, %d / %d 파괴.",  -- 2583
@@ -23006,10 +23006,10 @@ local TRANSLATIONS = {
         "아직 기록 없음. 길드원의 최고 낚시 기록이 들어오는 대로 여기에 표시됩니다.",  -- 2585
         "%s: %s, %.1f파운드",  -- 2586
         "물고기",  -- 2587
-        "A를 눌러 여세요. 표적 허수아비와 겨루거나 파티를 위해 테이블을 여세요. 생물 카드는 야외 도감이 세는 대로 생물을 처치해 얻습니다.",  -- 2588
-        "A를 눌러 여세요. NPC 플레이어와 하거나 파티를 위해 테이블을 여세요.",  -- 2589
+        "A를 눌러 여세요. 표적 허수아비와 겨루거나 파티나 길드를 위해 테이블을 여세요. 생물 카드는 야외 도감이 세는 대로 생물을 처치해 얻습니다.",  -- 2588
+        "A를 눌러 여세요. NPC 플레이어와 하거나 파티나 길드를 위해 테이블을 여세요.",  -- 2589
         "A를 눌러 여세요. 카드는 늘 고블린이 돌리며 당신을 이기려 합니다. 수업을 들으면 셈하는 법을 배웁니다.",  -- 2590
-        "A를 눌러 여세요. 고블린들과 하거나, 파티를 위해 테이블을 여세요.",  -- 2591
+        "A를 눌러 여세요. 고블린들과 하거나, 파티나 길드를 위해 테이블을 여세요.",  -- 2591
         "비행 중에 비행 게임을 하세요. 길드원의 최고 기록은 그들이 비행하는 동안 들어옵니다.",  -- 2592
         "종류별 내 최고 어획은 길드로 보내지고, 길드원의 기록은 나에게 옵니다. 나머지는 물고기 페이지에 있습니다.",  -- 2593
         "HUD %s, %s 통해 들음, %s",  -- 2594
@@ -24582,7 +24582,7 @@ local TRANSLATIONS = {
         "Jogo de voo: sons",  -- 79
         "sons do jogo no jogo de voo: moedas quando um cavaleiro cai na rede, uma armadilha se fechando quando uma rede acerta algo sem derrubá-lo, um sino quando uma rodada é concluída, uma nota abafada quando você é abatido e uma pequena fanfarra no fim do voo. Tocam no seu volume de efeitos sonoros",  -- 80
         "Jogos de cartas",  -- 81
-        "Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo, e cada jogador se senta com um toque. Na mesa de um grupo, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina",  -- 82
+        "Briga de Cinco Cartas, Vinte e Dois do Goblin, Ossos do Mentiroso e Tinderbox, por fichinhas, nunca por ouro: /cchud squabble, /cchud twentytwo, /cchud bones e /cchud tinderbox (ou seus atalhos). Sozinho, jogue Briga de Cinco Cartas contra jogadores PNJ, Vinte e Dois do Goblin contra um goblin, Ossos do Mentiroso contra goblins e Tinderbox contra o Boneco-alvo; ou abra uma mesa para o seu grupo ou guilda, e cada jogador se senta com um toque. Numa mesa com outros jogadores, as cartas são embaralhadas a partir de números selados, e o HUD de cada jogador os confere quando o jogo termina",  -- 82
         "Jogos de cartas: sons",  -- 83
         "sons do jogo nas mesas de cartas: um farfalhar quando cartas são dadas ou jogadas, moedas quando as fichinhas entram na mesa, um clique quando é sua vez na mesa de um grupo, um sino quando você ganha e uma nota surda quando perde. Tocam no seu volume de efeitos sonoros",  -- 84
         "Mapas de masmorras",  -- 85
@@ -25821,7 +25821,7 @@ local TRANSLATIONS = {
         "Carta alta: %s",  -- 1318
         "Sua vez na mesa de Briga de Cinco Cartas.",  -- 1319
         "As cartas da mão %d não batem com os números lacrados da mesa. O HUD de quem dá as cartas as mudou.",  -- 1320
-        "%s abriu uma mesa de Briga de Cinco Cartas para o seu grupo. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.",  -- 1321
+        "%s abriu uma mesa de Briga de Cinco Cartas. Abra Briga de Cinco Cartas (/cchud squabble) para se sentar.",  -- 1321
         "Jogar contra um PNJ",  -- 1322
         "Jogar contra %d PNJs",  -- 1323
         "Abrir uma mesa",  -- 1324
@@ -25853,11 +25853,11 @@ local TRANSLATIONS = {
         "Sua vez: %d para igualar, %d s",  -- 1350
         "Sua vez: %d s",  -- 1351
         "Vez de %s, %d s",  -- 1352
-        "Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo para jogar com seus amigos.",  -- 1353
-        "Nenhuma mesa aberta no seu grupo. Aperte A para abrir uma; seu grupo é avisado, e cada jogador se senta com um toque.",  -- 1354
+        "Brigue por cinco cartas comuns contra jogadores PNJ, por fichinhas. Aperte esquerda e direita para escolher quantos se sentam com você. Entre em um grupo ou guilda para jogar com seus amigos.",  -- 1353
+        "Nenhuma mesa aberta. Aperte A para abrir uma para o seu grupo, ou para a sua guilda quando não estiver em um grupo. Cada jogador se senta com um toque.",  -- 1354
         "Mesa de %s: %s. Aperte A para se sentar.",  -- 1355
         "Todos que se sentam jogam. Aperte A para dar a primeira mão.",  -- 1356
-        "Esperando seu grupo se sentar.",  -- 1357
+        "Esperando os jogadores se sentarem.",  -- 1357
         "Esperando %s dar as cartas.",  -- 1358
         "Embaralhando com o número lacrado de cada lugar.",  -- 1359
         "%s está com todas as fichinhas.",  -- 1360
@@ -25877,7 +25877,7 @@ local TRANSLATIONS = {
         "Valor",  -- 1374
         "Cima e baixo: %d a mais ou a menos; esquerda e direita: %d",  -- 1375
         "Quantos PNJs",  -- 1376
-        "abre ou fecha a mesa de Briga de Cinco Cartas: uma briga por cinco cartas comuns, por fichinhas (nunca por ouro), contra 1 a 4 jogadores PNJ ou com o seu grupo. Abra uma mesa e o seu grupo é avisado; cada jogador se senta com um toque",  -- 1377
+        "abre ou fecha a mesa de Briga de Cinco Cartas: uma briga por cinco cartas comuns, por fichinhas (nunca por ouro), contra 1 a 4 jogadores PNJ ou com o seu grupo ou guilda. Abra uma mesa e eles são avisados; cada jogador se senta com um toque",  -- 1377
         "A Horda pagou %d da sua dívida com o goblin.",  -- 1378
         "A Aliança pagou %d da sua dívida com o goblin.",  -- 1379
         "Seus amigos pagaram %d da sua dívida com o goblin.",  -- 1380
@@ -25937,7 +25937,7 @@ local TRANSLATIONS = {
         "Empate",  -- 1434
         "Perde",  -- 1435
         "Estourou",  -- 1436
-        "%s abriu uma mesa de Vinte e Dois do Goblin para o seu grupo. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.",  -- 1437
+        "%s abriu uma mesa de Vinte e Dois do Goblin. Abra Vinte e Dois do Goblin (/cchud twentytwo) para se sentar.",  -- 1437
         "Sua vez na mesa de Vinte e Dois do Goblin.",  -- 1438
         "As cartas do saco %d não batem com os números selados da mesa. O HUD do carteador as mudou.",  -- 1439
         "Sentando…",  -- 1440
@@ -25967,10 +25967,10 @@ local TRANSLATIONS = {
         "O goblin vence a partida",  -- 1464
         "Você perde %d",  -- 1465
         "Um empate",  -- 1466
-        "abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo (X). O treinador ensina a manter a contagem. Só as suas fichinhas ficam salvas",  -- 1467
+        "abre ou fecha Vinte e Dois do Goblin contra o goblin, por fichinhas (nunca ouro): um goblin distribui e joga para te vencer, e um natural paga 3 para 2. Esvazie a bolsa do goblin para vencer a partida; de vez em quando jogadores PNJ sentam com você, ou abra uma mesa para o seu grupo ou guilda (X). O treinador ensina a manter a contagem. Só as suas fichinhas ficam salvas",  -- 1467
         "Sua vez na mesa de Ossos do Mentiroso.",  -- 1468
         "Os ossos da rodada %d não batem com os números lacrados da mesa. O HUD do anfitrião os mudou.",  -- 1469
-        "%s abriu uma mesa de Ossos do Mentiroso para o seu grupo. Abra Ossos do Mentiroso (/cchud bones) para se sentar.",  -- 1470
+        "%s abriu uma mesa de Ossos do Mentiroso. Abra Ossos do Mentiroso (/cchud bones) para se sentar.",  -- 1470
         "Sem fichinhas: você recebe uma nova pilha de %d.",  -- 1471
         "Jogar contra um goblin",  -- 1472
         "Jogar contra %d goblins",  -- 1473
@@ -25988,7 +25988,7 @@ local TRANSLATIONS = {
         "rodada %d",  -- 1485
         "Contra goblins",  -- 1486
         "Mesa de %s",  -- 1487
-        "Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo para jogar com seus amigos.",  -- 1488
+        "Dê um lance sobre os ossos sob todos os copos, ou diga que o último lance é lorota. Os uns são curingas. Aperte esquerda e direita para escolher quantos goblins jogam. Entre em um grupo ou guilda para jogar com seus amigos.",  -- 1488
         "Todos que se sentam jogam. Aperte A para rolar a primeira rodada.",  -- 1489
         "Esperando %s rolar.",  -- 1490
         "Rolando com o número lacrado de cada lugar.",  -- 1491
@@ -26024,7 +26024,7 @@ local TRANSLATIONS = {
         "Todos os outros perdem um osso",  -- 1521
         "%s perde um osso",  -- 1522
         "%s vence o jogo",  -- 1523
-        "abre ou fecha Ossos do Mentiroso, por fichinhas (nunca ouro): todos rolam cinco ossos sob um copo e dão lances sobre todos juntos, os uns são curingas, e um lance pode ser chamado de lorota. Jogue contra 1 a 4 goblins, ou abra uma mesa para o seu grupo; cada jogador se senta com um toque",  -- 1524
+        "abre ou fecha Ossos do Mentiroso, por fichinhas (nunca ouro): todos rolam cinco ossos sob um copo e dão lances sobre todos juntos, os uns são curingas, e um lance pode ser chamado de lorota. Jogue contra 1 a 4 goblins, ou abra uma mesa para o seu grupo ou guilda; cada jogador se senta com um toque",  -- 1524
         "Golpe",  -- 1525
         "Guarda",  -- 1526
         "Matilha de lobos",  -- 1527
@@ -26426,7 +26426,7 @@ local TRANSLATIONS = {
         "%d de %d brasas para %s",  -- 1923
         "+%d brasas",  -- 1924
         "Carta nova: %s",  -- 1925
-        "Entre num grupo para jogar contra um amigo.",  -- 1926
+        "Entre num grupo ou guilda para jogar contra um amigo.",  -- 1926
         "Aperte %s para jogar contra o Boneco-alvo.",  -- 1927
         "%s para abrir uma.",  -- 1928
         "Nenhuma mesa aberta.",  -- 1929
@@ -26459,7 +26459,7 @@ local TRANSLATIONS = {
         "Brasas %d",  -- 1956
         "Continuar",  -- 1957
         "Escolher carta",  -- 1958
-        "abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta",  -- 1959
+        "abre ou fecha Tinderbox, o jogo de cartas: dois jogadores, cada um com um baralho de dez a vinte cartas e as cartas que pegaram em um draft, se revezam para derrubar a fortaleza do outro. Jogue contra o Boneco-alvo ou abra uma mesa para o seu grupo ou guilda. Você ganha cartas de criatura derrotando criaturas, conforme o seu Guia de campo as conta",  -- 1959
         "Em cima",  -- 1960
         "Embaixo",  -- 1961
         "N",  -- 1962
@@ -27055,10 +27055,10 @@ local TRANSLATIONS = {
         "por perto",  -- 2552
         "Ainda não jogado",  -- 2553
         "%d vitórias, %d derrotas",  -- 2554
-        "Contra jogadores PNJ ou seu grupo",  -- 2555
+        "Contra jogadores PNJ ou amigos",  -- 2555
         "Fichinhas %d, dívida com o goblin %d",  -- 2556
         "Fichinhas %d, sem dívida com o goblin",  -- 2557
-        "Contra goblins ou seu grupo",  -- 2558
+        "Contra goblins ou amigos",  -- 2558
         "Fichinhas %d, jogos vencidos %d de %d",  -- 2559
         "Seu melhor: %d rodadas",  -- 2560
         "Recordes no placar: %d",  -- 2561
@@ -27072,15 +27072,15 @@ local TRANSLATIONS = {
         "Cartas de criatura ganhas: %d.",  -- 2569
         "%s contra %s, %d turnos",  -- 2570
         "o boneco-alvo",  -- 2571
-        "Cinco cartas comuns, por fichinhas, nunca ouro: contra 1 a 4 jogadores PNJ, ou na mesa do seu grupo.",  -- 2572
+        "Cinco cartas comuns, por fichinhas, nunca ouro: contra 1 a 4 jogadores PNJ, ou numa mesa com o seu grupo ou guilda.",  -- 2572
         "Fichinhas %d (o máximo que você teve: %d). Dívida com o goblin: %d.",  -- 2573
         "Sua facção paga a dívida enquanto você fica longe da mesa: tudo em um mês.",  -- 2574
         "Fichinhas %d (o máximo que você teve: %d). Sem dívida com o goblin.",  -- 2575
         "Partidas vencidas: %d de %d.",  -- 2576
-        "Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a partida. Sozinho ou na mesa do seu grupo.",  -- 2577
+        "Contra o goblin, por fichinhas, nunca ouro: esvazie a bolsa dele para vencer a partida. Sozinho ou numa mesa com o seu grupo ou guilda.",  -- 2577
         "Conquistas: %d de %d",  -- 2578
         "Fichinhas %d (o máximo que você teve: %d). Jogos vencidos %d de %d.",  -- 2579
-        "Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou na mesa do seu grupo.",  -- 2580
+        "Cinco ossos sob um copo cada, os uns valem como coringa, por fichinhas, nunca ouro: contra 1 a 4 goblins, ou numa mesa com o seu grupo ou guilda.",  -- 2580
         "Nenhuma partida ainda. Jogue o jogo de voo durante um voo.",  -- 2581
         "Suas: %d rodadas, %s",  -- 2582
         "Seu melhor bombardeio: %d de ouro, %d de %d destruídos.",  -- 2583
@@ -27088,10 +27088,10 @@ local TRANSLATIONS = {
         "Nenhum recorde ainda. As melhores pescas da sua guilda aparecem aqui conforme chegam.",  -- 2585
         "%s: %s, %.1f lb",  -- 2586
         "um peixe",  -- 2587
-        "Aperte A para abrir. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.",  -- 2588
-        "Aperte A para abrir. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo.",  -- 2589
+        "Aperte A para abrir. Jogue contra o boneco-alvo ou abra uma mesa para o seu grupo ou guilda. Você ganha cartas de criaturas derrotando criaturas, conforme o seu Guia de campo as conta.",  -- 2588
+        "Aperte A para abrir. Jogue contra jogadores PNJ ou abra uma mesa para o seu grupo ou guilda.",  -- 2589
         "Aperte A para abrir. O goblin sempre distribui e joga para te vencer. Faça uma aula para aprender a manter a contagem.",  -- 2590
-        "Aperte A para abrir. Jogue contra goblins ou abra uma mesa para o seu grupo.",  -- 2591
+        "Aperte A para abrir. Jogue contra goblins ou abra uma mesa para o seu grupo ou guilda.",  -- 2591
         "Jogue o jogo de voo durante um voo. As melhores partidas da sua guilda aparecem enquanto eles voam.",  -- 2592
         "Sua melhor pesca de cada tipo é enviada para a sua guilda, e as deles para você. O resto está na página Peixes.",  -- 2593
         "HUD %s, ouvido por %s, %s",  -- 2594
@@ -28664,7 +28664,7 @@ local TRANSLATIONS = {
         "Игра в полёте: звуки",  -- 79
         "звуки игры в мини-игре полёта: монеты, когда всадник пойман сетью, щелчок капкана, когда сеть попала, но не сбила цель, звон, когда раунд пройден, глухой звук, когда вас сбили, и короткие фанфары в конце полёта. Они звучат с громкостью звуковых эффектов",  -- 80
         "Карточные игры",  -- 81
-        "Перепалка на пять карт, Гоблинское двадцать два, Кости Враля и Tinderbox — на жетоны, никогда на золото: /cchud squabble, /cchud twentytwo, /cchud bones и /cchud tinderbox (или их клавиши). В одиночку играйте в «Перепалку на пять карт» против NPC, в «Гоблинское двадцать два» против гоблина, в «Кости Враля» против гоблинов и в Tinderbox против мишени-манекена; или откройте стол для группы, и каждый игрок садится одним нажатием. За столом группы карты тасуются из запечатанных чисел, и HUD каждого игрока проверяет их в конце игры",  -- 82
+        "Перепалка на пять карт, Гоблинское двадцать два, Кости Враля и Tinderbox — на жетоны, никогда на золото: /cchud squabble, /cchud twentytwo, /cchud bones и /cchud tinderbox (или их клавиши). В одиночку играйте в «Перепалку на пять карт» против NPC, в «Гоблинское двадцать два» против гоблина, в «Кости Враля» против гоблинов и в Tinderbox против мишени-манекена; или откройте стол для группы или гильдии, и каждый игрок садится одним нажатием. За общим столом карты тасуются из запечатанных чисел, и HUD каждого игрока проверяет их в конце игры",  -- 82
         "Карточные игры: звуки",  -- 83
         "звуки игры за карточными столами: шорох, когда карты раздают или играют, монеты, когда жетоны ложатся на стол, щелчок, когда ваш ход за столом группы, перезвон, когда вы выигрываете, и глухой звук, когда проигрываете. Они звучат с громкостью звуковых эффектов",  -- 84
         "Карты подземелий",  -- 85
@@ -29903,7 +29903,7 @@ local TRANSLATIONS = {
         "Старшая карта: %s",  -- 1318
         "Ваш ход за столом «Перепалка на пять карт».",  -- 1319
         "Карты руки %d не совпадают с запечатанными числами стола. HUD сдающего их изменил.",  -- 1320
-        "%s открывает стол «Перепалка на пять карт» для вашей группы. Откройте «Перепалку на пять карт» (/cchud squabble), чтобы сесть.",  -- 1321
+        "%s открывает стол «Перепалка на пять карт». Откройте «Перепалку на пять карт» (/cchud squabble), чтобы сесть.",  -- 1321
         "Играть против одного NPC",  -- 1322
         "Играть против NPC: %d",  -- 1323
         "Открыть стол",  -- 1324
@@ -29935,11 +29935,11 @@ local TRANSLATIONS = {
         "Ваш ход: %d, чтобы уравнять, %d с",  -- 1350
         "Ваш ход: %d с",  -- 1351
         "Ходит %s, %d с",  -- 1352
-        "Перепалка за пять общих карт против NPC, на жетоны. Нажимайте влево и вправо, чтобы выбрать, сколько игроков сядет с вами. Вступите в группу, чтобы играть с друзьями.",  -- 1353
-        "В вашей группе нет открытого стола. Нажмите A, чтобы открыть его; группа узнает об этом, и каждый игрок садится одним нажатием.",  -- 1354
+        "Перепалка за пять общих карт против NPC, на жетоны. Нажимайте влево и вправо, чтобы выбрать, сколько игроков сядет с вами. Вступите в группу или гильдию, чтобы играть с друзьями.",  -- 1353
+        "Открытого стола нет. Нажмите A, чтобы открыть его для группы, а без группы — для гильдии. Каждый игрок садится одним нажатием.",  -- 1354
         "Стол %s: %s. Нажмите A, чтобы сесть.",  -- 1355
         "Играют все, кто сел. Нажмите A, чтобы раздать первую руку.",  -- 1356
-        "Ждём, пока группа рассядется.",  -- 1357
+        "Ждём, пока игроки сядут.",  -- 1357
         "Ждём, пока %s раздаст.",  -- 1358
         "Тасуем с запечатанным числом каждого места.",  -- 1359
         "У %s все жетоны.",  -- 1360
@@ -29959,7 +29959,7 @@ local TRANSLATIONS = {
         "Сумма",  -- 1374
         "Вверх и вниз: на %d больше или меньше; влево и вправо: на %d",  -- 1375
         "Сколько NPC",  -- 1376
-        "открыть или закрыть стол «Перепалка на пять карт»: перепалка за пять общих карт на жетоны (никогда на золото), против 1–4 NPC или с группой. Откройте стол, и группа узнает об этом; каждый игрок садится одним нажатием",  -- 1377
+        "открыть или закрыть стол «Перепалка на пять карт»: перепалка за пять общих карт на жетоны (никогда на золото), против 1–4 NPC или с группой или гильдией. Откройте стол, и они узнают об этом; каждый игрок садится одним нажатием",  -- 1377
         "Орда выплатила гоблину %d из вашего долга.",  -- 1378
         "Альянс выплатил гоблину %d из вашего долга.",  -- 1379
         "Друзья выплатили гоблину %d из вашего долга.",  -- 1380
@@ -30019,7 +30019,7 @@ local TRANSLATIONS = {
         "Ничья",  -- 1434
         "Проиграл",  -- 1435
         "Перебор",  -- 1436
-        "%s открывает стол «Гоблинское двадцать два» для вашей группы. Откройте «Гоблинское двадцать два» (/cchud twentytwo), чтобы сесть.",  -- 1437
+        "%s открывает стол «Гоблинское двадцать два». Откройте «Гоблинское двадцать два» (/cchud twentytwo), чтобы сесть.",  -- 1437
         "Ваш ход за столом «Гоблинское двадцать два».",  -- 1438
         "Карты мешка %d не совпадают с запечатанными числами стола. HUD сдающего их изменил.",  -- 1439
         "Садимся…",  -- 1440
@@ -30049,10 +30049,10 @@ local TRANSLATIONS = {
         "Гоблин выигрывает партию",  -- 1464
         "Вы проиграли %d",  -- 1465
         "Ничья",  -- 1466
-        "открыть или закрыть «Гоблинское двадцать два» против гоблина, на жетоны (никогда на золото): гоблин сдаёт и играет, чтобы обыграть вас, а чистая 21 платит 3 к 2. Опустошите кошель гоблина, чтобы выиграть партию; иногда с вами садятся NPC, или откройте стол для группы (X). Тренер учит вести счёт. Сохраняются только ваши жетоны",  -- 1467
+        "открыть или закрыть «Гоблинское двадцать два» против гоблина, на жетоны (никогда на золото): гоблин сдаёт и играет, чтобы обыграть вас, а чистая 21 платит 3 к 2. Опустошите кошель гоблина, чтобы выиграть партию; иногда с вами садятся NPC, или откройте стол для группы или гильдии (X). Тренер учит вести счёт. Сохраняются только ваши жетоны",  -- 1467
         "Ваш ход за столом «Кости Враля».",  -- 1468
         "Кости раунда %d не совпадают с запечатанными числами стола. HUD хозяина стола их изменил.",  -- 1469
-        "%s открывает стол «Кости Враля» для вашей группы. Откройте «Кости Враля» (/cchud bones), чтобы сесть.",  -- 1470
+        "%s открывает стол «Кости Враля». Откройте «Кости Враля» (/cchud bones), чтобы сесть.",  -- 1470
         "Жетоны кончились: вы получаете новую стопку из %d.",  -- 1471
         "Играть против одного гоблина",  -- 1472
         "Играть против гоблинов: %d",  -- 1473
@@ -30070,7 +30070,7 @@ local TRANSLATIONS = {
         "раунд %d",  -- 1485
         "Против гоблинов",  -- 1486
         "Стол %s",  -- 1487
-        "Делайте ставку на кости под всеми стаканами или назовите последнюю ставку враньём. Единицы — джокеры. Нажимайте влево и вправо, чтобы выбрать, сколько гоблинов играет. Вступите в группу, чтобы играть с друзьями.",  -- 1488
+        "Делайте ставку на кости под всеми стаканами или назовите последнюю ставку враньём. Единицы — джокеры. Нажимайте влево и вправо, чтобы выбрать, сколько гоблинов играет. Вступите в группу или гильдию, чтобы играть с друзьями.",  -- 1488
         "Играют все, кто сел. Нажмите A, чтобы бросить кости первого раунда.",  -- 1489
         "Ждём, пока %s бросит кости.",  -- 1490
         "Бросаем с запечатанным числом каждого места.",  -- 1491
@@ -30106,7 +30106,7 @@ local TRANSLATIONS = {
         "Все остальные теряют по кости",  -- 1521
         "%s теряет кость",  -- 1522
         "%s выигрывает игру",  -- 1523
-        "открыть или закрыть «Кости Враля», на жетоны (никогда на золото): каждый бросает пять костей под стаканом и делает ставку на все кости сразу, единицы — джокеры, а ставку можно назвать враньём. Играйте против 1–4 гоблинов или откройте стол для группы; каждый игрок садится одним нажатием",  -- 1524
+        "открыть или закрыть «Кости Враля», на жетоны (никогда на золото): каждый бросает пять костей под стаканом и делает ставку на все кости сразу, единицы — джокеры, а ставку можно назвать враньём. Играйте против 1–4 гоблинов или откройте стол для группы или гильдии; каждый игрок садится одним нажатием",  -- 1524
         "Удар",  -- 1525
         "Защита",  -- 1526
         "Волчья стая",  -- 1527
@@ -30508,7 +30508,7 @@ local TRANSLATIONS = {
         "%d из %d угольков до карты «%s»",  -- 1923
         "+%d угольков",  -- 1924
         "Новая карта: %s",  -- 1925
-        "Вступите в группу, чтобы сыграть с другом.",  -- 1926
+        "Вступите в группу или гильдию, чтобы сыграть с другом.",  -- 1926
         "%s — сыграть с мишенью-манекеном.",  -- 1927
         "%s — открыть стол.",  -- 1928
         "Открытых столов нет.",  -- 1929
@@ -30541,7 +30541,7 @@ local TRANSLATIONS = {
         "Угольки: %d",  -- 1956
         "Продолжить",  -- 1957
         "Выбрать карту",  -- 1958
-        "открыть или закрыть Tinderbox, карточную игру: двое игроков, у каждого колода от десяти до двадцати карт и карты, взятые на драфте, по очереди разрушают крепость соперника. Играйте с мишенью-манекеном или откройте стол для группы. Карты существ вы получаете, побеждая существ, как их считает ваш Полевой справочник",  -- 1959
+        "открыть или закрыть Tinderbox, карточную игру: двое игроков, у каждого колода от десяти до двадцати карт и карты, взятые на драфте, по очереди разрушают крепость соперника. Играйте с мишенью-манекеном или откройте стол для группы или гильдии. Карты существ вы получаете, побеждая существ, как их считает ваш Полевой справочник",  -- 1959
         "Сверху",  -- 1960
         "Снизу",  -- 1961
         "С",  -- 1962
@@ -31137,10 +31137,10 @@ local TRANSLATIONS = {
         "рядом",  -- 2552
         "Ещё не сыграно",  -- 2553
         "Побед: %d, поражений: %d",  -- 2554
-        "Против NPC-игроков или вашей группы",  -- 2555
+        "Против NPC-игроков или друзей",  -- 2555
         "Жетонов: %d, долг гоблину: %d",  -- 2556
         "Жетонов: %d, долга гоблину нет",  -- 2557
-        "Против гоблинов или группы",  -- 2558
+        "Против гоблинов или друзей",  -- 2558
         "Жетонов: %d, выиграно игр: %d из %d",  -- 2559
         "Ваш рекорд: раундов %d",  -- 2560
         "Рекордов на доске: %d",  -- 2561
@@ -31154,15 +31154,15 @@ local TRANSLATIONS = {
         "Получено карт существ: %d.",  -- 2569
         "%s против %s, ходов: %d",  -- 2570
         "мишень-манекен",  -- 2571
-        "Пять общих карт, на жетоны, никогда на золото: против 1–4 NPC-игроков или за столом вашей группы.",  -- 2572
+        "Пять общих карт, на жетоны, никогда на золото: против 1–4 NPC-игроков или за столом с вашей группой или гильдией.",  -- 2572
         "Жетонов: %d (больше всего было: %d). Долг гоблину: %d.",  -- 2573
         "Ваша фракция выплачивает долг, пока вы не садитесь за стол: весь за месяц.",  -- 2574
         "Жетонов: %d (больше всего было: %d). Долга гоблину нет.",  -- 2575
         "Выиграно партий: %d из %d.",  -- 2576
-        "Против гоблина, на жетоны, никогда на золото: опустошите его кошель, чтобы выиграть партию. В одиночку или за столом вашей группы.",  -- 2577
+        "Против гоблина, на жетоны, никогда на золото: опустошите его кошель, чтобы выиграть партию. В одиночку или за столом с вашей группой или гильдией.",  -- 2577
         "Достижения: %d из %d",  -- 2578
         "Жетонов: %d (больше всего было: %d). Выиграно игр: %d из %d.",  -- 2579
-        "По пять костей под стаканом, единицы — за любое число, на жетоны, никогда на золото: против 1–4 гоблинов или за столом вашей группы.",  -- 2580
+        "По пять костей под стаканом, единицы — за любое число, на жетоны, никогда на золото: против 1–4 гоблинов или за столом с вашей группой или гильдией.",  -- 2580
         "Забегов пока нет. Играйте в игру в полёте во время полёта.",  -- 2581
         "Ваш: раундов %d, %s",  -- 2582
         "Ваша лучшая бомбардировка: %d золота, разрушено %d из %d.",  -- 2583
@@ -31170,10 +31170,10 @@ local TRANSLATIONS = {
         "Рекордов пока нет. Лучшие уловы вашей гильдии появятся здесь, когда придут.",  -- 2585
         "%s: %s, %.1f фунта",  -- 2586
         "рыба",  -- 2587
-        "Нажмите A, чтобы открыть игру. Играйте с мишенью-манекеном или откройте стол для группы. Карты существ вы получаете, побеждая существ, как их считает ваш Полевой справочник.",  -- 2588
-        "Нажмите A, чтобы открыть игру. Играйте против NPC-игроков или откройте стол для группы.",  -- 2589
+        "Нажмите A, чтобы открыть игру. Играйте с мишенью-манекеном или откройте стол для группы или гильдии. Карты существ вы получаете, побеждая существ, как их считает ваш Полевой справочник.",  -- 2588
+        "Нажмите A, чтобы открыть игру. Играйте против NPC-игроков или откройте стол для группы или гильдии.",  -- 2589
         "Нажмите A, чтобы открыть игру. Сдаёт всегда гоблин, и он играет, чтобы обыграть вас. Возьмите урок, чтобы научиться вести счёт.",  -- 2590
-        "Нажмите A, чтобы открыть игру. Играйте против гоблинов или откройте стол для группы.",  -- 2591
+        "Нажмите A, чтобы открыть игру. Играйте против гоблинов или откройте стол для группы или гильдии.",  -- 2591
         "Играйте в игру в полёте во время полёта. Лучшие забеги ваших согильдийцев появляются, пока они летают.",  -- 2592
         "Ваш лучший улов каждого вида отправляется в гильдию, а их уловы — вам. Остальное — на странице «Рыба».",  -- 2593
         "HUD %s, услышан через: %s, %s",  -- 2594
@@ -32746,7 +32746,7 @@ local TRANSLATIONS = {
         "飞行小游戏：音效",  -- 79
         "飞行小游戏中使用游戏的音效：用网抓住骑手时是金币声，网击中目标却没能击落时是陷阱合上的声音，过关时是一声钟响，被击落时是一声闷响，航程结束时是一小段号角。它们按你的音效音量播放",  -- 80
         "卡牌游戏",  -- 81
-        "五牌争吵、地精二十二、吹牛者的骨骰和 Tinderbox，只用代币，从不用金币：/cchud squabble、/cchud twentytwo、/cchud bones 和 /cchud tinderbox（或它们的按键绑定）。独自一人时，可以和 NPC 玩家玩五牌争吵、和地精玩地精二十二、和地精们玩吹牛者的骨骰、和靶子假人玩 Tinderbox；也可以为队伍开一张牌桌，每位玩家按一下即可入座。在队伍牌桌上，牌由密封的数字洗出，游戏结束时每位玩家的 HUD 都会核对",  -- 82
+        "五牌争吵、地精二十二、吹牛者的骨骰和 Tinderbox，只用代币，从不用金币：/cchud squabble、/cchud twentytwo、/cchud bones 和 /cchud tinderbox（或它们的按键绑定）。独自一人时，可以和 NPC 玩家玩五牌争吵、和地精玩地精二十二、和地精们玩吹牛者的骨骰、和靶子假人玩 Tinderbox；也可以为队伍或公会开一张牌桌，每位玩家按一下即可入座。在多人牌桌上，牌由密封的数字洗出，游戏结束时每位玩家的 HUD 都会核对",  -- 82
         "纸牌游戏：音效",  -- 83
         "牌桌上使用游戏的声音：发牌或出牌时的沙沙声，代币投入时的硬币声，在队伍牌桌上轮到你时的滴答声，赢了的清脆钟声，输了的低沉闷响。它们按你的音效音量播放",  -- 84
         "地下城地图",  -- 85
@@ -33985,7 +33985,7 @@ local TRANSLATIONS = {
         "高牌：%s",  -- 1318
         "五牌争吵牌桌轮到你了。",  -- 1319
         "第%d手的牌与牌桌封存的数字不符。发牌者的HUD改动了牌。",  -- 1320
-        "%s 为你的队伍开了一张五牌争吵牌桌。打开五牌争吵（/cchud squabble）即可入座。",  -- 1321
+        "%s 开了一张五牌争吵牌桌。打开五牌争吵（/cchud squabble）即可入座。",  -- 1321
         "和 1 名 NPC 玩家对局",  -- 1322
         "和 %d 名 NPC 玩家对局",  -- 1323
         "开一张桌",  -- 1324
@@ -34017,11 +34017,11 @@ local TRANSLATIONS = {
         "轮到你：要接 %d，%d 秒",  -- 1350
         "轮到你：%d 秒",  -- 1351
         "轮到%s，%d 秒",  -- 1352
-        "和 NPC 玩家围着五张公共牌争吵，只用代币。按左右选择几人与你同桌。加入队伍即可和朋友一起玩。",  -- 1353
-        "你的队伍里没有开着的牌桌。按A开一张；队伍会收到通知，每人按一下就能入座。",  -- 1354
+        "和 NPC 玩家围着五张公共牌争吵，只用代币。按左右选择几人与你同桌。加入队伍或公会即可和朋友一起玩。",  -- 1353
+        "没有开着的牌桌。按A为队伍开一张；不在队伍里时则为公会开一张。每人按一下就能入座。",  -- 1354
         "%s的牌桌：%s。按A入座。",  -- 1355
         "入座的人都会参加。按A发第一手牌。",  -- 1356
-        "等待队友入座。",  -- 1357
+        "等待玩家入座。",  -- 1357
         "等待%s发牌。",  -- 1358
         "正在用每个座位封存的数字洗牌。",  -- 1359
         "%s拿到了所有代币。",  -- 1360
@@ -34041,7 +34041,7 @@ local TRANSLATIONS = {
         "金额",  -- 1374
         "上下：增减 %d；左右：增减 %d",  -- 1375
         "NPC 玩家人数",  -- 1376
-        "打开或关闭五牌争吵牌桌：围着五张公共牌争吵，只用代币（从不用金币），对手是 1 到 4 名 NPC 玩家，或者你的队伍。开桌后会通知你的队伍；每位玩家按一下即可入座",  -- 1377
+        "打开或关闭五牌争吵牌桌：围着五张公共牌争吵，只用代币（从不用金币），对手是 1 到 4 名 NPC 玩家，或者你的队伍或公会。开桌后会通知他们；每位玩家按一下即可入座",  -- 1377
         "部落替你向地精还了 %d 的欠债。",  -- 1378
         "联盟替你向地精还了 %d 的欠债。",  -- 1379
         "朋友们替你向地精还了 %d 的欠债。",  -- 1380
@@ -34101,7 +34101,7 @@ local TRANSLATIONS = {
         "平局",  -- 1434
         "输",  -- 1435
         "爆牌",  -- 1436
-        "%s 为你的队伍开了一张地精二十二牌桌。打开地精二十二（/cchud twentytwo）即可入座。",  -- 1437
+        "%s 开了一张地精二十二牌桌。打开地精二十二（/cchud twentytwo）即可入座。",  -- 1437
         "地精二十二牌桌轮到你了。",  -- 1438
         "第%d个牌袋的牌与牌桌封存的数字不符。发牌者的HUD改动了牌。",  -- 1439
         "正在入座…",  -- 1440
@@ -34131,10 +34131,10 @@ local TRANSLATIONS = {
         "地精赢下这一局",  -- 1464
         "你输了 %d",  -- 1465
         "平局",  -- 1466
-        "打开或关闭对地精的地精二十二，只用代币（绝不用金币）：地精发牌，一心要赢你，天然牌赔 3 比 2。掏空地精的钱袋就赢下这一局；有时会有 NPC 玩家同桌，也可以为队伍开一张牌桌（X）。教练会教你记数。只保存你自己的代币",  -- 1467
+        "打开或关闭对地精的地精二十二，只用代币（绝不用金币）：地精发牌，一心要赢你，天然牌赔 3 比 2。掏空地精的钱袋就赢下这一局；有时会有 NPC 玩家同桌，也可以为队伍或公会开一张牌桌（X）。教练会教你记数。只保存你自己的代币",  -- 1467
         "吹牛者的骨骰牌桌轮到你了。",  -- 1468
         "第%d轮的骨骰与牌桌封存的数字不符。桌主的HUD改动了骨骰。",  -- 1469
-        "%s 为你的队伍开了一张吹牛者的骨骰牌桌。打开吹牛者的骨骰（/cchud bones）即可入座。",  -- 1470
+        "%s 开了一张吹牛者的骨骰牌桌。打开吹牛者的骨骰（/cchud bones）即可入座。",  -- 1470
         "代币用光了：你得到一摞新的 %d 代币。",  -- 1471
         "和 1 个地精对局",  -- 1472
         "和 %d 个地精对局",  -- 1473
@@ -34152,7 +34152,7 @@ local TRANSLATIONS = {
         "第 %d 轮",  -- 1485
         "对手是地精",  -- 1486
         "%s的牌桌",  -- 1487
-        "对所有骰盅下的骨骰出价，或者说上一个出价是吹牛。一点是百搭。按左右选择有几个地精参加。加入队伍即可和朋友一起玩。",  -- 1488
+        "对所有骰盅下的骨骰出价，或者说上一个出价是吹牛。一点是百搭。按左右选择有几个地精参加。加入队伍或公会即可和朋友一起玩。",  -- 1488
         "入座的人都会参加。按A掷第一轮。",  -- 1489
         "等待%s掷骰。",  -- 1490
         "正在用每个座位封存的数字掷骰。",  -- 1491
@@ -34188,7 +34188,7 @@ local TRANSLATIONS = {
         "其他人各失去一颗骨骰",  -- 1521
         "%s 失去一颗骨骰",  -- 1522
         "%s 赢下这一局",  -- 1523
-        "打开或关闭吹牛者的骨骰，只用代币（绝不用金币）：每人在骰盅下掷五颗骨骰，对所有骨骰一起出价，一点是百搭，出价可以被说成吹牛。和 1 到 4 个地精对局，或为队伍开一张牌桌；每位玩家按一下即可入座",  -- 1524
+        "打开或关闭吹牛者的骨骰，只用代币（绝不用金币）：每人在骰盅下掷五颗骨骰，对所有骨骰一起出价，一点是百搭，出价可以被说成吹牛。和 1 到 4 个地精对局，或为队伍或公会开一张牌桌；每位玩家按一下即可入座",  -- 1524
         "打击",  -- 1525
         "防御",  -- 1526
         "狼群",  -- 1527
@@ -34590,7 +34590,7 @@ local TRANSLATIONS = {
         "余烬 %d/%d：下一张是%s",  -- 1923
         "余烬 +%d",  -- 1924
         "新卡牌：%s",  -- 1925
-        "加入队伍才能和朋友对战。",  -- 1926
+        "加入队伍或公会才能和朋友对战。",  -- 1926
         "按%s与靶子假人对战。",  -- 1927
         "按%s开一桌。",  -- 1928
         "没有开着的牌桌。",  -- 1929
@@ -34623,7 +34623,7 @@ local TRANSLATIONS = {
         "余烬 %d",  -- 1956
         "继续",  -- 1957
         "选择卡牌",  -- 1958
-        "打开或关闭 Tinderbox 卡牌游戏：两名玩家各带一副十到二十张的牌组，外加轮抽中拿到的牌，轮流出手，攻陷对方的要塞。可以和靶子假人对战，或为队伍开一张牌桌。生物卡牌靠击败生物获得，按你的野外图鉴的记录计算",  -- 1959
+        "打开或关闭 Tinderbox 卡牌游戏：两名玩家各带一副十到二十张的牌组，外加轮抽中拿到的牌，轮流出手，攻陷对方的要塞。可以和靶子假人对战，或为队伍或公会开一张牌桌。生物卡牌靠击败生物获得，按你的野外图鉴的记录计算",  -- 1959
         "顶部",  -- 1960
         "底部",  -- 1961
         "北",  -- 1962
@@ -35219,10 +35219,10 @@ local TRANSLATIONS = {
         "附近",  -- 2552
         "尚未玩过",  -- 2553
         "胜 %d，负 %d",  -- 2554
-        "对战 NPC 玩家或你的队伍",  -- 2555
+        "对战 NPC 玩家或朋友",  -- 2555
         "代币 %d，欠地精 %d",  -- 2556
         "代币 %d，不欠地精",  -- 2557
-        "对手是地精，或你的队伍",  -- 2558
+        "对手是地精或朋友",  -- 2558
         "代币 %d，赢了 %d 局，共 %d 局",  -- 2559
         "你的最佳：%d 轮",  -- 2560
         "榜上记录：%d",  -- 2561
@@ -35236,15 +35236,15 @@ local TRANSLATIONS = {
         "已获得生物卡牌：%d。",  -- 2569
         "%s，对手 %s，%d 回合",  -- 2570
         "靶子假人",  -- 2571
-        "五张公共牌，只用代币，从不用金币：对手是 1 到 4 名 NPC 玩家，或在队伍的牌桌上。",  -- 2572
+        "五张公共牌，只用代币，从不用金币：对手是 1 到 4 名 NPC 玩家，或在与队伍或公会同开的牌桌上。",  -- 2572
         "代币 %d（最多时持有：%d）。欠地精：%d。",  -- 2573
         "你不上牌桌的时候，你的阵营会替你还债：一个月还清。",  -- 2574
         "代币 %d（最多时持有：%d）。不欠地精。",  -- 2575
         "赢下的局数：%d / %d。",  -- 2576
-        "对手是地精，只用代币，从不用金币：掏空它的钱袋就赢下这一局。独自一人，或在队伍的牌桌上。",  -- 2577
+        "对手是地精，只用代币，从不用金币：掏空它的钱袋就赢下这一局。独自一人，或在与队伍或公会同开的牌桌上。",  -- 2577
         "成就：%d / %d",  -- 2578
         "代币 %d（最多时持有：%d）。赢了 %d 局，共 %d 局。",  -- 2579
-        "每人一只杯子下扣着五颗骨骰，一点是万能点，只用代币，从不用金币：对手是 1 到 4 名地精，或在队伍的牌桌上。",  -- 2580
+        "每人一只杯子下扣着五颗骨骰，一点是万能点，只用代币，从不用金币：对手是 1 到 4 名地精，或在与队伍或公会同开的牌桌上。",  -- 2580
         "暂无记录。在飞行途中玩飞行游戏吧。",  -- 2581
         "你的：%d 轮，%s",  -- 2582
         "你的最佳轰炸：%d 金币，摧毁 %d / %d。",  -- 2583
@@ -35252,10 +35252,10 @@ local TRANSLATIONS = {
         "暂无记录。你公会成员的最佳渔获一到就会显示在这里。",  -- 2585
         "%s：%s，%.1f 磅",  -- 2586
         "一条鱼",  -- 2587
-        "按 A 打开。与靶子假人对战，或为队伍开一张桌。按你的野外图鉴统计击败生物，即可获得生物卡牌。",  -- 2588
-        "按 A 打开。对战 NPC 玩家，或为队伍开一张桌。",  -- 2589
+        "按 A 打开。与靶子假人对战，或为队伍或公会开一张桌。按你的野外图鉴统计击败生物，即可获得生物卡牌。",  -- 2588
+        "按 A 打开。对战 NPC 玩家，或为队伍或公会开一张桌。",  -- 2589
         "按 A 打开。总是地精发牌，一心要赢你。上一堂课，学会记数。",  -- 2590
-        "按 A 打开。和地精对局，或为队伍开一张牌桌。",  -- 2591
+        "按 A 打开。和地精对局，或为队伍或公会开一张牌桌。",  -- 2591
         "在飞行途中玩飞行游戏。公会成员飞行时，他们的最佳记录会显示出来。",  -- 2592
         "你每种鱼的最佳渔获会发给公会，他们的也会发给你。其余内容在鱼页面上。",  -- 2593
         "HUD %s，经由%s听到，%s",  -- 2594
@@ -36828,7 +36828,7 @@ local TRANSLATIONS = {
         "飛行小遊戲：音效",  -- 79
         "飛行小遊戲中的遊戲音效：用網抓住騎手時是金幣聲，網擊中目標卻沒能擊落時是陷阱合上的聲音，過關時是一聲鐘響，被擊落時是一聲悶響，航程結束時是一小段號角。依你的「音效」音量播放",  -- 80
         "卡牌遊戲",  -- 81
-        "五牌爭吵、地精二十二、吹牛王的骨骰和 Tinderbox，只用代幣，從不用金幣：/cchud squabble、/cchud twentytwo、/cchud bones 和 /cchud tinderbox（或它們的按鍵綁定）。獨自一人時，可以和 NPC 玩家玩五牌爭吵、和地精玩地精二十二、和地精們玩吹牛王的骨骰、和靶子假人玩 Tinderbox；也可以為隊伍開一張牌桌，每位玩家按一下即可入座。在隊伍牌桌上，牌依密封的數字洗牌，遊戲結束時每位玩家的 HUD 都會核對",  -- 82
+        "五牌爭吵、地精二十二、吹牛王的骨骰和 Tinderbox，只用代幣，從不用金幣：/cchud squabble、/cchud twentytwo、/cchud bones 和 /cchud tinderbox（或它們的按鍵綁定）。獨自一人時，可以和 NPC 玩家玩五牌爭吵、和地精玩地精二十二、和地精們玩吹牛王的骨骰、和靶子假人玩 Tinderbox；也可以為隊伍或公會開一張牌桌，每位玩家按一下即可入座。在多人牌桌上，牌依密封的數字洗牌，遊戲結束時每位玩家的 HUD 都會核對",  -- 82
         "紙牌遊戲：音效",  -- 83
         "牌桌上的遊戲音效：發牌或出牌時的沙沙聲，代幣投入時的硬幣聲，在隊伍牌桌上輪到你時的滴答聲，贏了的清脆鐘聲，輸了的低沉悶響。依你的「音效」音量播放",  -- 84
         "地城地圖",  -- 85
@@ -38067,7 +38067,7 @@ local TRANSLATIONS = {
         "高牌：%s",  -- 1318
         "五牌爭吵牌桌輪到你了。",  -- 1319
         "第%d手的牌與牌桌封存的數字不符。發牌者的HUD改動了牌。",  -- 1320
-        "%s 為你的隊伍開了一張五牌爭吵牌桌。打開五牌爭吵（/cchud squabble）即可入座。",  -- 1321
+        "%s 開了一張五牌爭吵牌桌。打開五牌爭吵（/cchud squabble）即可入座。",  -- 1321
         "和 1 名 NPC 玩家對局",  -- 1322
         "和 %d 名 NPC 玩家對局",  -- 1323
         "開一張桌",  -- 1324
@@ -38099,11 +38099,11 @@ local TRANSLATIONS = {
         "輪到你：要接 %d，%d 秒",  -- 1350
         "輪到你：%d 秒",  -- 1351
         "輪到%s，%d 秒",  -- 1352
-        "和 NPC 玩家圍著五張公共牌爭吵，只用代幣。按左右選擇幾人與你同桌。加入隊伍即可和朋友一起玩。",  -- 1353
-        "你的隊伍裡沒有開著的牌桌。按A開一張；隊伍會收到通知，每人按一下就能入座。",  -- 1354
+        "和 NPC 玩家圍著五張公共牌爭吵，只用代幣。按左右選擇幾人與你同桌。加入隊伍或公會即可和朋友一起玩。",  -- 1353
+        "沒有開著的牌桌。按A為隊伍開一張；不在隊伍裡時則為公會開一張。每人按一下就能入座。",  -- 1354
         "%s的牌桌：%s。按A入座。",  -- 1355
         "入座的人都會參加。按A發第一手牌。",  -- 1356
-        "等待隊友入座。",  -- 1357
+        "等待玩家入座。",  -- 1357
         "等待%s發牌。",  -- 1358
         "正在用每個座位封存的數字洗牌。",  -- 1359
         "%s拿到了所有代幣。",  -- 1360
@@ -38123,7 +38123,7 @@ local TRANSLATIONS = {
         "金額",  -- 1374
         "上下：增減 %d；左右：增減 %d",  -- 1375
         "NPC 玩家人數",  -- 1376
-        "打開或關閉五牌爭吵牌桌：圍著五張公共牌爭吵，只用代幣（從不用金幣），對手是 1 到 4 名 NPC 玩家，或者你的隊伍。開桌後會通知你的隊伍；每位玩家按一下即可入座",  -- 1377
+        "打開或關閉五牌爭吵牌桌：圍著五張公共牌爭吵，只用代幣（從不用金幣），對手是 1 到 4 名 NPC 玩家，或者你的隊伍或公會。開桌後會通知他們；每位玩家按一下即可入座",  -- 1377
         "部落替你向地精還了 %d 的欠債。",  -- 1378
         "聯盟替你向地精還了 %d 的欠債。",  -- 1379
         "朋友們替你向地精還了 %d 的欠債。",  -- 1380
@@ -38183,7 +38183,7 @@ local TRANSLATIONS = {
         "平手",  -- 1434
         "輸",  -- 1435
         "爆牌",  -- 1436
-        "%s 為你的隊伍開了一張地精二十二牌桌。打開地精二十二（/cchud twentytwo）即可入座。",  -- 1437
+        "%s 開了一張地精二十二牌桌。打開地精二十二（/cchud twentytwo）即可入座。",  -- 1437
         "地精二十二牌桌輪到你了。",  -- 1438
         "第%d個牌袋的牌與牌桌封存的數字不符。發牌者的HUD改動了牌。",  -- 1439
         "正在入座…",  -- 1440
@@ -38213,10 +38213,10 @@ local TRANSLATIONS = {
         "地精贏下這一局",  -- 1464
         "你輸了 %d",  -- 1465
         "平手",  -- 1466
-        "打開或關閉對地精的地精二十二，只用代幣（絕不用金幣）：地精發牌，一心要贏你，天然牌賠 3 比 2。掏空地精的錢袋就贏下這一局；有時會有 NPC 玩家同桌，也可以為隊伍開一張牌桌（X）。教練會教你記數。只儲存你的代幣",  -- 1467
+        "打開或關閉對地精的地精二十二，只用代幣（絕不用金幣）：地精發牌，一心要贏你，天然牌賠 3 比 2。掏空地精的錢袋就贏下這一局；有時會有 NPC 玩家同桌，也可以為隊伍或公會開一張牌桌（X）。教練會教你記數。只儲存你的代幣",  -- 1467
         "吹牛王的骨骰牌桌輪到你了。",  -- 1468
         "第%d輪的骨骰與牌桌封存的數字不符。桌主的HUD改動了骨骰。",  -- 1469
-        "%s 為你的隊伍開了一張吹牛王的骨骰牌桌。打開吹牛王的骨骰（/cchud bones）即可入座。",  -- 1470
+        "%s 開了一張吹牛王的骨骰牌桌。打開吹牛王的骨骰（/cchud bones）即可入座。",  -- 1470
         "代幣用光了：你獲得一疊新的 %d 代幣。",  -- 1471
         "和 1 個地精對局",  -- 1472
         "和 %d 個地精對局",  -- 1473
@@ -38234,7 +38234,7 @@ local TRANSLATIONS = {
         "第 %d 輪",  -- 1485
         "對手是地精",  -- 1486
         "%s的牌桌",  -- 1487
-        "對所有骰盅下的骨骰出價，或者說上一個出價是吹牛。一點是百搭。按左右選擇有幾個地精參加。加入隊伍即可和朋友一起玩。",  -- 1488
+        "對所有骰盅下的骨骰出價，或者說上一個出價是吹牛。一點是百搭。按左右選擇有幾個地精參加。加入隊伍或公會即可和朋友一起玩。",  -- 1488
         "入座的人都會參加。按A擲第一輪。",  -- 1489
         "等待%s擲骰。",  -- 1490
         "正在用每個座位封存的數字擲骰。",  -- 1491
@@ -38270,7 +38270,7 @@ local TRANSLATIONS = {
         "其他人各失去一顆骨骰",  -- 1521
         "%s 失去一顆骨骰",  -- 1522
         "%s 贏下這一局",  -- 1523
-        "打開或關閉吹牛王的骨骰，只用代幣（絕不用金幣）：每人在骰盅下擲五顆骨骰，對所有骨骰一起出價，一點是百搭，出價可以被說成吹牛。和 1 到 4 個地精對局，或為隊伍開一張牌桌；每位玩家按一下即可入座",  -- 1524
+        "打開或關閉吹牛王的骨骰，只用代幣（絕不用金幣）：每人在骰盅下擲五顆骨骰，對所有骨骰一起出價，一點是百搭，出價可以被說成吹牛。和 1 到 4 個地精對局，或為隊伍或公會開一張牌桌；每位玩家按一下即可入座",  -- 1524
         "打擊",  -- 1525
         "防禦",  -- 1526
         "狼群",  -- 1527
@@ -38672,7 +38672,7 @@ local TRANSLATIONS = {
         "餘燼 %d/%d：下一張是%s",  -- 1923
         "餘燼 +%d",  -- 1924
         "新卡牌：%s",  -- 1925
-        "加入隊伍才能和朋友對戰。",  -- 1926
+        "加入隊伍或公會才能和朋友對戰。",  -- 1926
         "按%s與靶子假人對戰。",  -- 1927
         "按%s開一桌。",  -- 1928
         "沒有開著的牌桌。",  -- 1929
@@ -38705,7 +38705,7 @@ local TRANSLATIONS = {
         "餘燼 %d",  -- 1956
         "繼續",  -- 1957
         "選擇卡牌",  -- 1958
-        "打開或關閉 Tinderbox 卡牌遊戲：兩名玩家各帶一副十到二十張的牌組，外加輪抽中拿到的牌，輪流出手，攻陷對方的要塞。可以和靶子假人對戰，或為隊伍開一張牌桌。生物卡牌靠擊敗生物獲得，依你的野外圖鑑的記錄計算",  -- 1959
+        "打開或關閉 Tinderbox 卡牌遊戲：兩名玩家各帶一副十到二十張的牌組，外加輪抽中拿到的牌，輪流出手，攻陷對方的要塞。可以和靶子假人對戰，或為隊伍或公會開一張牌桌。生物卡牌靠擊敗生物獲得，依你的野外圖鑑的記錄計算",  -- 1959
         "頂部",  -- 1960
         "底部",  -- 1961
         "北",  -- 1962
@@ -39301,10 +39301,10 @@ local TRANSLATIONS = {
         "附近",  -- 2552
         "尚未玩過",  -- 2553
         "勝 %d，負 %d",  -- 2554
-        "對戰 NPC 玩家或你的隊伍",  -- 2555
+        "對戰 NPC 玩家或朋友",  -- 2555
         "代幣 %d，欠地精 %d",  -- 2556
         "代幣 %d，不欠地精",  -- 2557
-        "對手是地精，或你的隊伍",  -- 2558
+        "對手是地精或朋友",  -- 2558
         "代幣 %d，贏了 %d 局，共 %d 局",  -- 2559
         "你的最佳：%d 輪",  -- 2560
         "榜上紀錄：%d",  -- 2561
@@ -39318,15 +39318,15 @@ local TRANSLATIONS = {
         "已獲得生物卡牌：%d。",  -- 2569
         "%s，對手 %s，%d 回合",  -- 2570
         "靶子假人",  -- 2571
-        "五張公共牌，只用代幣，從不用金幣：對手是 1 到 4 名 NPC 玩家，或在隊伍的牌桌上。",  -- 2572
+        "五張公共牌，只用代幣，從不用金幣：對手是 1 到 4 名 NPC 玩家，或在與隊伍或公會同開的牌桌上。",  -- 2572
         "代幣 %d（最多時持有：%d）。欠地精：%d。",  -- 2573
         "你不上牌桌的時候，你的陣營會替你還債：一個月還清。",  -- 2574
         "代幣 %d（最多時持有：%d）。不欠地精。",  -- 2575
         "贏下的局數：%d / %d。",  -- 2576
-        "對手是地精，只用代幣，從不用金幣：掏空它的錢袋就贏下這一局。獨自一人，或在隊伍的牌桌上。",  -- 2577
+        "對手是地精，只用代幣，從不用金幣：掏空它的錢袋就贏下這一局。獨自一人，或在與隊伍或公會同開的牌桌上。",  -- 2577
         "成就：%d / %d",  -- 2578
         "代幣 %d（最多時持有：%d）。贏了 %d 局，共 %d 局。",  -- 2579
-        "每人一個杯子下扣著五顆骨骰，一點是萬用點，只用代幣，從不用金幣：對手是 1 到 4 名地精，或在隊伍的牌桌上。",  -- 2580
+        "每人一個杯子下扣著五顆骨骰，一點是萬用點，只用代幣，從不用金幣：對手是 1 到 4 名地精，或在與隊伍或公會同開的牌桌上。",  -- 2580
         "暫無紀錄。在飛行途中玩飛行遊戲。",  -- 2581
         "你的：%d 輪，%s",  -- 2582
         "你的最佳轟炸：%d 金幣，摧毀 %d / %d。",  -- 2583
@@ -39334,10 +39334,10 @@ local TRANSLATIONS = {
         "暫無紀錄。你公會成員的最佳漁獲一到就會顯示在這裡。",  -- 2585
         "%s：%s，%.1f 磅",  -- 2586
         "一條魚",  -- 2587
-        "按 A 開啟。與靶子假人對戰，或為隊伍開一張桌。依你的野外圖鑑統計擊敗生物，即可獲得生物卡牌。",  -- 2588
-        "按 A 開啟。對戰 NPC 玩家，或為隊伍開一張桌。",  -- 2589
+        "按 A 開啟。與靶子假人對戰，或為隊伍或公會開一張桌。依你的野外圖鑑統計擊敗生物，即可獲得生物卡牌。",  -- 2588
+        "按 A 開啟。對戰 NPC 玩家，或為隊伍或公會開一張桌。",  -- 2589
         "按 A 打開。總是地精發牌，一心要贏你。上一堂課，學會記數。",  -- 2590
-        "按 A 打開。和地精對局，或為隊伍開一張牌桌。",  -- 2591
+        "按 A 打開。和地精對局，或為隊伍或公會開一張牌桌。",  -- 2591
         "在飛行途中玩飛行遊戲。公會成員飛行時，他們的最佳紀錄會出現在這裡。",  -- 2592
         "你每種魚的最佳漁獲會傳給公會，他們的也會傳給你。其餘內容在魚頁面。",  -- 2593
         "HUD %s，經由%s聽到，%s",  -- 2594

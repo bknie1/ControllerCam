@@ -79,7 +79,7 @@ wie groß das Flugspiel in der Bildschirmmitte gezeichnet wird, in Prozent (100 
 Flugspiel: Klänge
 Klänge aus dem Spiel im Flugspiel: Münzen, wenn ein Reiter im Netz landet, eine zuschnappende Falle, wenn ein Netz etwas trifft, ohne es herunterzuholen, ein Glockenton, wenn eine Runde geschafft ist, ein dumpfer Ton, wenn du abgeschossen wirst, und ein kleiner Tusch am Ende des Flugs. Sie spielen in deiner Lautstärke für Soundeffekte
 Kartenspiele
-Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels
+Fünf-Karten-Zank, Goblin-Zweiundzwanzig, Flunkerknochen und Tinderbox, um Marken, nie um Gold: /cchud squabble, /cchud twentytwo, /cchud bones und /cchud tinderbox (oder ihre Tastenbelegungen). Allein spielst du Fünf-Karten-Zank gegen NSC-Spieler, Goblin-Zweiundzwanzig gegen einen Goblin, Flunkerknochen gegen Goblins und Tinderbox gegen die Zielattrappe; oder eröffne einen Tisch für deine Gruppe oder Gilde, und jeder setzt sich mit einem Tastendruck dazu. Am Gruppentisch werden die Karten nach versiegelten Zahlen gemischt, und das HUD jedes Spielers prüft sie am Ende des Spiels
 Kartenspiele: Klänge
 Geräusche aus dem Spiel an den Kartentischen: ein Rascheln, wenn Karten gegeben oder gespielt werden, Münzen, wenn Marken eingeworfen werden, ein Ticken, wenn du am Gruppentisch dran bist, ein Glockenton bei einem Sieg und ein dumpfer Ton bei einer Niederlage. Sie laufen in deiner Lautstärke für Soundeffekte
 Dungeonkarten
@@ -1318,7 +1318,7 @@ Paar: %s
 Höchste Karte: %s
 Du bist am Fünf-Karten-Zank-Tisch an der Reihe.
 Die Karten von Hand %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.
-%s hat einen Fünf-Karten-Zank-Tisch für deine Gruppe eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.
+%s hat einen Fünf-Karten-Zank-Tisch eröffnet. Öffne Fünf-Karten-Zank (/cchud squabble), um dich zu setzen.
 Gegen einen NSC-Spieler spielen
 Gegen %d NSC-Spieler spielen
 Tisch eröffnen
@@ -1350,11 +1350,11 @@ Du bist dran
 Du bist dran: %d zum Mitgehen, %d s
 Du bist dran: %d s
 %s ist dran, %d s
-Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe bei, um mit Freunden zu spielen.
-In deiner Gruppe ist kein Tisch offen. Drücke A, um einen zu eröffnen; deine Gruppe erfährt davon, und jeder setzt sich mit einem Tastendruck dazu.
+Zanke um fünf gemeinsame Karten gegen NSC-Spieler, um Marken. Drücke links und rechts, um zu wählen, wie viele mit dir am Tisch sitzen. Tritt einer Gruppe oder Gilde bei, um mit Freunden zu spielen.
+Kein Tisch ist offen. Drücke A, um einen für deine Gruppe zu eröffnen, oder für deine Gilde, wenn du in keiner Gruppe bist. Jeder setzt sich mit einem Tastendruck dazu.
 Tisch von %s: %s. Drücke A, um dich dazuzusetzen.
 Wer sitzt, spielt mit. Drücke A, um die erste Hand zu geben.
-Warte darauf, dass sich deine Gruppe setzt.
+Warte darauf, dass sich Spieler setzen.
 Warte darauf, dass %s gibt.
 Gemischt mit der versiegelten Zahl jedes Platzes.
 %s hat alle Marken.
@@ -1374,7 +1374,7 @@ Du gewinnst %d
 Betrag
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
-Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
+Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe oder Gilde. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
 Die Horde hat %d deiner Schulden beim Goblin bezahlt.
 Die Allianz hat %d deiner Schulden beim Goblin bezahlt.
 Deine Freunde haben %d deiner Schulden beim Goblin bezahlt.
@@ -1434,7 +1434,7 @@ Gewinnt
 Remis
 Verliert
 Über 21
-%s hat einen Goblin-Zweiundzwanzig-Tisch für deine Gruppe eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.
+%s hat einen Goblin-Zweiundzwanzig-Tisch eröffnet. Öffne Goblin-Zweiundzwanzig (/cchud twentytwo), um dich zu setzen.
 Du bist am Goblin-Zweiundzwanzig-Tisch an der Reihe.
 Die Karten von Sack %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gebers hat sie verändert.
 Du setzt dich…
@@ -1464,10 +1464,10 @@ Du hast den Beutel des Goblins geleert!
 Der Goblin gewinnt die Partie
 Du verlierst %d
 Ein Remis
-Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken werden gespeichert
+Goblin-Zweiundzwanzig gegen den Goblin öffnen oder schließen, um Marken (nie Gold): Ein Goblin gibt und spielt, um dich zu schlagen, und ein Volltreffer zahlt 3 zu 2. Leere den Beutel des Goblins, um die Partie zu gewinnen; ab und zu setzen sich NSC-Spieler dazu, oder eröffne einen Tisch für deine Gruppe oder Gilde (X). Der Trainer bringt dir bei, die Zählung zu führen. Nur deine Marken werden gespeichert
 Du bist am Flunkerknochen-Tisch an der Reihe.
 Die Knochen von Runde %d passen nicht zu den versiegelten Zahlen des Tischs. Das HUD des Gastgebers hat sie verändert.
-%s hat einen Flunkerknochen-Tisch für deine Gruppe eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.
+%s hat einen Flunkerknochen-Tisch eröffnet. Öffne Flunkerknochen (/cchud bones), um dich zu setzen.
 Keine Marken mehr: Du bekommst einen neuen Stapel von %d.
 Gegen einen Goblin spielen
 Gegen %d Goblins spielen
@@ -1485,7 +1485,7 @@ Flunkerknochen
 Runde %d
 Gegen Goblins
 Tisch von %s
-Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe bei, um mit deinen Freunden zu spielen.
+Biete auf die Knochen unter allen Bechern oder nenne das letzte Gebot geflunkert. Einsen sind Joker. Drücke links und rechts, um zu wählen, wie viele Goblins mitspielen. Tritt einer Gruppe oder Gilde bei, um mit deinen Freunden zu spielen.
 Wer sitzt, spielt mit. Drücke A, um die erste Runde zu werfen.
 Warte darauf, dass %s wirft.
 Geworfen wird mit der versiegelten Zahl jedes Platzes.
@@ -1521,7 +1521,7 @@ Du verlierst einen Knochen
 Alle anderen verlieren einen Knochen
 %s verliert einen Knochen
 %s gewinnt das Spiel
-Flunkerknochen öffnen oder schließen, um Marken (nie Gold): Alle werfen fünf Knochen unter einem Becher und bieten auf alle zusammen, Einsen sind Joker, und ein Gebot kann geflunkert genannt werden. Spiele gegen 1 bis 4 Goblins oder eröffne einen Tisch für deine Gruppe; jeder Spieler setzt sich mit einem Tastendruck
+Flunkerknochen öffnen oder schließen, um Marken (nie Gold): Alle werfen fünf Knochen unter einem Becher und bieten auf alle zusammen, Einsen sind Joker, und ein Gebot kann geflunkert genannt werden. Spiele gegen 1 bis 4 Goblins oder eröffne einen Tisch für deine Gruppe oder Gilde; jeder Spieler setzt sich mit einem Tastendruck
 Schlag
 Abwehr
 Wolfsrudel
@@ -1923,7 +1923,7 @@ Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spiel
 %d von %d Glut für %s
 +%d Glut
 Neue Karte: %s
-Tritt einer Gruppe bei, um gegen Freunde zu spielen.
+Tritt einer Gruppe oder Gilde bei, um gegen Freunde zu spielen.
 %s: gegen die Zielattrappe spielen.
 %s öffnet einen.
 Kein Tisch offen.
@@ -1956,7 +1956,7 @@ Im Draft
 Glut %d
 Weiter
 Karte wählen
-Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
+Tinderbox öffnen oder schließen, das Kartenspiel: Zwei Spieler, jeder mit einem Deck aus zehn bis zwanzig Karten und den Karten, die er in einem Draft genommen hat, bringen abwechselnd die Festung des anderen zu Fall. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe oder Gilde. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt
 Oben
 Unten
 N
@@ -2552,10 +2552,10 @@ ein Flüstern
 in der Nähe
 Noch nicht gespielt
 %d gewonnen, %d verloren
-Gegen NSC-Spieler oder deine Gruppe
+Gegen NSC-Spieler oder Freunde
 Marken %d, Schulden beim Goblin %d
 Marken %d, keine Schulden beim Goblin
-Gegen Goblins oder deine Gruppe
+Gegen Goblins oder Freunde
 Marken %d, gewonnene Spiele %d von %d
 Dein Bestes: %d Runden
 Einträge auf der Liste: %d
@@ -2569,15 +2569,15 @@ Verdiente Kreaturenkarten: %d von %d.
 Verdiente Kreaturenkarten: %d.
 %s gegen %s, %d Züge
 die Zielattrappe
-Fünf gemeinsame Karten, um Marken, nie um Gold: gegen 1 bis 4 NSC-Spieler oder am Tisch deiner Gruppe.
+Fünf gemeinsame Karten, um Marken, nie um Gold: gegen 1 bis 4 NSC-Spieler oder an einem Tisch mit deiner Gruppe oder Gilde.
 Marken %d (am meisten: %d). Schulden beim Goblin: %d.
 Deine Fraktion zahlt die Schulden ab, solange du dem Tisch fernbleibst: alles in einem Monat.
 Marken %d (am meisten: %d). Keine Schulden beim Goblin.
 Gewonnene Partien: %d von %d.
-Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu gewinnen. Allein oder am Tisch deiner Gruppe.
+Gegen den Goblin, um Marken, nie um Gold: Leere seinen Beutel, um die Partie zu gewinnen. Allein oder an einem Tisch mit deiner Gruppe oder Gilde.
 Erfolge: %d von %d
 Marken %d (am meisten: %d). Gewonnene Spiele %d von %d.
-Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder am Tisch deiner Gruppe.
+Fünf Knochen unter je einem Becher, Einsen wild, um Marken, nie um Gold: gegen 1 bis 4 Goblins oder an einem Tisch mit deiner Gruppe oder Gilde.
 Noch keine Läufe. Spiele das Flugspiel während eines Flugs.
 Deiner: %d Runden, %s
 Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
@@ -2585,10 +2585,10 @@ Dein bester Bombenangriff: %d Gold, %d von %d zerstört.
 Noch keine Einträge. Die besten Fänge deiner Gildenmitglieder erscheinen hier, sobald sie eintreffen.
 %s: %s, %.1f Pfund
 ein Fisch
-Drücke A, um es zu öffnen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
-Drücke A, um es zu öffnen. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe.
+Drücke A, um es zu öffnen. Spiele gegen die Zielattrappe oder eröffne einen Tisch für deine Gruppe oder Gilde. Kreaturenkarten verdienst du, indem du Kreaturen besiegst, so wie dein Feldführer sie zählt.
+Drücke A, um es zu öffnen. Spiele gegen NSC-Spieler oder eröffne einen Tisch für deine Gruppe oder Gilde.
 Drücke A, um es zu öffnen. Der Goblin gibt immer und spielt, um dich zu schlagen. Nimm eine Lektion, um zu lernen, die Zählung zu führen.
-Drücke A, um es zu öffnen. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe.
+Drücke A, um es zu öffnen. Spiele gegen Goblins oder eröffne einen Tisch für deine Gruppe oder Gilde.
 Spiele das Flugspiel während eines Flugs. Die besten Läufe deiner Gildenmitglieder erscheinen, während sie fliegen.
 Dein bester Fang jeder Art wird an deine Gilde gesendet, und ihre an dich. Der Rest steht auf der Seite Fische.
 HUD %s, gehört über %s, %s

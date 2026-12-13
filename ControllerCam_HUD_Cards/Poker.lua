@@ -550,7 +550,7 @@ end
 function P.OnSat() if P.Refresh then P.Refresh() end end
 function P.CanSeat() return not P.practice end
 function P.Invite(host)
-    return L["%s opened a Five Card Squabble table for your party. Open Five Card Squabble (/cchud squabble) to sit down."]:format(host)
+    return L["%s opened a Five Card Squabble table. Open Five Card Squabble (/cchud squabble) to sit down."]:format(host)
 end
 
 ---------------------------------------------------------------------------
@@ -661,7 +661,7 @@ end
 -- What A, X and Y do now: { a = { text, fn }, x = ..., y = ... }
 function P.Choices()
     local out = {}
-    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local grouped = T.Reach()
     local t = P.Table()
     local v = P.view
     local n = P.Bots()

@@ -44108,7 +44108,7 @@ class GuideGames(unittest.TestCase):
         W = self.games(e)
         self.assertIn("Fibber's Bones", self.names(W))
         row = next(r for r in W.list.values() if r.name == "Fibber's Bones")
-        self.assertEqual(row.sub, "Against goblins, or your party")            # not played yet
+        self.assertEqual(row.sub, "Against goblins, or friends")            # not played yet
         e = Env(modules=list(self.MODULES), db="{ v = 9, liarsDice = { chips = 1150, games = 5, won = 2, most = 1200 } }")
         W = self.games(e)
         row = self.choose(W, "Fibber's Bones")
@@ -44377,17 +44377,19 @@ class Party:
         end
     end"""
 
-    def __init__(self, names, seed=7, modules=("ControllerCam_HUD_Cards",)):
-        self.names, self.envs = list(names), {}
+    def __init__(self, names, seed=7, modules=("ControllerCam_HUD_Cards",), guild=False):
+        self.names, self.envs, self.guild = list(names), {}, guild
         for n, name in enumerate(self.names):
             e = Env(modules=list(modules))
             e.lua.eval(self.WIRE)(e.mock)
             e.mock.units.player.name, e.mock.units.player.realm = self.parts(name)
             others = [o for o in self.names if o != name]
-            for i, other in enumerate(others):
+            for i, other in enumerate([] if guild else others):
                 first, last = self.parts(other)
                 e.mock.units["party%d" % (i + 1)] = e.lua.table(name=first, realm=last, health=500, healthMax=500,
                                                                level=25)
+            if guild:
+                e.lua.execute("IsInGuild = function() return true end")
             e.ns.Comm.tokens = e.ns.Comm.BURST
             rng = random.Random(seed * 100 + n)
             e.ns.Table.random = lambda a=None, b=None, rng=rng: rng.randint(a, b) if b is not None else rng.random()
@@ -44522,6 +44524,57 @@ class FullNames(unittest.TestCase):
         party.run(3)
         self.assertEqual(list(host.ns.Table.at.seats.values()), ["Norkus Sunstrider", "Ghostlight Graves"])
         self.assertEqual(host.errors() + guest.errors(), [])
+
+
+class GuildTables(unittest.TestCase):
+    """A table with no party: your guild's. The user, 2026-12-12: "I was expecting it to work at the guild level as
+    well.\""""
+
+    NAMES = ("Takulah Tinytusk", "Norkus Sunstrider", "Ghostlight Graves")
+
+    def table(self):
+        party = Party(self.NAMES, guild=True)
+        for n, name in enumerate(self.NAMES):
+            e = party[name]
+            e.cmd("poker")
+            W = e.ns.PokerWindow
+            W.Pad(W, "PAD1")                                                  # open the table; sit down
+            party.run(3)
+        return party, [party[n] for n in self.NAMES]
+
+    def test_guildmates_with_no_party_sit_down_and_are_dealt_their_cards(self):
+        party, (host, kel, zed) = self.table()
+        self.assertEqual(list(host.ns.Table.at.seats.values()), list(self.NAMES))
+        self.assertEqual(host.ns.Table.at.reach, "GUILD")
+        self.assertIn("opened a Five Card Squabble table.", "\n".join(kel.mock.printed.values()))
+        W = host.ns.PokerWindow
+        W.Pad(W, "PAD1")                                                      # deal
+        party.run(10)
+        hands = ["".join(e.ns.Poker.mine.cards.values()) for e in (host, kel, zed)]
+        self.assertEqual([len(h) for h in hands], [4, 4, 4])
+        self.assertEqual(len(set(hands)), 3)
+        self.assertEqual(host.errors() + kel.errors() + zed.errors(), [])
+
+    def test_your_party_changing_leaves_a_guild_table_alone(self):
+        party, (host, kel, zed) = self.table()
+        for e in (host, kel, zed):
+            e.mock.fire("GROUP_ROSTER_UPDATE")
+        party.run(2)
+        self.assertEqual(len(list(host.ns.Table.at.seats.values())), 3)
+        self.assertIsNotNone(kel.ns.Table.at)
+
+    def test_logging_out_leaves_the_table(self):
+        party, (host, kel, zed) = self.table()
+        host.mock.fire("PLAYER_LOGOUT")
+        party.run(3)
+        self.assertIsNone(kel.ns.Table.at)
+        self.assertIsNone(zed.ns.Table.Seen("poker"))
+
+    def test_a_stranger_who_is_in_neither_cannot_sit_by_whisper(self):
+        party, (host, kel, zed) = self.table()
+        seats = len(list(host.ns.Table.at.seats.values()))
+        host.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^tb^s" + host.ns.Table.at.id, "WHISPER", "Sly Stranger")
+        self.assertEqual(len(list(host.ns.Table.at.seats.values())), seats)
 
 
 class TableGames(unittest.TestCase):
@@ -49337,7 +49390,7 @@ class CardDuel(unittest.TestCase):
         self.assertIsNone(ov.PAD4)
         lone = Env(modules=["ControllerCam_HUD_Cards"])                       # alone: practice, no table
         lone.cmd("duel")
-        self.assertIn("Join a party to play a friend.", lone.ns.DuelWindow.frame.status.text)
+        self.assertIn("Join a party or a guild to play a friend.", lone.ns.DuelWindow.frame.status.text)
         self.assertIn("Play the Target Dummy", plain(lone.ns.DuelWindow.frame.hint.text))
         self.assertNotIn("Open a table", plain(lone.ns.DuelWindow.frame.hint.text))
         self.assertIn("card duel: no table seen", lone.ns.Duel.Describe())

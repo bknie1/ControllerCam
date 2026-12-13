@@ -74,7 +74,7 @@ local function Sub(g)
         if r.played == 0 then return L["Not played yet"] end
         return L["Won %d, lost %d"]:format(r.won, r.lost)
     elseif g.key == "poker" then
-        return L["Against NPC players, or your party"]
+        return L["Against NPC players, or friends"]
     elseif g.key == "blackjack" then
         local b = Db("blackjack")
         if not (b and tonumber(b.hands) and b.hands > 0) then return L["Not played yet"] end
@@ -83,7 +83,7 @@ local function Sub(g)
         return L["Tokens %d, no debt to the goblin"]:format(tonumber(b.chips) or 0)
     elseif g.key == "dice" then
         local d = Db("liarsDice")
-        if not (d and tonumber(d.games) and d.games > 0) then return L["Against goblins, or your party"] end
+        if not (d and tonumber(d.games) and d.games > 0) then return L["Against goblins, or friends"] end
         return L["Tokens %d, games won %d of %d"]:format(tonumber(d.chips) or 0, tonumber(d.won) or 0, d.games)
     elseif g.key == "flight" then
         local best = (Db("flightGameBoard") or {})[1]
@@ -125,7 +125,7 @@ local function GameFacts(g)
                 m.bot and L["the Target Dummy"] or tostring(m.against or "?"), tonumber(m.turns) or 0))
         end
     elseif g.key == "poker" then
-        lines[#lines + 1] = L["Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at your party's table."]
+        lines[#lines + 1] = L["Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at a table with your party or guild."]
     elseif g.key == "blackjack" then
         local b = Db("blackjack")
         if b and tonumber(b.hands) and b.hands > 0 then
@@ -144,7 +144,7 @@ local function GameFacts(g)
         if b and tonumber(b.matches) and b.matches > 0 then
             lines[#lines + 1] = L["Matches won: %d of %d."]:format(tonumber(b.matchesWon) or 0, b.matches)
         end
-        lines[#lines + 1] = L["Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at your party's table."]
+        lines[#lines + 1] = L["Against the goblin, for tokens, never gold: empty its purse to win the match. Alone, or at a table with your party or guild."]
         local Bj = ns.Blackjack                                         -- (its achievements, while the card games are on)
         if Bj and Bj.FEATS then
             local feats = b and type(b.feats) == "table" and b.feats or {}
@@ -164,7 +164,7 @@ local function GameFacts(g)
         else
             lines[#lines + 1] = L["Not played yet."]
         end
-        lines[#lines + 1] = L["Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at your party's table."]
+        lines[#lines + 1] = L["Five bones under a cup each, ones wild, for tokens, never gold: against 1 to 4 goblins, or at a table with your party or guild."]
     elseif g.key == "flight" then
         local mine, theirs = Db("flightGameBoard") or {}, Db("flightGameGuild") or {}
         if #mine == 0 and #theirs == 0 then lines[#lines + 1] = L["No runs yet. Play the flight game on a flight."] end
@@ -198,10 +198,10 @@ local function GameFacts(g)
 end
 
 local LORE = {
-    duel = L["Press A to open it. Play the Target Dummy, or open a table for your party. You earn creature cards by defeating creatures, as your Field Guide counts them."],
-    poker = L["Press A to open it. Play against NPC players, or open a table for your party."],
+    duel = L["Press A to open it. Play the Target Dummy, or open a table for your party or guild. You earn creature cards by defeating creatures, as your Field Guide counts them."],
+    poker = L["Press A to open it. Play against NPC players, or open a table for your party or guild."],
     blackjack = L["Press A to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally."],
-    dice = L["Press A to open it. Play against goblins, or open a table for your party."],
+    dice = L["Press A to open it. Play against goblins, or open a table for your party or guild."],
     flight = L["Play the flight game on a flight. Your guildmates' best runs appear as they fly."],
     fish = L["Your best catch of each kind is sent to your guild, and theirs to you. The rest is on the Fish page."],
 }

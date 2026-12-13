@@ -1475,7 +1475,7 @@ end
 
 function D.Choices()
     local out = {}
-    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local grouped = T.Reach()
     local t = D.Table()
     local v = D.view
     local kind = D.Row()

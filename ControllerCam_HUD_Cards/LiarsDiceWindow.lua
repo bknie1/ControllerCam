@@ -278,7 +278,7 @@ function W:Refresh()
     if v and t and v.host ~= t.host then v = nil end
     if not t then v = nil end
     local me = D.MySeat()
-    local grouped = ns.Comm and ns.Comm.GroupChannel()
+    local grouped = ns.Table.Reach()
     local seated = t ~= nil and D.AtTable(t)
 
     -- the cups lifting, as far as that has come
@@ -304,15 +304,15 @@ function W:Refresh()
     end
     local who, bid, status = "", "", ""
     if not t and not grouped then
-        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party to play with your friends."]
+        status = L["Bid on the bones under every cup, or call the last bid a fib. Ones are wild. Press left and right to choose how many goblins play. Join a party or a guild to play with your friends."]
     elseif not t then
-        status = L["No table is open in your party. Press A to open one; your party is told, and each player sits down with a press."]
+        status = L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."]
     elseif not seated then
         status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if D.Hosting() then
             status = #names >= 2 and L["Everyone sitting down plays. Press A to roll the first round."]
-                or L["Waiting for your party to sit down."]
+                or L["Waiting for players to sit down."]
         else
             status = L["Waiting for %s to roll."]:format(t.host)
         end
@@ -532,5 +532,5 @@ function ControllerCamHUD_LiarsDice() ns.Protect(function() W:Toggle() end)() en
 BINDING_NAME_CCHUD_DICE = L["Fibber's Bones"]
 ns.RegisterCommand("dice", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
 ns.RegisterCommand("bones", function() W:Toggle() end, "/cchud bones",
-    "open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party; each player sits down with a press")
+    "open or close Fibber's Bones, for tokens (never gold): everyone rolls five bones under a cup and bids on all of them together, ones are wild, and a bid can be called a fib. Play against 1 to 4 goblins, or open a table for your party or guild; each player sits down with a press")
 ns.RegisterCommand("liarsdice", function() W:Toggle() end)   -- (its old whole name, understood too; not in the help)

@@ -159,16 +159,16 @@ function W:Refresh()
     local names = t and t.seats or {}
     if v and t and v.host ~= t.host then v = nil end
     local status = ""
-    if not t and not (ns.Comm and ns.Comm.GroupChannel()) then
-        status = L["Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party to play with your friends."]
+    if not t and not ns.Table.Reach() then
+        status = L["Squabble over five shared cards against NPC players, for tokens. Press left and right to choose how many sit with you. Join a party or a guild to play with your friends."]
     elseif not t then
-        status = L["No table is open in your party. Press A to open one; your party is told, and each player sits down with a press."]
+        status = L["No table is open. Press A to open one for your party, or for your guild when you are in no party. Each player sits down with a press."]
     elseif not P.AtTable(t) then
         status = L["%s's table: %s. Press A to sit down."]:format(t.host, table.concat(names, ", "))
     elseif not v or v.phase == "wait" then
         if P.Hosting() then
             status = #names >= 2 and L["Everyone sitting down plays. Press A to deal the first hand."]
-                or L["Waiting for your party to sit down."]
+                or L["Waiting for players to sit down."]
         else
             status = L["Waiting for %s to deal."]:format(t.host)
         end
@@ -335,4 +335,4 @@ function ControllerCamHUD_Poker() ns.Protect(function() W:Toggle() end)() end
 BINDING_NAME_CCHUD_POKER = L["Five Card Squabble"]
 ns.RegisterCommand("poker", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
 ns.RegisterCommand("squabble", function() W:Toggle() end, "/cchud squabble",
-    "open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party. Open a table and your party is told; each player sits down with a press")
+    "open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party or guild. Open a table and they are told; each player sits down with a press")

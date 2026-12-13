@@ -37,6 +37,7 @@ T.TOPIC = "tb"
 T.SEATS = 6             -- a table's seats at most
 T.SEAL_WAIT = 8         -- seconds the host's HUD waits for every seat's number before dealing with the ones it has
 T.ASK_EVERY = 10        -- "what tables are open?" at most this often
+T.STALE = 900             -- a guild table not heard of this long (s) is not offered any more
 T.KEEP_SEALS = 4        -- the last few deals' numbers are kept, to be checked when they are shown
 
 local function Now() return GetTime and GetTime() or 0 end
@@ -120,9 +121,45 @@ local function Seated(t, name)
 end
 T.Seated = Seated
 
+-- Who a table opened now would be for: your party while you are in one, else your guild (nil: no one)
+function T.Reach()
+    if not ns.Comm then return nil end
+    if ns.Comm.GroupChannel() then return "GROUP" end
+    if ns.Comm.InGuild() then return "GUILD" end
+end
+
+-- A table's messages go where the table was opened (t.reach). The guild's channel is spoken to rarely
+-- (Comm.GUILD_EVERY), so at a guild table only its opening, its closing, a question for tables and a seat asked for
+-- go there; the play is whispered between the seats (a move and a leaving to the host alone).
+local WIDE = { o = true, x = true, s = true, ["?"] = true }
+local ASKS = { s = true, ["?"] = true }             -- (said to the guild only: no seat to whisper yet)
+local HOST_ONLY = { a = true, l = true }
+
+local function Seats(t, kind)
+    local me, out = Me(), {}
+    if not t then return out end
+    for _, name in ipairs(t.seats) do
+        if name ~= me and (not HOST_ONLY[kind] or name == t.host) then out[#out + 1] = name end
+    end
+    return out
+end
+
 local function Send(kind, body, channel, target, opts)
     if not ns.Comm then return false end
-    local ok, why = ns.Comm.Send(T.TOPIC, kind .. (body or ""), channel or "GROUP", target, opts)
+    local text, ok, why = kind .. (body or ""), false, nil
+    channel = channel or (T.at and T.at.reach) or "GROUP"
+    if channel ~= "GUILD" then
+        ok, why = ns.Comm.Send(T.TOPIC, text, channel, target, opts)
+    else
+        if WIDE[kind] then ok, why = ns.Comm.Send(T.TOPIC, text, "GUILD", nil, opts) end
+        if not ASKS[kind] then
+            for _, name in ipairs(Seats(T.at, kind)) do
+                local sent = ns.Comm.Send(T.TOPIC, text, "WHISPER", name,
+                    { seated = true, replace = opts and opts.replace and (opts.replace .. name) })
+                ok = sent or ok
+            end
+        end
+    end
     if ok then T.sent = T.sent + 1 end
     return ok, why
 end
@@ -148,14 +185,15 @@ function T.Announce()
     local t = T.at
     if not (t and t.mine) then return end
     local g = Game(t)
-    Send("o", ns.Comm.Pack(t.id, t.game, g and g.VERSION or 1, t.max, table.concat(t.seats, ",")), "GROUP", nil,
+    Send("o", ns.Comm.Pack(t.id, t.game, g and g.VERSION or 1, t.max, table.concat(t.seats, ",")), t.reach, nil,
         { replace = "tbo" })
 end
 
--- Open a table for your group (you host it). true, or false and why
+-- Open a table for your party, or for your guild when you are in no party (you host it). true, or false and why
 function T.Open(game)
     if T.at then return false, "seated" end
-    if not (ns.Comm and ns.Comm.GroupChannel()) then return false, "no group" end
+    local reach = T.Reach()
+    if not reach then return false, "no group" end
     if ns.db and ns.db.comm == false then return false, "off" end
     local g = T.games[game]
     if not g then return false, "game" end
@@ -163,7 +201,7 @@ function T.Open(game)
     if not me then return false, "no name" end
     local R = T.random or math.random
     T.at = { id = tostring(R(10000, 99999)), game = game, host = me, seats = { me }, max = math.min(g.SEATS or T.SEATS, T.SEATS),
-             seq = 0, mine = true }
+             seq = 0, mine = true, reach = reach }
     T.known[me] = T.at
     T.Announce()
     Tell(T.at, "OnOpened")
@@ -177,7 +215,7 @@ function T.Sit(host)
     local t = T.known[host]
     if not t or T.at then return false end
     T.pending = host
-    Send("s", ns.Comm.Pack(t.id))
+    Send("s", ns.Comm.Pack(t.id), t.reach)
     return true
 end
 
@@ -185,13 +223,12 @@ end
 function T.Leave()
     local t = T.at
     if not t then return false end
+    Send(t.mine and "x" or "l", ns.Comm.Pack(t.id))
     T.at, T.pending = nil, nil
     if t.mine then
-        Send("x", ns.Comm.Pack(t.id))
         T.known[t.host] = nil
         Tell(t, "OnClosed")
     else
-        Send("l", ns.Comm.Pack(t.id))
         Tell(t, "OnLeft")
     end
     T.Changed()
@@ -210,22 +247,28 @@ function T.Unseat(name)
     end
 end
 
--- What tables are open in your group? (hosts answer)
+-- What tables are open in your party and your guild? (hosts answer)
 function T.Ask()
     if T.lastAsk and Now() - T.lastAsk < T.ASK_EVERY then return false end
-    if not (ns.Comm and ns.Comm.GroupChannel()) then return false end
+    if not T.Reach() then return false end
     T.lastAsk = Now()
     T.asked = T.asked + 1
-    return Send("?", "")
+    local sent = false
+    if ns.Comm.GroupChannel() then sent = Send("?", "", "GROUP") end
+    if ns.Comm.InGuild() then sent = Send("?", "", "GUILD") or sent end
+    return sent
 end
 
--- A table you could sit at, or watch: the one you are at, else one opened in your group
+-- A table you could sit at, or watch: the one you are at, else one opened in your party, else one a guildmate has
+-- opened (heard of within T.STALE seconds: a host who logs out sends no word)
 function T.Seen(game)
     if T.at and (not game or T.at.game == game) then return T.at end
-    local best
+    local best, bestNear
     for host, t in pairs(T.known) do
-        if (not game or t.game == game) and ns.Comm.InGroup(host) and (not best or (t.at or 0) > (best.at or 0)) then
-            best = t
+        local near = ns.Comm.InGroup(host)
+        if (not game or t.game == game) and (near or (t.reach == "GUILD" and Now() - (t.at or 0) <= T.STALE))
+            and (not best or (near and not bestNear) or (near == bestNear and (t.at or 0) > (best.at or 0))) then
+            best, bestNear = t, near
         end
     end
     return best
@@ -241,7 +284,7 @@ function T.State(payload, snapshot)
     if not (t and t.mine) then return end
     t.seq = (t.seq or 0) + 1
     t.state = payload
-    Send("g", t.id .. "~" .. t.seq .. "~" .. payload, "GROUP", nil, snapshot and { replace = "tbg" } or nil)
+    Send("g", t.id .. "~" .. t.seq .. "~" .. payload, nil, nil, snapshot and { replace = "tbg" } or nil)
     Tell(t, "OnState", payload)
     T.Changed()
 end
@@ -343,7 +386,7 @@ end
 
 local HEAR = {}
 
-HEAR.o = function(f, sender)
+HEAR.o = function(f, sender, channel)
     local id, game, version, max, names = f[1], f[2], tonumber(f[3]) or 1, tonumber(f[4]) or T.SEATS, f[5] or ""
     if not T.games[game] then return end
     local seats = {}
@@ -358,6 +401,7 @@ HEAR.o = function(f, sender)
         T.known[sender] = t
     end
     t.seats, t.max, t.at = seats, math.min(max, T.SEATS), Now()
+    if channel == "GUILD" then t.reach = "GUILD" elseif channel ~= "WHISPER" then t.reach = "GROUP" end
     if T.at == t and not Seated(t, me) then              -- (no longer at it: the host took the seat away)
         T.at = nil
         Tell(t, "OnLeft")
@@ -383,10 +427,11 @@ end
 
 HEAR["?"] = function() T.Announce() end
 
-HEAR.s = function(f, sender)
+HEAR.s = function(f, sender, channel)
     local t = T.at
     if not (t and t.mine and t.id == f[1]) then return end
-    if not Seated(t, sender) and #t.seats < t.max and ns.Comm.InGroup(sender) then
+    local welcome = ns.Comm.InGroup(sender) or (t.reach == "GUILD" and channel == "GUILD")
+    if not Seated(t, sender) and #t.seats < t.max and welcome then
         local g = Game(t)
         if not (g and g.CanSeat) or g.CanSeat(t, sender) then
             t.seats[#t.seats + 1] = sender
@@ -483,10 +528,21 @@ HEAR.v = function(f, sender)                              -- every number shown:
     T.Changed()
 end
 
+-- Whose word a table takes: your party's; your guild's on the guild's channel (the server sends that to members
+-- alone); and a whisper from your party, from the host of a guild table, or from a seat at yours
+local function Welcome(sender, channel)
+    if channel == "PARTY" or channel == "RAID" then return ns.Comm.InGroup(sender) end
+    if channel == "GUILD" then return true end
+    if channel ~= "WHISPER" then return false end
+    if ns.Comm.InGroup(sender) then return true end
+    local k, t = T.known[sender], T.at
+    if k and k.reach == "GUILD" then return true end
+    return t ~= nil and t.reach == "GUILD" and Seated(t, sender) ~= nil
+end
+
 if ns.Comm then
     ns.Comm.Listen(T.TOPIC, function(body, sender, channel)
-        if channel ~= "PARTY" and channel ~= "RAID" and channel ~= "WHISPER" then return end
-        if not ns.Comm.InGroup(sender) or ns.Comm.Ignored(sender) then return end
+        if not Welcome(sender, channel) or ns.Comm.Ignored(sender) then return end
         T.heard = T.heard + 1
         local kind, rest = body:sub(1, 1), body:sub(2)
         if RAW[kind] then return RAW[kind](rest, sender, channel) end
@@ -498,7 +554,7 @@ end
 -- The group changed: seats of players who left it go; a table whose host left it is gone
 local function Roster()
     local t = T.at
-    if t and t.mine then
+    if t and t.mine and t.reach ~= "GUILD" then               -- (a guild table does not turn on your party)
         if not ns.Comm.GroupChannel() then
             T.at, T.known[t.host] = nil, nil
             Tell(t, "OnClosed")
@@ -510,7 +566,7 @@ local function Roster()
         end
     end
     for host, k in pairs(T.known) do
-        if not k.mine and not ns.Comm.InGroup(host) then
+        if not k.mine and k.reach ~= "GUILD" and not ns.Comm.InGroup(host) then
             T.known[host] = nil
             if T.at == k then T.at = nil; Tell(k, "OnClosed") end
         end
@@ -519,8 +575,11 @@ local function Roster()
 end
 
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", ns.Protect(function() Roster() end))
+events:SetScript("OnEvent", ns.Protect(function(_, event)
+    if event == "PLAYER_LOGOUT" then T.Leave() else Roster() end     -- (a guild table hears nothing else of it)
+end))
 pcall(events.RegisterEvent, events, "GROUP_ROSTER_UPDATE")
+pcall(events.RegisterEvent, events, "PLAYER_LOGOUT")
 
 function T.Describe()
     local tables = {}

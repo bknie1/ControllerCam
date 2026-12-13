@@ -79,7 +79,7 @@ la taille à laquelle le jeu de vol est dessiné au milieu de l'écran, en pourc
 Jeu de vol : sons
 des sons du jeu dans le jeu de vol : des pièces quand un cavalier est pris au filet, un piège qui se referme quand un filet touche quelque chose sans l'abattre, un carillon quand une manche est réussie, une note sourde quand vous êtes abattu, et une petite fanfare à la fin du vol. Ils sont joués au volume de vos effets sonores
 Jeux de cartes
-Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe, et chaque joueur s'y assoit d'une pression. À la table d'un groupe, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie
+Querelle à cinq cartes, Vingt-Deux du gobelin, Osselets du menteur et Tinderbox, pour des jetons, jamais pour de l'or : /cchud squabble, /cchud twentytwo, /cchud bones et /cchud tinderbox (ou leurs raccourcis). Seul, joue à la Querelle à cinq cartes contre des PNJ, au Vingt-Deux du gobelin contre un gobelin, aux Osselets du menteur contre des gobelins et à Tinderbox contre le Mannequin cible ; ou ouvre une table pour ton groupe ou ta guilde, et chaque joueur s'y assoit d'une pression. À une table à plusieurs, les cartes sont mélangées à partir de nombres scellés, et le HUD de chaque joueur les vérifie à la fin de la partie
 Jeux de cartes : sons
 des sons du jeu aux tables de cartes : un froissement quand les cartes sont distribuées ou jouées, des pièces quand les jetons entrent, un tic quand c'est ton tour à la table d'un groupe, un carillon quand tu gagnes et une note sourde quand tu perds. Ils sont joués au volume de tes effets sonores
 Cartes des donjons
@@ -1318,7 +1318,7 @@ Paire : %s
 Hauteur : %s
 C'est ton tour à la table de la Querelle à cinq cartes.
 Les cartes de la main %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.
-%s a ouvert une table de la Querelle à cinq cartes pour ton groupe. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.
+%s a ouvert une table de la Querelle à cinq cartes. Ouvre la Querelle à cinq cartes (/cchud squabble) pour t'asseoir.
 Jouer contre un PNJ
 Jouer contre %d PNJ
 Ouvrir une table
@@ -1350,11 +1350,11 @@ Joue à la prochaine main
 À toi : %d à égaler, %d s
 À toi : %d s
 À %s de jouer, %d s
-Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe pour jouer avec tes amis.
-Aucune table n'est ouverte dans ton groupe. Appuie sur A pour en ouvrir une ; ton groupe est prévenu, et chaque joueur s'assoit d'une pression.
+Querelle autour de cinq cartes communes contre des PNJ, pour des jetons. Appuie sur gauche et droite pour choisir combien s'assoient avec toi. Rejoins un groupe ou une guilde pour jouer avec tes amis.
+Aucune table n'est ouverte. Appuie sur A pour en ouvrir une pour ton groupe, ou pour ta guilde si tu n'es dans aucun groupe. Chaque joueur s'assoit d'une pression.
 Table de %s : %s. Appuie sur A pour t'asseoir.
 Tous ceux qui sont assis jouent. Appuie sur A pour donner la première main.
-En attente que ton groupe s'assoie.
+En attente que des joueurs s'assoient.
 En attente que %s donne.
 Mélange avec le nombre scellé de chaque place.
 %s a tous les jetons.
@@ -1374,7 +1374,7 @@ Tu gagnes %d
 Montant
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
-ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe. Ouvre une table et ton groupe est prévenu ; chaque joueur s'assoit d'une pression
+ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe ou ta guilde. Ouvre une table et ils sont prévenus ; chaque joueur s'assoit d'une pression
 La Horde a payé %d de ta dette envers le gobelin.
 L'Alliance a payé %d de ta dette envers le gobelin.
 Tes amis ont payé %d de ta dette envers le gobelin.
@@ -1434,7 +1434,7 @@ Gagne
 Égalité
 Perd
 Sauté
-%s a ouvert une table du Vingt-Deux du gobelin pour ton groupe. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.
+%s a ouvert une table du Vingt-Deux du gobelin. Ouvre le Vingt-Deux du gobelin (/cchud twentytwo) pour t'asseoir.
 C'est ton tour à la table du Vingt-Deux du gobelin.
 Les cartes du sac %d ne correspondent pas aux nombres scellés de la table. Le HUD du donneur les a changées.
 Tu t'assieds…
@@ -1464,10 +1464,10 @@ Tu as vidé la bourse du gobelin !
 Le gobelin gagne la partie
 Tu perds %d
 Une égalité
-ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe (X). Le coach t'apprend à tenir le compte. Seuls tes jetons sont conservés
+ouvre ou ferme le Vingt-Deux du gobelin contre le gobelin, pour des jetons (jamais d'or) : un gobelin distribue et joue pour te battre, et un naturel paie 3 contre 2. Vide la bourse du gobelin pour gagner la partie ; de temps en temps des joueurs PNJ s'assoient avec toi, ou ouvre une table pour ton groupe ou ta guilde (X). Le coach t'apprend à tenir le compte. Seuls tes jetons sont conservés
 C'est ton tour à la table des Osselets du menteur.
 Les osselets de la manche %d ne correspondent pas aux nombres scellés de la table. Le HUD de l'hôte les a changés.
-%s a ouvert une table des Osselets du menteur pour ton groupe. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.
+%s a ouvert une table des Osselets du menteur. Ouvre les Osselets du menteur (/cchud bones) pour t'asseoir.
 Plus de jetons : tu reçois une nouvelle pile de %d.
 Jouer contre un gobelin
 Jouer contre %d gobelins
@@ -1485,7 +1485,7 @@ Osselets du menteur
 manche %d
 Contre des gobelins
 Table de %s
-Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe pour jouer avec tes amis.
+Fais une offre sur les osselets sous tous les gobelets, ou traite la dernière offre de bobard. Les as sont des jokers. Appuie sur gauche et droite pour choisir combien de gobelins jouent. Rejoins un groupe ou une guilde pour jouer avec tes amis.
 Tous ceux qui sont assis jouent. Appuie sur A pour lancer la première manche.
 En attente que %s lance.
 Lancer avec le nombre scellé de chaque place.
@@ -1521,7 +1521,7 @@ Tu perds un osselet
 Tous les autres perdent un osselet
 %s perd un osselet
 %s gagne la partie
-ouvre ou ferme les Osselets du menteur, pour des jetons (jamais d'or) : chacun lance cinq osselets sous un gobelet et fait des offres sur tous à la fois, les as sont des jokers, et une offre peut être traitée de bobard. Joue contre 1 à 4 gobelins, ou ouvre une table pour ton groupe ; chaque joueur s'assoit d'une pression
+ouvre ou ferme les Osselets du menteur, pour des jetons (jamais d'or) : chacun lance cinq osselets sous un gobelet et fait des offres sur tous à la fois, les as sont des jokers, et une offre peut être traitée de bobard. Joue contre 1 à 4 gobelins, ou ouvre une table pour ton groupe ou ta guilde ; chaque joueur s'assoit d'une pression
 Frappe
 Garde
 Meute de loups
@@ -1923,7 +1923,7 @@ Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %
 %d braises sur %d pour %s
 +%d braises
 Nouvelle carte : %s
-Rejoins un groupe pour jouer contre un ami.
+Rejoins un groupe ou une guilde pour jouer contre un ami.
 %s pour jouer contre le Mannequin cible.
 %s pour en ouvrir une.
 Aucune table ouverte.
@@ -1956,7 +1956,7 @@ Au draft
 Braises %d
 Continuer
 Choisir une carte
-ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
+ouvre ou ferme Tinderbox, le jeu de cartes : deux joueurs, chacun avec un jeu de dix à vingt cartes et les cartes prises lors d'un draft, jouent à tour de rôle pour faire tomber la forteresse de l'autre. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe ou ta guilde. Tu obtiens des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte
 En haut
 En bas
 N
@@ -2552,10 +2552,10 @@ un chuchotement
 à proximité
 Pas encore joué
 %d gagnées, %d perdues
-Contre des joueurs PNJ ou ton groupe
+Contre des joueurs PNJ ou des amis
 Jetons %d, dette envers le gobelin %d
 Jetons %d, aucune dette envers le gobelin
-Contre des gobelins, ou ton groupe
+Contre des gobelins ou des amis
 Jetons %d, parties gagnées %d sur %d
 Ton record : %d manches
 Records au tableau : %d
@@ -2569,15 +2569,15 @@ Cartes de créature obtenues : %d sur %d.
 Cartes de créature obtenues : %d.
 %s contre %s, %d tours
 le mannequin cible
-Cinq cartes communes, pour des jetons, jamais pour de l'or : contre 1 à 4 PNJ, ou à la table de ton groupe.
+Cinq cartes communes, pour des jetons, jamais pour de l'or : contre 1 à 4 PNJ, ou à une table avec ton groupe ou ta guilde.
 Jetons %d (le plus que tu as eu : %d). Dette envers le gobelin : %d.
 Ta faction rembourse la dette tant que tu restes loin de la table : tout en un mois.
 Jetons %d (le plus que tu as eu : %d). Aucune dette envers le gobelin.
 Parties gagnées : %d sur %d.
-Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour gagner la partie. Seul, ou à la table de ton groupe.
+Contre le gobelin, pour des jetons, jamais pour de l'or : vide sa bourse pour gagner la partie. Seul, ou à une table avec ton groupe ou ta guilde.
 Hauts faits : %d sur %d
 Jetons %d (le plus que tu as eu : %d). Parties gagnées %d sur %d.
-Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à la table de ton groupe.
+Cinq osselets chacun sous un gobelet, les as jokers, pour des jetons, jamais pour de l'or : contre 1 à 4 gobelins, ou à une table avec ton groupe ou ta guilde.
 Pas encore de parties. Joue au jeu de vol pendant un vol.
 Les tiennes : %d manches, %s
 Votre meilleur bombardement : %d d'or, %d sur %d détruits.
@@ -2585,10 +2585,10 @@ Votre meilleur bombardement : %d d'or, %d sur %d détruits.
 Pas encore de records. Les meilleures prises de ta guilde apparaissent ici à mesure qu'elles arrivent.
 %s : %s, %.1f lb
 un poisson
-Appuie sur A pour l'ouvrir. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe. Tu gagnes des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
-Appuie sur A pour l'ouvrir. Joue contre des joueurs PNJ, ou ouvre une table pour ton groupe.
+Appuie sur A pour l'ouvrir. Joue contre le Mannequin cible, ou ouvre une table pour ton groupe ou ta guilde. Tu gagnes des cartes de créatures en battant des créatures, telles que ton Guide de terrain les compte.
+Appuie sur A pour l'ouvrir. Joue contre des joueurs PNJ, ou ouvre une table pour ton groupe ou ta guilde.
 Appuie sur A pour l'ouvrir. Le gobelin distribue toujours, et joue pour te battre. Prends une leçon pour apprendre à tenir le compte.
-Appuie sur A pour l'ouvrir. Joue contre des gobelins, ou ouvre une table pour ton groupe.
+Appuie sur A pour l'ouvrir. Joue contre des gobelins, ou ouvre une table pour ton groupe ou ta guilde.
 Joue au jeu de vol pendant un vol. Les meilleures parties de tes compagnons de guilde apparaissent pendant qu'ils volent.
 Ta meilleure prise de chaque espèce est envoyée à ta guilde, et les leurs à toi. Le reste est à la page Poissons.
 HUD %s, entendu par %s, %s

@@ -439,4 +439,4 @@ function ControllerCamHUD_Blackjack() ns.Protect(function() W:Toggle() end)() en
 BINDING_NAME_CCHUD_BLACKJACK = L["Goblin's Twenty-Two"]
 ns.RegisterCommand("blackjack", function() W:Toggle() end)   -- (its old name, understood too; not in the help)
 ns.RegisterCommand("twentytwo", function() W:Toggle() end, "/cchud twentytwo",
-    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party (X). The coach teaches you to keep the tally. Only your tokens are saved")
+    "open or close Goblin's Twenty-Two against the goblin, for tokens (never gold): a goblin deals and plays to beat you, and a natural pays 3 to 2. Empty the goblin's purse to win the match; now and then NPC players sit with you, or open a table for your party or guild (X). The coach teaches you to keep the tally. Only your tokens are saved")

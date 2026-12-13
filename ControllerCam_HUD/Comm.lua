@@ -260,19 +260,25 @@ end
 
 local Pump
 local function Schedule(delay)
-    if M.pumping then return end
-    M.pumping = true
-    C_Timer.After(delay or M.EVERY, function() M.pumping = false; Pump() end)
+    delay = delay or M.EVERY
+    local at = Now() + delay
+    if M.pumpAt and M.pumpAt <= at + 0.05 then return end     -- (a turn already comes as soon)
+    M.pumpAt = at
+    C_Timer.After(delay, function()
+        if M.pumpAt == at then M.pumpAt = nil end
+        Pump()
+    end)
 end
 
 Pump = function()
     if not M.registered then M.Register() end
     local held = M.Held()
     local now = Now()
-    while #M.queue > 0 do
-        local m = M.queue[1]
+    local i, wideWait = 1, nil              -- (the guild's slow turn holds up the guild's messages alone)
+    while i <= #M.queue do
+        local m = M.queue[i]
         if now - m.at > M.STALE then                        -- waited too long (a long fight): given up
-            table.remove(M.queue, 1)
+            table.remove(M.queue, i)
             M.stats.dropped = M.stats.dropped + 1
             Log(("given up after %ds: %s %s"):format(M.STALE, m.channel, m.topic))
         elseif held and not (held == "instance" and m.inside) then
@@ -284,35 +290,40 @@ Pump = function()
             M.heldFor = nil
             Refill()
             local guild = m.channel == "GUILD" or m.channel == "YELL"   -- (the wide ones: rarely)
-            if M.tokens < 1 or (guild and M.guildTokens < 1) then
-                local wait = guild and M.guildTokens < 1 and (1 - M.guildTokens) * M.GUILD_EVERY or (1 - M.tokens) * M.EVERY
-                Schedule(math.max(0.1, wait))
+            if M.tokens < 1 then
+                Schedule(math.max(0.1, (1 - M.tokens) * M.EVERY))
                 return
             end
-            local ok, code = RawSend(m.text, m.channel, m.target)
-            if not ok and THROTTLED[code] then
-                M.tokens = 0
-                Bump(M.stats.codes, M.ResultName(code))
-                Schedule(M.RETRY)
-                return
-            end
-            table.remove(M.queue, 1)
-            M.tokens = M.tokens - 1
-            if guild then M.guildTokens = M.guildTokens - 1 end
-            if ok then
-                Bump(M.stats.sent, m.channel)
-                if m.echo then M.waiting[m.channel .. "\0" .. m.text] = now end
-                if m.part == 1 or not m.part then
-                    Log(("> %s%s %s%s"):format(m.channel, m.target and (" " .. m.target) or "", m.topic,
-                        m.parts and (" (%d parts)"):format(m.parts) or ""))
-                end
+            if guild and M.guildTokens < 1 then
+                wideWait = (1 - M.guildTokens) * M.GUILD_EVERY
+                i = i + 1
             else
-                Bump(M.stats.refused, m.channel)
-                Bump(M.stats.codes, type(code) == "number" and M.ResultName(code) or tostring(code))
-                Log(("refused %s %s: %s"):format(m.channel, m.topic, type(code) == "number" and M.ResultName(code) or tostring(code)))
+                local ok, code = RawSend(m.text, m.channel, m.target)
+                if not ok and THROTTLED[code] then
+                    M.tokens = 0
+                    Bump(M.stats.codes, M.ResultName(code))
+                    Schedule(M.RETRY)
+                    return
+                end
+                table.remove(M.queue, i)
+                M.tokens = M.tokens - 1
+                if guild then M.guildTokens = M.guildTokens - 1 end
+                if ok then
+                    Bump(M.stats.sent, m.channel)
+                    if m.echo then M.waiting[m.channel .. "\0" .. m.text] = now end
+                    if m.part == 1 or not m.part then
+                        Log(("> %s%s %s%s"):format(m.channel, m.target and (" " .. m.target) or "", m.topic,
+                            m.parts and (" (%d parts)"):format(m.parts) or ""))
+                    end
+                else
+                    Bump(M.stats.refused, m.channel)
+                    Bump(M.stats.codes, type(code) == "number" and M.ResultName(code) or tostring(code))
+                    Log(("refused %s %s: %s"):format(m.channel, m.topic, type(code) == "number" and M.ResultName(code) or tostring(code)))
+                end
             end
         end
     end
+    if wideWait then Schedule(math.max(0.1, wideWait)) end
 end
 M.wire = {}                     -- a player's name, to the one the server wrote it as
 M.waiting = {}                  -- what we sent to a group or the guild, waiting for the server's copy back to us
@@ -336,7 +347,7 @@ function M.Send(topic, body, channel, target, opts)
         target = M.Name(target)
         if not target then return false, "no one" end
         if target == Me() then return false, "yourself" end
-        if not (M.InGroup(target) or M.Has(target)) then
+        if not (M.InGroup(target) or M.Has(target) or M.wire[target] or (opts and opts.seated)) then   -- (written to us, or a seat at your table)
             Log(("not whispered (no HUD heard, not in your group): %s %s"):format(target, topic))
             return false, "not heard"
         end
