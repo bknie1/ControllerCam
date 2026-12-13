@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.6.22
+
+A large update. It has been tested outside the game only, so please report what you find. Everyone playing the card duel together needs this version.
+
+ControllerCam: HUD
+
+**Card duel**
+- Your hand is discarded at the end of your turn, except cards that wait for something (Stealth, combo points, a pet).
+- Cards and attacks have animations. Restart the game once after updating so the new art loads.
+- Decks past 20 cards play every card.
+- Your cards come in three groups: Class, Common and Draft. The deck screen always shows your deck's total, and you can sort by kind, name or energy cost.
+- Nine new common items to earn from the creatures that carry them, and Troll Sweat for the draft, where a die decides what it does.
+- The classes are rebalanced for the discard rule.
+- Against the Target Dummy there is no turn clock, and a practice match waits for you until you finish or give it up, even across a logout.
+
+**Your bags and bank**
+- The window opens on **Sorted**: everything in sections by type. The order setting still offers Smart and As in your bags.
+- The button hints under the window keep to two rows and never move the window. The window rises when it would run off the bottom of the screen.
+- **Field Guide** is in the bag and bank menu (Y). It opens over your bags, and closing it takes you back to them.
+- With mouse and keyboard, a Field Guide button sits on your bags.
+
+**Your bars**
+- Resting shows faint drifting z's at once; standing still a minute, your frame dozes as before.
+- When you are flagged for PvP, your bars have a faint glow: blue for the Alliance, red for the Horde.
+- In a raid, your group's number shows over your bars.
+- Your pet's mood face shows beside its bar.
+
+**Field Guide**
+- Fixed: places with no map of their own (caves, the sea, some dungeons) were filed together under one entry named after the last zone you were in. They now have their own entries, and the mixed-up entry is cleared once.
+- A creature's milestones read plainly: "learned its loot", "Looted from 8".
+- With mouse and keyboard, the Field Guide macro goes onto an empty button of your action bars.
+
+**Also**
+- No stories, thoughts or remarks in battlegrounds or arenas, and one being told stops as you enter.
+- Taking a flight says in chat where you are going and when you land, in server time.
+- The auction house has page buttons, and the mouse wheel and page names work with mouse and keyboard.
+- The Quest Item macro no longer sits under the stance bar, where a form or aura took its button. One already there moves out.
+- Table games fill the screen; make them smaller in the settings.
+- In the flight game, power-ups no longer appear inside zeppelins or treetops where you can't reach them.
+- Scoreboards from older versions are kept and filed under each player's full name.
+
 ## 1.6.21
 
 A hotfix for playing alongside other players, and for mouse and keyboard. Everyone playing together needs this version: it does not match names with 1.6.20.
