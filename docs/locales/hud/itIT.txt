@@ -1372,8 +1372,11 @@ Mano %d: la distribuzione corrispondeva ai numeri sigillati
 Mano %d: la distribuzione non corrispondeva ai numeri sigillati
 Vinci %d
 Importo
+Meno
 Su e giù: %d in più o in meno; sinistra e destra: %d
 Quanti PNG
+Più giocatori PNG
+Meno giocatori PNG
 apre o chiude il tavolo di Battibecco a Cinque Carte: un battibecco su cinque carte comuni per gettoni (mai oro), contro da 1 a 4 giocatori PNG o con il tuo gruppo o la tua gilda. Apri un tavolo e vengono avvisati; ogni giocatore si siede con una pressione
 L'Orda ha pagato %d del tuo debito con il goblin.
 L'Alleanza ha pagato %d del tuo debito con il goblin.
@@ -1511,7 +1514,6 @@ Giro %d: gli ossi corrispondevano ai numeri sigillati
 Giro %d: gli ossi non corrispondevano ai numeri sigillati
 Quante
 Faccia
-Meno
 Faccia più alta
 Faccia più bassa
 Quanti goblin

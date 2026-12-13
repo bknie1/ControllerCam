@@ -570,11 +570,11 @@ end
 function U.Footer(frame)
     local hint = frame.hint
     local lineH = K.Height(hint, 14)
-    local rows = 1
-    for _, chip in ipairs(hint.hintChips or {}) do       -- (with the mouse: the rows of words to click)
+    local rows = 0
+    for _, chip in ipairs(hint.hintChips or {}) do       -- (with the mouse: the rows of buttons)
         if chip:IsShown() and chip.row then rows = math.max(rows, chip.row + 1) end
     end
-    local hintH = math.max(lineH, rows * 14)
+    local hintH = rows > 0 and math.max(lineH, rows * 22) or lineH
     frame.footH = U.PAD * 0.6 + hintH + 10
     local line = frame.chatLine                           -- (in a group: room over the buttons' line for party chat)
     frame.chatRoom = line and U.InGroup() or false

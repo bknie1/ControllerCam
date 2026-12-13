@@ -385,7 +385,11 @@ function W:Refresh()
     if choices.x then hints[#hints + 1] = { "PAD3", choices.x[1] } end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
     if choices.r then hints[#hints + 1] = { "PADRSHOULDER", choices.r[1] } end
-    if betting then hints[#hints + 1] = { "PADDUP", L["Amount"], mouse = false } end
+    if betting then
+        hints[#hints + 1] = { "PADDUP", L["Amount"], mouse = false }
+        hints[#hints + 1] = { "PADDUP", L["More"], pad = false }
+        hints[#hints + 1] = { "PADDDOWN", L["Fewer"], pad = false }
+    end
     U.Hints(W, hints, choices)
 end
 

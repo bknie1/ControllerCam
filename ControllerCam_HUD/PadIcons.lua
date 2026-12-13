@@ -215,12 +215,26 @@ function ns.KeyText(key, size) return I.KeyText(key, size) end
 -- A window's line of key hints, from a list of { key, words } (words already translated; an item may say
 -- mouse = false). With a controller it is one line of text, as the window always wrote it: "<button> words",
 -- one after another, sep between. With mouse and keyboard a controller's button cannot be pressed, so each
--- hint is a word to click instead, which runs the window's own handler for that button (press(key)); B reads
--- "Esc", which closes too. A hint the mouse does another way is left out there (mouse = false: the d-pad's
--- "Choose" where a row is clicked), and one with pad = false only with the mouse; one with no key is advice,
--- not clicked ("Click the page to turn it"). No key of the keyboard is taken. fs: the window's hint line (its
--- place and size); the words to click are laid along it. Returns the line as plain text (tests, the report).
-I.CHIP_GAP, I.CHIP_HIGH = 14, 14
+-- hint is one of the game's own buttons instead, which runs the window's own handler for that button
+-- (press(key)); B reads "Esc", which closes too. A hint the mouse does another way is left out there (mouse =
+-- false: the d-pad's "Choose" where a row is clicked), and one with pad = false only with the mouse; one with no
+-- key is advice, words alone ("Click the page to turn it"). No key of the keyboard is taken. fs: the window's
+-- hint line (its place and size); the buttons are laid along it, further rows growing into the window from the
+-- edge the line is anchored to (fs.hintRows: how many). Returns the line as plain text (tests, the report).
+I.CHIP_GAP, I.CHIP_HIGH, I.CHIP_PAD = 6, 22, 22
+
+local function Chip(fs)
+    local chip = CreateFrame("Button", nil, fs:GetParent(), "UIPanelButtonTemplate")
+    chip.text = ns.FontString(chip, 9, "CENTER")
+    chip.text:SetPoint("CENTER", chip, "CENTER", 0, 0)
+    chip:SetScript("OnEnter", function(self) if self.key then self.text:SetTextColor(1, 1, 1) end end)
+    chip:SetScript("OnLeave", function(self)
+        self.text:SetTextColor(unpack(self.key and ns.TONES.gold or ns.TONES.muted))
+    end)
+    chip:SetScript("OnClick", ns.Protect(function(self) if self.press and self.key then self.press(self.key) end end))
+    return chip
+end
+
 function ns.Hints(fs, items, press, sep)
     local pad = ns.IsGamepadUI()
     local parts, chips = {}, fs.hintChips or {}
@@ -237,35 +251,40 @@ function ns.Hints(fs, items, press, sep)
             local text = (key == "PAD2" or key == "ESCAPE") and (ns.KeyText("PAD2") .. " " .. words) or words
             parts[#parts + 1] = text
             local chip = chips[n]
-            if not chip then
-                chip = CreateFrame("Button", nil, fs:GetParent())
-                chip.text = ns.FontString(chip, 9, "LEFT")
-                chip.text:SetPoint("LEFT", chip, "LEFT", 0, 0)
-                chip:SetScript("OnEnter", function(self) if self.key then self.text:SetTextColor(1, 1, 1) end end)
-                chip:SetScript("OnLeave", function(self)
-                    self.text:SetTextColor(unpack(self.key and ns.TONES.gold or ns.TONES.muted))
-                end)
-                chip:SetScript("OnClick", ns.Protect(function(self) if self.press and self.key then self.press(self.key) end end))
-                chips[n] = chip
-            end
+            if not chip then chip = Chip(fs); chips[n] = chip end
             chip.key, chip.press = key, press
             chip.text:SetText(text)
             chip.text:SetTextColor(unpack(key and ns.TONES.gold or ns.TONES.muted))
             chip:EnableMouse(key ~= nil)
+            for _, part in ipairs({ "Left", "Middle", "Right" }) do      -- (advice wears no button)
+                local art = chip[part]
+                if type(art) == "table" and art.SetShown then art:SetShown(key ~= nil) end
+            end
             local okS, w = pcall(chip.text.GetStringWidth, chip.text)
-            w = ((okS and type(w) == "number" and not ns.IsSecret(w) and w > 0) and w or #text * 6) + 4
+            w = ((okS and type(w) == "number" and not ns.IsSecret(w) and w > 0) and w or #text * 6)
+                + (key and I.CHIP_PAD or 4)
             chip:SetSize(w, I.CHIP_HIGH)
             if wide > 0 and x > 0 and x + w > wide then x, row = 0, row + 1 end
-            chip:ClearAllPoints()
-            chip:SetPoint("TOPLEFT", fs, "TOPLEFT", x, -row * I.CHIP_HIGH)
-            chip.row = row                              -- (a window's footer grows by its rows: Cards.lua K.Footer)
+            chip.x, chip.row = x, row                   -- (a window's footer grows by its rows: TableUI)
             x = x + w + I.CHIP_GAP
-            chip:Show()
         end
+    end
+    fs.hintRows = n > 0 and row + 1 or 0
+    local okP, point = pcall(fs.GetPoint, fs, 1)        -- a line at the foot of a window grows upward
+    local up = okP and type(point) == "string" and point:find("^BOTTOM") ~= nil
+    for i = 1, n do
+        local chip = chips[i]
+        chip:ClearAllPoints()
+        if up then
+            chip:SetPoint("BOTTOMLEFT", fs, "BOTTOMLEFT", chip.x, (row - chip.row) * I.CHIP_HIGH - 4)
+        else
+            chip:SetPoint("TOPLEFT", fs, "TOPLEFT", chip.x, 4 - chip.row * I.CHIP_HIGH)
+        end
+        chip:Show()
     end
     for i = n + 1, #chips do chips[i]:Hide() end
     local line = table.concat(parts, sep or "    ")
-    fs:SetText(pad and line or " ")     -- (with the mouse the words to click are the line: it keeps a line's height)
+    fs:SetText(pad and line or " ")     -- (with the mouse the buttons are the line: it keeps a line's height)
     fs.hintLine = line
     return line
 end

@@ -1372,8 +1372,11 @@ Mano %d: el reparto coincidió con los números sellados
 Mano %d: el reparto no coincidió con los números sellados
 Ganas %d
 Cantidad
+Menos
 Arriba y abajo: %d más o menos; izquierda y derecha: %d
 Cuántos PNJ
+Más jugadores PNJ
+Menos jugadores PNJ
 abre o cierra la mesa de la Pelea de cinco cartas: una pelea por cinco cartas comunes por fichas (nunca oro), contra 1 a 4 PNJ o con tu grupo o hermandad. Abre una mesa y se les avisa; cada jugador se sienta con una pulsación
 La Horda ha pagado %d de tu deuda con el goblin.
 La Alianza ha pagado %d de tu deuda con el goblin.
@@ -1511,7 +1514,6 @@ Ronda %d: los huesos coincidieron con los números sellados
 Ronda %d: los huesos no coincidieron con los números sellados
 Cuántas
 Cara
-Menos
 Cara más alta
 Cara más baja
 Cuántos goblins

@@ -1372,8 +1372,11 @@ Hand %d: the deal matched the sealed numbers
 Hand %d: the deal did not match the sealed numbers
 You win %d
 Amount
+Fewer
 Up and down: %d more or less; left and right: %d
 How many NPC players
+More NPC players
+Fewer NPC players
 open or close the Five Card Squabble table: a squabble over five shared cards for tokens (never gold), against 1 to 4 NPC players or with your party or guild. Open a table and they are told; each player sits down with a press
 The Horde paid %d of your debt to the goblin.
 The Alliance paid %d of your debt to the goblin.
@@ -1511,7 +1514,6 @@ Round %d: the bones matched the sealed numbers
 Round %d: the bones did not match the sealed numbers
 How many
 Face
-Fewer
 Higher face
 Lower face
 How many goblins

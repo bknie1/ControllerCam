@@ -284,10 +284,17 @@ function W:Refresh()
     if choices.x then
         hints[#hints + 1] = { "PAD3", choices.x[1] }
         hints[#hints + 1] = { "PADDUP", L["Amount"], mouse = false }
-        frame.amount:SetText(L["Up and down: %d more or less; left and right: %d"]:format(P.BIG, 5 * P.BIG))
+        hints[#hints + 1] = { "PADDUP", L["More"], pad = false }
+        hints[#hints + 1] = { "PADDDOWN", L["Fewer"], pad = false }
+        frame.amount:SetText(ns.IsGamepadUI()
+            and L["Up and down: %d more or less; left and right: %d"]:format(P.BIG, 5 * P.BIG) or "")
     end
     if choices.y then hints[#hints + 1] = { "PAD4", choices.y[1] } end
-    if P.ChoosingBots() then hints[#hints + 1] = { "PADDLEFT", L["How many NPC players"], mouse = false } end
+    if P.ChoosingBots() then
+        hints[#hints + 1] = { "PADDLEFT", L["How many NPC players"], mouse = false }
+        hints[#hints + 1] = { "PADDRIGHT", L["More NPC players"], pad = false }
+        hints[#hints + 1] = { "PADDLEFT", L["Fewer NPC players"], pad = false }
+    end
     U.Hints(W, hints, choices)
 end
 

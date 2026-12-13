@@ -371,6 +371,8 @@ local function Build()
     frame:SetFrameStrata("FULLSCREEN_DIALOG")          -- (over the game's menu, when opened from under it)
     if frame.SetFrameLevel then frame:SetFrameLevel(60) end
     frame:EnableMouse(true)
+    if frame.EnableMouseWheel then frame:EnableMouseWheel(true) end
+    frame:SetScript("OnMouseWheel", ns.Protect(function(_, delta) W:Wheel(delta) end))
     -- the page: everything is laid out on it. As a window it is the frame; filling the screen it sits in the
     -- middle of the frame, no wider than a book reads well (W:Layout)
     frame.page = CreateFrame("Frame", nil, frame)
@@ -545,7 +547,7 @@ local function Build()
         W.Plain(r.name)
         W.Plain(r.sub)
         r:SetScript("OnEnter", ns.Protect(function(self) if self.at then W:Choose(self.at) end end))
-        r:SetScript("OnClick", ns.Protect(function(self) if self.at then W:Choose(self.at) end end))
+        r:SetScript("OnClick", ns.Protect(function(self) if self.at then W:Click(self.at) end end))
         W.rows[i] = r
         return r
     end
@@ -1756,6 +1758,23 @@ end
 
 function W:Choose(at)
     self.index = at
+    self:Refresh()
+end
+
+-- A row clicked: chosen; and with the mouse, on a page whose rows are things to do (Games), done at once
+function W:Click(at)
+    self:Choose(at)
+    local S = Source()
+    if S and S.click and not ns.IsGamepadUI() then self:Pad("PAD1") end
+end
+
+-- The mouse's wheel: the list moves three rows a notch (the chosen row stays on screen); in a story, its pages turn
+function W:Wheel(delta)
+    if self.reading then return self:TurnStory(delta > 0 and -1 or 1) end
+    local n, rows = #(self.list or {}), self.shown or 1
+    if n <= rows then return end
+    self.top = ns.Clamp((self.top or 1) - delta * 3, 1, n - rows + 1)
+    self.index = ns.Clamp(self.index or 1, self.top, self.top + rows - 1)
     self:Refresh()
 end
 

@@ -44577,6 +44577,57 @@ class GuildTables(unittest.TestCase):
         self.assertEqual(len(list(host.ns.Table.at.seats.values())), seats)
 
 
+class MouseButtons(unittest.TestCase):
+    """The user, 2026-12-12: "UI needs to be mouse friendly too! Mouse/keyboard players are having trouble because
+    they can't click UI elements." Hints are the game's own buttons, a game opens at a click, lists scroll with the
+    wheel, and every amount has a button."""
+
+    MODULES = ("ControllerCam_HUD_Guide", "ControllerCam_HUD_Cards")
+
+    def env(self):
+        e = seeded(Env(modules=list(self.MODULES)), 3)
+        e.mock.setMode("0")
+        return e
+
+    def chips(self, fs):
+        return [c for c in fs.hintChips.values() if c.shown] if fs.hintChips else []
+
+    def test_a_click_on_a_game_opens_it(self):
+        e = self.env()
+        e.cmd("guide")
+        W = e.ns.GuideWindow
+        W.Page(W, "games")
+        rows = [r.name for r in W.list.values()]
+        at = next(i for i, n in enumerate(rows) if "Squabble" in n) + 1
+        W.Click(W, at)
+        self.assertFalse(W.frame.IsShown(W.frame))
+        self.assertTrue(e.ns.PokerWindow.frame.IsShown(e.ns.PokerWindow.frame))
+        self.assertEqual(e.errors(), [])
+
+    def test_the_wheel_moves_a_long_list(self):
+        e = self.env()
+        e.cmd("guide")
+        W = e.ns.GuideWindow
+        W.Page(W, "games")
+        W.shown = 3
+        W.frame.scripts.OnMouseWheel(W.frame, -1)
+        self.assertGreater(W.top, 1)
+        W.frame.scripts.OnMouseWheel(W.frame, 1)
+        self.assertEqual(W.top, 1)
+        self.assertEqual(e.errors(), [])
+
+    def test_amounts_have_buttons_and_the_buttons_are_big_enough_to_press(self):
+        e = self.env()
+        for cmd, window, game in (("twentytwo", "BlackjackWindow", None), ("squabble", "PokerWindow", None)):
+            e.cmd(cmd)
+            W = e.ns[window]
+            keys = [c.key for c in self.chips(W.frame.hint)]
+            self.assertTrue("PADDUP" in keys or "PADDRIGHT" in keys, (cmd, keys))
+            for c in self.chips(W.frame.hint):
+                self.assertGreaterEqual(c.height, 20, cmd)
+        self.assertEqual(e.errors(), [])
+
+
 class TableGames(unittest.TestCase):
     """Games at a party's table (Table.lua) and poker on it (ControllerCam_HUD_Cards): the host's HUD keeps the
     rules, every seat adds a sealed number to each deal, each player's cards reach that player alone, and every HUD

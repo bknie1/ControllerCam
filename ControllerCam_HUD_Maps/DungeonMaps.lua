@@ -2315,9 +2315,9 @@ function M.DrawHints(d)
     if not pad then
         local wide = 0
         for _, chip in ipairs(view.hint.hintChips or {}) do
-            if chip:IsShown() then wide = wide + (chip:GetWidth() or 0) + 14 end
+            if chip:IsShown() then wide = wide + (chip:GetWidth() or 0) + 6 end
         end
-        view.hint:SetWidth(math.max(wide - 14, 1))
+        view.hint:SetWidth(math.max(wide - 6, 1))
     end
     return line
 end

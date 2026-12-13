@@ -388,6 +388,7 @@ local MY_LORE = {
 -- The page
 ---------------------------------------------------------------------------
 S.games = {
+    click = true,           -- (a row clicked with the mouse does what A does: a game opens at once)
     live = G.LIVE,
     filters = { L["everything"], L["games"], L["players"] },
     List = function(_, filter)

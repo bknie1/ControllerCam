@@ -285,7 +285,7 @@ function F:Refresh()
         ns.Hints(frame.hint, { { nil, L["Click an entry to choose it."], pad = false }, { "PAD1", L["A stack more"] },
             { "PAD3", L["Take off"] }, { "PAD4", L["Clear"] }, { "PAD2", L["Done"] } }, F.Press, "  ")
         frame.hint:Show()
-        y = y - 30
+        y = y - math.max(30, (frame.hint.hintRows or 0) * 22 + 4)      -- (with the mouse: rows of buttons)
     else
         ns.Hints(frame.hint, {}, F.Press)                     -- (the words to click go with it)
         frame.hint:Hide()

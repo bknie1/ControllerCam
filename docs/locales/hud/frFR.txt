@@ -1372,8 +1372,11 @@ Main %d : la donne correspondait aux nombres scellés
 Main %d : la donne ne correspondait pas aux nombres scellés
 Tu gagnes %d
 Montant
+Moins
 Haut et bas : %d de plus ou de moins ; gauche et droite : %d
 Combien de PNJ
+Plus de joueurs PNJ
+Moins de joueurs PNJ
 ouvre ou ferme la table de la Querelle à cinq cartes : une querelle autour de cinq cartes communes pour des jetons (jamais pour de l'or), contre 1 à 4 PNJ ou avec ton groupe ou ta guilde. Ouvre une table et ils sont prévenus ; chaque joueur s'assoit d'une pression
 La Horde a payé %d de ta dette envers le gobelin.
 L'Alliance a payé %d de ta dette envers le gobelin.
@@ -1511,7 +1514,6 @@ Manche %d : les osselets correspondaient aux nombres scellés
 Manche %d : les osselets ne correspondaient pas aux nombres scellés
 Combien
 Valeur
-Moins
 Valeur plus haute
 Valeur plus basse
 Combien de gobelins

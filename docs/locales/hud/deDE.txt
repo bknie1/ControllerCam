@@ -1372,8 +1372,11 @@ Hand %d: das Geben passte zu den versiegelten Zahlen
 Hand %d: das Geben passte nicht zu den versiegelten Zahlen
 Du gewinnst %d
 Betrag
+Weniger
 Hoch und runter: %d mehr oder weniger; links und rechts: %d
 Wie viele NSC-Spieler
+Mehr NSC-Spieler
+Weniger NSC-Spieler
 Den Fünf-Karten-Zank-Tisch öffnen oder schließen: ein Zank um fünf gemeinsame Karten um Marken (nie um Gold), gegen 1 bis 4 NSC-Spieler oder mit deiner Gruppe oder Gilde. Eröffne einen Tisch, und deine Gruppe erfährt es; jeder setzt sich mit einem Tastendruck dazu
 Die Horde hat %d deiner Schulden beim Goblin bezahlt.
 Die Allianz hat %d deiner Schulden beim Goblin bezahlt.
@@ -1511,7 +1514,6 @@ Runde %d: Die Knochen passten zu den versiegelten Zahlen
 Runde %d: Die Knochen passten nicht zu den versiegelten Zahlen
 Wie viele
 Augenzahl
-Weniger
 Höhere Augenzahl
 Niedrigere Augenzahl
 Wie viele Goblins
