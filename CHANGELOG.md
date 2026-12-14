@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.6.24
+
+Tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**Wild scores**
+- A score or match made on a HUD older than the newest version your HUD has heard of is marked **Wild**. This includes your own HUD while it's behind. Wild ones are ranked after current ones:
+  - on the flight game's guild board and in `/cchud flightscores`;
+  - on the guild fishing board;
+  - in your card duel record.
+- A card duel against a player is Wild when either HUD is out of date. It still counts in your record, but earns no Embers and no cards, and the end screen says so.
+- The Social page marks a player whose HUD is behind, and your own MyPlace entry says when yours is.
+- An older HUD still works with newer ones for everything else: hellos, the guild map and the table games.
+
+**Your bars**
+- Your raid group's number is no longer written beside your bars; the game's raid frames show it. The option is now **PvP glow on your bars**.
+
 ## 1.6.23
 
 Fixes and polish after 1.6.22. Tested outside the game only, so please report what you find. Everyone playing the card duel together needs this version, because the cards and the first turn changed.
