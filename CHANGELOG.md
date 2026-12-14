@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.6.23
+
+Fixes and polish after 1.6.22. Tested outside the game only, so please report what you find. Everyone playing the card duel together needs this version, because the cards and the first turn changed.
+
+ControllerCam: HUD
+
+**Card duel**
+- Whoever goes first draws one extra card on their first turn. Going first had become the weaker seat since hands are discarded each turn.
+- Another balance pass. Every class deck now wins between about 40% and 60% of test matches. Shaman shocks comes down the most (Stormstrike, Flame Shock), and the Paladin decks come up (Blessing of Protection, Blessing of Sacrifice, Hammer of Justice, Seal of the Crusader). Every number is in `docs/tinderbox/deck.md`.
+- The words on a card no longer flicker between two sizes.
+
+**Field Guide**
+- The Games tab is now **Social**. Its list has two parts, Games and MyPlace, each with its games or players under it. A, or a click, folds a part away and opens it again.
+- While the Social page is open, your HUD quietly asks the HUDs around you to say hello, so the list fills by itself. "Ask who is around" and Ping are gone, and nothing about it shows in chat.
+
+**Guildmates on the map**
+- **Show yourself to your guild on the map** is switched on once for everyone. Some players still had it off from before it was on by default, and with it off you see no guildmates either. Turn it off again in the options if you like.
+- On a zone's map a guildmate's triangle now sits above the map's own layers, where it could be hidden before, with their first name in their class colour under it.
+- On a continent's or the world's map the triangle is smaller and has no name.
+- Guildmates in your group keep the game's own group marks.
+
+**Stories**
+- A tale about a place is only told if you are there, have been there on this character, have a quest there, or it is your own people's homeland. No more Darkshire tales in Orgrimmar.
+- Tales and spoken lines come about half as often.
+
+**Your bars and nameplates**
+- The execute line on the target and focus bars sits where your execute begins: a fifth of their health, or the share your own spell gives. The red throb starts there too.
+- A friendly player's name stays at one height as they go in and out of a fight, and their bars stay a few seconds after it ends, so their plate no longer jumps.
+
+**Also**
+- An item's comparison tooltip no longer shows up empty.
+- An item that binds when picked up, or a quest item, is no longer named an upgrade for your other characters.
+
 ## 1.6.22
 
 A large update. It has been tested outside the game only, so please report what you find. Everyone playing the card duel together needs this version.
