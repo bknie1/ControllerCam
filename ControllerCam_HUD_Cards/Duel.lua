@@ -1219,13 +1219,21 @@ local function Record(v, t)
     local them = 3 - me
     local used = {}
     for key, n in pairs(f.sides[me].used) do used[key] = n end
+    -- (against a player, Wild when either HUD is older than the newest known, Update.lua: kept in the record, but
+    -- no embers and no card for it; the user, 2026-12-14, "No rewards when Wild")
+    local wild = not D.practice and ns.Update and (ns.Update.WildFrom("you") or ns.Update.WildFrom(t.seats[them])) or nil
     table.insert(db.cardDuelLog, 1, {
         at = time and time() or 0, bot = D.practice ~= nil, against = t.seats[them] or "?", class = v.classes[me],
         theirs = v.classes[them], result = how == "t" and "even" or (w == me and "won" or "lost"),
         gaveUp = how == "f" or nil, turns = f.turn, health = f.sides[me].health, theirHealth = f.sides[them].health,
         used = used, drafted = f.draft.cards[me],
+        wild = wild,
     })
     while #db.cardDuelLog > D.LOG_MOST do table.remove(db.cardDuelLog) end
+    if wild then
+        D.earned = { match = id, embers = 0, cards = {}, wild = true }
+        return
+    end
     local gain, new = D.Award(v.classes[me], how ~= "t" and w == me, D.practice ~= nil, how == "f" and w ~= me)
     D.earned = { match = id, embers = gain, cards = new }
 end

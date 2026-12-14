@@ -130,8 +130,8 @@ Vida na barra do alvo
 a vida restante (12.3k) e a porcentagem nas barras do alvo e do foco; um alvo compacto mostra só a porcentagem
 Sonolento ao descansar
 numa estalagem ou cidade, zês tênues sobem do seu quadro; fique parado cerca de um minuto e ele cochila: os zês ficam mais claros e um suave brilho de luar respira ao redor (um passo ou um combate o acorda)
-Marcas sobre suas barras
-sobre a sua vida, o número do seu grupo na raide; marcado para JxJ, um brilho tênue ao redor das barras, azul da Aliança ou vermelho da Horda
+Brilho JxJ nas suas barras
+marcado para JxJ, um brilho fraco em volta das suas barras: azul da Aliança, vermelho da Horda, dourado no JxJ livre. Some em combate
 Alvo
 Alvo do alvo
 Foco
@@ -661,6 +661,7 @@ as mensagens ocultas entre HUDs: o que foi enviado e recebido, e um teste com ou
 Mostrar-se à sua guilda no mapa
 ligado, os membros da sua guilda que também o ligaram veem você no mapa-múndi como um pequeno triângulo, e você os vê; nunca dentro de uma masmorra, uma raide ou um campo de batalha, e nada mais é enviado depois de desligado
 %s tem uma atualização disponível!
+Livre
 Avisar quando houver uma atualização
 os addons não têm acesso à internet, então você só fica sabendo de uma versão mais nova pelos HUDs de outros jogadores do seu grupo ou guilda. Quando isso acontece, você recebe uma linha no chat, e depois uma a cada login até atualizar
 feito
@@ -1960,6 +1961,7 @@ Ganhe brasas para liberar suas cartas de classe, uma após a outra.
 A próxima em %d.
 Termine uma partida para ganhá-las: Boneco-alvo %d, vencida %d; um jogador %d, vencida %d; primeira vitória do dia +%d; nenhuma se você desistir.
 %d de %d brasas para %s
+Uma partida Livre: um dos HUDs de vocês está desatualizado, então ela não rende brasas nem cartas.
 +%d brasas
 Carta nova: %s
 Nenhuma mesa aberta.
@@ -2660,6 +2662,7 @@ As notas da guilda dizem que estes são seus alts: %s.
 Os alts dele, segundo as notas da guilda: %s.
 No seu grupo. Nenhuma notícia do HUD dele ainda: talvez ele não tenha, ou as mensagens dele ainda não chegaram até você.
 HUD dele: versão %s.
+Livre: a versão %s já saiu. Até atualizarem, as pontuações e partidas deles ficam marcadas como Livre e vêm depois das demais.
 Ouvido pela última vez %s, por %s.
 No seu grupo.
 Joga: %s.
@@ -2684,6 +2687,7 @@ Não vinculado: aparece para os outros como outro jogador
 O que outros jogadores veem de %s:
 Não compartilhado: outros jogadores só veem que %s tem o HUD, a versão dele e os jogos que ele joga. Se compartilhado, veriam:
 Seu HUD: versão %s.
+Livre: a versão %s já saiu. Até você atualizar, suas novas pontuações e partidas ficam marcadas como Livre e vêm depois das demais.
 A conexão com os HUDs de outros jogadores está desligada, então ninguém pode ver seu MyPlace.
 Me adiciona no MyPlace. Aperte A para ver suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais personagens seus estão vinculados. Seu grupo vê uma mudança logo depois; sua guilda, no seu próximo login.
 Ponha-me no MyPlace. Clique para ver suas escolhas abaixo desta linha: compartilhar ou não, seus jogos favoritos e quais dos seus personagens estão vinculados. Seu grupo vê a mudança logo depois; sua guilda, no próximo acesso.

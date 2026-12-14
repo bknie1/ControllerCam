@@ -27,7 +27,7 @@ KEEP_ALL = {
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
 KEEP = {
-    "deDE": {"Blackjack", "Blackjack!", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
+    "deDE": {"Wild", "Blackjack", "Blackjack!", "Bank", "Quest", "Quest: %s", "Ring", "Auto", "Tooltips", "Buffs", "Chat", "Minimal", "Shooter",
              "Modern", "Presets", "Monitor", "Vibration", "Controller", "Gold", "Offline", "Elite", "Boss",
              "Dungeon", "Arena", "Fauna", "Flora", "Details", "West", "Dungeons", "Quests", "Quest %d", "Horde",
              "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d", "Boss %d: %s",

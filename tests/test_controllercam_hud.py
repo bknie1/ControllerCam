@@ -23734,7 +23734,7 @@ class Sleepy(unittest.TestCase):
         self.assertFalse(UF.sleep.shown)
         e.lua.execute("GROUPED, LEADING, PVP, ANSWER = true, true, true, 'waiting'")
         e.update(1)
-        self.assertTrue(UF.marks.shown)                              # the raid group's number alone
+        self.assertFalse(UF.marks.shown)                             # (no raid group number by your bars)
         # flagged for PvP: no badge (the user, 2026-12-13: "The PvP indicator is ugly"), a faint glow of your side
         f = UF.marks.f
         self.assertTrue(f.sideGlow.shown)
@@ -23747,10 +23747,11 @@ class Sleepy(unittest.TestCase):
         e.update(0.6)
         self.assertFalse(f.sideGlow.shown)
         e.lua.execute("PVP = true")
-        self.assertEqual(UF.marks.group.text, "Group 2")
+        e.update(0.6)
+        self.assertTrue(f.sideGlow.shown)
         e.cmd("playermarks off")
         e.update(0.6)
-        self.assertFalse(UF.marks.shown)
+        self.assertFalse(f.sideGlow.shown)
         self.assertEqual(e.errors(), [])
 
     def test_your_frame_dozes_where_you_rest(self):
@@ -43691,6 +43692,25 @@ class UpdateNotice(unittest.TestCase):
         self.assertIsNone(e.db.newerHUD)
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-14, the user: an out-of-date HUD's scores are "Wild", "almost like a modded player addon profile would
+    # flag someone as cheating"; it still plays along
+    def test_an_older_hud_is_wild_and_so_is_yours_once_a_newer_is_heard(self):
+        e = self.make()
+        U = e.ns.Update
+        self.assertEqual(U.Latest(), "1.6.19")
+        self.assertFalse(U.WildFrom("you"))
+        self.hello(e, "1.6.18", "Ash-Forever")
+        self.assertTrue(U.Wild("1.6.18"))
+        self.assertFalse(U.Wild("1.6.19"))
+        self.assertFalse(U.Wild(None))                                     # (not known: not marked)
+        e.db.updateNotice = False                                          # (known even with the notice off)
+        self.hello(e, "1.6.20", "Remy-Forever")
+        self.assertEqual(U.Latest(), "1.6.20")
+        self.assertTrue(U.WildFrom("you"))
+        self.assertTrue(U.Wild("1.6.19"))
+        self.assertIn("Wild", plain(U.WildTag()))
+        self.assertEqual(e.errors(), [])
+
     def test_the_older_way_to_read_the_toc_too(self):
         e = self.make(old_api=True)
         self.assertEqual(e.ns.Update.Mine(), "1.6.19")
@@ -44396,6 +44416,30 @@ class GuildPlay(unittest.TestCase):
         self.assertEqual(len(answer), 1)
         self.assertNotIn("Rexxar", answer[0][1])                             # never a guildmate's run
         self.assertEqual(e.errors(), [])
+
+    def test_runs_and_catches_from_an_older_hud_are_wild_and_ranked_after(self):
+        e = self.wire(self.flight_env())
+        G = e.ns.FlightGame
+        now = e.g.time()
+        self.hear(e, "1^hi^1.6.23;flight=1", who="Kel")
+        self.hear(e, "1^hi^1.6.22;flight=1")                                 # Remy: a version behind
+        self.hear(e, "1^flight^cRemy~HUNTER~7~120~2~%d~Orgrimmar > Crossroads" % now)
+        self.hear(e, "1^flight^cKel~MAGE~3~50~0~%d~A > B" % now, who="Kel")
+        board = [(r.character, r.wild) for r in G.Board().values()]
+        self.assertEqual(board[0], ("Kel", None))                            # fewer rounds, but first
+        self.assertEqual(board[1][1], True)
+        e.cmd("flightscores")
+        self.assertIn("Wild", "\n".join(plain(t) for t in e.mock.printed.values()))
+        f = self.wire(self.fish_env())
+        S = f.ns.FishShare
+        today = S.Today()
+        self.hear(f, "1^hi^1.6.23;fish=1", who="Kel")
+        self.hear(f, "1^hi^1.6.22;fish=1")
+        self.hear(f, "1^fish^cw6291,18,2131,1411,%d" % today)
+        self.hear(f, "1^fish^cw6291,12,2131,1411,%d" % today, who="Kel")
+        heavy = S.Leaders(1411)[6291].heavy
+        self.assertEqual([(r.w, r.wild) for r in heavy.values()], [(12, None), (18, True)])
+        self.assertEqual(e.errors() + f.errors(), [])
 
     # ---- places on the world map -------------------------------------------------------------------------------
     def test_your_place_goes_to_the_guild_only_while_it_is_on_and_never_from_inside(self):
@@ -50350,6 +50394,12 @@ class CardDuel(unittest.TestCase):
         if first_w.frame.IsShown(first_w.frame):                              # nothing coming: nothing said of it
             self.assertEqual(plain(first_w.frame.status.text), "")
             self.assertTrue(first_w.mine.turn.shown)
+        # Remy's HUD has heard of a newer version than Kel's: for Remy the match is Wild, and earns nothing (the user,
+        # 2026-12-14: "No rewards when Wild"); Kel's HUD knows of none, so Kel's is as ever
+        remy.lua.execute("""local ns = ControllerCamHUD.ns
+            ns.Update.newest = '1.6.23'
+            ns.Comm.peers[ns.Comm.Name('Kel')] = { version = '1.6.22', games = {}, seen = GetTime() }""")
+        embers = remy.ns.Duel.Mine().embers
         turns = 0
         while remy.ns.Duel.view.phase == "play" and turns < 60:
             self.take_turn(party)
@@ -50375,6 +50425,11 @@ class CardDuel(unittest.TestCase):
         self.assertTrue(self.press(remy, "PAD1"))
         self.assertIn("Play again", plain(remy.ns.DuelWindow.frame.hint.text))
         self.assertIn("%s wins the match" % winner, remy.ns.DuelWindow.frame.status.text)
+        self.assertIn("A Wild match", plain(remy.ns.DuelWindow.frame.status.text))
+        self.assertTrue(remy.ns.db.cardDuelLog[1].wild)
+        self.assertEqual(remy.ns.Duel.Mine().embers, embers)                  # (no embers, no card)
+        self.assertIsNone(kel.ns.db.cardDuelLog[1].wild)
+        self.assertGreater(kel.ns.Duel.earned.embers, 0)
         self.assertIn("card duel: match 1, over", remy.ns.Duel.Describe())
         self.assertEqual(remy.errors() + kel.errors(), [])
 

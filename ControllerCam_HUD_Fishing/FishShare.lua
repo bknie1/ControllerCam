@@ -67,7 +67,8 @@ function S.Week(day) return math.floor((day + 3) / 7) end
 ---------------------------------------------------------------------------
 -- One record: kind ("w" the heaviest, "r" the best rated), who caught it, the fish (item id), its weight in tenths
 -- of a pound, its stars ("2131": Size, Fight, Condition, Markings), the water (the game's map number), the day,
--- and via: who passed it on (nil when it came from its angler, or is yours)
+-- via: who passed it on (nil when it came from its angler, or is yours), and wild: caught on a HUD older than the
+-- newest known then (Update.lua; known only first-hand), marked and ranked after the rest
 ns.RegisterSaved("fishShare", function(old)
     local keep = { recs = {}, zones = {} }
     if type(old) ~= "table" then return keep end
@@ -76,7 +77,8 @@ ns.RegisterSaved("fishShare", function(old)
             and tonumber(r.id) and tonumber(r.w) and type(r.s) == "string" and r.s:match("^[123][123][123][123]$")
             and tonumber(r.map) and tonumber(r.d) then
             keep.recs[key] = { kind = r.kind, who = r.who, id = tonumber(r.id), w = tonumber(r.w), s = r.s,
-                map = tonumber(r.map), d = tonumber(r.d), via = type(r.via) == "string" and r.via or nil }
+                map = tonumber(r.map), d = tonumber(r.d), via = type(r.via) == "string" and r.via or nil,
+                wild = r.wild == true or nil }
         end
     end
     for map, name in pairs(type(old.zones) == "table" and old.zones or {}) do
@@ -172,8 +174,10 @@ function S.Leaders(map, week)
             best[r.id] = b
             if r.kind == "w" then
                 local mine = b.heavy[r.who]
-                if not mine or r.w > mine.w then b.heavy[r.who] = r end
-            elseif not b.rated or Better(r, b.rated) then
+                if not mine or (mine.wild and not r.wild) or (not mine.wild == not r.wild and r.w > mine.w) then
+                    b.heavy[r.who] = r
+                end
+            elseif not b.rated or (b.rated.wild and not r.wild) or (not b.rated.wild == not r.wild and Better(r, b.rated)) then
                 b.rated = r
             end
         end
@@ -182,7 +186,11 @@ function S.Leaders(map, week)
     for id, b in pairs(best) do
         local heavy = {}
         for _, r in pairs(b.heavy) do heavy[#heavy + 1] = r end
-        table.sort(heavy, function(x, y) if x.w ~= y.w then return x.w > y.w end return x.who < y.who end)
+        table.sort(heavy, function(x, y)
+            if not x.wild ~= not y.wild then return not x.wild end                 -- (Wild catches after)
+            if x.w ~= y.w then return x.w > y.w end
+            return x.who < y.who
+        end)
         out[id] = { heavy = heavy, rated = b.rated }
     end
     return out
@@ -283,7 +291,8 @@ function S.Landed(id, name, weight, stars, map, water)
     if not me then return end
     if water and water ~= "" then S.Saved().zones[map] = water end
     local before = S.Heaviest(id, map)
-    local base = { who = me, id = id, w = math.floor(weight * 10 + 0.5), s = S.StarText(stars), map = map, d = S.Today() }
+    local base = { who = me, id = id, w = math.floor(weight * 10 + 0.5), s = S.StarText(stars), map = map, d = S.Today(),
+                   wild = ns.Update and ns.Update.WildFrom("you") or nil }
     local news = {}
     for _, kind in ipairs({ "w", "r" }) do
         local r = { kind = kind }
@@ -310,6 +319,7 @@ function S.Heard(text, sender)
         local r = S.Decode(piece)
         if r then
             if r.who then r.via = sender else r.who = sender end
+            if not r.via then r.wild = ns.Update and ns.Update.WildFrom(sender) or nil end
             ns.Comm.Said(S.GAME, S.Key(r))                      -- (said already: an answer leaves it out)
             if r.who == me or (r.via and ns.Comm.Ignored(r.who)) then
                 -- (ours, passed back; or an ignored player's, passed on)
@@ -449,9 +459,10 @@ function S.IsMe(name)
     return me and (name == me or name == ns.Comm.First(me)) or false
 end
 local function Who(name) return S.IsMe(name) and L["you"] or name end
+local function Angler(r) return Who(r.who) .. (r.wild and ns.Update and ns.Update.WildTag() or "") end
 
 local function Rated(r)
-    return ("|T%s:0|t %d/12 %s"):format(ns.FishLog.STAR, S.StarSum(r.s), Who(r.who))
+    return ("|T%s:0|t %d/12 %s"):format(ns.FishLog.STAR, S.StarSum(r.s), Angler(r))
 end
 
 -- The chosen row: icon, name, facts, the board's lines: each kind's name, and under it its heaviest (a water's:
@@ -469,7 +480,7 @@ function S.Detail(item, gold, grey)
         local heavy = {}
         for j = 1, math.min(item.kind == "week" and 1 or S.TOP, #k.b.heavy) do
             local r = k.b.heavy[j]
-            heavy[#heavy + 1] = ns.FishLog.Pounds(r.w / 10) .. " " .. Who(r.who)
+            heavy[#heavy + 1] = ns.FishLog.Pounds(r.w / 10) .. " " .. Angler(r)
                 .. (item.kind == "week" and (" (" .. S.WaterName(r.map) .. ")") or "")
         end
         local line = table.concat(heavy, ", ")

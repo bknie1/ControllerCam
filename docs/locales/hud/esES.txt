@@ -130,8 +130,8 @@ Salud en la barra del objetivo
 la salud restante (12.3k) y el porcentaje en las barras del objetivo y el foco; un objetivo compacto muestra solo el porcentaje
 Somnoliento al descansar
 en una posada o una ciudad, unas zetas tenues suben flotando desde tu marco; quédate quieto un minuto y se adormece: las zetas brillan más y un suave resplandor de luna respira a su alrededor (un paso o un combate lo despiertan)
-Marcas sobre tus barras
-sobre tu salud, el número de tu grupo en una banda; marcado para JcJ, un brillo tenue alrededor de tus barras, azul de la Alianza o rojo de la Horda
+Brillo JcJ en tus barras
+marcado para JcJ, un brillo tenue alrededor de tus barras: azul de la Alianza, rojo de la Horda, dorado en JcJ libre. Desaparece en combate
 Objetivo
 Objetivo del objetivo
 Foco
@@ -661,6 +661,7 @@ los mensajes ocultos entre HUD: lo que se envió y se recibió, y una prueba con
 Muéstrate a tu hermandad en el mapa
 activado, los miembros de tu hermandad que también lo tengan activado te ven en su mapa del mundo como un pequeño triángulo, y tú los ves a ellos; nunca dentro de una mazmorra, una banda o un campo de batalla, y en cuanto se desactiva no se envía nada más
 ¡%s tiene una actualización disponible!
+Salvaje
 Avisar cuando haya una actualización
 los addons no tienen acceso a internet, así que solo te enteras de una versión más nueva por los HUD de otros jugadores de tu grupo o hermandad. Cuando uno lo hace, recibes una línea en el chat, y luego una en cada inicio de sesión hasta que actualices
 hecho
@@ -1960,6 +1961,7 @@ Gana brasas para desbloquear tus cartas de clase, una tras otra.
 La próxima en %d.
 Termina una partida para ganarlas: Muñeco de tiro %d, ganada %d; un jugador %d, ganada %d; primera victoria del día +%d; ninguna si te rindes.
 %d de %d brasas para %s
+Una partida Salvaje: uno de vuestros HUD está desactualizado, así que no da brasas ni cartas.
 +%d brasas
 Carta nueva: %s
 No hay mesa abierta.
@@ -2660,6 +2662,7 @@ Las notas de hermandad dicen que estos son tus alts: %s.
 Sus alts, según las notas de hermandad: %s.
 En tu grupo. Aún no hay noticias de su HUD: puede que no lo tenga, o que sus mensajes no te hayan llegado.
 Su HUD: versión %s.
+Salvaje: ya está disponible la versión %s. Hasta que actualicen, sus puntuaciones y partidas se marcan como Salvaje y van detrás del resto.
 Oído por última vez %s, por %s.
 En tu grupo.
 Juega: %s.
@@ -2684,6 +2687,7 @@ No vinculado: los demás lo ven como otro jugador
 Lo que otros jugadores ven de %s:
 No compartido: los demás jugadores solo ven que %s tiene el HUD, su versión y los juegos que puede jugar. Si se compartiera, verían:
 Tu HUD: versión %s.
+Salvaje: ya está disponible la versión %s. Hasta que actualices, tus nuevas puntuaciones y partidas se marcan como Salvaje y van detrás del resto.
 La conexión con los HUD de otros jugadores está desactivada, así que nadie puede ver tu MyPlace.
 Agrégame en MyPlace. Pulsa A para ver tus opciones debajo de esta línea: compartirlo o no, tus juegos favoritos y qué personajes tuyos están vinculados. Tu grupo ve un cambio al momento; tu hermandad, la próxima vez que entres.
 Apúntame en MyPlace. Haz clic para ver tus opciones debajo de esta línea: compartir o no, tus juegos favoritos y cuáles de tus personajes están vinculados. Tu grupo ve un cambio al momento; tu hermandad, la próxima vez que entres.

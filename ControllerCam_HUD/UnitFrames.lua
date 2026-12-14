@@ -1682,8 +1682,8 @@ end
 ---------------------------------------------------------------------------
 ns.RegisterSetting({
     key = "playerMarks", kind = "boolean", default = true, command = "playermarks", section = "Frames",
-    label = "Marks over your bars",
-    tip = "over your health, your group's number in a raid; flagged for PvP, a faint glow round your bars, Alliance blue or Horde red",
+    label = "PvP glow on your bars",
+    tip = "flagged for PvP, a faint glow round your bars: Alliance blue, Horde red, gold in free-for-all PvP. Gone in a fight",
 })
 UF.MARK = 14                     -- a mark's size
 UF.SIDE_GLOW = { Alliance = { 0.25, 0.5, 1 }, Horde = { 1, 0.18, 0.12 }, FFA = { 1, 0.72, 0.2 } }
@@ -1740,7 +1740,7 @@ function UF.ShowMarks()
         if upright then marks:SetPoint("BOTTOMRIGHT", f.power, "TOPRIGHT", 0, 4)
         else marks:SetPoint("BOTTOMLEFT", f.health, "TOPLEFT", 0, 4) end
     end
-    local now, x, any = UF.MarksNow(), 0, false
+    local now = UF.MarksNow()
     local side = now.pvp and not Ask(UnitAffectingCombat, "player") and UF.SIDE_GLOW[now.pvp]
     if side then
         if not f.sideGlow then f.sideGlow = AddGlow(f.visual, f.health, side, 10) end
@@ -1751,17 +1751,10 @@ function UF.ShowMarks()
     elseif f.sideGlow then
         f.sideGlow:Hide()
     end
-    local point, way = upright and "BOTTOMRIGHT" or "BOTTOMLEFT", upright and -1 or 1
-    if now.group then
-        marks.group:SetText(("%s %d"):format(_G.GROUP or "Group", now.group))
-        marks.group:ClearAllPoints()
-        marks.group:SetPoint(point, marks, point, way * (x + 2), 1)
-        marks.group:Show()
-        any = true
-    else
-        marks.group:Hide()
-    end
-    if any then marks:Show() else marks:Hide() end
+    -- (the raid group's number is not written by your bars: the user, 2026-12-14, "no need to plaster 'Group 1'
+    -- next to the player's unit frame"; the game's raid frames say it)
+    marks.group:Hide()
+    marks:Hide()
 end
 
 local doze = CreateFrame("Frame")

@@ -126,6 +126,7 @@ local function GameFacts(g)
             local m = r.log[i]
             lines[#lines + 1] = Muted(L["%s against %s, %d turns"]:format(RESULTS[m.result] or "?",
                 m.bot and L["the Target Dummy"] or tostring(m.against or "?"), tonumber(m.turns) or 0))
+                .. (m.wild and ns.Update.WildTag() or "")
         end
     elseif g.key == "poker" then
         lines[#lines + 1] = L["Five shared cards, for tokens, never gold: against 1 to 4 NPC players, or at a table with your party or guild."]
@@ -243,6 +244,7 @@ local function PlayerRows()
         if name ~= me then
             local fresh = M.Has(name) ~= nil
             local sub = L["HUD %s, heard by %s %s"]:format(p.version or "?", CHANNELS[p.channel or ""] or "?", G.Ago(p.seen))
+                .. (ns.Update.Wild(p.version) and ns.Update.WildTag() or "")
             out[#out + 1] = { key = "player:" .. name, kind = "player", who = name, peer = p, name = name,
                               icon = G.PLAYER_ICON, out = not fresh, seen = p.seen or 0, sub = sub }
         end
@@ -315,6 +317,10 @@ local function PlayerFacts(row)
         return table.concat(lines, "\n")
     end
     lines[#lines + 1] = L["Their HUD: version %s."]:format(p.version or "?")
+    if ns.Update.Wild(p.version) then
+        lines[#lines + 1] = L["Wild: %s is out. Until they update, their scores and matches are marked Wild and ranked after the rest."]:format(
+            ns.Update.Latest())
+    end
     lines[#lines + 1] = L["Last heard %s, by %s."]:format(G.Ago(p.seen), CHANNELS[p.channel or ""] or "?")
     if M.InGroup(row.who) then lines[#lines + 1] = L["In your group."] end
     local games = GameNames(p)
@@ -373,6 +379,10 @@ local function MyFacts()
     end
     local version = ns.Update and ns.Update.Mine()
     lines[#lines + 1] = L["Your HUD: version %s."]:format(version or "?")
+    if ns.Update and ns.Update.Wild(version) then
+        lines[#lines + 1] = L["Wild: %s is out. Until you update, your new scores and matches are marked Wild and ranked after the rest."]:format(
+            ns.Update.Latest())
+    end
     ProfileLines(mine, lines, true)
     if not G.MultiplayerOn() then
         lines[#lines + 1] = Muted(L["Talking to other players' HUDs is off, so nobody can see your MyPlace."])

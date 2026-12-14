@@ -8,6 +8,10 @@
 --   * A version is only what another player's HUD says, and that can be made up, so the line says only that an
 --     update is available: no version, no name, no link, and nothing to download. A player on your ignore list is
 --     not listened to.
+-- Wild: scores and play from a HUD older than the newest version yours has heard of (yours too, while it is behind)
+-- still count and show, but marked Wild and ranked after the rest, since an older HUD may play by older rules (the
+-- user, 2026-12-14: "almost like a modded player addon profile would flag someone as cheating to unlock cards").
+-- An older HUD still works with newer ones for everything else (hellos, the guild map, tables).
 
 local ADDON, ns = ...
 local L = ns.L
@@ -59,8 +63,10 @@ end
 
 -- A HUD's hello was heard, with its version (Comm.lua calls this)
 function U.Heard(version, sender, channel)
-    if not U.On() or not U.Parse(version) then return end
+    if not U.Parse(version) then return end
     if ns.Comm and ns.Comm.Ignored(sender) then return end
+    if not (U.Parse(U.newest) and U.Compare(U.newest, version) ~= -1) then U.newest = version end   -- (for Wild)
+    if not U.On() then return end
     local mine = U.Mine()
     if not mine or U.Compare(version, mine) ~= 1 then return end
     local kept = ns.db.newerHUD
@@ -82,6 +88,29 @@ function U.Login()
     if U.Compare(kept, mine) ~= 1 then ns.db.newerHUD = nil; return end
     C_Timer.After(U.LOGIN_WAIT, U.Tell)
 end
+
+-- The newest version known: yours, or a newer one heard (this session, or kept from an earlier one)
+function U.Latest()
+    local best = U.Mine()
+    for _, v in ipairs({ ns.db and ns.db.newerHUD or false, U.newest or false }) do
+        if v and U.Parse(v) and (not U.Parse(best) or U.Compare(v, best) == 1) then best = v end
+    end
+    return best
+end
+
+-- Is a version Wild (older than the newest known)? False when it is not known
+function U.Wild(version) return U.Compare(version, U.Latest()) == -1 end
+
+-- Is this player's HUD Wild now? ("you", or nil, for your own)
+function U.WildFrom(name)
+    local C = ns.Comm
+    if name == nil or name == "you" or (C and C.Me and C.Same and C.Same(name, C.Me())) then return U.Wild(U.Mine()) end
+    local p = C and C.peers and (C.peers[name] or (C.Name and C.peers[C.Name(name)]))
+    return p ~= nil and U.Wild(p.version)
+end
+
+U.WILD_COLOUR = "|cffd9822b"
+function U.WildTag() return " " .. U.WILD_COLOUR .. L["Wild"] .. "|r" end
 
 ns.RegisterSetting({
     key = "updateNotice", kind = "boolean", default = true, command = "updatenotice", section = "Quests, chat and map",

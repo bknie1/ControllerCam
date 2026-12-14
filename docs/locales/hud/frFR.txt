@@ -130,8 +130,8 @@ Santé sur la barre de la cible
 la santé restante (12.3k) et le pourcentage sur les barres de la cible et de la focalisation ; une cible compacte n'affiche que le pourcentage
 Somnolent au repos
 dans une auberge ou une ville, de petits z pâles montent de votre cadre ; restez immobile environ une minute et il s'assoupit : les z s'éclairent et une douce lueur de lune respire autour (un pas ou un combat le réveille)
-Marques au-dessus de vos barres
-au-dessus de votre santé, le numéro de votre groupe en raid ; marqué JcJ, une faible lueur autour de vos barres, bleu de l'Alliance ou rouge de la Horde
+Lueur JcJ sur vos barres
+marqué JcJ, une faible lueur autour de vos barres : bleu de l'Alliance, rouge de la Horde, or en JcJ sauvage. Disparaît en combat
 Cible
 Cible de la cible
 Focalisation
@@ -661,6 +661,7 @@ les messages cachés entre HUD : ce qui a été envoyé et reçu, et un test ave
 Te montrer à ta guilde sur la carte
 activé, les membres de ta guilde qui l'ont activé aussi te voient sur leur carte du monde sous la forme d'un petit triangle, et tu les vois ; jamais dans un donjon, un raid ou un champ de bataille, et plus rien n'est envoyé une fois désactivé
 Une mise à jour de %s est disponible !
+Libre
 Signaler quand une mise à jour est disponible
 les addons n'ont pas accès à internet, donc vous n'apprenez l'existence d'une version plus récente que par les HUD des autres joueurs de votre groupe ou de votre guilde. Quand c'est le cas, vous recevez une ligne dans la discussion, puis une à chaque connexion jusqu'à ce que vous mettiez à jour
 fait
@@ -1960,6 +1961,7 @@ Gagne des braises pour débloquer tes cartes de classe, l'une après l'autre.
 La prochaine dans %d.
 Termine une partie pour en gagner : Mannequin cible %d, gagnée %d ; un joueur %d, gagnée %d ; première victoire du jour +%d ; aucune si tu abandonnes.
 %d braises sur %d pour %s
+Une partie Libre : l'un de vos HUD n'est pas à jour, elle ne rapporte donc ni braises ni cartes.
 +%d braises
 Nouvelle carte : %s
 Aucune table ouverte.
@@ -2660,6 +2662,7 @@ Les notes de guilde désignent ces rerolls comme les tiens : %s.
 Ses rerolls, selon les notes de guilde : %s.
 Dans ton groupe. Aucune nouvelle de son HUD pour l'instant : il ne l'a peut-être pas, ou ses messages ne t'ont pas encore atteint.
 Son HUD : version %s.
+Libre : la version %s est sortie. Tant qu'ils n'ont pas mis à jour, leurs scores et parties sont marqués Libre et classés après les autres.
 Entendu pour la dernière fois %s, par %s.
 Dans ton groupe.
 Joue à : %s.
@@ -2684,6 +2687,7 @@ Non lié : affiché aux autres comme un joueur à part
 Ce que les autres joueurs voient de %s :
 Non partagé : les autres joueurs voient seulement que %s a le HUD, sa version et les jeux qu'il sait jouer. Partagé, ils verraient :
 Ton HUD : version %s.
+Libre : la version %s est sortie. Tant que vous n'avez pas mis à jour, vos nouveaux scores et parties sont marqués Libre et classés après les autres.
 La liaison avec les HUD des autres joueurs est désactivée, donc personne ne peut voir ton MyPlace.
 Ajoute-moi sur MyPlace. Appuie sur A pour tes choix sous cette ligne : le partager ou non, tes jeux préférés, et lesquels de tes personnages sont liés. Ton groupe voit un changement peu après ; ta guilde, à ta prochaine connexion.
 Inscrivez-moi sur MyPlace. Cliquez dessus pour vos choix sous cette ligne : partager ou non, vos jeux favoris et lesquels de vos personnages sont liés. Votre groupe voit un changement aussitôt ; votre guilde, à votre prochaine connexion.

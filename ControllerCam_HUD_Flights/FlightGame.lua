@@ -403,6 +403,7 @@ ns.RegisterSaved("flightGameBest", Count)
 
 -- The board ranks runs by the rounds cleared, then by their gold; of two alike, the one flown first stays above
 function G.Ranks(a, b)
+    if (a.wild and true or false) ~= (b.wild and true or false) then return not a.wild end   -- (Wild runs after)
     if a.rounds ~= b.rounds then return a.rounds > b.rounds end
     if a.score ~= b.score then return a.score > b.score end
     return (a.date or 0) < (b.date or 0)
@@ -418,6 +419,7 @@ local function Text(v) return (type(v) == "string" and v ~= "") and v or nil end
 --   date       when it ended (time());  route  "From > To"
 --   from       whose HUD it came from: "you" for a run flown on this account, else the guildmate who sent it
 --   guild      (a guildmate's run only) the guild it arrived in
+--   wild       flown on a HUD older than the newest one known then (Update.lua): marked, and ranked after the rest
 -- Anything else is left out, so what is saved stays small and plain. (Runs saved before these names: who, falls
 -- and at are read as character, deaths and date.)
 function G.Entry(r)
@@ -426,7 +428,7 @@ function G.Entry(r)
     return { name = Text(r.name) or character, character = character, class = Text(r.class),
              rounds = Count(r.rounds), score = Count(r.score), deaths = Count(r.deaths or r.falls),
              date = tonumber(r.date or r.at), route = Text(r.route), from = Text(r.from) or "you",
-             guild = Text(r.guild) }
+             guild = Text(r.guild), wild = r.wild == true or nil }
 end
 
 -- A list of runs, cleaned, ranked and no longer than it keeps
@@ -1478,6 +1480,7 @@ function G.TakeRuns(from, runs, guild)
         local e = G.Entry(r)
         if e then
             e.from, e.guild = from, guild
+            e.wild = ns.Update and ns.Update.WildFrom(from) or nil
             -- (an older HUD names its own runs by the first name: the sender's whole name is on the message)
             if C and e.character ~= from and e.character == C.First(from) then e.character, e.name = from, from end
             local seen = false
@@ -1533,7 +1536,8 @@ function G:Record()
     local character, class = Who()
     local entry = G.Entry({ character = character, class = class, rounds = rounds, score = score,
                             deaths = self.falls, date = type(time) == "function" and time() or nil,
-                            route = self.route, from = "you" })
+                            route = self.route, from = "you",
+                            wild = ns.Update and ns.Update.WildFrom("you") or nil })
     board[#board + 1] = entry
     table.sort(board, G.Ranks)
     while #board > G.BOARD_SIZE do table.remove(board) end
@@ -4926,7 +4930,7 @@ function G:DrawBoard(now)
             row:SetAlpha(ns.Clamp(math.min(p + 1, G.BOARD_ROWS - p), 0, 1))
             local cells, lit = row.cells, i == e.place
             cells.rank:SetText(("%d."):format(i))
-            cells.name:SetText(r.name or r.character or "?")
+            cells.name:SetText((r.name or r.character or "?") .. (r.wild and ns.Update.WildTag() or ""))
             cells.rounds:SetText(tostring(r.rounds))
             cells.gold:SetText(tostring(r.score))
             local c = r.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[r.class]
@@ -5094,7 +5098,8 @@ ns.RegisterCommand("flightscores", function()
         db.flightGoldSpent or 0, db.flightGoldLost or 0, G.Savings()))
     local list = G.Board()
     for i, r in ipairs(list) do
-        print(("  %d. %s  ·  %s  ·  %s"):format(i, r.name or r.character or "?", L["Rounds cleared: %d"]:format(r.rounds),
+        print(("  %d. %s  ·  %s  ·  %s"):format(i, (r.name or r.character or "?") .. (r.wild and ns.Update.WildTag() or ""),
+            L["Rounds cleared: %d"]:format(r.rounds),
             L["%d flight gold"]:format(r.score)))
     end
     if #list == 0 then print("  " .. L["No runs on the board yet."]) end

@@ -1426,6 +1426,9 @@ end
 -- 5 of 6 Embers for Hammer of Justice". (The user, 2026-12-11, saw "next class card in 1" after two matches and
 -- took it that nothing had come: the second had given two cards, and the next one was a new goal.)
 local function Earned(e)
+    if e and e.wild then                                   -- (no embers and no card: Duel.lua, Record)
+        return ns.Update.WILD_COLOUR .. L["A Wild match: one of your HUDs is out of date, so it earns no Embers or cards."] .. "|r"
+    end
     if not (e and e.embers and e.embers > 0) then return nil end
     local got = L["+%d Embers"]:format(e.embers)
     local next = W.NextSaid()

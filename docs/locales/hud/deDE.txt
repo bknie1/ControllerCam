@@ -130,8 +130,8 @@ Gesundheit auf der Zielleiste
 die verbleibende Gesundheit (12.3k) und der Prozentwert auf Ziel- und Fokusleiste; ein kompaktes Ziel zeigt nur den Prozentwert
 Schläfrig beim Ausruhen
 in einem Gasthaus oder einer Stadt steigen schwache kleine z's von deinem Rahmen auf; steh etwa eine Minute still, und er döst: die z's werden heller, und ein sanftes Mondlicht atmet um ihn (ein Schritt oder ein Kampf weckt ihn)
-Zeichen über Euren Leisten
-über deiner Gesundheit die Nummer deiner Gruppe im Schlachtzug; für PvP markiert, ein schwaches Leuchten um deine Leisten, Allianzblau oder Hordenrot
+PvP-Leuchten um deine Leisten
+für PvP markiert, ein schwaches Leuchten um deine Leisten: Allianzblau, Hordenrot, Gold im Jeder-gegen-jeden-PvP. Im Kampf ausgeblendet
 Ziel
 Ziel des Ziels
 Fokus
@@ -661,6 +661,7 @@ die verborgenen Nachrichten zwischen HUDs: was gesendet und empfangen wurde, und
 Zeig dich deiner Gilde auf der Karte
 an: Gildenmitglieder, die es auch anhaben, sehen dich auf ihrer Weltkarte als kleines Dreieck, und du siehst sie; nie in einem Dungeon, einem Schlachtzug oder einem Schlachtfeld, und sobald es aus ist, geht nichts mehr hinaus
 Für %s gibt es ein Update!
+Wild
 Melden, wenn ein Update verfügbar ist
 Addons haben keinen Internetzugang, also erfahrt Ihr von einer neueren Version nur durch die HUDs anderer Spieler in Eurer Gruppe oder Gilde. Wenn eines davon weiß, bekommt Ihr eine Zeile im Chat, danach eine bei jedem Login, bis Ihr aktualisiert
 erledigt
@@ -1960,6 +1961,7 @@ Verdiene Glut, um deine Klassenkarten freizuschalten, eine nach der anderen.
 Die nächste in %d.
 Beende eine Partie, um sie zu verdienen: Zielattrappe %d, gewonnen %d; ein Spieler %d, gewonnen %d; erster Sieg des Tages +%d; keine, wenn du aufgibst.
 %d von %d Glut für %s
+Eine Wild-Partie: Einer eurer HUDs ist veraltet, darum bringt sie weder Glut noch Karten.
 +%d Glut
 Neue Karte: %s
 Kein Tisch offen.
@@ -2660,6 +2662,7 @@ Gildennotizen nennen diese als deine Twinks: %s.
 Ihre Twinks, laut Gildennotizen: %s.
 In deiner Gruppe. Noch keine Nachricht von ihrem HUD: Vielleicht haben sie es nicht, oder ihre Nachrichten haben dich noch nicht erreicht.
 Ihr HUD: Version %s.
+Wild: %s ist erschienen. Bis sie aktualisieren, werden ihre Punkte und Partien als Wild markiert und hinter den anderen eingereiht.
 Zuletzt gehört %s, über %s.
 In deiner Gruppe.
 Spielt: %s.
@@ -2684,6 +2687,7 @@ Nicht verknüpft: für andere als eigener Spieler angezeigt
 Was andere Spieler von %s sehen:
 Nicht geteilt: Andere Spieler sehen nur, dass %s das HUD hat, seine Version und die Spiele, die es spielen kann. Wenn geteilt, würden sie sehen:
 Dein HUD: Version %s.
+Wild: %s ist erschienen. Bis du aktualisierst, werden deine neuen Punkte und Partien als Wild markiert und hinter den anderen eingereiht.
 Die Verbindung zu den HUDs anderer Spieler ist aus, daher kann niemand deinen MyPlace sehen.
 Add me on MyPlace. Drücke A für deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe sieht eine Änderung kurz danach, deine Gilde bei deinem nächsten Einloggen.
 Trag mich auf MyPlace ein. Klicke darauf für deine Einstellungen unter dieser Zeile: teilen oder nicht, deine Lieblingsspiele und welche deiner Charaktere verknüpft sind. Deine Gruppe sieht eine Änderung kurz darauf; deine Gilde, wenn du dich das nächste Mal anmeldest.

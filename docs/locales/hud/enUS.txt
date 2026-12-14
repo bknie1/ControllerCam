@@ -130,8 +130,8 @@ Health on the target bar
 the health left (12.3k) and the percent on the target and focus bars; a compact target shows the percent alone
 Sleepy while resting
 in an inn or a city, faint little z's drift up from your frame; stand still for about a minute and it dozes: the z's grow brighter and a soft moonlit glow breathes round it (a step or a fight wakes it)
-Marks over your bars
-over your health, your group's number in a raid; flagged for PvP, a faint glow round your bars, Alliance blue or Horde red
+PvP glow on your bars
+flagged for PvP, a faint glow round your bars: Alliance blue, Horde red, gold in free-for-all PvP. Gone in a fight
 Target
 Target of target
 Focus
@@ -661,6 +661,7 @@ the hidden messages between HUDs: what was sent and received, and a test with an
 Show yourself to your guild on the map
 on, your guildmates who have it on too see you on their world map as a small triangle, and you see them; never inside a dungeon, a raid or a battleground, and nothing more is sent once it is off
 %s has an update available!
+Wild
 Say when an update is available
 addons have no internet access, so you hear of a newer version only from other players' HUDs in your group or guild. When one does, you get one line in chat, then one at each login until you update
 done
@@ -1960,6 +1961,7 @@ Earn Embers to unlock your class cards, one after another.
 Next one in %d.
 Finish a match to earn them: Target Dummy %d, won %d; a player %d, won %d; first win of the day +%d; none if you give up.
 %d of %d Embers for %s
+A Wild match: one of your HUDs is out of date, so it earns no Embers or cards.
 +%d Embers
 New card: %s
 No table open.
@@ -2660,6 +2662,7 @@ Guild notes name these as your alts: %s.
 Their alts, say the guild notes: %s.
 In your group. No word from their HUD yet: they may not have it, or their messages have not reached you.
 Their HUD: version %s.
+Wild: %s is out. Until they update, their scores and matches are marked Wild and ranked after the rest.
 Last heard %s, by %s.
 In your group.
 Plays: %s.
@@ -2684,6 +2687,7 @@ Not linked: shown to others as a separate player
 What other players see of %s:
 Not shared: other players see only that %s has the HUD, its version and the games it can play. If shared, they would see:
 Your HUD: version %s.
+Wild: %s is out. Until you update, your new scores and matches are marked Wild and ranked after the rest.
 Talking to other players' HUDs is off, so nobody can see your MyPlace.
 Add me on MyPlace. Press A for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in.
 Add me on MyPlace. Click it for your choices below this line: share it or not, your favourite games, and which of your characters are linked. Your group sees a change a moment later; your guild, when you next log in.
