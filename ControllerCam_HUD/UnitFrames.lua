@@ -517,7 +517,7 @@ end
 ns.RegisterSetting({
     key = "executeGlow", kind = "boolean", default = true, command = "execute", section = "Frames",
     label = "Execute range on enemy bars",
-    tip = "an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates",
+    tip = "an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a fifth of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates. A line on the target and focus bars marks where it begins",
 })
 
 ns.RegisterSetting({
@@ -544,6 +544,7 @@ local SNAP = { amp = 3, freq = 80, axis = "x", time = 0.22 }
 UF.SNAP = SNAP
 local function Execute(f, unit, frac)
     local state, at = UF.Execute(unit, frac)
+    f.health:SetMark(1, ns.db.executeGlow and (ns.ExecuteAt() or ns.EXECUTE) or 0.25)   -- the lowest mark: the reach
     local hunt
     if state and at and f.key == "target" and ns.db.executeHunt then
         hunt = f.hunt or {}

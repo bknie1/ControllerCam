@@ -113,7 +113,7 @@ el nombre de un jugador en el color de su clase en las placas de nombre y en el 
 La otra facción: colores
 el color del contorno y del resaltado en las barras de la otra facción: el color de la facción (Alianza azul, Horda rojo) o el rojo de enemigo para cualquier facción
 Rango de ejecución en barras enemigas
-un enemigo lo bastante bajo para tu ejecución (la parte de salud que indica el texto del hechizo: Martillo de cólera, Ejecutar, Disparo mortal), o con un cuarto de su salud para una clase sin ninguna: su barra de salud late en rojo, con un brillo alrededor que palpita como un pulso, en los marcos de objetivo y foco y en las placas de nombre
+un enemigo lo bastante bajo para tu ejecución (la parte de salud que indica el texto del hechizo: Martillo de cólera, Ejecutar, Disparo mortal), o con un quinto de su salud para una clase sin ninguna: su barra de salud late en rojo, con un brillo alrededor que palpita como un pulso, en los marcos de objetivo y foco y en las placas de nombre. Una línea en las barras de objetivo y foco marca dónde empieza
 Última fase en tu objetivo
 para una clase con ejecución, en cuanto tu objetivo está lo bastante bajo: un borde ardiente y tembloroso donde acaba su salud, y lo que queda late como un corazón desbocado, más rápido cuanto menos queda. Se detiene en el momento en que el objetivo se cura fuera de alcance, muere o cambia. Con los efectos sutiles o «Reducir animaciones» activados, se queda quieto
 Escudos en las barras de salud
@@ -2694,25 +2694,25 @@ Haz clic para abrirlo. Juega contra el Muñeco de tiro o abre una mesa para tu g
 Haz clic para abrirlo. Juega contra jugadores PNJ o abre una mesa para tu grupo o hermandad.
 Haz clic para abrirlo. El goblin siempre reparte y juega para ganarte. Toma una lección para aprender a llevar la cuenta.
 Haz clic para abrirlo. Juega contra goblins o abre una mesa para tu grupo o hermandad.
-juegos
-jugadores
-Preguntar quién anda cerca
-Se pide a cada HUD de tu grupo, tu hermandad y cerca de ti que responda
+Juegos
+Los juegos del HUD y tu mejor marca en cada uno
+MyPlace
+Tú y los jugadores con el HUD: %d
+Todos los juegos del HUD. Elige uno para ver tus marcas en él y quién más lo juega.
+Tu propio MyPlace y cada jugador cuyo HUD ha oído el tuyo. Elige uno para ver lo que comparte.
+Pulsa A para plegar esta parte de la lista, y otra vez para abrirla.
+Haz clic para plegar esta parte de la lista, y otra vez para abrirla.
 Quién lo juega
 Aún no se ha oído a nadie.
 Igual en todos tus personajes
 Compartir, juegos favoritos y personajes vinculados. Los récords son de esta cuenta, salvo las cartas de criatura, que gana cada personaje.
-Pulsa A para pedir a cada HUD a tu alcance que responda: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat, y el jugador se añade a esta lista.
-Haz clic para pedir respuesta a todos los HUD a tu alcance: tu grupo, tu hermandad y los jugadores cercanos. Cada respuesta aparece en el chat y el jugador se añade a esta lista.
-Un HUD también envía un saludo cuando su jugador se une a tu grupo, o entra al juego mientras estás conectado.
-Pulsa A para pedir a su HUD que responda. La respuesta aparece en el chat, con la ruta que siguió.
-Haz clic para pedir respuesta a su HUD. La respuesta aparece en el chat, con el camino que siguió.
 La conexión con los HUD de otros jugadores está desactivada: actívala en las opciones para ver aquí a otros jugadores.
 Jugadores con el HUD oídos: %d (%d hace poco).  Estás en %s.
 un grupo y una hermandad
 un grupo
 una hermandad
 ningún grupo ni hermandad
+Plegar
 Jugar
 Hecho
 Editar
@@ -2722,8 +2722,6 @@ Quitar
 Elegir
 Desvincular
 Vincular
-Preguntar
-Llamar
 Aquí no hay nada que mostrar.
 La guía de campo
 Mantén %s para abrirla
@@ -2797,7 +2795,7 @@ Pieles
 Tela
 Objetos
 Dinero
-Juegos
+Social
 Lo básico
 al alcance de tu habilidad
 recogido por ti

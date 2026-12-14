@@ -113,7 +113,7 @@ il nome di un giocatore nel colore della sua classe sulle targhette e nel riquad
 L'altra fazione: colori
 il colore del bordo e dell'evidenziazione sulle barre dell'altra fazione: il colore della fazione (Alleanza blu, Orda rosso) o il rosso nemico per entrambe le fazioni
 Soglia di esecuzione sulle barre nemiche
-un nemico abbastanza basso per la tua esecuzione (la quota di salute indicata nel testo dell'incantesimo: Martello dell'Ira, Esecuzione, Tiro Mortale), o a un quarto della salute per una classe che non ne ha: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette
+un nemico abbastanza basso per la tua esecuzione (la quota di salute indicata nel testo dell'incantesimo: Martello dell'Ira, Esecuzione, Tiro Mortale), o a un quinto della salute per una classe che non ne ha: la sua barra della salute pulsa di rosso, con un bagliore intorno che batte come un polso, sui riquadri di bersaglio e focus e sulle targhette. Una linea sulle barre di bersaglio e focus segna dove inizia
 Ultima fase sul tuo bersaglio
 per una classe con un'esecuzione, appena il bersaglio è abbastanza basso: un bordo rovente e tremante dove finisce la sua salute, e ciò che resta pulsa come un cuore impazzito, più veloce man mano che si esaurisce. Si ferma nell'istante in cui il bersaglio viene curato fuori portata, muore o cambia. Con gli effetti discreti o «Riduci le animazioni» attivi, resta fermo
 Scudi sulle barre della salute
@@ -2694,25 +2694,25 @@ Cliccaci per aprirlo. Gioca contro il Manichino bersaglio, o apri un tavolo per 
 Cliccaci per aprirlo. Gioca contro giocatori PNG, o apri un tavolo per il tuo gruppo o la tua gilda.
 Cliccaci per aprirlo. Il goblin dà sempre le carte e gioca per batterti. Prendi una lezione per imparare a contare.
 Cliccaci per aprirlo. Gioca contro dei goblin, o apri un tavolo per il tuo gruppo o la tua gilda.
-giochi
-giocatori
-Chiedi chi c'è
-Ogni HUD nel tuo gruppo, nella tua gilda e vicino a te viene invitato a rispondere
+Giochi
+I giochi dell'HUD e il tuo record in ciascuno
+MyPlace
+Tu e i giocatori con l'HUD: %d
+Ogni gioco dell'HUD. Scegline uno per vedere i tuoi punteggi e chi altro ci gioca.
+Il tuo MyPlace e ogni giocatore il cui HUD è stato sentito dal tuo. Scegline uno per vedere cosa condivide.
+Premi A per chiudere questa parte della lista, e di nuovo per aprirla.
+Fai clic per chiudere questa parte della lista, e di nuovo per aprirla.
 Chi ci gioca
 Ancora nessuno sentito.
 Uguale su tutti i tuoi personaggi
 Condivisione, giochi preferiti e personaggi collegati. I record sono di questo account, tranne le carte creatura, che ogni personaggio ottiene da sé.
-Premi A per chiedere a ogni HUD a portata di rispondere: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore viene aggiunto a questa lista.
-Cliccaci per chiedere risposta a ogni HUD a portata: il tuo gruppo, la tua gilda e i giocatori vicini. Ogni risposta compare in chat, e il giocatore viene aggiunto a questo elenco.
-Un HUD invia un saluto anche quando il suo giocatore entra nel tuo gruppo, o si collega mentre sei online.
-Premi A per chiedere al suo HUD di rispondere. La risposta compare in chat, con la via che ha seguito.
-Cliccaci per chiedere al suo HUD di rispondere. La risposta compare in chat, con la strada che ha fatto.
 Il collegamento con gli HUD degli altri giocatori è spento: attivalo nelle opzioni per vedere qui gli altri giocatori.
 Giocatori con l'HUD sentiti: %d (%d di recente).  Sei in %s.
 un gruppo e una gilda
 un gruppo
 una gilda
 nessun gruppo né gilda
+Chiudi
 Gioca
 Fatto
 Modifica
@@ -2722,8 +2722,6 @@ Togli
 Scegli
 Scollega
 Collega
-Chiedi
-Chiama
 Niente da mostrare qui.
 La guida da campo
 Tieni premuto %s per aprirla
@@ -2797,7 +2795,7 @@ Pelli
 Stoffa
 Oggetti
 Denaro
-Giochi
+Social
 Basi
 alla portata della tua abilità
 raccolto da te

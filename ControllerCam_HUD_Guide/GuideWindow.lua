@@ -42,7 +42,7 @@ W.PAGES = { "journal", "bestiary", "fauna", "herbalism", "fishing", "mining", "p
 W.GAP_BEFORE = { bestiary = true, skinning = true, games = true, basics = true }
 W.TITLES = { journal = L["Recent"], bestiary = L["Bestiary"], fauna = L["Fauna"], herbalism = L["Flora"],
              fishing = L["Fish"], mining = L["Ore"], places = L["Places"], skinning = L["Hides"], cloth = L["Cloth"],
-             item = L["Items"], money = L["Money"], games = L["Games"], basics = L["Basics"] }
+             item = L["Items"], money = L["Money"], games = L["Social"], basics = L["Basics"] }
 W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interface\\Icons\\Ability_DualWield",
             fauna = "Interface\\Icons\\Ability_Hunter_Pet_Wolf", herbalism = "Interface\\Icons\\INV_Misc_Flower_02",
             fishing = "Interface\\Icons\\INV_Misc_Fish_02", mining = "Interface\\Icons\\INV_Ore_Copper_01",
@@ -53,6 +53,7 @@ W.ICONS = { journal = "Interface\\Icons\\INV_Misc_Book_09", bestiary = "Interfac
 W.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PADLSHOULDER", "PADRSHOULDER", "PAD1", "PAD3", "PAD4",
            "PAD2", "PADRTRIGGER", "ESCAPE" }
 W.FILTERS = { L["everything"], L["within your skill"], L["taken by you"] }
+W.INDENT = 22                                  -- how far a row under another is set in (the Social page's tree)
 local ROW = 36                                 -- a row's height at the HUD's own text size (W.rowTall: as drawn)
 local WIDTH, HEIGHT = 960, 540                 -- as a window, at least (tall enough for the longest entry)
 -- One measure for the whole page (W:Layout), so every page keeps the same margins, gaps and bands
@@ -1582,6 +1583,12 @@ function W:Refresh()
         if item then
             r.at = at
             r.icon:SetTexture(S and item.icon or Icon(item.id))
+            local depth = tonumber(item.depth) or 0                 -- (a row under another: set in, as in a tree)
+            if r.depth ~= depth then
+                r.depth = depth
+                r.icon:ClearAllPoints()
+                r.icon:SetPoint("LEFT", r, "LEFT", 8 + W.INDENT * depth, 0)
+            end
             local on = at == self.index
             r.name:SetText(item.name)
             r.name:SetTextColor(unpack(item.out and W.ink.muted or (on and W.ink.head or W.ink.text)))

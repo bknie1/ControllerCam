@@ -42,6 +42,7 @@ W.LANE = { most = 0.92, least = 56, mid = 26 }   -- a card played: against your 
 -- a card played is never drawn smaller than this tall (`read`) for the totals' sake; the total at the inner end of each
 -- lane: its width a share of the field, between least and most (and as wide as its figure), none under `drop`
 W.LANE.read = 96
+W.LANE.steady = 3       -- a played card's size within this of the last one drawn stays as it was (no flicker)
 W.TOTAL = { share = 0.13, least = 84, most = 150, drop = 60 }
 W.BACKS = 10            -- their hand's cards shown face down at most
 -- a side's column (its frame and its fighter), yours at the left and theirs at the right: a share of the body's width
@@ -687,19 +688,37 @@ function W:Layout()
         if totalW < W.TOTAL.drop then totalW = 0 end
     end
     local fit = math.floor((x1 - x0 - W.LANE.mid - 2 * totalW - gaps * W.LANE_GAP) / math.max(2, n))
+    -- the cards' size and the line under each (what it did, which wraps by the card's width) depend on each other:
+    -- tried until they agree. Where they never do (a line that wraps at one size and not the next) the smaller size
+    -- is kept, and a size within W.LANE.steady of the last one drawn stays as it was, so the cards never flicker
+    -- between two sizes from one drawing to the next
     local cw, ch, didH = 0, 0, 0
-    for _ = 1, 2 do                                          -- (twice: what a card did wraps by its width)
-        ch = math.floor(math.max(W.LANE.least, math.min(W.cardH * W.LANE.most, fieldBottom - fieldTop - 10 - didH,
-            fit / W.CARD.wide)))
-        cw = math.floor(ch * W.CARD.wide)
-        didH = 0
+    local function Did(width)
+        local most = 0
         for _, lane in ipairs({ laneT, laneM }) do
             for i = 1, lane.shown do
-                FitLines(lane.cards[i].did, cw + W.LANE_GAP - 2)
-                didH = math.max(didH, Text(lane.cards[i].did, 11))
+                FitLines(lane.cards[i].did, width + W.LANE_GAP - 2)
+                most = math.max(most, Text(lane.cards[i].did, 11))
             end
         end
+        return most
     end
+    local tried = {}
+    for _ = 1, 4 do
+        ch = math.floor(math.max(W.LANE.least, math.min(W.cardH * W.LANE.most, fieldBottom - fieldTop - 10 - didH,
+            fit / W.CARD.wide)))
+        if tried[ch] then
+            for size in pairs(tried) do ch = math.min(ch, size) end
+            break
+        end
+        tried[ch] = true
+        cw = math.floor(ch * W.CARD.wide)
+        didH = Did(cw)
+    end
+    local last = W.laneCard
+    if last and last[2] ~= ch and math.abs(last[2] - ch) <= W.LANE.steady and last[2] <= ch then ch = last[2] end
+    cw = math.floor(ch * W.CARD.wide)
+    didH = Did(cw)
     local function Across(lane) return math.max(0, lane.shown * (cw + W.LANE_GAP) - W.LANE_GAP) end
     local top = fieldTop + math.max(0, math.floor((fieldBottom - fieldTop - ch - 4 - didH) / 2))
     PlaceLane(laneM, body, top, x0, cw, ch)                                          -- (yours: from your side)

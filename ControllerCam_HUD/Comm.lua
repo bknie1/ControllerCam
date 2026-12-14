@@ -48,6 +48,8 @@ local M = {
     STALE = 60,             -- seconds a message waits (a fight, an instance) before it is given up
     QUEUE = 40,             -- messages waiting at most
     HEARD = 900,            -- a HUD heard this many seconds ago still counts as there
+    ASK_EVERY = 300,        -- seconds between quiet asks around (the Field Guide's Social page, while it is open)
+    ASK_ONE = 60,           -- seconds between quiet asks of one player
     LOG = 16,               -- lines of what was sent and heard, kept for /cchud comm and the debug report
 }
 ns.Comm = M
@@ -606,7 +608,7 @@ M.Listen("pong", function(body, sender, channel)
     table.insert(M.pongs, 1, ("%s heard your %s ping%s (they were in the %s); their answer came by %s"):format(
         sender, how or "?", took and (" in %.1fs"):format(took) or "", where or "?", channel))
     while #M.pongs > 6 do table.remove(M.pongs) end
-    ns.Say(M.pongs[1])
+    if (M.loudUntil or 0) > Now() then ns.Say(M.pongs[1]) end   -- (only for /cchud comm ping; kept for /cchud comm)
 end)
 
 ---------------------------------------------------------------------------
@@ -718,9 +720,9 @@ function M.Describe()
 end
 
 -- Ask the HUDs that can hear you to answer: your group, your guild and players near you, and one player by name
--- if given (whispered; only them, with alone). Each answer comes back by whisper (a pong): said in chat, and its
--- sender counted as heard. The channels asked, in a list.
-function M.Ping(name, alone)
+-- if given (whispered; only them, with alone). Each answer comes back by whisper (a pong), and its sender is
+-- counted as heard. Nothing shows in chat unless loud (/cchud comm ping, the two-player test). The channels asked.
+function M.Ping(name, alone, loud)
     local stamp = ("%.1f"):format(Now())
     local sent = {}
     for _, ch in ipairs(alone and {} or { M.GroupChannel() or false, M.InGuild() and "GUILD" or false, "SAY", "YELL" }) do
@@ -732,15 +734,30 @@ function M.Ping(name, alone)
         M.peers[name] = M.peers[name] or { games = {}, version = "?", seen = Now() }
         if M.Send("ping", stamp, "WHISPER", name) then sent[#sent + 1] = "WHISPER " .. name end
     end
-    ns.Say(L["Asked the HUDs in reach to reply: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
+    if loud then
+        M.loudUntil = Now() + 30
+        ns.Say(L["Asked the HUDs in reach to reply: %s."]:format(#sent > 0 and table.concat(sent, ", ") or L["nobody to ask"]))
+    end
     return sent
+end
+
+-- Quietly, now and then: every HUD in reach (at most once in ASK_EVERY seconds), or one player (once in ASK_ONE).
+-- False when asked too lately, or when talking to other HUDs is off.
+M.asked = {}
+function M.Ask(name)
+    if ns.db and ns.db.comm == false then return false end
+    local key = name and M.Name(name) or "*"
+    if (M.asked[key] or -math.huge) > Now() - (name and M.ASK_ONE or M.ASK_EVERY) then return false end
+    M.asked[key] = Now()
+    M.Ping(name, name ~= nil)
+    return true
 end
 
 ns.RegisterCommand("comm", function(arg, msg)
     local word, rest = (arg or ""):match("^(%S*)%s*(.-)$")
     rest = type(msg) == "string" and msg:match("^%s*%S+%s+%S+%s+(.-)%s*$") or rest   -- (the name as typed, both parts)
     if word == "ping" then
-        M.Ping(rest ~= "" and rest or nil)
+        M.Ping(rest ~= "" and rest or nil, nil, true)
         return
     end
     for _, line in ipairs(M.Describe()) do print("  " .. line) end

@@ -23,7 +23,7 @@ KEEP_ALL = {
     "Zul'Farrak", "Maraudon", "HUD", "%d min", "Put: %s", "Scholomance", "Stratholme", "Zan'jiri", "Merrow Vane", "Aldous Penhallow", "Naxxramas",
     "Tinderbox",           # (the card game's name, kept as a name)
     "Draft",               # (the card game's draft: the word those languages use for it)
-    "MyPlace: %s",
+    "MyPlace: %s", "MyPlace",
 }
 # Kept by one language: words it really does use as they are (checked when they were first left).
 KEEP = {
@@ -32,18 +32,18 @@ KEEP = {
              "Dungeon", "Arena", "Fauna", "Flora", "Details", "West", "Dungeons", "Quests", "Quest %d", "Horde",
              "Normal", "Minimal mini", "Okay", "Pause", "Poker", "Pot %d", "Block %d", "Boss %d: %s",
              "Aura", "Frost", "Combo %d"},
-    "esES": {"Blackjack", "gnolls", "troggs", "error:", "Total", "Auto", "Chat", "Shooter", "Monitor", "General", "Arena", "Fauna", "Flora",
+    "esES": {"Social", "Blackjack", "gnolls", "troggs", "error:", "Total", "Auto", "Chat", "Shooter", "Monitor", "General", "Arena", "Fauna", "Flora",
              "tauren", "goblin", "Normal", "Honor", "Infernal",
              "Aura", "Combo %d"},
-    "frFR": {"Blackjack", "kobolds", "gnolls", "troggs", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
+    "frFR": {"Social", "Blackjack", "kobolds", "gnolls", "troggs", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
              "Artisan", "Expert", "Rare", "Boss", "Page", "Portrait", "tauren", "troll", "gnome", "murloc", "orc", "Horde",
              "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs",
              "Aspect", "Aura", "Poison", "Ignore %d", "Combo %d", "poisons +%d", "+%d combo", "poison -%d",
              "Options", "Options > AddOns > ControllerCam > HUD", "totems +%d"},
-    "itIT": {"Blackjack", "Blackjack!", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
+    "itIT": {"Social", "Blackjack", "Blackjack!", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
              "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s",
              "Aura", "Combo %d", "+%d combo", "totem: +%d"},
-    "ptBR": {"Blackjack", "kobolds", "gnolls", "troggs", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
+    "ptBR": {"Social", "Blackjack", "kobolds", "gnolls", "troggs", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
              "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
              "Aura", "Combo %d", "totem: +%d", "trolls", "worgs"},
 }

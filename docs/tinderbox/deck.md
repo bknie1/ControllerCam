@@ -81,3 +81,32 @@ Judgement). Three passes brought it to 35-70%:
 | Ambush | 8 attack | 10 |
 
 Shaman shocks (70%) is still the one to watch; Mage with goods (35%) and Paladin wall (36%) the low end.
+
+A fourth pass (2026-12-13, 8 and 12 matches a pairing) brought every deck to 39-59%:
+
+| Card | Was | Now |
+|---|---|---|
+| Stormstrike | 7 attack | 6 |
+| Flame Shock, its burn | 2 a turn for 2 turns | 1 a turn for 3 turns |
+| Stoneskin Totem | 2 more block | 3 |
+| Healing Stream Totem, each turn | 2 | 3 |
+| Blessing of Sacrifice | 5 block | 6 |
+| Blessing of Protection | 3 dodge | 4 |
+| Hammer of Justice | 3 attack | 4 |
+| Seal of the Crusader, judged | 3 attack, +2 to your attacks | 4 attack, +3 |
+| Discolored Worg Heart | mend 5 | 6 |
+
+Flame Shock's burn was what carried the shocks deck: only that deck holds it, so the change reaches nothing else.
+Lightning Bolt and Stoneskin Totem are plain Shaman's two cards. A match runs 23 turns on average (5 to 40).
+
+Then the first turn, and Healing Stream Totem back to 2 (Shaman totems was 59%):
+
+| The first player's first turn | Second player's first turn | Going first wins |
+|---|---|---|
+| 2 energy, 5 cards (as it was) | 4 energy, 6 cards | 45% |
+| 3 energy, 5 cards | 4 energy, 5 cards | 57% |
+| 2 energy, 6 cards (kept: `D.FIRST_DRAW = 1`) | 4 energy, 6 cards | 47-48% |
+
+Plain Mage stays near 40%: its two cards (Fireball, Frost Nova) are in both other Mage decks, and each step up for
+it put those over 60% (Fireball 13: plain Mage 56%, Mage with goods 66%; Frost Nova 5 block: 75%). The grid's
+dummy plays the best card each turn and never plans ahead, and 8-12 matches a pairing leave a few points of chance.

@@ -1559,6 +1559,7 @@ end
 -- side, never back over the window; under it, stacked, where the screen has no room that way
 B.COMPARE = { "ShoppingTooltip1", "ShoppingTooltip2" }
 function B.PlaceCompare()
+    if ns.Tooltip and ns.Tooltip.HideEmptyCompare then ns.Tooltip.HideEmptyCompare() end   -- (none left empty)
     if not (B.tipMine and frame and Try(GameTooltip.GetOwner, GameTooltip) == frame) then return end
     local tips = {}
     for _, name in ipairs(B.COMPARE) do

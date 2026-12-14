@@ -26,10 +26,11 @@ local S = { voices = {}, shelves = {} }
 ns.Stories = S
 
 S.WAIT = { flight = 20, camp = 4, ride = 90, water = 150 }   -- into a moment this long before a tale may begin
-S.GAP = { 900, 1800 }        -- a story on the stage (a tale, or a word and a thought) at most this often: a new gap
+S.GAP = { 1800, 3600 }       -- a story on the stage (a tale, or a word and a thought) at most this often: a new gap
                              -- each time, somewhere between these (seconds), so they never come like a clock
 S.CALM_FOR = 300             -- and none (nor a passing thought) until a fight is this long behind you
-S.THOUGHT_EVERY = { ride = 240, water = 300 }               -- thoughts of the road, of the water: this far apart
+S.THOUGHT_EVERY = { ride = 480, water = 600 }               -- thoughts of the road, of the water: this far apart
+-- ("the stories are so frequent that I'm not paying attention to them as much": twice as far apart as they were)
 S.SETTLE = 45                -- in the saddle this long before a thought of the road
 S.PLACE = 0.6                -- how often a thought of the road is about the place you ride through
 S.ALOUD = 0.3                -- how often a thought comes with a word out loud
@@ -377,14 +378,60 @@ end
 -- A tale not told yet. most: it takes no longer than this (seconds); passages: it has no more than these;
 -- long: the longer ones first (a flight has the time). With nothing of yours left untold, all start over.
 -- A tale of a zone's own shelf is chosen only in or over that zone.
+-- A tale about a place is told only to someone with a tie to it: your own people's tales of their own lands, or
+-- a place you are in, have walked (the Field Guide's places, this character's), or hold a quest in (the quest
+-- log's zone headings). ("why would this Darkshire quest show up for my character in Orgrimmar?")
+function S.MapName(at)
+    if type(at) == "string" then return at end
+    local info = Try(C_Map and C_Map.GetMapInfo, at)
+    return type(info) == "table" and Str(info.name) or nil
+end
+
+function S.QuestZones()
+    local out = {}
+    local log = C_QuestLog
+    if not (log and log.GetNumQuestLogEntries and log.GetInfo) then return out end
+    for i = 1, tonumber((Try(log.GetNumQuestLogEntries))) or 0 do
+        local info = Try(log.GetInfo, i)
+        if type(info) == "table" and info.isHeader and Str(info.title) then out[Str(info.title)] = true end
+    end
+    return out
+end
+
+function S.Walked(at)
+    local J = ns.GuideJournal
+    local ok, mine = pcall(function() return J and J.Mine().places end)
+    if not (ok and type(mine) == "table") then return false end
+    if mine[at] then return true end
+    if type(at) == "string" then
+        for _, my in pairs(mine) do
+            if type(my) == "table" and type(my.subs) == "table" and my.subs[at] then return true end
+        end
+    end
+    return false
+end
+
+function S.Tied(t, kind, where, quests)
+    if not t.at or kind == "race" then return true end
+    local map, zone, sub = where[1], where[2], where[3]
+    if t.at == map or t.at == zone or t.at == sub then return true end
+    if S.Walked(t.at) then return true end
+    local name = S.MapName(t.at)
+    if name and (S.Walked(name) or quests[name]) then return true end
+    return false
+end
+
 function S.PickTale(most, passages, long)
     local told = S.Mine().told
     local map, zone, sub = S.Where()
+    local where, quests = { map, zone, sub }, S.QuestZones()
     local shelves, here, total = {}, {}, 0
     local untold = 0
-    for tag, kind in pairs(S.Tags()) do                          -- (a zone's tales wait for you to be there: not counted)
-        if kind ~= "place" then
-            for _, t in ipairs(S.shelves[tag] or {}) do if not told[t.key] then untold = untold + 1 end end
+    for tag, kind in pairs(S.Tags()) do                          -- (a zone's tales wait for you to be there: not counted,
+        if kind ~= "place" then                                  -- nor a place's you have no tie to)
+            for _, t in ipairs(S.shelves[tag] or {}) do
+                if not told[t.key] and S.Tied(t, kind, where, quests) then untold = untold + 1 end
+            end
         end
     end
     if untold == 0 then                                          -- every one of yours heard: they come round again
@@ -397,7 +444,8 @@ function S.PickTale(most, passages, long)
         if tales and #tales > 0 then
             local fit = {}
             for _, t in ipairs(tales) do
-                if not told[t.key] and (not most or S.Length(t) <= most) and (not passages or #t <= passages) then
+                if not told[t.key] and (not most or S.Length(t) <= most) and (not passages or #t <= passages)
+                        and S.Tied(t, kind, where, quests) then
                     fit[#fit + 1] = t
                     if t.at and (t.at == map or t.at == zone or t.at == sub) then here[#here + 1] = t end
                 end

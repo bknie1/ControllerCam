@@ -76,8 +76,9 @@ def load():
     """The addon in a mock game and the decks as Lua tables: (env, D, Bot, decks)."""
     e = Env(modules=["ControllerCam_HUD_Cards"])
     D, Bot, lua = e.ns.Duel, e.ns.Duel.Bot, e.lua
-    if os.environ.get("TINDERBOX_FIRST_LESS"):
-        D.FIRST_LESS = int(os.environ["TINDERBOX_FIRST_LESS"])
+    for key in ("FIRST_LESS", "FIRST_DRAW", "SECOND_MORE", "SECOND_DRAW"):
+        if os.environ.get("TINDERBOX_" + key):
+            D[key] = int(os.environ["TINDERBOX_" + key])
     decks = []
     for name, cls, core in DECKS:
         core = core or list(D.StartCore(cls).values())

@@ -65,9 +65,9 @@ The wiki facts below are from warcraft.wiki.gg, one page read per item, in our o
   to the Horde quest Wild Hearts, and on Forever into the Discolored Healing Potion.
   <https://warcraft.wiki.gg/wiki/Discolored_Worg_Heart>
 - **Source:** defeat 15 worgs (told by name), or finish Wild Hearts.
-- **Cost 1.** Mend 5. Your Poison ends.
-- **Fields:** `cost = 1, mend = 5, cleanse = true`
-- **Points:** 5.5 of 5.5 (100%).
+- **Cost 1.** Mend 6. Your Poison ends.
+- **Fields:** `cost = 1, mend = 6, cleanse = true`
+- **Points:** 6 of 5.5 (109%; mend 5 until the fourth balance pass, 2026-12-13).
 - **Flavour:** The potion it makes is the wrong colour. It works anyway.
 - **Icon:** `INV_Misc_Organ_02`
 
@@ -239,7 +239,7 @@ The wiki facts below are from warcraft.wiki.gg, one page read per item, in our o
 | Murloc Eye | Character | 0 | Draw 1, counts as a Murloc | 10 murlocs | 125% |
 | Gnoll Paw | Character | 1 | Attack 4, +1 coin | 10 gnolls / Patrolling Westfall | 91% |
 | Large Candle | Character | 1 | Block 2, Draw 1, +1 find | 10 kobolds / Kobold Candles | 105% |
-| Discolored Worg Heart | Character | 1 | Mend 5, Poison ends | 15 worgs / Wild Hearts | 100% |
+| Discolored Worg Heart | Character | 1 | Mend 6, Poison ends | 15 worgs / Wild Hearts | 109% |
 | Bloodscalp Tusk | Character | 1 | Attack 3, Bleed 1 | 15 Bloodscalp trolls / Hunt for Yenniku | 87% |
 | Ogre Tannin | Character | 1 | Evade, Block 2 | The Gordok Ogre Suit / 25 Gordok ogres | 87% |
 | Bag of Marbles | Character | 1 | Chill 4, Draw 1 | Gold Dust Exchange / 15 kobolds | 89% |

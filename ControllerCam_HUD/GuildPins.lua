@@ -29,7 +29,10 @@ P.MOVED_EVERY = 10      -- moving: your place goes at most this often
 P.STILL_EVERY = 60      -- standing still: this often
 P.MOVED = 0.002         -- this share of the map's width and height counts as moving
 P.FADE = 120            -- a guildmate not heard from for this long leaves the map
-P.SIZE = 14             -- a triangle, in pixels (the same however far the map is zoomed)
+P.SIZE = 13             -- a triangle on a zone's map, in pixels (the same however far the map is zoomed)
+P.SIZE_WIDE = 9         -- on a continent's or the world's map: smaller, and with no name
+P.NAME = 12             -- the first name under it, on a zone's map
+P.ZONE = 3              -- the game's map types from a zone down (Enum.UIMapType: zone, dungeon, micro, orphan)
 P.DRAW = 0.25           -- the map is drawn again this often while it is open
 P.TRIANGLE = "Interface\\AddOns\\ControllerCam_HUD\\Media\\arrow_up"
 
@@ -175,7 +178,7 @@ local function Pin(i, canvas)
         pin.mark = pin:CreateTexture(nil, "OVERLAY")
         pin.mark:SetAllPoints(pin)
         pin.mark:SetTexture(P.TRIANGLE)
-        pin.name = ns.FontString(pin, 9, "CENTER")
+        pin.name = ns.FontString(pin, P.NAME, "CENTER")
         pin.name:SetPoint("TOP", pin, "BOTTOM", 0, -1)
         P.frames[i] = pin
     end
@@ -186,6 +189,24 @@ local function Colour(class)
     local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
     if c then return c.r, c.g, c.b end
     return 0.8, 0.9, 1
+end
+
+-- Is the map shown a zone's (names shown), or a continent's or the world's (small marks, no names)?
+function P.ZoneMap(viewed)
+    local ok, info = pcall(function() return C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(viewed) end)
+    local kind = ok and type(info) == "table" and tonumber(ns.Plain(info.mapType)) or nil
+    return kind == nil or kind >= P.ZONE
+end
+
+-- Over the map's own layers (a zone's explored parts lie over its canvas): where the game puts its group marks
+local function Level(canvas)
+    local m = Map()
+    local ok, level = pcall(function()
+        local manager = m.GetPinFrameLevelsManager and m:GetPinFrameLevelsManager()
+        return manager and manager:GetValidFrameLevel("PIN_FRAME_LEVEL_GROUP_MEMBER")
+    end)
+    level = ok and tonumber(level) or nil
+    return level or ((canvas.GetFrameLevel and canvas:GetFrameLevel() or 0) + 500)
 end
 
 function P.Draw()
@@ -200,6 +221,7 @@ function P.Draw()
         s = okS and tonumber(s) or 1
         if s <= 0 then s = 1 end
         local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
+        local zone, level = P.ZoneMap(viewed), Level(canvas)
         local names = {}
         for name in pairs(P.pins) do
             if not ns.Comm.InGroup(name) then names[#names + 1] = name end     -- (your group: the game's own marks)
@@ -213,11 +235,15 @@ function P.Draw()
                 local pin = Pin(n, canvas)
                 pin:SetParent(canvas)
                 pin:SetScale(1 / s)
-                pin:SetFrameLevel((canvas.GetFrameLevel and canvas:GetFrameLevel() or 0) + 20)
+                pin:SetSize(zone and P.SIZE or P.SIZE_WIDE, zone and P.SIZE or P.SIZE_WIDE)
+                pin:SetFrameLevel(level)
+                pin:SetAlpha(1)
                 pin:ClearAllPoints()
                 pin:SetPoint("CENTER", canvas, "TOPLEFT", x * w * s, -y * h * s)
-                pin.mark:SetVertexColor(Colour(p.class))
-                pin.name:SetText(name)
+                local r, g, b = Colour(p.class)
+                pin.mark:SetVertexColor(r, g, b, 1)
+                pin.name:SetText(zone and (ns.Comm.First(name) or name) or "")     -- (first name, a zone's map only)
+                pin.name:SetTextColor(r, g, b, 1)
                 pin.who = name
                 pin:Show()
             end

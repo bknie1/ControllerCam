@@ -113,7 +113,7 @@ a player's name in their class's colour on nameplates and the target frame, also
 The other faction: colours
 the colour of the outline and the highlight on the other faction's bars: the faction colour (Alliance blue, Horde red), or enemy red for either faction
 Execute range on enemy bars
-an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a quarter of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates
+an enemy low enough for your execute (the share of health given in the spell's text: Hammer of Wrath, Execute, Kill Shot), or at a fifth of its health for a class without one: its health bar throbs red, with a glow round it beating like a pulse, on the target and focus frames and on nameplates. A line on the target and focus bars marks where it begins
 Last phase on your target
 for a class with an execute, once your target is low enough for it: a hot, trembling edge where its health ends, and what is left throbbing like a racing heart, faster as it runs out. It stops the moment the target heals out of reach, dies or changes. With Subtle effects or Reduce animations on, it stays still
 Shields on health bars
@@ -2694,25 +2694,25 @@ Click it to open it. Play the Target Dummy, or open a table for your party or gu
 Click it to open it. Play against NPC players, or open a table for your party or guild.
 Click it to open it. The goblin always deals, and plays to beat you. Take a lesson to learn to keep the tally.
 Click it to open it. Play against goblins, or open a table for your party or guild.
-games
-players
-Ask who is around
-Every HUD in your group, your guild and near you is asked to answer
+Games
+The HUD's games, and your best in each
+MyPlace
+You, and players with the HUD: %d
+Every game the HUD plays. Choose one to see your scores in it and who else plays it.
+Your own MyPlace, and every player whose HUD yours has heard. Choose one to see what they share.
+Press A to fold this part of the list, and again to open it.
+Click it to fold this part of the list, and again to open it.
 Players who play it
 None heard yet.
 The same on all your characters
 Sharing, favourite games and linked characters. The scores are this account's, except creature cards, which each character earns.
-Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list.
-Click it to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list.
-A HUD also sends a hello when its player joins your group, or logs in while you are on.
-Press A to ask their HUD to answer. The answer appears in chat, with the route it took.
-Click it to ask their HUD to answer. The answer appears in chat, with the route it took.
 Talking to other players' HUDs is off: switch it on in the options to see other players here.
 Players with the HUD heard: %d (%d lately).  You are in %s.
 a group and a guild
 a group
 a guild
 no group or guild
+Fold
 Play
 Done
 Edit
@@ -2722,8 +2722,6 @@ Drop
 Pick
 Unlink
 Link
-Ask
-Ping
 Nothing to show here.
 The Field Guide
 Hold %s to open it
@@ -2797,7 +2795,7 @@ Hides
 Cloth
 Items
 Money
-Games
+Social
 Basics
 within your skill
 taken by you

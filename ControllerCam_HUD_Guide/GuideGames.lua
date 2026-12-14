@@ -1,8 +1,10 @@
--- ControllerCam HUD: the Field Guide's Games page (ns.GuidePages.games): the games the HUD plays, your scores in
--- each, and the players around you whose HUD yours has heard. Until the games have a better home, this is the way
--- in with the controller: A on a game opens it (Tinderbox, poker, Blackjack, Liar's Dice); A on a player asks their HUD to
--- answer, and the answer shows in chat; A on "Ask who is around" asks every HUD that can hear you (your group,
--- your guild, players near you). X shows everything, the games, or the players.
+-- ControllerCam HUD: the Field Guide's Social page (ns.GuidePages.games, its key from when it was named Games): the
+-- games the HUD plays, your scores in each, and the players around you whose HUD yours has heard. Its list has two
+-- parts, each a row that folds and opens what is under it (A, or a click): Games, with each game under it, and
+-- MyPlace, with you and each player under it. The list is the first two steps and the entry beside it the third.
+-- A on a game opens it (Tinderbox, poker, Blackjack, Liar's Dice). While the page is open, the HUD quietly asks
+-- the HUDs that can hear you (your group, your guild, players near you) to say hello, every Comm.ASK_EVERY
+-- seconds, and the player you look at when they have not been heard lately. Nothing of it shows in chat.
 -- The scores are read from what is saved (Tinderbox's record and collection, your Blackjack and Liar's Dice chips, your flight
 -- game runs and your guildmates', the guild's fishing records), so they show even with that game's module off.
 -- The players: first your own, MyPlace (MyPlace.lua): what other HUDs are told of you, and A opens its choices
@@ -10,7 +12,7 @@
 -- this session (Comm.peers: its version, the games it plays, how and when it was last heard, and its profile, as
 -- that HUD tells it; one not heard for Comm.HEARD seconds is greyed), and the members of your group whose HUD has
 -- not been heard. A HUD is heard when it says hello (as it joins your group, or logs in while you are on), when it answers
--- a ping, or when it sends a game's message. The page is drawn again every G.LIVE seconds while it is open.
+-- one of those quiet asks, or when it sends a game's message. The page is drawn again every G.LIVE seconds while it is open.
 
 local ADDON = ...
 local ns = ControllerCamHUD.ns            -- the HUD's own namespace: this file is one of its modules (Modules.lua)
@@ -28,6 +30,7 @@ G.PLAYER_ICON = "Interface\\Icons\\INV_Misc_GroupNeedMore"
 G.ASK_ICON = "Interface\\Icons\\INV_Misc_Spyglass_03"
 G.MY_ICON = "Interface\\Icons\\INV_Misc_Note_02"
 G.SHARE_ICON = "Interface\\Icons\\INV_Letter_15"
+G.folded = {}               -- the parts folded this session ("games", "myplace"): both open when the game starts
 
 -- The games, in the order they are listed: their command (A opens it), icon, and the name other HUDs offer it by
 G.GAMES = {
@@ -399,24 +402,37 @@ local LORE_MOUSE = {
 S.games = {
     click = true,           -- (a row clicked with the mouse does what A does: a game opens at once)
     live = G.LIVE,
-    filters = { L["everything"], L["games"], L["players"] },
-    List = function(_, filter)
+    List = function()
         local out = {}
-        if filter ~= 3 then
+        out[#out + 1] = { key = "part:games", kind = "part", part = "games", name = L["Games"], icon = G.ICON,
+                          sub = L["The HUD's games, and your best in each"] }
+        if not G.folded.games then
             for _, g in ipairs(G.GAMES) do
-                out[#out + 1] = { key = "game:" .. g.key, kind = "game", game = g, name = g.name, icon = g.icon, sub = Sub(g) }
+                out[#out + 1] = { key = "game:" .. g.key, kind = "game", game = g, name = g.name, icon = g.icon, sub = Sub(g),
+                                  depth = 1 }
             end
         end
-        if filter ~= 2 then
+        if G.MultiplayerOn() then ns.Comm.Ask() end                 -- (quietly, now and then: who is around)
+        local players = PlayerRows()
+        out[#out + 1] = { key = "part:myplace", kind = "part", part = "myplace", name = L["MyPlace"], icon = G.MY_ICON,
+                          sub = L["You, and players with the HUD: %d"]:format(#players) }
+        if not G.folded.myplace then
+            local from = #out + 1
             MyRows(out)
-            out[#out + 1] = { key = "ask", kind = "ask", name = L["Ask who is around"], icon = G.ASK_ICON,
-                              sub = L["Every HUD in your group, your guild and near you is asked to answer"] }
-            for _, row in ipairs(PlayerRows()) do out[#out + 1] = row end
+            for i = from, #out do out[i].depth = out[i].key == "me" and 1 or 2 end   -- (your choices under your row)
+            for _, row in ipairs(players) do row.depth = 1; out[#out + 1] = row end
         end
         return out
     end,
     Detail = function(row)
-        if row.kind == "game" then
+        if row.kind == "part" then
+            return { name = row.name, icon = row.icon,
+                     facts = row.part == "games"
+                         and L["Every game the HUD plays. Choose one to see your scores in it and who else plays it."]
+                         or L["Your own MyPlace, and every player whose HUD yours has heard. Choose one to see what they share."],
+                     lore = ns.ByInput(L["Press A to fold this part of the list, and again to open it."],
+                         L["Click it to fold this part of the list, and again to open it."]) }
+        elseif row.kind == "game" then
             local who = Players(row.game.key)
             return { name = row.name, icon = row.icon, facts = GameFacts(row.game), head = L["Players who play it"],
                      where = #who > 0 and table.concat(who, ", ") or Muted(L["None heard yet."]),
@@ -429,17 +445,11 @@ S.games = {
         elseif row.kind == "share" or row.kind == "fav" or row.kind == "char" then
             return { name = row.name, icon = row.icon, facts = row.sub, head = L["The same on all your characters"],
                      where = MY_LORE[row.kind], lore = ns.ByInput(MY_LORE.me, MY_LORE.meMouse) }
-        elseif row.kind == "ask" then
-            return { name = row.name, icon = row.icon,
-                     facts = ns.ByInput(L["Press A to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."],
-                         L["Click it to ask every HUD in reach to answer: your group, your guild, and players near you. Each answer appears in chat, and the player is added to this list."]),
-                     lore = L["A HUD also sends a hello when its player joins your group, or logs in while you are on."] }
         end
         local p = row.peer
+        if p and G.MultiplayerOn() and not ns.Comm.Has(row.who) then ns.Comm.Ask(row.who) end   -- (quietly: still there?)
         local shown = p and p.profile and not p.profile.private and not ns.Comm.Ignored(row.who) and p.profile or nil
-        return { name = row.name, icon = row.icon, facts = PlayerFacts(row), aside = Aside(row.who, shown),
-                 lore = row.peer and ns.ByInput(L["Press A to ask their HUD to answer. The answer appears in chat, with the route it took."],
-                     L["Click it to ask their HUD to answer. The answer appears in chat, with the route it took."]) or nil }
+        return { name = row.name, icon = row.icon, facts = PlayerFacts(row), aside = Aside(row.who, shown) }
     end,
     Summary = function(list, filter, page)
         local M = ns.Comm
@@ -459,20 +469,20 @@ S.games = {
                 M.GroupChannel() and (M.InGuild() and L["a group and a guild"] or L["a group"])
                     or (M.InGuild() and L["a guild"] or L["no group or guild"]))
         end
-        if filter ~= 1 then text = text .. "     " .. L["Showing: %s"]:format(page.filters[filter]) end
         return text
     end,
     verb = function(row)
         local P = ns.MyPlace
+        if row.kind == "part" then return G.folded[row.part] and L["Open"] or L["Fold"] end
         if row.kind == "game" then return row.game.command and L["Play"] or nil end
         if row.kind == "me" then return G.myOpen and L["Done"] or L["Edit"] end
         if row.kind == "share" then return P.Sharing() and L["Stop sharing"] or L["Share"] end
         if row.kind == "fav" then return P.Favourite(row.game.key) and L["Drop"] or L["Pick"] end
         if row.kind == "char" then return P.Linked(row.who) and L["Unlink"] or L["Link"] end
-        if row.kind == "ask" then return G.MultiplayerOn() and L["Ask"] or nil end
-        return (row.peer and G.MultiplayerOn()) and L["Ping"] or nil
+        return nil
     end,
     Activate = function(row, W)
+        if row.kind == "part" then G.folded[row.part] = not G.folded[row.part] return true end
         if row.kind == "game" then
             local cmd = row.game.command
             if not cmd then return false end
@@ -489,9 +499,6 @@ S.games = {
         if row.kind == "share" then P.SetSharing(not P.Sharing()) return true end
         if row.kind == "fav" then P.SetFavourite(row.game.key, not P.Favourite(row.game.key)) return true end
         if row.kind == "char" then P.SetLinked(row.who, not P.Linked(row.who)) return true end
-        if not G.MultiplayerOn() then return false end
-        if row.kind == "ask" then ns.Comm.Ping() return true end
-        if row.peer then ns.Comm.Ping(row.who, true) return true end
         return false
     end,
     empty = L["Nothing to show here."],

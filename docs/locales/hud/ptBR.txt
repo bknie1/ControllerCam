@@ -113,7 +113,7 @@ o nome de um jogador na cor da sua classe nas placas de nome e no quadro do alvo
 A outra facção: cores
 a cor do contorno e do destaque nas barras da outra facção: a cor da facção (Aliança azul, Horda vermelho) ou o vermelho de inimigo para qualquer facção
 Faixa de execução nas barras inimigas
-um inimigo baixo o bastante para a sua execução (a parte da vida dada no texto do feitiço: Martelo da Ira, Executar, Tiro Mortal), ou com um quarto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome
+um inimigo baixo o bastante para a sua execução (a parte da vida dada no texto do feitiço: Martelo da Ira, Executar, Tiro Mortal), ou com um quinto da vida para uma classe sem nenhuma: sua barra de vida pulsa em vermelho, com um brilho ao redor batendo como um pulso, nos quadros de alvo e foco e nas placas de nome. Uma linha nas barras de alvo e foco marca onde isso começa
 Última fase no seu alvo
 para uma classe com execução, assim que o alvo estiver baixo o bastante: uma borda ardente e trêmula onde a vida termina, e o que resta pulsa como um coração acelerado, mais rápido conforme se esgota. Para no momento em que o alvo é curado para fora do alcance, morre ou muda. Com os efeitos sutis ou "Reduzir animações" ligados, ele fica parado
 Escudos nas barras de vida
@@ -2694,25 +2694,25 @@ Clique para abrir. Jogue contra o Boneco-alvo, ou abra uma mesa para seu grupo o
 Clique para abrir. Jogue contra jogadores PNJ, ou abra uma mesa para seu grupo ou sua guilda.
 Clique para abrir. O goblin sempre dá as cartas e joga para vencer você. Faça uma lição para aprender a contar.
 Clique para abrir. Jogue contra goblins, ou abra uma mesa para seu grupo ou sua guilda.
-jogos
-jogadores
-Perguntar quem está por perto
-Cada HUD no seu grupo, na sua guilda e perto de você é chamado a responder
+Jogos
+Os jogos do HUD e o seu melhor em cada um
+MyPlace
+Você e os jogadores com o HUD: %d
+Todos os jogos do HUD. Escolha um para ver suas pontuações nele e quem mais joga.
+Seu próprio MyPlace e cada jogador cujo HUD o seu ouviu. Escolha um para ver o que ele compartilha.
+Pressione A para recolher esta parte da lista, e de novo para abri-la.
+Clique para recolher esta parte da lista, e de novo para abri-la.
 Quem joga
 Ninguém ouvido ainda.
 Igual em todos os seus personagens
 Compartilhamento, jogos favoritos e personagens vinculados. Os recordes são desta conta, exceto as cartas de criatura, que cada personagem ganha.
-Aperte A para pedir a cada HUD ao alcance que responda: seu grupo, sua guilda e jogadores por perto. Cada resposta aparece no chat, e o jogador é adicionado a esta lista.
-Clique para pedir resposta a todo HUD ao alcance: seu grupo, sua guilda e jogadores próximos. Cada resposta aparece no bate-papo, e o jogador entra nesta lista.
-Um HUD também envia um olá quando o jogador dele entra no seu grupo, ou entra no jogo enquanto você está online.
-Aperte A para pedir ao HUD dele que responda. A resposta aparece no chat, com o caminho que percorreu.
-Clique para pedir que o HUD dele responda. A resposta aparece no bate-papo, com o caminho que fez.
 A conexão com os HUDs de outros jogadores está desligada: ligue-a nas opções para ver outros jogadores aqui.
 Jogadores com o HUD ouvidos: %d (%d recentemente).  Você está em %s.
 um grupo e uma guilda
 um grupo
 uma guilda
 nenhum grupo nem guilda
+Recolher
 Jogar
 Pronto
 Editar
@@ -2722,8 +2722,6 @@ Tirar
 Escolher
 Desvincular
 Vincular
-Perguntar
-Chamar
 Nada para mostrar aqui.
 O guia de campo
 Segure %s para abrir
@@ -2797,7 +2795,7 @@ Couros
 Tecido
 Itens
 Dinheiro
-Jogos
+Social
 Básico
 ao alcance da sua perícia
 coletado por você

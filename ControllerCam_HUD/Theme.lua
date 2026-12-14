@@ -1130,9 +1130,9 @@ end
 -- so you know it is open to an Execute, a Hammer of Wrath, a Kill Shot. How low is the game's to say: the share
 -- of health your execute names in its own description, read from the spell; ns.EXECUTES only where the game's
 -- words name none (Forever is not Classic: no class rule is taken on trust). A class with no execute keeps a
--- quarter, a foe near its end.
+-- fifth, a foe near its end. On the target and focus bars the lowest mark sits there, so you see it coming.
 ---------------------------------------------------------------------------
-ns.EXECUTE = 0.25
+ns.EXECUTE = 0.2
 
 -- Every class's execute, by every rank (all ranks share the name), and the share of health it works below where
 -- its description says nothing. No share: it counts only where its own words name one (Shadow Word: Death and
@@ -1471,7 +1471,7 @@ function ns.ExecuteSays()
     local out = {}
     out[1] = ("class %s: %s"):format(tostring(reach.class or "?"),
         at and ("execute range below %d%% of a foe's health"):format(math.floor(at * 100 + 0.5))
-            or ("no execute known: the glow keeps to a quarter (%d%%)"):format(math.floor(ns.EXECUTE * 100 + 0.5)))
+            or ("no execute known: the glow keeps to a fifth (%d%%)"):format(math.floor(ns.EXECUTE * 100 + 0.5)))
     for _, s in ipairs(reach.spells) do
         local from = s.said and "its description says so"
             or s.table and ("its description names no share; the table's %d%%"):format(math.floor(s.table * 100 + 0.5))
@@ -1499,11 +1499,20 @@ function BarMethods:SetBarWidth(width)
     self.barWidth = width
     self:SetWidth(width)
     if self.vertical then return end
-    local n = #self.ticks + 1
     for i, tick in ipairs(self.ticks) do
         tick:ClearAllPoints()
-        tick:SetPoint("LEFT", self, "LEFT", math.floor(width * i / n + 0.5), 0)
+        tick:SetPoint("LEFT", self, "LEFT", math.floor(width * self.marks[i] + 0.5), 0)
     end
+end
+
+-- One segment mark moved to a share of the bar (the target's lowest: your execute's reach). True if it moved
+function BarMethods:SetMark(i, frac)
+    local tick = self.ticks[i]
+    if not tick or self.vertical or type(frac) ~= "number" or self.marks[i] == frac then return false end
+    self.marks[i] = frac
+    tick:ClearAllPoints()
+    tick:SetPoint("LEFT", self, "LEFT", math.floor((self.barWidth or self:GetWidth()) * frac + 0.5), 0)
+    return true
 end
 
 function BarMethods:SetColor(r, g, b)
@@ -1554,8 +1563,9 @@ function ns.CreateBar(parent, width, height, opts)
         fill:SetOrientation("VERTICAL")
         trail:SetOrientation("VERTICAL")
     end
-    bar.ticks = {}
+    bar.ticks, bar.marks = {}, {}
     for i = 1, (opts.segments or 1) - 1 do
+        bar.marks[i] = i / opts.segments
         local tick = over:CreateTexture(nil, "ARTWORK")
         tick:SetColorTexture(0.02, 0.03, 0.06, 0.65)
         if opts.vertical then

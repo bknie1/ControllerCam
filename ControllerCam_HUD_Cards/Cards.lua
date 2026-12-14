@@ -272,6 +272,12 @@ end
 
 function K.SizePlayCard(c, w, h)
     w, h = math.floor(w), math.floor(h)
+    -- (the same size again changes nothing: its words keep the size they were fitted to, and are not fitted afresh
+    -- each time the table is drawn, which made them flicker between two sizes)
+    local scale = ns.db and ns.db.textScale or 1
+    if c.w == w and c.h == h and c.sizedAt == scale then return end
+    c.sizedAt = scale
+    c.layKey = nil
     c:SetSize(w, h)
     c.w, c.h = w, h
     c.frameW = math.max(3, math.floor(w * K.FRAME + 0.5))
@@ -301,6 +307,11 @@ end
 -- The face laid out, top to bottom, for what is written on it now
 function K.ArrangePlay(c)
     local w, h = c.w, c.h
+    -- laid out once for what is on it: the same card, size, words and ink again is left as it is
+    local key = table.concat({ w or 0, h or 0, c.name:GetText() or "", c.text:GetText() or "",
+        ns.db and ns.db.textScale or 1, tostring(c.text.fontFlags), c.back and "b" or "f" }, "\031")
+    if c.layKey == key then return end
+    c.layKey = key
     local top = c.frameW + 2
     local gemEdge = math.floor(c.frameW * 0.35)
     local _, line = K.Measure(c, "", c.name.baseSize)

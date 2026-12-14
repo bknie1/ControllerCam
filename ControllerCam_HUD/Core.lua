@@ -495,7 +495,10 @@ local function InitDB()
     -- too now, with everything but the gamepad bars (the game's action bars there). On once for everyone (yours to
     -- switch off: Options > "Also in the mouse & keyboard UI")
     if (tonumber(old.v) or 0) < 19 then old.always = nil end
-    local db = { v = 19, units = {}, pos = {}, saved = {} }
+    -- before version 20 the guild map could be left off from the builds where it was opt-in, and off you see no
+    -- guildmate either. On once for everyone (yours to switch off: "Show yourself to your guild on the map")
+    if (tonumber(old.v) or 0) < 20 then old.guildMap = nil end
+    local db = { v = 20, units = {}, pos = {}, saved = {} }
     -- game settings we changed, with the value they had (put back when the HUD stops)
     if type(old.saved) == "table" then
         for name, value in pairs(old.saved) do

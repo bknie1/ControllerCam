@@ -531,13 +531,49 @@ function T.PlaceCompare()
     end
 end
 
+-- A comparison tooltip with nothing written on it (the game opened one for an item with nothing to compare, a
+-- reagent, and left it at the last one's size: "weird empty tooltips on items") is put away
+T.LOOK_LINES = 3            -- lines of a comparison read to tell whether anything is written on it
+function T.Empty(t)
+    local okN, name = pcall(t.GetName, t)
+    name = okN and ns.Plain(name)
+    if type(name) ~= "string" then return false end
+    local read = false                                          -- (no lines to read: not ours to call empty)
+    for i = 1, T.LOOK_LINES do
+        local fs = rawget(_G, name .. "TextLeft" .. i)
+        if type(fs) == "table" then
+            read = true
+            local okT, text = pcall(fs.GetText, fs)
+            text = okT and ns.Plain(text)
+            if type(text) == "string" and text:find("%S") then return false end
+        end
+    end
+    return read
+end
+
+function T.HideEmptyCompare()
+    for _, name in ipairs(T.COMPARE) do
+        local t = rawget(_G, name)
+        if type(t) == "table" and Shown(t) and T.Empty(t) then pcall(t.Hide, t) end
+    end
+end
+
 -- After the game places its comparison tooltips (its own placing runs first; ours only moves them)
 do
     local hooked = false
     function T.HookCompare()
         if hooked or type(hooksecurefunc) ~= "function" then return end
         hooked = true
-        local place = ns.Protect(T.PlaceCompare)
+        local tidy = ns.Protect(T.HideEmptyCompare)
+        for _, name in ipairs(T.COMPARE) do                     -- (as each opens, once the game has filled it)
+            local t = rawget(_G, name)
+            if type(t) == "table" and type(t.HookScript) == "function" then
+                pcall(t.HookScript, t, "OnShow", function()
+                    if C_Timer and C_Timer.After then C_Timer.After(0, tidy) else tidy() end
+                end)
+            end
+        end
+        local place = ns.Protect(function() T.HideEmptyCompare(); T.PlaceCompare() end)
         local M = rawget(_G, "TooltipComparisonManager")
         if type(M) == "table" and type(M.AnchorShoppingTooltips) == "function" then
             hooksecurefunc(M, "AnchorShoppingTooltips", place)

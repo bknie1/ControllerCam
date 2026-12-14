@@ -546,6 +546,7 @@ local bleedDriver = CreateFrame("Frame")
 -- or less three, and what it bleeds comes out of them. The first opens where your last blow fell (Full) or at
 -- its fixed place; the others at theirs.
 IM.WOUND_FROM = 0.5
+IM.WOUND_LOW = 0.25            -- (three from here)
 IM.WOUND_AREAS = { 6, 3, 8 }
 local function CloseWounds(bar)
     for _, g in ipairs(bar.gashes or {}) do g:Hide() end
@@ -636,13 +637,13 @@ function IM:Bleed(bar, unit, frac)
     if on and type(frac) == "number" and not ns.IsSecret(frac) then
         if new then                                                           -- wounds: one from half, three from a quarter
             if frac > 0 and frac <= IM.WOUND_FROM then
-                local k = (IM.WOUND_FROM - frac) / (IM.WOUND_FROM - ns.EXECUTE)
-                rate = frac <= ns.EXECUTE and IM.BLEED_LOW or (0.5 + (IM.BLEED_RATE - 0.5) * math.min(1, k))
-                open = frac <= ns.EXECUTE and #IM.WOUND_AREAS or 1
+                local k = (IM.WOUND_FROM - frac) / (IM.WOUND_FROM - IM.WOUND_LOW)
+                rate = frac <= IM.WOUND_LOW and IM.BLEED_LOW or (0.5 + (IM.BLEED_RATE - 0.5) * math.min(1, k))
+                open = frac <= IM.WOUND_LOW and #IM.WOUND_AREAS or 1
             end
         elseif frac > 0 and frac < IM.BLEED_FROM then
-            local k = (IM.BLEED_FROM - frac) / (IM.BLEED_FROM - ns.EXECUTE)
-            rate = frac <= ns.EXECUTE and IM.BLEED_LOW or (0.5 + (IM.BLEED_RATE - 0.5) * math.min(1, k))
+            local k = (IM.BLEED_FROM - frac) / (IM.BLEED_FROM - IM.WOUND_LOW)
+            rate = frac <= IM.WOUND_LOW and IM.BLEED_LOW or (0.5 + (IM.BLEED_RATE - 0.5) * math.min(1, k))
         end
     elseif on then
         -- its health is kept from us: "below half?" cannot be known, so nothing opens there; "a quarter or

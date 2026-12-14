@@ -50,6 +50,10 @@ D.LASTING = 3           -- Lasting cards in play at most, besides a Seal, an Aur
 D.TRAPS = 1             -- traps set at most
 D.POINTS = 5            -- a Rogue's combo points at most
 D.FIRST_LESS = 1        -- energy less on the first player's first turn (going first: 49% of wins, was 56%)
+D.FIRST_DRAW = 1        -- cards more in the first player's first hand (with hands discarded each turn going first
+                        -- won 45%; with this card 48%. A full first turn instead made it 57%)
+D.SECOND_MORE = 1       -- energy more on the second player's first turn
+D.SECOND_DRAW = 1       -- cards more in the second player's first hand
 D.ELEMENTS = { "earth", "fire", "water", "air" }   -- a Shaman's totems: one of each in play
 D.HARMONY = 1           -- energy more each turn with a totem of every element in play
 -- Stores: counts a side keeps from turn to turn for the match (docs/tinderbox/mercenaries.md), each with its top.
@@ -459,13 +463,13 @@ local function Begin(f, who, turn)
     for _, key in ipairs(gone) do Unbanner(s, key) end
     begun.gone = gone[1]
     if turn == 1 then s.energy = math.max(0, s.energy - D.FIRST_LESS) end
-    if turn == 2 then s.energy = s.energy + 1 end           -- (the second player's first turn: 1 energy more,
+    if turn == 2 then s.energy = s.energy + D.SECOND_MORE end   -- (the second player's first turn: energy more,
     -- what the window shows of it: all this turn's energy (s.most), and how much of that is for this turn only
     -- (s.bonus: a surge, the second player's first turn; under 0 when dazed). Energy a card gives later in the
     -- turn is added to both (Gain)
     s.most = s.energy
     s.bonus = s.energy - (D.ENERGY + lasting)
-    Draw(s, turn == 2 and D.HAND + 1 or D.HAND)              -- and a card more: going first is worth that much)
+    Draw(s, D.HAND + (turn == 1 and D.FIRST_DRAW or turn == 2 and D.SECOND_DRAW or 0))   -- (and cards more)
 end
 
 -- Does it attack?

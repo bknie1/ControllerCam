@@ -113,7 +113,7 @@ le nom d'un joueur à la couleur de sa classe sur les barres de noms et le cadre
 L'autre faction : couleurs
 la couleur du contour et de la surbrillance sur les barres de l'autre faction : celle de la faction (Alliance bleu, Horde rouge), ou le rouge ennemi pour les deux factions
 Zone d’exécution sur les barres ennemies
-un ennemi assez bas pour votre exécution (la part de vie donnée dans le texte du sort : Marteau de courroux, Exécution, Tir mortel), ou à un quart de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom
+un ennemi assez bas pour votre exécution (la part de vie donnée dans le texte du sort : Marteau de courroux, Exécution, Tir mortel), ou à un cinquième de sa vie pour une classe qui n’en a pas : sa barre de vie palpite en rouge, avec une lueur autour qui bat comme un pouls, sur les cadres de cible et de focalisation et sur les barres de nom. Une ligne sur les barres de cible et de focalisation marque où cela commence
 Dernière phase sur votre cible
 pour une classe qui a une exécution, dès que votre cible est assez basse : un bord brûlant et tremblant là où finit sa vie, et ce qui reste bat comme un cœur affolé, plus vite à mesure qu’il s’épuise. Il s’arrête dès que la cible est soignée hors de portée, meurt ou change. Avec les effets discrets ou « Réduire les animations » activés, il reste immobile
 Boucliers sur les barres de vie
@@ -2694,25 +2694,25 @@ Cliquez dessus pour l'ouvrir. Jouez contre le Mannequin cible, ou ouvrez une tab
 Cliquez dessus pour l'ouvrir. Jouez contre des joueurs PNJ, ou ouvrez une table pour votre groupe ou votre guilde.
 Cliquez dessus pour l'ouvrir. Le gobelin distribue toujours, et joue pour vous battre. Prenez une leçon pour apprendre à compter.
 Cliquez dessus pour l'ouvrir. Jouez contre des gobelins, ou ouvrez une table pour votre groupe ou votre guilde.
-jeux
-joueurs
-Demander qui est là
-Chaque HUD de ton groupe, de ta guilde et à proximité est invité à répondre
+Jeux
+Les jeux du HUD et votre meilleur score dans chacun
+MyPlace
+Vous, et les joueurs avec le HUD : %d
+Tous les jeux du HUD. Choisissez-en un pour voir vos scores et qui d'autre y joue.
+Votre propre MyPlace, et chaque joueur dont le HUD a été entendu par le vôtre. Choisissez-en un pour voir ce qu'il partage.
+Appuyez sur A pour replier cette partie de la liste, et de nouveau pour l'ouvrir.
+Cliquez dessus pour replier cette partie de la liste, et de nouveau pour l'ouvrir.
 Qui y joue
 Personne d'entendu pour l'instant.
 Pareil sur tous tes personnages
 Le partage, les jeux préférés et les personnages liés. Les records sont ceux de ce compte, sauf les cartes de créature, que chaque personnage obtient.
-Appuie sur A pour demander à chaque HUD à portée de répondre : ton groupe, ta guilde et les joueurs proches de toi. Chaque réponse s'affiche dans la discussion, et le joueur est ajouté à cette liste.
-Cliquez dessus pour demander une réponse à tous les HUD à portée : votre groupe, votre guilde et les joueurs proches. Chaque réponse apparaît dans la discussion, et le joueur est ajouté à cette liste.
-Un HUD envoie aussi un salut quand son joueur rejoint ton groupe, ou se connecte pendant que tu es en ligne.
-Appuie sur A pour demander à son HUD de répondre. La réponse s'affiche dans la discussion, avec le chemin qu'elle a pris.
-Cliquez dessus pour demander à son HUD de répondre. La réponse apparaît dans la discussion, avec le chemin qu'elle a pris.
 La liaison avec les HUD des autres joueurs est désactivée : active-la dans les options pour voir les autres joueurs ici.
 Joueurs avec le HUD entendus : %d (%d récemment).  Tu es dans %s.
 un groupe et une guilde
 un groupe
 une guilde
 aucun groupe ni guilde
+Replier
 Jouer
 Terminé
 Modifier
@@ -2722,8 +2722,6 @@ Retirer
 Choisir
 Délier
 Lier
-Demander
-Appeler
 Rien à afficher ici.
 Le guide de terrain
 Maintenez %s pour l'ouvrir
@@ -2797,7 +2795,7 @@ Peaux
 Étoffe
 Objets
 Argent
-Jeux
+Social
 Bases
 à la portée de votre compétence
 pris par vous

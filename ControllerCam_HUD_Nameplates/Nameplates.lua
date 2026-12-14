@@ -427,12 +427,18 @@ local function Arrange(o)
         local below = o.power:IsShown() and o.power or o.health
         o.cast:SetPoint("TOP", below, "BOTTOM", 0, -3)
     else
+        -- (the name keeps the place it has over the bars: a friend going into a fight and out again left it
+        -- jumping up and down between the two looks)
         o.health:Hide()
         o.power:Hide()
-        o.nameAnchor = { "CENTER", o, "CENTER", 0, hasSub and 5 or 0 }
+        if hasSub then
+            o.sub:SetPoint("BOTTOM", o.health, "TOP", 0, 3)
+            o.nameAnchor = { "BOTTOM", o.sub, "TOP", 0, 1 }
+        else
+            o.nameAnchor = { "BOTTOM", o.health, "TOP", 0, 3 }
+        end
         o.name:SetPoint(unpack(o.nameAnchor))
-        if hasSub then o.sub:SetPoint("TOP", o.name, "BOTTOM", 0, -1) end
-        o.cast:SetPoint("TOP", hasSub and o.sub or o.name, "BOTTOM", 0, -3)
+        o.cast:SetPoint("TOP", o.health, "BOTTOM", 0, -3)
     end
 end
 
@@ -441,9 +447,20 @@ end
 ---------------------------------------------------------------------------
 local UpdateTarget          -- (defined below)
 
+-- A friend's bars stay this long after the fight (players drop in and out of combat between blows: the plate
+-- flipped with them)
+NP.BARS_LINGER = 5
 local function WantsBars(o)
     if o.hostile or o.pvpAlly then return true end
-    return ns.db.plateFriendBars and ns.Yes(UnitAffectingCombat(o.unit))
+    if not ns.db.plateFriendBars then return false end
+    local now = GetTime()
+    local guid = ns.GUID(o.unit)
+    if ns.IsSecret(guid) then guid = nil end
+    if ns.Yes(UnitAffectingCombat(o.unit)) then
+        o.barsUntil, o.barsFor = now + NP.BARS_LINGER, guid
+        return true
+    end
+    return (o.barsUntil or 0) > now and guid ~= nil and o.barsFor == guid       -- (the same player: a plate is reused)
 end
 
 local function UpdatePower(o, instant)

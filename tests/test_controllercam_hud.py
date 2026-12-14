@@ -1079,12 +1079,12 @@ class Bars(unittest.TestCase):
 
 
 class ExecuteRange(unittest.TestCase):
-    def test_an_enemy_at_a_quarter_or_less_throbs(self):
+    def test_an_enemy_at_a_fifth_or_less_throbs(self):
         e = Env()
         e.target(health=800, healthMax=800)
         f = e.frames.target
         self.assertFalse(f.health.exec and f.health.exec.shown)       # healthy: nothing
-        e.mock.units.target.health = 200                              # a quarter: open to an execute
+        e.mock.units.target.health = 160                              # a fifth: open to an execute
         e.mock.fire("UNIT_HEALTH", "target")
         e.update(0.5)
         self.assertTrue(f.health.exec.shown)
@@ -1185,11 +1185,27 @@ class ExecutePhase(unittest.TestCase):
         e = self.env()
         self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)
         f = e.frames.target
-        e.target(health=220, healthMax=1000)                          # 22%: a quarter or less, but out of reach
+        e.target(health=220, healthMax=1000)                          # 22%: out of reach
         self.assertFalse(f.health.exec and f.health.exec.shown)
         self.health(e, 190)                                           # 19%: in reach
         self.assertTrue(f.health.exec.shown)
         self.assertEqual(e.errors(), [])
+
+    def test_the_lowest_mark_on_the_target_bar_is_where_the_execute_begins(self):
+        e = self.env()                                                # a paladin: Hammer of Wrath, 20%
+        e.target(health=900, healthMax=1000)
+        bar = e.frames.target.health
+        self.assertAlmostEqual(bar.marks[1], 0.2)
+        self.assertEqual([round(m, 2) for m in list(bar.marks.values())[1:]], [0.5, 0.75])
+        self.assertAlmostEqual(bar.ticks[1].points[1][4], round(bar.barWidth * 0.2), delta=1)
+        w = self.env(words={24275: self.HOW.replace("20%", "15%")})   # the game's own share, where it says one
+        w.target(health=900, healthMax=1000)
+        self.assertAlmostEqual(w.frames.target.health.marks[1], 0.15)
+        m = Env()                                                     # a class with none: a fifth
+        m.target(health=900, healthMax=1000)
+        self.assertAlmostEqual(m.frames.target.health.marks[1], 0.2)
+        self.assertAlmostEqual(m.frames.player.health.marks[1], 0.25)   # (your own bar keeps its quarters)
+        self.assertEqual(e.errors() + w.errors() + m.errors(), [])
 
     def test_the_games_words_win_over_the_table(self):
         e = self.env(words={24275: self.HOW.replace("20%", "15%")})   # Forever's own rule, whatever Classic's
@@ -1209,7 +1225,7 @@ class ExecutePhase(unittest.TestCase):
 
     def test_asked_again_when_your_spells_change(self):
         e = self.env(known=())
-        self.assertIsNone(e.ns.ExecuteAt())                           # not learned yet: a quarter, no last phase
+        self.assertIsNone(e.ns.ExecuteAt())                           # not learned yet: a fifth, no last phase
         e.g.KNOWN[24275] = True
         e.mock.fire("SPELLS_CHANGED")
         self.assertAlmostEqual(e.ns.ExecuteAt(), 0.2)
@@ -1218,8 +1234,8 @@ class ExecutePhase(unittest.TestCase):
         e = self.env(cls="PRIEST", known=(32379,), words={32379: "A word of dark binding that inflicts 450 to 522 "
                                                                     "Shadow damage to the target."})
         self.assertIsNone(e.ns.ExecuteAt())                           # Shadow Word: Death, no share: not one here
-        e.target(health=240, healthMax=1000)
-        self.assertTrue(e.frames.target.health.exec.shown)            # the glow keeps to a quarter
+        e.target(health=190, healthMax=1000)
+        self.assertTrue(e.frames.target.health.exec.shown)            # the glow keeps to a fifth
         self.assertIsNone(self.hunt(e))                               # and no last phase
         w = self.env(cls="WARLOCK", known=(11675,), words={11675: "If the target is at or below 25% health, Drain "
                                                                   "Soul causes four times the normal damage."})
@@ -1278,7 +1294,7 @@ class ExecutePhase(unittest.TestCase):
     def test_only_a_class_with_an_execute(self):
         e = self.env(cls="MAGE", known=())
         e.target(health=100, healthMax=1000)
-        self.assertTrue(e.frames.target.health.exec.shown)            # the glow, at a quarter
+        self.assertTrue(e.frames.target.health.exec.shown)            # the glow, at a fifth
         self.assertIsNone(self.hunt(e))                               # no last phase
         h = Env()                                                     # a hunter who has no Kill Shot (yet)
         h.target(health=100, healthMax=1000)
@@ -7608,11 +7624,30 @@ class PlateDetails(unittest.TestCase):
         self.assertTrue(o.power.shown)
         data.combat = False
         e.update(0.4)
+        self.assertTrue(o.health.shown)                              # (a moment between blows: they stay)
+        e.update(e.ns.Nameplates.BARS_LINGER + 0.4)
         self.assertFalse(o.health.shown)
         e.cmd("platefriendbars off")
         data.combat = True
         e.update(0.4)
         self.assertFalse(o.health.shown)
+
+    def test_a_friends_name_holds_its_place_as_they_go_in_and_out_of_a_fight(self):
+        e = Env()
+        data, o = self.plate(e, attackable=False, reaction=5, isPlayer=True, **{"class": "MAGE"})
+        same = e.lua.eval("function(a, b) return a == b end")
+        self.assertFalse(o.health.shown)
+        spots = set()
+        for fighting in (False, True, False, True, False):
+            data.combat = fighting
+            e.update(0.4)
+            e.update(e.ns.Nameplates.BARS_LINGER + 0.4)
+            p = o.name.points[1]
+            over = "health" if same(p[2], o.health) else "sub" if same(p[2], o.sub) else "?"
+            spots.add((p[1], over, p[3], p[4], p[5]))
+        self.assertEqual(len(spots), 1, spots)                       # the name: one place, bars or none
+        self.assertEqual(list(spots)[0][:2], ("BOTTOM", "sub") if o.sub.shown else ("BOTTOM", "health"))
+        self.assertEqual(e.errors(), [])
 
     def test_cast_shows_the_spell_and_its_target(self):
         e = Env()
@@ -13809,6 +13844,27 @@ class TooltipBeside(unittest.TestCase):
         e.lua.execute("GameTooltip.GetLeft = function() return 100 end")   # no room further out: as the game put it
         e.lua.execute("TooltipComparisonManager.AnchorShoppingTooltips()")
         self.assertEqual(g.ShoppingTooltip1.points[1][4], 0)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_comparison_with_nothing_written_on_it_is_put_away(self):
+        # "Sometimes I get weird empty tooltips on items": the game's comparison, opened for a reagent with nothing
+        # to compare, was left beside the tooltip at its last size, empty
+        e = self.env()
+        g = e.g
+        e.lua.execute("""
+            TooltipComparisonManager = { AnchorShoppingTooltips = function() end }
+            ShoppingTooltip1 = CreateFrame("GameTooltip", "ShoppingTooltip1", UIParent)
+            ShoppingTooltip1TextLeft1 = ShoppingTooltip1:CreateFontString()
+            ShoppingTooltip1TextLeft2 = ShoppingTooltip1:CreateFontString()
+            BAGS = Window("ContainerFrameCombinedBags", 1415, 1970, 900)""")
+        g.Point(e.lua.eval('Item(BAGS, 700)'))
+        e.lua.execute("ShoppingTooltip1TextLeft1:SetText('Currently Equipped'); ShoppingTooltip1:Show()")
+        e.lua.execute("TooltipComparisonManager.AnchorShoppingTooltips()")
+        self.assertTrue(g.ShoppingTooltip1.IsShown(g.ShoppingTooltip1))        # something to compare: it stays
+        e.lua.execute("""ShoppingTooltip1TextLeft1:SetText(''); ShoppingTooltip1:Show()
+            if ShoppingTooltip1.scripts.OnShow then ShoppingTooltip1.scripts.OnShow(ShoppingTooltip1) end""")
+        e.update(0.1, 0.05)
+        self.assertFalse(g.ShoppingTooltip1.IsShown(g.ShoppingTooltip1))       # nothing on it: put away
         self.assertEqual(e.errors(), [])
 
 
@@ -30322,6 +30378,11 @@ class AdviceRule(SellWhenUnsure, unittest.TestCase):
         self.assertIn("Upgrade for Sol", self.advice(e, 990))
         self.assertNotIn(990, [i.id for i in e.ns.Vendor.Collect(e.ns.Vendor, "quality", 2)[0].values()])
         self.assertEqual(self.verdict(e, 990, True)[0], "vendor")    # bound to you: it cannot go to Sol
+        e.mock["items"][990].bind = 1                                 # binds when picked up (a quest's reward):
+        self.assertNotEqual(self.verdict(e, 990)[2] and self.verdict(e, 990)[2].why, "Upgrade for Sol")
+        self.assertNotIn("Upgrade for Sol", self.advice(e, 990))      # it would be this character's, never Sol's
+        e.mock["items"][990].bind = 2                                 # binds when equipped: Sol's again
+        self.assertEqual(self.verdict(e, 990)[2].why, "Upgrade for Sol")
         self.assertEqual(e.errors(), [])
 
     def test_only_one_who_could_wear_it_now_and_is_better_off(self):
@@ -37204,7 +37265,7 @@ class Stories(unittest.TestCase):
         e.update(S.WAIT.flight + 10)
         self.assertFalse(G.Playing())                                 # nothing begins while they are put off
         e.mock.taxi.onTaxi = False
-        e.update(S.SNOOZE, 0.5)
+        e.update(max(S.SNOOZE, S.GAP[2]), 0.5)                       # (put off, and the gap between stories, over)
         e.mock.taxi.onTaxi = True
         S.random = lambda: 0.9
         e.update(S.WAIT.flight + 2)
@@ -37216,8 +37277,14 @@ class Stories(unittest.TestCase):
         S = e.ns.Stories
         e.g.MAP = 1                                                   # (nowhere a tale is about)
         e.mock.zone = "Nowhere"
-        of = sum(len(self.lines(S.shelves[tag])) for tag in ("Scourge", "Horde", "World"))
-        self.assertEqual(S.Count()[1], of + len(self.lines(S.shelves.Kalimdor)) + len(self.lines(S.shelves.Eastern)))
+        every = sum(len(self.lines(S.shelves[tag])) for tag in ("Scourge", "Horde", "World"))
+        self.assertEqual(S.Count()[1], every + len(self.lines(S.shelves.Kalimdor)) + len(self.lines(S.shelves.Eastern)))
+        # (a place's tale waits for a tie to it: your own people's are theirs to tell, and the Field Guide has
+        # Tirisfal walked)
+        where, quests = e.lua.table(1, "Nowhere"), S.QuestZones()
+        kinds = {"Scourge": "race", "Horde": "side", "World": "world"}
+        of = sum(1 for tag in kinds for t in self.lines(S.shelves[tag]) if S.Tied(t, kinds[tag], where, quests))
+        self.assertLess(of, every)
         seen = set()
         for _ in range(of):
             tale = S.PickTale()
@@ -37230,6 +37297,46 @@ class Stories(unittest.TestCase):
         again = S.PickTale()                                          # every one heard: they come round again
         self.assertIsNotNone(again)
         self.assertIn(again.key, seen)
+        self.assertEqual(e.errors(), [])
+
+    def test_a_tale_of_a_place_waits_for_a_tie_to_it(self):
+        # "why would this Darkshire quest show up for my character in Orgrimmar? ... Until I meet some Darkshire
+        # related criteria, easy criteria, I shouldn't be in a position to see that story."
+        e = self.env(race="Orc", side="Horde")
+        S = e.ns.Stories
+        e.g.MAP = 1454                                                # Orgrimmar
+        e.mock.zone = "Orgrimmar"
+        e.lua.execute("""C_Map.GetMapInfo = function(m) return ({ [1431] = { name = "Duskwood" },
+            [1454] = { name = "Orgrimmar" } })[m] end""")
+        weaver = [t for t in S.shelves.World.values() if t.id == "weaver_spider"][0]
+        self.assertEqual(weaver.at, 1431)
+        def told():
+            S.Mine().told = e.lua.table()
+            for t in S.shelves.World.values():
+                if t.key != weaver.key:
+                    S.Mine().told[t.key] = True                       # (every other tale of the world heard)
+            for tag in ("Orc", "Horde", "Kalimdor", "Eastern"):
+                for t in S.shelves[tag].values():
+                    S.Mine().told[t.key] = True
+            return S.PickTale()
+        where = e.lua.table(1454, "Orgrimmar")
+        tied = lambda: S.Tied(weaver, "world", where, S.QuestZones())
+        self.assertFalse(tied())
+        self.assertNotEqual(told().key, weaver.key)                   # no tie to Duskwood: the others come round again
+        e.mock.log = e.lua.table(e.lua.table(title="Duskwood", isHeader=True),
+                                 e.lua.table(title="The Weaver", questID=5))
+        self.assertTrue(tied())
+        self.assertEqual(told().key, weaver.key)                      # a quest there: told
+        e.mock.log = e.lua.table()
+        self.assertFalse(tied())
+        own = [t for t in S.shelves.Orc.values() if t.at][:1]
+        for t in own:
+            self.assertTrue(S.Tied(t, "race", where, S.QuestZones()))  # your own people's tales of their lands
+        e.lua.execute("""local J = ControllerCamHUD.ns.GuideJournal
+            if J then J.Mine().places[1431] = { first = 1, visits = 1, subs = {} } end""")
+        if e.ns.GuideJournal:
+            self.assertTrue(tied())                                   # walked there once: told
+            self.assertEqual(told().key, weaver.key)
         self.assertEqual(e.errors(), [])
 
     def test_a_tale_about_the_place_you_are_in_comes_sooner(self):
@@ -44296,6 +44403,8 @@ class GuildPlay(unittest.TestCase):
         P = e.ns.GuildPins
         e.mock.playerPos = e.lua.table_from([0.412, 0.630])
         self.assertTrue(P.Joined())                                          # on by default,
+        self.assertTrue(Env(db="{ v = 19, guildMap = false }").ns.GuildPins.Joined())   # (on once for everyone)
+        self.assertFalse(Env(db="{ v = 20, guildMap = false }").ns.GuildPins.Joined())  # (then yours)
         e.mock.advance(P.IDLE + 0.5)                                         # (the guild known a moment after login)
         self.assertEqual(self.sent(e, "at"), [("GUILD", "1^at^p1~4120~6300~HUNTER")])
         e.cmd("guildmap off")                                                # invisible: gone, then nothing
@@ -44351,6 +44460,18 @@ class GuildPlay(unittest.TestCase):
         pin = P.frames[1]
         self.assertEqual(pin.name.text, "Remy")
         self.assertEqual(pin.who, "Remy")
+        self.assertEqual(pin.width, P.SIZE)
+        # 2026-12-14, the user: smaller on the world map, and no names there, only on a zone's map (first name)
+        e.lua.execute("C_Map.GetMapInfo = function(id) return { mapID = id, mapType = 2 } end")
+        P.Draw()
+        self.assertEqual(pin.name.text, "")
+        self.assertEqual(pin.width, P.SIZE_WIDE)
+        self.assertLess(P.SIZE_WIDE, P.SIZE)
+        e.lua.execute("C_Map.GetMapInfo = function(id) return { mapID = id, mapType = 3 } end")
+        self.hear(e, "1^at^p1~5100~2500~MAGE", who="Bo Nightbreeze")
+        P.Draw()
+        self.assertEqual(sorted(f.name.text for f in list(P.frames.values())[:2]), ["Bo", "Remy"])
+        self.hear(e, "1^at^g", who="Bo Nightbreeze")
         e.mock.units.party1 = e.lua.table(name="Remy", health=500, healthMax=500, level=25)
         P.Draw()
         self.assertEqual(P.drawn, 0)                                         # in your group: the game's own mark
@@ -44399,10 +44520,11 @@ class GuideGames(unittest.TestCase):
             db.flightGameBombing = { score = 34, wrecked = 7, of = 11 }
         """)
         W = self.games(e)
-        self.assertIn("Games", e.ns.GuideWindow.TITLES["games"])
+        self.assertEqual(e.ns.GuideWindow.TITLES["games"], "Social")
         names = self.names(W)
-        for name in ("Tinderbox", "Five Card Squabble", "Goblin's Twenty-Two", "Flight game", "Guild fishing board", "Ask who is around"):
+        for name in ("Tinderbox", "Five Card Squabble", "Goblin's Twenty-Two", "Flight game", "Guild fishing board"):
             self.assertIn(name, names)
+        self.assertNotIn("Ask who is around", names)                         # (asked quietly, by itself)
         subs = {r.name: r.sub for r in W.list.values()}
         self.assertEqual(subs["Tinderbox"], "Won 1, lost 1")
         self.assertEqual(subs["Goblin's Twenty-Two"], "Tokens 140, debt to the goblin 860")  # (not hands won: what you owe)
@@ -44436,6 +44558,40 @@ class GuideGames(unittest.TestCase):
         self.assertFalse(W.frame.IsShown(W.frame))
         self.assertTrue(e.ns.DuelWindow.frame.IsShown(e.ns.DuelWindow.frame))
         self.assertEqual(e.errors(), [])
+
+    def test_games_and_myplace_are_parts_that_fold_with_their_rows_set_in_under_them(self):
+        # "Rename the Games tab to Social ... a single MyPlace option under Social, sibling to the other games"
+        e = Env(modules=list(self.MODULES))
+        W = self.games(e)
+        names = self.names(W)
+        self.assertEqual(names[0], "Games")
+        at = {r.name: r for r in W.list.values()}
+        self.assertEqual(at["Games"].depth, None)
+        self.assertEqual(at["Tinderbox"].depth, 1)
+        self.assertLess(names.index("Guild fishing board"), names.index("MyPlace"))
+        self.assertEqual(at["MyPlace"].sub, "You, and players with the HUD: 0")
+        me = [n for n in names if n.startswith("MyPlace: ")][0]
+        self.assertGreater(names.index(me), names.index("MyPlace"))
+        self.assertEqual(at[me].depth, 1)
+        W.Refresh(W)
+        icon = W.rows[2].icon                                                  # (a game's row: set in)
+        self.assertEqual(icon.points[1][4], 8 + W.INDENT)
+        self.choose(W, "Games")
+        W.Refresh(W)
+        self.assertIn("Fold", plain(W.frame.hint.text))
+        self.assertIn("Every game the HUD plays.", plain(W.frame.facts.text))
+        W.Pad(W, "PAD1")                                                       # A: the games fold away
+        names = self.names(W)
+        self.assertNotIn("Tinderbox", names)
+        self.assertEqual(names[:2], ["Games", "MyPlace"])
+        self.assertIn("Open", plain(W.frame.hint.text))
+        self.choose(W, "MyPlace")
+        W.Pad(W, "PAD1")
+        self.assertEqual(self.names(W), ["Games", "MyPlace"])
+        self.choose(W, "Games")
+        W.Pad(W, "PAD1")                                                       # and back
+        self.assertIn("Tinderbox", self.names(W))
+        self.assertEqual(W.rows[1].icon.points[1][4], 8)                       # (a part's row: not set in)
 
     def test_liars_dice_is_on_the_games_page_with_your_chips_and_a_opens_it(self):
         e = Env(modules=list(self.MODULES))
@@ -44490,14 +44646,21 @@ class GuideGames(unittest.TestCase):
         W.Refresh(W)
         self.assertEqual(plain(W.frame.where.text), "Kel")                     # who in your pool plays it
         self.choose(W, "Kel")
-        self.assertIn("Ping", plain(W.frame.hint.text))
+        self.assertNotIn("Ping", plain(W.frame.hint.text))
+        # 2026-12-14, the user: "why can't it happen quietly, automatically?" The open page asks who is around
+        # now and then by itself, and nothing of it shows in chat
         out = len(remy.mock.printed)
-        W.Pad(W, "PAD1")                                                       # A: ask Kel's HUD to answer
+        remy.lua.execute("ControllerCamHUD.ns.Comm.asked = {}")
+        W.Refresh(W)
         party.run(3)
         said = "\n".join(list(remy.mock.printed.values())[out:])
-        self.assertIn("Kel heard your WHISPER ping", said)
-        # X: only the players; and someone new is shown without pressing anything
-        W.Pad(W, "PAD3"); W.Pad(W, "PAD3")
+        self.assertNotIn("ping", said.lower())
+        self.assertNotIn("Asked the HUDs", said)
+        self.assertIn("Kel heard your PARTY ping", remy.ns.Comm.pongs[1])      # (answered, kept for /cchud comm)
+        self.assertFalse(remy.ns.Comm.Ask())                                   # (and not again for a while)
+        # the games folded away: only the players; and someone new is shown without pressing anything
+        self.choose(W, "Games")
+        W.Pad(W, "PAD1")
         self.assertNotIn("Tinderbox", self.names(W))
         remy.lua.execute("ControllerCamHUD.ns.Comm.peers.Bo = { version = '1.6.19', games = { fish = 1 }, seen = GetTime(), channel = 'GUILD' }")
         remy.update(2.5, 0.5)
@@ -44511,9 +44674,8 @@ class GuideGames(unittest.TestCase):
         e.ns.db.comm = False
         W = self.games(e)
         self.assertIn("Talking to other players' HUDs is off", plain(W.frame.summary.text))
-        self.choose(W, "Ask who is around")
-        W.Refresh(W)
-        self.assertNotIn("Ask", plain(W.frame.hint.text).replace("Ask who", ""))
+        self.assertNotIn("Ask who is around", self.names(W))
+        self.assertIsNone(e.ns.Comm.asked["*"])                               # (nobody asked)
         self.assertEqual(e.errors(), [])
 
     # 2026-12-11, the user, in game: "Ask who is around" listed their own character. On Forever the server gives
@@ -44530,7 +44692,7 @@ class GuideGames(unittest.TestCase):
         W = self.games(e)
         names = self.names(W)
         self.assertNotIn("Ghostlight Nightbreeze", names)
-        self.assertLess(names.index("MyPlace: Ghostlight Nightbreeze"), names.index("Ask who is around"))
+        self.assertLess(names.index("MyPlace: Ghostlight Nightbreeze"), names.index("Kel Nightbreeze"))
         self.assertIn("Kel Nightbreeze", names)
         C.Ping("Ghostlight")                                                  # (yourself: never asked as another)
         self.assertIsNone(C.peers["Ghostlight"])
@@ -44675,7 +44837,7 @@ class GuideGames(unittest.TestCase):
         self.assertIn("Alt of Kel, says the guild note.", plain(aside.text))
         self.assertIn("Their other characters, as they say:", plain(aside.text))
         self.assertLess(aside.fontSize, W.frame.facts.fontSize)
-        self.choose(W, "Ask who is around")
+        self.choose(W, "Games")
         W.Refresh(W)
         self.assertFalse(aside.shown)
         e.lua.execute("C_FriendList = { IsIgnored = function(name) return name == 'Lo Nightbreeze' end }")
@@ -47987,7 +48149,7 @@ class CardDuel(unittest.TestCase):
         card = lambda f, who, place: f.sides[who].deck[place]
         f = fold("")
         self.assertEqual((f.turn, f.toAct), (1, 1))
-        self.assertEqual(len(hand(f, 1)), 5)
+        self.assertEqual(len(hand(f, 1)), 6)                                 # (going first: a card more, turn 1)
         self.assertEqual(len(hand(f, 2)), 5)
         self.assertEqual(f.sides[1].energy, 2)                               # (going first: 1 energy less, turn 1)
 
@@ -48110,8 +48272,8 @@ class CardDuel(unittest.TestCase):
         self.assertEqual(list(f.sides[1].banners.values()), [place["seal"]])
         f = fresh()
         D.Play(f, 1, place["stoneskin"])
-        D.Play(f, 1, place["guard"])                                          # every block card 2 more
-        self.assertEqual(f.sides[1].block, 6)
+        D.Play(f, 1, place["guard"])                                          # every block card 3 more
+        self.assertEqual(f.sides[1].block, 7)
         f = fresh()
         D.Play(f, 1, place["frostnova"])                                      # 4 block, and their next attack
         D.Play(f, 2, place["strike"])                                         # does 3 less: 2, all into block
@@ -48327,7 +48489,7 @@ class CardDuel(unittest.TestCase):
         f = play(fresh(), "strike", "holyshock", who=2)
         play(f, "protection")                                                 # the Strike misses, the spell lands
         D.Land(f, 1)
-        self.assertEqual((f.sides[1].health, f.landed.missed, f.sides[1].dodge), (36, 1, 2))
+        self.assertEqual((f.sides[1].health, f.landed.missed, f.sides[1].dodge), (36, 1, 3))
         f = play(fresh(), "hammerwrath", who=2)
         f.sides[1].health = 3
         play(f, "intervention")
@@ -48340,7 +48502,7 @@ class CardDuel(unittest.TestCase):
         self.assertEqual((f.sides[1].health, f.sides[2].health), (35, 39))   # the attacker took 1 back
         # defence in a row: the same kind, 1 more block; another kind, 1 damage ignored
         f = play(fresh(), "guard", "sacrifice")
-        self.assertEqual((f.sides[1].block, f.last.chain), (4 + 6, "same"))
+        self.assertEqual((f.sides[1].block, f.last.chain), (4 + 7, "same"))
         f = play(fresh(), "divineprot", "guard")
         self.assertEqual((f.sides[1].soak, f.last.chain), (1, "mixed"))
         # at most three Lasting cards (a Seal and an Aura besides)
@@ -49309,6 +49471,42 @@ class CardDuel(unittest.TestCase):
             self.assertLessEqual(lines_of(c.name), 2.1, text)
             self.assertEqual(e.errors(), [])
 
+    def test_the_words_on_a_card_are_fitted_once_and_hold_still_while_the_table_is_drawn(self):
+        """"Sometimes the text seems to stutter ... like it keeps recalculating the text size on the card": a card's
+        words are fitted when its size or its words change, not each time the table is drawn, and the cards played
+        keep one size from one drawing to the next."""
+        e = self.battle()
+        W, K = e.ns.DuelWindow, e.ns.Cards
+        c = K.NewPlayCard(W.frame, 70, 98)
+        K.PaintPlay(c, e.lua.table_from({"name": "Blessing of Protection", "cost": 3, "text": "12 damage (+3)\n+1 block",
+                                         "icon": 134400, "colour": e.lua.table(0.9, 0.9, 0.2)}))
+        e.ns.testCard = c
+        e.lua.execute("""
+            local c = ControllerCamHUD.ns.testCard
+            c.fontsSet = 0
+            for _, fs in ipairs({ c.name, c.text }) do
+                local set = fs.SetFont
+                fs.SetFont = function(self, ...) c.fontsSet = c.fontsSet + 1; return set(self, ...) end
+            end
+        """)
+        size = (c.text.fontSize, c.name.fontSize)
+        for _ in range(5):                                                     # the table drawn again and again
+            K.SizePlayCard(c, 70, 98)
+            K.ArrangePlay(c)
+            W.Refresh(W)
+            e.update(0.05, 0.05)
+        self.assertEqual(c.fontsSet, 0)
+        self.assertEqual((c.text.fontSize, c.name.fontSize), size)
+        K.SizePlayCard(c, 90, 124)                                             # a new size: fitted afresh
+        self.assertGreater(c.fontsSet, 0)
+        sizes = set()
+        for _ in range(6):
+            W.Refresh(W)
+            e.update(0.05, 0.05)
+            sizes.add(tuple(W.laneCard.values()) if W.laneCard else None)
+        self.assertEqual(len(sizes), 1, sizes)
+        self.assertEqual(e.errors(), [])
+
     def test_each_lane_of_the_field_ends_in_a_total_of_what_is_coming_and_what_is_sent(self):
         """The table is read where the cards are: at the end of their lane, the swings coming at you (and on your
         turn what ending it would cost you); at the end of yours, the swings you are sending and what they hold
@@ -49396,7 +49594,7 @@ class CardDuel(unittest.TestCase):
         a fan. Nothing lies on anything else, and all of it is on the table."""
         seen_totals = []
         for screen, text in (((1366, 768), 1), ((1024, 576), 1.5)):
-            e = self.battle(screen, text, seed=6, clock=True)                 # (a match where both lanes swing)
+            e = self.battle(screen, text, seed=7, clock=True)                 # (a match where both lanes swing)
             D, W, lua, U = e.ns.Duel, e.ns.DuelWindow, e.lua, e.ns.TableUI
             played = self.play_one(e)                                         # (one of yours in the row too)
             self.assertIsNotNone(played)
@@ -50142,7 +50340,7 @@ class CardDuel(unittest.TestCase):
     def test_two_players_play_a_match_to_the_end_with_hidden_hands_and_both_huds_check_it(self):
         party = self.duel()
         remy, kel = party["Remy"], party["Kel"]
-        self.assertEqual(len(list(kel.ns.Duel.Hand().values())), 5)
+        self.assertEqual(len(list(kel.ns.Duel.Hand().values())), 6)                # (going first: a card more)
         self.assertEqual(len(list(remy.ns.Duel.Hand().values())), 5)
         self.assertEqual(set(remy.ns.Duel.view.f.sides[2].hand.values()), {0})     # Remy never sees Kel's hand
         self.assertEqual(set(kel.ns.Duel.view.f.sides[1].hand.values()), {0})      # nor Kel Remy's

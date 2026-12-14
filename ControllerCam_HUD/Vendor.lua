@@ -911,9 +911,22 @@ local function BetterFor(item, equipLoc, rec)
 end
 
 -- The other characters of yours it is an upgrade for: { { who, rec }, ... }. bound: it is yours alone.
+-- Does it bind to whoever picks it up (a quest's reward, a dungeon's drop), so no other character of yours can
+-- ever have it? The game's own answer (its bind type: 1 on pickup, 4 a quest item); nil where it does not say
+V.BIND_PICKUP, V.BIND_QUEST = 1, 4
+function V.BindsOnPickup(item)
+    local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    if not (get and item) then return nil end
+    local ok, bind = pcall(function() return select(14, get(item)) end)
+    bind = ok and tonumber(ns.Plain(bind)) or nil
+    if bind == nil then return nil end
+    return bind == V.BIND_PICKUP or bind == V.BIND_QUEST
+end
+
 function V.AltUpgrades(item, equipLoc, bound)
     local out = {}
-    if bound or not item then return out end
+    -- ("BoP quest rewards shouldn't be displayed as keep for alt characters": it would bind to this one)
+    if bound or not item or V.BindsOnPickup(item) then return out end
     if not equipLoc then equipLoc = select(4, Instant(item)) end
     if not SLOTS[equipLoc or ""] then return out end
     for _, c in ipairs(Others()) do

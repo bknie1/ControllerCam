@@ -44,6 +44,9 @@ computer opponent). Where this page and the code differ, the code is right and t
 | `D.TRAPS` | 1 | traps a side may have set |
 | `D.POINTS` | 5 | the most a counter can hold |
 | `D.FIRST_LESS` | 1 | energy less on the very first turn of the match |
+| `D.FIRST_DRAW` | 1 | cards more in the first player's first hand |
+| `D.SECOND_MORE` | 1 | energy more on the second player's first turn |
+| `D.SECOND_DRAW` | 1 | cards more in the second player's first hand |
 | `D.TURN` | 45 s | time for a turn between players (none in practice) |
 | `D.MISSED` | 2 | turns in a row let run out: that player gives the match up |
 | `D.COPIES` | 4 / 2 / 1 | the most copies of a common card (cost 0-2) / a rare card (cost 3+) / an exhaust card |

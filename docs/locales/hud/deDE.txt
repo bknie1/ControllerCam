@@ -113,7 +113,7 @@ der Name eines Spielers in seiner Klassenfarbe auf Namensplaketten und im Zielra
 Die andere Fraktion: Farben
 die Farbe des Rahmens und der Hervorhebung auf den Leisten der anderen Fraktion: die Fraktionsfarbe (Allianz blau, Horde rot) oder Feindesrot für beide Fraktionen
 Hinrichtungsbereich auf feindlichen Leisten
-ein Feind, der tief genug für deine Hinrichtung ist (der Gesundheitsanteil aus dem Text des Zaubers: Hammer des Zorns, Hinrichten, Tödlicher Schuss), oder bei einem Viertel seiner Gesundheit für eine Klasse ohne eine: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten
+ein Feind, der tief genug für deine Hinrichtung ist (der Gesundheitsanteil aus dem Text des Zaubers: Hammer des Zorns, Hinrichten, Tödlicher Schuss), oder bei einem Fünftel seiner Gesundheit für eine Klasse ohne eine: seine Gesundheitsleiste pocht rot, mit einem Leuchten darum, das wie ein Puls schlägt, auf Ziel- und Fokusrahmen und auf Namensplaketten. Eine Linie auf den Ziel- und Fokusleisten zeigt, wo das beginnt
 Letzte Phase auf deinem Ziel
 für eine Klasse mit Hinrichtung, sobald dein Ziel tief genug dafür ist: eine heiße, zitternde Kante, wo seine Gesundheit endet, und der Rest pocht wie ein rasendes Herz, schneller, je weniger übrig ist. Es endet in dem Moment, in dem das Ziel aus der Reichweite geheilt wird, stirbt oder wechselt. Mit Dezente Effekte oder „Animationen reduzieren“ bleibt es still
 Schilde auf Gesundheitsleisten
@@ -2695,24 +2695,24 @@ Klicke darauf, um es zu öffnen. Spiele gegen NPC-Spieler oder öffne einen Tisc
 Klicke darauf, um es zu öffnen. Der Goblin gibt immer und spielt, um dich zu schlagen. Nimm eine Lektion und lerne mitzuzählen.
 Klicke darauf, um es zu öffnen. Spiele gegen Goblins oder öffne einen Tisch für deine Gruppe oder Gilde.
 Spiele
-Spieler
-Fragen, wer in der Nähe ist
-Jedes HUD in deiner Gruppe, deiner Gilde und in deiner Nähe wird gebeten zu antworten
+Die Spiele des HUD und deine Bestwerte darin
+MyPlace
+Du und Spieler mit dem HUD: %d
+Jedes Spiel, das das HUD spielt. Wähle eines, um deine Werte darin zu sehen und wer es noch spielt.
+Dein eigener MyPlace und jeder Spieler, dessen HUD deines gehört hat. Wähle einen, um zu sehen, was er teilt.
+Drücke A, um diesen Teil der Liste einzuklappen, und erneut, um ihn zu öffnen.
+Klicke darauf, um diesen Teil der Liste einzuklappen, und erneut, um ihn zu öffnen.
 Wer es spielt
 Noch niemand gehört.
 Gleich auf all deinen Charakteren
 Teilen, Lieblingsspiele und verknüpfte Charaktere. Die Bestwerte gehören zu diesem Account, außer Kreaturenkarten, die jeder Charakter selbst verdient.
-Drücke A, um jedes HUD in Reichweite um Antwort zu bitten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler kommt auf diese Liste.
-Klicke darauf, um jedes HUD in Reichweite um Antwort zu bitten: deine Gruppe, deine Gilde und Spieler in deiner Nähe. Jede Antwort erscheint im Chat, und der Spieler wird dieser Liste hinzugefügt.
-Ein HUD sendet auch einen Gruß, wenn sein Spieler deiner Gruppe beitritt oder sich einloggt, während du online bist.
-Drücke A, um ihr HUD um Antwort zu bitten. Die Antwort erscheint im Chat, mit dem Weg, den sie genommen hat.
-Klicke darauf, um sein HUD um Antwort zu bitten. Die Antwort erscheint im Chat, mit dem Weg, den sie nahm.
 Die Verbindung zu den HUDs anderer Spieler ist aus: Schalte sie in den Optionen ein, um hier andere Spieler zu sehen.
 Spieler mit dem HUD gehört: %d (%d kürzlich).  Du bist in %s.
 einer Gruppe und einer Gilde
 einer Gruppe
 einer Gilde
 keiner Gruppe und keiner Gilde
+Einklappen
 Spielen
 Fertig
 Bearbeiten
@@ -2722,8 +2722,6 @@ Entfernen
 Wählen
 Lösen
 Verknüpfen
-Fragen
-Anpingen
 Hier gibt es nichts zu zeigen.
 Der Feldführer
 Halte %s, um ihn zu öffnen
@@ -2797,7 +2795,7 @@ Leder
 Stoff
 Gegenstände
 Geld
-Spiele
+Soziales
 Grundlagen
 in Reichweite Eurer Fertigkeit
 von Euch geholt
