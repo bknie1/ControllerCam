@@ -487,6 +487,7 @@ function S.Tell(t, why)
     local G = ns.Stage
     if not (G and t) then return false end
     local script = S.Script(t)
+    script.asked = why == "asked for" or nil                  -- (yours: not held to the pace, Narrative.lua)
     script.onDone = function(_, reached)
         S.telling = nil
         S.lastTale = GetTime()

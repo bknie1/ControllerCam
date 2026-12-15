@@ -812,6 +812,8 @@ end
 -- commentary is off), in chat where neither can. False while the stage is busy with something else: tried again.
 function F.Speak(line)
     local G, C = ns.Stage, ns.Commentary
+    local N = ns.Narrative
+    if N and N.MayTell and not N.MayTell(2) then return true end   -- (said too lately: let go, not put in chat)
     local said = { lines = { { kind = "said", text = line } } }
     if OnTaxi() then
         if not G then Say(line); return true end

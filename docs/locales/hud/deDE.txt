@@ -704,6 +704,7 @@ Gruppenmitglied
 Ganze Gruppe
 Zeigen, welche Quests deine Gruppe teilt
 in einer Gruppe wird eine Quest markiert, an der auch jemand anderes arbeitet: die Namen in Klassenfarben neben ihr in der Questliste, und im Questlog vor ihrem Namen je ein Quadrat in der jeweiligen Farbe
+Seite %d: %s
 Kein freier Platz auf Euren Gamepad-Leisten. Das Makro „Quest Item“ liegt bei Euren Makros: legt es hin, wohin Ihr wollt.
 Dieses Spiel hat hier keine Gamepad-Leisten. Klickt den Questgegenstand an oder legt in den Tastaturbelegungen des Spiels eine Taste dafür fest.
 Kein Platz für ein weiteres Makro, daher hat der Questgegenstand keine Taste auf Eurer Leiste.
@@ -711,6 +712,7 @@ Eure Leisten lassen sich im Kampf nicht ändern. Versucht es danach noch einmal.
 Legt erst ab, was Ihr in der Hand haltet.
 Das Makro „Quest Item“ konnte nicht auf Eure Leiste gelegt werden.
 Der Questgegenstand liegt auf Eurer Leiste, Seite %d: %s.
+Der Questgegenstand liegt jetzt auf Seite 1: %s. Auf Seite %d wirkte er nur, solange diese Seite angezeigt wurde.
 Der Questgegenstand ist auf Seite %d gewandert: %s. In einer Gestalt oder Aura übernimmt die Haltungsleiste des Spiels die Tasten, auf denen er lag.
 Der Questgegenstand liegt schon auf Eurer Leiste, Seite %d: %s.
 Rechtsklick: der nächste Questgegenstand

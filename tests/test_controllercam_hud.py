@@ -108,6 +108,7 @@ class Env:
     """One fresh game session with the HUD loaded. style "1" is the Gamepad UI."""
 
     ADVICE = None             # "Item advice: when unsure" for every session made (SellWhenUnsure), else as saved
+    PACED = False             # the narrative's shared pace (Narrative.lua) off unless a test turns it on
     BASICS = True             # the Field Guide's Basics page already shown on the first run (FieldGuideBasics sets
                               # it off: a session from before that page, or a test of it, asks for it)
 
@@ -170,6 +171,10 @@ class Env:
                 self.g.LoadAddOn(dep)
             for f in module_toc(name)[0]:
                 self.mock.loadHud(lua_path(os.path.join(ROOT, name, f)), self.ns)
+            if name == "ControllerCam_HUD_Narrative" and Env.PACED is False:
+                # the shared pace (Narrative.lua) off, so a remark or story comes as its moment does; the pace's
+                # own test (NarrativePace) turns it on
+                self.lua.execute("local N = ControllerCamHUD.ns.Narrative; N.PACE = { 0, 0 }; N.MOUNTED = 0; N.toldAt = nil")
             self.loaded_modules.append(name)
         return load
 
@@ -1196,7 +1201,8 @@ class ExecutePhase(unittest.TestCase):
         e.target(health=900, healthMax=1000)
         bar = e.frames.target.health
         self.assertAlmostEqual(bar.marks[1], 0.2)
-        self.assertEqual([round(m, 2) for m in list(bar.marks.values())[1:]], [0.5, 0.75])
+        self.assertEqual(bar.marks[2], 0.5)                           # and half; nothing more (the user, 2026-12-14:
+        self.assertFalse(bar.ticks[3].shown)                          # "meaningful lines")
         self.assertAlmostEqual(bar.ticks[1].points[1][4], round(bar.barWidth * 0.2), delta=1)
         w = self.env(words={24275: self.HOW.replace("20%", "15%")})   # the game's own share, where it says one
         w.target(health=900, healthMax=1000)
@@ -1204,7 +1210,13 @@ class ExecutePhase(unittest.TestCase):
         m = Env()                                                     # a class with none: a fifth
         m.target(health=900, healthMax=1000)
         self.assertAlmostEqual(m.frames.target.health.marks[1], 0.2)
-        self.assertAlmostEqual(m.frames.player.health.marks[1], 0.25)   # (your own bar keeps its quarters)
+        mine = m.frames.player.health                                 # yours: low in a fight, and back in full
+        self.assertEqual([mine.marks[1], mine.marks[2]], [0.3, 0.5])
+        self.assertFalse(mine.ticks[3].shown)
+        m.ns.db.alertHealth = 0.2
+        m.update(0.5)
+        m.mock.fire("UNIT_HEALTH", "player")
+        self.assertEqual([mine.marks[1], mine.marks[2]], [0.2, 0.3])
         self.assertEqual(e.errors() + w.errors() + m.errors(), [])
 
     def test_the_games_words_win_over_the_table(self):
@@ -33891,6 +33903,45 @@ class MentorGrey(unittest.TestCase):
         self.assertEqual(e.errors(), [])
 
 
+class NarrativePace(unittest.TestCase):
+    """Narrative.lua: everything said or told unasked shares one clock, 10 to 15 minutes apart, and nothing comes in
+    the first minutes on a mount. The user, 2026-12-14: "I basically never feel like I can mount up and not get
+    immediately bombarded with some story"."""
+
+    def make(self):
+        Env.PACED = True
+        try:
+            e = Env()
+        finally:
+            Env.PACED = False
+        e.lua.execute("MOUNTED = false; function IsMounted() return MOUNTED end")
+        e.lua.execute("ControllerCamHUD.ns.Narrative.paceRandom = function() return 0 end")
+        return e
+
+    def test_one_pace_for_remarks_and_stories_and_none_just_after_mounting(self):
+        e = self.make()
+        N, C, G = e.ns.Narrative, e.ns.Commentary, e.ns.Stage
+        say = lambda rank=2, **kw: C.Say(e.lua.table(thought="A thought.", rank=rank, **kw))
+        self.assertFalse(say())                                              # (just logged in: not yet)
+        e.mock.advance(N.PACE[1] + 1)
+        self.assertTrue(say())
+        e.mock.advance(60)
+        self.assertFalse(say())                                              # a minute later: no
+        script = lambda **kw: e.lua.table(lines=e.lua.table_from([e.lua.table(kind="thought", text="Hm.")]), **kw)
+        self.assertFalse(G.Play(script()))                                   # nor a story on the stage
+        self.assertTrue(say(rank=C.RANK.BOSS))                               # a boss's fall does not wait
+        e.mock.advance(N.PACE[1] + 1)
+        e.lua.execute("MOUNTED = true")
+        e.update(1.5)
+        self.assertFalse(say())                                              # just mounted: nothing
+        self.assertEqual(N.MayTell(2)[1], "mounted")
+        e.update(N.MOUNTED)
+        self.assertTrue(G.Play(script()))                                    # a while on the road: one
+        G.Stop("you")
+        self.assertTrue(G.Play(script(asked=True)))                          # asked for: at once
+        self.assertEqual(e.errors(), [])
+
+
 class Commentary(unittest.TestCase):
     """Your character has something to say now and then: out loud in your people's voice, or a plain thought."""
 
@@ -43028,6 +43079,35 @@ class QuestItemButton(unittest.TestCase):
         self.assertTrue(QI.moveTried)
         rows = "\n".join(e.ns.Debug.Collect("test")["quest items"].values())
         self.assertIn("under GamepadStanceBarOverride", rows)
+        self.assertEqual(e.errors(), [])
+
+    def test_kept_on_page_one_where_its_press_always_uses_it(self):
+        # the user, 2026-12-14: the macro sat on page 2, LT + A; on page 1, where the bars are, LT + A cast
+        # Consecrate. It goes on page 1 only, and one put on another page before moves there
+        e = self.env()
+        self.only(e, 5001)
+        e.mock.cvars["GamepadStanceBarOverride"] = "2"                     # (page 1, the left trigger's)
+        e.lua.execute("for i = 181, 212 do SLOTS[i] = { 'spell', i } end")   # page 1 full
+        mark = len(e.mock.printed)
+        QI = self.look(e)
+        self.assertIsNone(e.lua.eval("SLOTS[213]"))                       # not put on page 2
+        self.assertIn("No empty place", self.said(e, mark))
+        # one already on page 2: left there with nowhere on page 1, and its press says the page
+        e.lua.execute("SLOTS[228] = { 'macro', GetMacroIndexByName('%s') }" % QI.MACRO)
+        QI.moveTried = None
+        self.look(e, 4)
+        self.assertEqual(e.lua.eval("SLOTS[228][1]"), "macro")
+        self.assertTrue(QI.PressText()[0].startswith("Page 2: "))
+        # room on page 1 (not under the stance bar): moved there, and said
+        e.lua.execute("SLOTS[205] = nil")
+        QI.moveTried = None
+        mark = len(e.mock.printed)
+        self.look(e, 4)
+        self.assertIsNone(e.lua.eval("SLOTS[228]"))
+        self.assertEqual(e.lua.eval("SLOTS[205][1]"), "macro")
+        self.assertIn("The quest item moved to page 1", self.said(e, mark))
+        self.assertIn("On page 2 it only worked", self.said(e, mark))
+        self.assertFalse(QI.PressText()[0].startswith("Page"))
         self.assertEqual(e.errors(), [])
 
     def test_off_and_taken_off_your_bar_it_stays_off(self):

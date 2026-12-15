@@ -265,6 +265,7 @@ end)
 function M.Say(r)
     if not (M.On() and r and (r.said or r.thought)) then return false end
     if ns.InBattleground() then return false end                  -- (nothing said in a battleground)
+    if not N.MayTell(r.rank, r.asked) then return false end       -- (one pace for all of it: Narrative.lua)
     if Fighting() then
         if not M.waiting or r.rank >= M.waiting.rank then
             r.since = GetTime()
@@ -276,6 +277,7 @@ function M.Say(r)
     if now and now.rank > r.rank then return false end
     r.till = GetTime() + M.HOLD * ns.ReadingTime()
     M.now, M.saidAt = r, GetTime()
+    N.Told()
     if r.lore then M.Memory().told[r.lore] = true end      -- (heard now: not before)
     since = 0
     driver:SetScript("OnUpdate", Tick)

@@ -704,6 +704,7 @@ Membro del gruppo
 Tutto il gruppo
 Mostra quali missioni condivide il gruppo
 in gruppo, viene segnata una missione che ha anche qualcun altro: i nomi accanto nella lista delle missioni, nei colori di classe, e nel registro delle missioni un quadrato del colore di ognuno davanti al nome
+Pagina %d: %s
 Nessun posto libero sulle barre del controller. La macro «Quest Item» è tra le tue macro: mettila dove vuoi.
 Questo gioco qui non ha barre del controller. Clicca l'oggetto della missione, o assegnagli un tasto nelle assegnazioni dei tasti del gioco.
 Non c'è posto per un'altra macro, quindi l'oggetto della missione non ha un pulsante sulla tua barra.
@@ -711,6 +712,7 @@ Le barre non si possono cambiare in combattimento. Riprova dopo.
 Posa prima ciò che hai in mano.
 Impossibile mettere la macro «Quest Item» sulla tua barra.
 L'oggetto della missione è sulla tua barra, pagina %d: %s.
+L'oggetto della missione è passato alla pagina 1: %s. Alla pagina %d funzionava solo mentre quella pagina era visibile.
 L'oggetto della missione è stato spostato a pagina %d: %s. In una forma o aura la barra delle posizioni del gioco prende i tasti su cui si trovava.
 L'oggetto della missione è già sulla tua barra, pagina %d: %s.
 Clic destro: l'oggetto della missione successivo

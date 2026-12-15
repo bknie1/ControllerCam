@@ -215,7 +215,7 @@ local function Light(frac, combat)
     if not frac then return end
     local r, g, b
     if frac > 0.5 then r, g, b = (1 - frac) * 2, 1, 0.1 else r, g, b = 1, frac * 2, 0.1 end
-    if combat and frac < 0.3 then                                         -- low in a fight: pulse
+    if combat and frac < (ns.UnitFrames and ns.UnitFrames.LOW or 0.3) then   -- low in a fight: pulse
         local k = 0.45 + 0.55 * math.abs(math.sin(GetTime() * 4))
         r, g, b = r * k, g * k, b * k
     end
@@ -241,7 +241,8 @@ ticker:SetScript("OnUpdate", ns.Protect(function(_, dt)
     local frac = Health()
     Light(frac, combat)
     local now = GetTime()
-    if db.rumbleLowHealth and combat and frac and frac > 0 and frac < 0.3 and now >= beatAt then
+    if db.rumbleLowHealth and combat and frac and frac > 0 and frac < (ns.UnitFrames and ns.UnitFrames.LOW or 0.3)
+            and now >= beatAt then
         beatAt = now + 1.1 - (0.3 - frac) * 1.5                          -- faster as it gets worse
         R:Play("heartbeat", 0.8 + (0.3 - frac) * 1.5)
     end

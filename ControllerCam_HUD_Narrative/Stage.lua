@@ -496,6 +496,8 @@ end)
 function G.Play(script)
     if not (N.On() and type(script) == "table" and script.lines and #script.lines > 0) then return false end
     if G.now or Fighting() or ns.InBattleground() then return false end   -- (never in a battleground)
+    if not N.MayTell(script.rank, script.asked) then return false end   -- (one pace for all of it: Narrative.lua)
+    N.Told()
     G.Layout()
     G.now = { script = script, i = 0, pattern = G.PatternOf(script) }
     G.now.letGo = ns.KeyHeld(G.HOLD_KEY)                   -- (held already: not a hold to skip this one)

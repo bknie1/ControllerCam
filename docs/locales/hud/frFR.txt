@@ -704,6 +704,7 @@ Membre du groupe
 Tout le groupe
 Montrer les quêtes partagées par votre groupe
 en groupe, une quête que quelqu'un d'autre suit aussi est signalée : les noms à côté dans la liste des quêtes, aux couleurs de classe, et dans le journal de quêtes un carré de la couleur de chacun devant son nom
+Page %d : %s
 Aucun emplacement libre sur vos barres de manette. La macro « Quest Item » est dans vos macros : placez-la où vous voulez.
 Ce jeu n'a pas de barres de manette ici. Cliquez sur l'objet de quête, ou attribuez-lui une touche dans les raccourcis clavier du jeu.
 Plus de place pour une autre macro : l'objet de quête n'a pas de bouton sur votre barre.
@@ -711,6 +712,7 @@ Vos barres ne peuvent pas être modifiées en combat. Réessayez après.
 Posez d'abord ce que vous tenez.
 L'objet de quête n'a pas pu être placé sur votre barre.
 L'objet de quête est sur votre barre, page %d : %s.
+L'objet de quête est passé en page 1 : %s. En page %d, il ne marchait que lorsque cette page était affichée.
 L'objet de quête a été déplacé page %d : %s. En forme ou avec une aura, la barre de posture du jeu prend les boutons où il se trouvait.
 L'objet de quête est déjà sur votre barre, page %d : %s.
 Clic droit : l'objet de quête suivant

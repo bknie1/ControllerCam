@@ -704,6 +704,7 @@ Party member
 Whole party
 Show which quests your party shares
 in a party, a quest someone else is on too is marked: their names beside it in the quest list, in class colours, and a square in each one's colour before its name in the quest log
+Page %d: %s
 No empty place on your gamepad bars. The Quest Item macro is in your macros: put it where you like.
 This game has no gamepad bars here. Click the quest item, or set a key for it in the game's key bindings.
 No room for another macro, so the quest item has no button on your bar.
@@ -711,6 +712,7 @@ Your bars can't be changed in a fight. Try again after it.
 Put down what you're holding first.
 The Quest Item could not be put on your bar.
 The quest item is on your bar, page %d: %s.
+The quest item moved to page 1: %s. On page %d it only worked while that page was showing.
 The quest item moved to page %d: %s. In a form or aura the game's stance bar takes over the buttons it was on.
 The quest item is already on your bar, page %d: %s.
 Right-click: the next quest item

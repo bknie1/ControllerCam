@@ -704,6 +704,7 @@ Membro do grupo
 Grupo inteiro
 Mostrar quais missões o grupo compartilha
 em grupo, uma missão que outra pessoa também tem é marcada: os nomes ao lado dela na lista de missões, nas cores de classe, e no registro de missões um quadrado da cor de cada um antes do nome
+Página %d: %s
 Não há espaço vazio nas suas barras de controle. A macro “Quest Item” está nas suas macros: coloque onde quiser.
 Este jogo não tem barras de controle aqui. Clique no item de missão, ou defina uma tecla para ele nas teclas de atalho do jogo.
 Não há espaço para outra macro, então o item de missão não tem botão na sua barra.
@@ -711,6 +712,7 @@ Suas barras não podem ser mudadas em combate. Tente de novo depois.
 Primeiro solte o que você está segurando.
 Não foi possível colocar a macro “Quest Item” na sua barra.
 O item de missão está na sua barra, página %d: %s.
+O item de missão foi para a página 1: %s. Na página %d ele só funcionava enquanto essa página estava à mostra.
 O item de missão foi para a página %d: %s. Numa forma ou aura, a barra de postura do jogo ocupa os botões onde ele estava.
 O item de missão já está na sua barra, página %d: %s.
 Clique direito: o próximo item de missão

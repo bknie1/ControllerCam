@@ -50,6 +50,47 @@ N.Num, N.Try = Num, Try
 function N.On() return ns.db ~= nil and ns.db.narrative ~= false and N.running ~= false end
 
 ---------------------------------------------------------------------------
+-- One pace for all of it: everything said or told unasked (the stage's stories, thoughts and overheard talk, the
+-- commentary's remarks, the flight's words) shares one clock. One at most in N.PACE seconds (a new pick between
+-- the two each time), and none in the first N.MOUNTED seconds on a mount (not a flight). Each source keeps its own
+-- waits as well. What you ask for (/cchud story) and a boss's fall (rank N.BIG) do not wait, but count.
+-- The user, 2026-12-14: "I basically never feel like I can mount up and not get immediately bombarded with some
+-- story", and a story or comment "every 10-15 minutes".
+---------------------------------------------------------------------------
+N.PACE = { 600, 900 }
+N.MOUNTED = 180
+N.BIG = 4                    -- (Commentary.lua's ranks: a boss)
+
+local function Clock() return GetTime and GetTime() or 0 end
+N.toldAt, N.pace = Clock(), N.PACE[1]          -- (the first one a while after logging in)
+
+-- May something be said or told now? (rank: how much it matters; asked: the player asked for it) And why not
+function N.MayTell(rank, asked)
+    if asked or (tonumber(rank) or 0) >= N.BIG then return true end
+    local now = Clock()
+    if N.toldAt and now - N.toldAt < N.pace then return false, "pace" end
+    if N.mountedAt and now - N.mountedAt < N.MOUNTED then return false, "mounted" end
+    return true
+end
+
+-- Something was said or told: the next waits
+function N.Told()
+    N.toldAt = Clock()
+    N.pace = N.PACE[1] + (N.PACE[2] - N.PACE[1]) * (N.paceRandom or math.random)()
+end
+
+-- When you got on your mount (nil afoot, or on a flight), looked at once a second
+local mountLook = CreateFrame("Frame")
+local looked = 0
+mountLook:SetScript("OnUpdate", ns.Protect(function(_, dt)
+    looked = looked + (dt or 0)
+    if looked < 1 then return end
+    looked = 0
+    local up = ns.Yes(Try(IsMounted)) and not ns.Yes(Try(UnitOnTaxi, "player"))
+    if up and not N.mountedAt then N.mountedAt = Clock() elseif not up then N.mountedAt = nil end
+end))
+
+---------------------------------------------------------------------------
 -- The portrait: the game's own 3D model of the speaker (a unit: you, or the one you talk to), its flat
 -- portrait where a model cannot be had, or an icon for one who is not a unit (the Postmaster, The Mentor)
 ---------------------------------------------------------------------------

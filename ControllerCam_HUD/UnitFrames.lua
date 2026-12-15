@@ -544,7 +544,9 @@ local SNAP = { amp = 3, freq = 80, axis = "x", time = 0.22 }
 UF.SNAP = SNAP
 local function Execute(f, unit, frac)
     local state, at = UF.Execute(unit, frac)
-    f.health:SetMark(1, ns.db.executeGlow and (ns.ExecuteAt() or ns.EXECUTE) or 0.25)   -- the lowest mark: the reach
+    -- the marks on a foe's bar: where the execute's reach begins (the throb's), and half (the user, 2026-12-14:
+    -- "meaningful lines", not a fixed grid)
+    f.health:SetMarks({ ns.db.executeGlow and (ns.ExecuteAt() or ns.EXECUTE) or false, 0.5 })
     local hunt
     if state and at and f.key == "target" and ns.db.executeHunt then
         hunt = f.hunt or {}
@@ -580,6 +582,15 @@ function UF.Absorb(unit)
     return ok and amount or nil
 end
 
+-- The marks on your own bars: low in a fight (where the controller's heartbeat starts, Rumble.lua) and where your
+-- bars come back in full (Options: "Full when health is below"), lowest first, the same one once
+UF.LOW = 0.3
+function UF.YourMarks()
+    local back = tonumber(ns.db.alertHealth)
+    if not back or back <= 0 or back >= 1 or math.abs(back - UF.LOW) < 0.02 then return { UF.LOW } end
+    return back < UF.LOW and { back, UF.LOW } or { UF.LOW, back }
+end
+
 local function UpdateHealth(f, instant)
     local unit = f.unit
     local cur, max = U.Health(unit)
@@ -593,6 +604,7 @@ local function UpdateHealth(f, instant)
         ns.ShowIncoming(f.health, unit, f.key ~= "pet" and f.key ~= "vpet" and not UF.fake)
     end
     f.health:SetAbsorb(UF.Absorb(unit))                            -- a shield on it, and how much it soaks
+    if f.key == "player" or f.key == "vertical" then f.health:SetMarks(UF.YourMarks()) end
     if f.key == "target" or f.key == "focus" then
         Execute(f, unit, frac)                                     -- (and the last phase, on the target)
         if ns.Impact and ns.Impact.Bleed then ns.Impact:Bleed(f.health, unit, frac) end    -- it bleeds out

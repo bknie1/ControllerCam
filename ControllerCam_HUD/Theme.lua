@@ -1500,9 +1500,35 @@ function BarMethods:SetBarWidth(width)
     self:SetWidth(width)
     if self.vertical then return end
     for i, tick in ipairs(self.ticks) do
-        tick:ClearAllPoints()
-        tick:SetPoint("LEFT", self, "LEFT", math.floor(width * self.marks[i] + 0.5), 0)
+        if self.marks[i] then
+            tick:ClearAllPoints()
+            tick:SetPoint("LEFT", self, "LEFT", math.floor(width * self.marks[i] + 0.5), 0)
+        end
     end
+end
+
+-- The marks a bar draws, as shares of it: one per share given, as many as the bar was made with, the rest hidden.
+-- Unit frames draw only marks that mean something (UnitFrames.lua: your execute's reach and half on a foe's bar;
+-- your low point and where your bars come back in full on yours). True if any changed
+function BarMethods:SetMarks(fracs)
+    local changed = false
+    for i, tick in ipairs(self.ticks) do
+        local frac = fracs[i]
+        if type(frac) ~= "number" or frac <= 0 or frac >= 1 then
+            if self.marks[i] ~= false then self.marks[i] = false; tick:Hide(); changed = true end
+        elseif self.marks[i] ~= frac then
+            self.marks[i] = frac
+            tick:ClearAllPoints()
+            if self.vertical then
+                tick:SetPoint("BOTTOM", self, "BOTTOM", 0, math.floor(self:GetHeight() * frac + 0.5))
+            else
+                tick:SetPoint("LEFT", self, "LEFT", math.floor((self.barWidth or self:GetWidth()) * frac + 0.5), 0)
+            end
+            tick:Show()
+            changed = true
+        end
+    end
+    return changed
 end
 
 -- One segment mark moved to a share of the bar (the target's lowest: your execute's reach). True if it moved

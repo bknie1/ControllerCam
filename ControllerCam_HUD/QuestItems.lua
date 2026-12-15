@@ -300,14 +300,21 @@ function QI.Places()
     return out
 end
 
--- The buttons that press a place, as your controller shows them ("LT + X")
+-- The page it goes on: the one your bars open on. A press on another page uses it only while that page is turned
+-- to; on page 1 the same buttons are something else (the user, 2026-12-14: it sat on page 2, and LT + A cast
+-- Consecrate)
+QI.HOME = 1
+
+-- The buttons that press a place, as your controller shows them ("LT + X"; "Page 2: LT + X" off page 1)
 function QI.Words(place)
     local bar, at = math.floor((place.id - 1) / PER_BAR), (place.id - 1) % PER_BAR + 1
     local keys = { unpack(HOLD[bar] or {}) }
     keys[#keys + 1] = PRESS[at]
     local parts = {}
     for _, key in ipairs(keys) do parts[#parts + 1] = ns.KeyText and ns.KeyText(key) or key end
-    return table.concat(parts, " + ")
+    local words = table.concat(parts, " + ")
+    if place.page ~= QI.HOME then return L["Page %d: %s"]:format(place.page, words) end
+    return words
 end
 
 local function Ours(slot)
@@ -360,16 +367,21 @@ function QI.Point()
     return true
 end
 
--- The first empty place no stance or possess bar stands over, or nil
+-- The first empty place on page 1 that no stance or possess bar stands over, or nil
 local function Free(places)
     for _, place in ipairs(places) do
-        if Empty(place.storage) and not QI.Covered(place) then return place end
+        if place.page == QI.HOME and Empty(place.storage) and not QI.Covered(place) then return place end
     end
 end
 
--- Ours under a stance bar: moved to a free place (once each time the HUD loads). "moved" and the place, or nil
+-- Not where its press always uses it: under a stance bar, or on another page
+function QI.Astray(place)
+    return place ~= nil and (place.page ~= QI.HOME or QI.Covered(place) ~= nil)
+end
+
+-- Ours astray: moved to a free place (once each time the HUD loads). "moved" and the place, or nil
 local function MoveOut(there, places)
-    if not QI.Covered(there) or QI.moveTried then return nil end
+    if not QI.Astray(there) or QI.moveTried then return nil end
     QI.moveTried = true
     if Call(G("GetCursorInfo")) ~= nil then return nil end
     local free = Free(places)
@@ -384,7 +396,8 @@ local function MoveOut(there, places)
     end
     if not Ours(free.storage) then return nil end
     ns.Note("quest item: moved from page %d place %d (under %s) to page %d place %d", there.page, there.id,
-        tostring(QI.Covered(there)), free.page, free.id)
+        tostring(QI.Covered(there) or "no stance bar"), free.page, free.id)
+    QI.movedFrom = there
     return "moved", free
 end
 
@@ -433,6 +446,9 @@ function QI.Bar(asked)
     ns.Note("quest item: bar macro %s", QI.placed)
     if what == "placed" then
         ns.Say(L["The quest item is on your bar, page %d: %s."]:format(place.page, QI.Words(place)))
+    elseif what == "moved" and QI.movedFrom and QI.movedFrom.page ~= QI.HOME then
+        ns.Say(L["The quest item moved to page 1: %s. On page %d it only worked while that page was showing."]
+            :format(QI.Words(place), QI.movedFrom.page))
     elseif what == "moved" then
         ns.Say(L["The quest item moved to page %d: %s. In a form or aura the game's stance bar takes over the buttons it was on."]
             :format(place.page, QI.Words(place)))
@@ -601,8 +617,7 @@ function QI:Settle()
         if not ns.db.questItemBarDone[Who()] then
             QI.Bar(false)
         elseif not QI.moveTried then                            -- (placed before under what a form takes over)
-            local there = QI.Place()
-            if there and QI.Covered(there) then QI.Bar(false) end
+            if QI.Astray(QI.Place()) then QI.Bar(false) end
         end
     end
     if run then QI.Point() end
