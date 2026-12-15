@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.6.25
+
+Tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**Stories and remarks**
+- Tales, thoughts, place remarks and the other lines the HUD speaks now share one pace: at most one every 10 to 15 minutes. Before, each kind kept its own timer, so together something came every few minutes.
+- Nothing in your first 3 minutes on a mount. Flights are the exception, since tales are there to fill them.
+- A story you ask for with `/cchud story` and a boss's fall still come at once.
+
+**Quest Item button**
+- The Quest Item macro now stays on page 1 of your gamepad bars, the page they open on. On page 2 or 3 it only worked while that page was showing, so its button could cast something else instead. A macro already on another page moves to an empty place on page 1, and chat says so once.
+- If page 1 is full, the button names the page it is on, for example "Page 2: LT + A".
+
+**Your bars**
+- The lines on health bars now mark points that matter instead of fixed quarters:
+  - target and focus: where your execute begins and half health;
+  - your own bars: 30%, where the low-health heartbeat starts, and where your bars come back in full (the "Full when health is below" option).
+
 ## 1.6.24
 
 Tested outside the game only, so please report what you find.
