@@ -15929,7 +15929,8 @@ class CooldownCallouts(unittest.TestCase):
         self.assertEqual([c[1] for c in told], [0, 0])               # it keeps the rise and the life it was given
         self.assertEqual(placed[1], flame.groups[1].plays - plays)   # lit: placed, and played
         self.assertTrue(1 <= placed[1] <= 4)
-        self.assertLessEqual(len(list(fire.em.ring.values())), len(flames) + 1)      # and no more of them
+        most = math.ceil(S.FIRE_RATE * S.FIRE_LIFE * 1.3) + 1        # (each flame's life is a random share of 0.7 to 1.3)
+        self.assertLessEqual(len(list(fire.em.ring.values())), most)  # and no more of them than can burn at once
         self.assertTrue(any("the game's own animations play them" in line for line in S.Describe().values()))
         self.assertTrue(any(t.groups[1].IsPlaying(t.groups[1]) for t in fire.em.ring.values()))
         S.Apply(S, False)                                            # switched off: out at once
