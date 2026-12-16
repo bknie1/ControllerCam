@@ -31,7 +31,8 @@
 --     without the HUD is lost, so neither is sent: the call answers false.
 -- Players without the HUD: a HUD says hello ("hi") to a group it joins and when someone new joins, with its
 -- version and the games it plays; Comm.Has(name) is true for the ones heard. A game asks before it counts on
--- someone. To the guild, hello is said once a session (and answered by nobody, so the guild is never flooded).
+-- someone. To the guild, hello is said once a session, and each HUD that hears a new one answers it alone by
+-- whisper (never the whole guild), so HUDs find each other whoever logged in first.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -587,6 +588,10 @@ M.Listen("hi", function(body, sender, channel)
             M.answered = false
             M.Send("hi", M.HelloBody(), channel)
         end)
+    end
+    -- a guildmate's hello, new to you: answered to them alone, by whisper (yours went out before they logged in)
+    if new and channel == "GUILD" and not M.Ignored(sender) then
+        C_Timer.After(2 + math.random() * 6, function() M.Send("hi", M.HelloBody(), "WHISPER", sender) end)
     end
 end)
 

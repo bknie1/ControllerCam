@@ -174,8 +174,11 @@ function S.CreatureDetail(row)
     end
     if more then
         local next = S.STEP_WORDS[step + 1]
+        local told = B.LoreOf(key)
+        if next == L["more of their story"] and not (told and told[step + 1]) then next = nil end   -- (none written)
         facts[#facts + 1] = Muted(step == B.FULL - 1 and L["Defeat %d more to know it fully."]:format(more)
-            or L["Defeat %d more to learn %s."]:format(more, next))
+            or next and L["Defeat %d more to learn %s."]:format(more, next)
+            or L["Defeat %d more for its next milestone."]:format(more))
         if kin and step >= 1 then facts[#facts + 1] = Muted(L["Every %s you defeat counts towards it."]:format(kin.word)) end
     end
     -- where it lives (only where you last saw it, before you fought one)
@@ -485,8 +488,13 @@ local function Milestone(n, key)
         what = L["known fully"]
     else
         local parts = B.LoreOf(key)
-        what = (parts and parts[n.step]) and L["part %d of their story"]:format(n.step)
-            or L["learned %s"]:format(S.STEP_WORDS[n.step] or "?")
+        if parts and parts[n.step] then
+            what = L["part %d of their story"]:format(n.step)
+        elseif S.STEP_WORDS[n.step] == L["more of their story"] then
+            what = L["no more of their story is written"]          -- (nothing was learned: say so)
+        else
+            what = L["learned %s"]:format(S.STEP_WORDS[n.step] or "?")
+        end
     end
     if n.count then return L["%d kills: %s"]:format(n.count, what) end
     return what

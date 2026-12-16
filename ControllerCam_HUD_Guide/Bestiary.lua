@@ -151,6 +151,15 @@ function B.LoreKey(key)
         for w in kin.word:gmatch("[^%s%-,']+") do words[#words + 1] = w:lower() end
     end
     for w in e.name:gmatch("[^%s%-,']+") do words[#words + 1] = w:lower() end
+    -- and its people, by the name a tribe goes by ("Deadwood Furbolgs": furbolg)
+    for i = 1, #words do
+        local people = B.KIN_NAMES[words[i]]
+        if type(people) == "string" then
+            for w in people:gmatch("[^%s%-,']+") do
+                words[#words + 1] = w:lower():gsub("ies$", "y"):gsub("ves$", "f"):gsub("([^s])s$", "%1")
+            end
+        end
+    end
     for _, kind in ipairs({ "kin", "race" }) do
         for _, w in ipairs(words) do
             if B.LORE[kind][w] then return w, kind end

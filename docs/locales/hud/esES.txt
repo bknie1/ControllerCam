@@ -1832,6 +1832,8 @@ Aún puedes jugar cartas: pulsa otra vez
 Coger %s
 Jugar otra vez
 Empezar la partida
+Tiempo por turno: sí
+Tiempo por turno: no
 Abandonar la práctica
 Rendirse y salir
 Pulsa otra vez para rendirte
@@ -2542,6 +2544,7 @@ Te ha matado %d veces.
 Vista por primera vez el %s, derrotada por última vez el %s.
 Derrota %d más para conocerla del todo.
 Derrota %d más para saber %s.
+Derrota %d más para su siguiente hito.
 Cada %s que derrotas cuenta.
 aquí
 Parte %d de %d de su historia
@@ -2583,6 +2586,7 @@ Conocidos: %d, %d de ellos visitados por ti
 Aún no hay ningún lugar. Cada zona en la que entres se anota aquí, con los lugares que encuentres dentro.
 conocida del todo
 parte %d de su historia
+no hay más escrito de su historia
 aprendido: %s
 %d derrotadas: %s
 encontrado: %s y %d más
@@ -2728,6 +2732,7 @@ Quitar
 Elegir
 Desvincular
 Vincular
+Invitar
 Aquí no hay nada que mostrar.
 La guía de campo
 Mantén %s para abrirla

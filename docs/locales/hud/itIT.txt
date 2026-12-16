@@ -1832,6 +1832,8 @@ Carte ancora giocabili: premi di nuovo
 Prendi %s
 Gioca di nuovo
 Inizia la partita
+Tempo per turno: sì
+Tempo per turno: no
 Abbandona l'allenamento
 Arrenditi ed esci
 Premi di nuovo per arrenderti
@@ -2542,6 +2544,7 @@ Ti ha ucciso %d volte.
 Incontrata la prima volta il %s, sconfitta l'ultima volta il %s.
 Sconfiggine altre %d per conoscerla del tutto.
 Sconfiggine altre %d per scoprire %s.
+Sconfiggine altri %d per la prossima tappa.
 Ogni %s che sconfiggi conta.
 qui
 Parte %d di %d della loro storia
@@ -2583,6 +2586,7 @@ Conosciuti: %d, %d visitati da te
 Ancora nessun luogo. Ogni zona in cui entri finisce qui, con i luoghi che vi trovi.
 conosciuta del tutto
 parte %d della loro storia
+non è scritto altro della loro storia
 appreso: %s
 %d sconfitte: %s
 trovato: %s e altri %d
@@ -2728,6 +2732,7 @@ Togli
 Scegli
 Scollega
 Collega
+Invita
 Niente da mostrare qui.
 La guida da campo
 Tieni premuto %s per aprirla

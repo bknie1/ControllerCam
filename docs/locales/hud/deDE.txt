@@ -1832,6 +1832,8 @@ Noch Karten spielbar: erneut drücken
 %s nehmen
 Noch einmal
 Partie beginnen
+Zugzeit: an
+Zugzeit: aus
 Übung aufgeben
 Aufgeben und gehen
 Erneut drücken zum Aufgeben
@@ -2542,6 +2544,7 @@ Es hat Euch %d-mal getötet.
 Zuerst getroffen am %s, zuletzt besiegt am %s.
 Besiegt noch %d, um alles darüber zu wissen.
 Besiegt noch %d, um zu erfahren: %s.
+Besiege noch %d für den nächsten Meilenstein.
 Jeder %s, den Ihr besiegt, zählt dazu.
 hier
 Teil %d von %d ihrer Geschichte
@@ -2583,6 +2586,7 @@ Bekannt: %d, davon %d von Euch besucht
 Noch kein Ort. Jedes Gebiet, das Ihr betretet, kommt hier hinein, mit den Orten, die Ihr darin findet.
 ganz bekannt
 Teil %d ihrer Geschichte
+mehr ist über sie nicht geschrieben
 gelernt: %s
 %d besiegt: %s
 gefunden: %s und %d weitere
@@ -2728,6 +2732,7 @@ Entfernen
 Wählen
 Lösen
 Verknüpfen
+Einladen
 Hier gibt es nichts zu zeigen.
 Der Feldführer
 Halte %s, um ihn zu öffnen

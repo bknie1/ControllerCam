@@ -1832,6 +1832,8 @@ Cartes encore jouables : appuyez encore
 Prendre %s
 Rejouer
 Commencer la partie
+Temps par tour : oui
+Temps par tour : non
 Abandonner l'entraînement
 Abandonner et partir
 Appuyez encore pour abandonner
@@ -2542,6 +2544,7 @@ Elle vous a tué %d fois.
 Rencontrée pour la première fois le %s, vaincue la dernière fois le %s.
 Vainquez-en encore %d pour tout en savoir.
 Vainquez-en encore %d pour apprendre %s.
+Vainquez-en encore %d pour la prochaine étape.
 Chaque %s que vous vainquez compte.
 ici
 Partie %d sur %d de leur histoire
@@ -2583,6 +2586,7 @@ Connus : %d, dont %d visités par vous
 Aucun lieu pour l'instant. Chaque zone où vous entrez est notée ici, avec les lieux que vous y trouvez.
 entièrement connue
 partie %d de leur histoire
+rien de plus n'est écrit sur eux
 appris : %s
 %d vaincues : %s
 trouvé : %s et %d de plus
@@ -2728,6 +2732,7 @@ Retirer
 Choisir
 Délier
 Lier
+Inviter
 Rien à afficher ici.
 Le guide de terrain
 Maintenez %s pour l'ouvrir

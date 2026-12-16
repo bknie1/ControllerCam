@@ -36514,6 +36514,22 @@ class FieldJournal(unittest.TestCase):
         self.assertEqual(B.KinName(T(how="word", word="Kolkar")), "Kolkar")            # (English names only)
         self.assertEqual(e.errors(), [])
 
+    def test_a_tribe_with_little_lore_of_its_own_tells_its_peoples(self):
+        e = self.env()
+        B, S, T = e.ns.Bestiary, e.ns.GuidePages, e.lua.table
+        deadwood = B.LoreParts("deadwood", "kin")                    # the furbolgs' three parts, then the Deadwood's own
+        self.assertEqual(len(deadwood), 6)
+        self.assertIn("Furbolgs are bear-folk", deadwood[1].text)
+        self.assertIn("Felpaw Village", deadwood[4].text)
+        for n in range(1, 11):                                       # a tribe with none of its own:
+            self.defeat(e, n, name="Gnarlpine Warrior", npc=2008)
+            e.update(4)
+        self.assertEqual(tuple(B.LoreKey("n:2008")), ("furbolg", "race"))   # its people's, by the tribe's name
+        d = S.CreatureDetail(T(key="n:2008"))
+        self.assertIn("Part 3 of 3 of their story", d.lore)
+        self.assertIn("Defeat 15 more for its next milestone.", d.facts)    # (no more written: no promise of it)
+        self.assertEqual(e.errors(), [])
+
     def test_milestones_open_the_story_of_a_people(self):
         e = self.env()
         B, S, W, J, T = e.ns.Bestiary, e.ns.GuidePages, e.ns.GuideWindow, e.ns.GuideJournal, e.lua.table
@@ -43678,6 +43694,14 @@ class Comm(unittest.TestCase):
         self.assertIn("sent: GUILD", report)
         self.assertEqual(e.errors(), [])
 
+    def test_guildmates_find_each_other_whoever_logged_in_first(self):
+        e = self.make(guild=True)
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.25;flight=1", "GUILD", "Kel-Forever")   # a later login's hello
+        e.mock.advance(10)
+        self.assertTrue(any(s[0] == "WHISPER" and "^hi^" in s[1] and s[2] == "Kel-Forever" for s in self.sent(e)))
+        self.assertFalse(any(s[0] == "GUILD" and "^hi^" in s[1] for s in self.sent(e)))   # (to Kel alone)
+        self.assertEqual(e.errors(), [])
+
     def test_switched_off_nothing_goes_or_is_read(self):
         e = self.make()
         e.cmd("commsend off")
@@ -43744,7 +43768,8 @@ class UpdateNotice(unittest.TestCase):
         self.assertEqual(e.db.newerHUD, "1.7.0")
         sent = list(e.mock.addonSent.values())[before:]                    # only what went before: your hello, your
         self.assertEqual({m.text.split("^")[1] for m in sent} - {"hi", "at"}, set())   # place on the guild map
-        self.assertFalse(any(m.kind == "WHISPER" for m in sent))
+        self.assertFalse(any(m.kind == "WHISPER" and "^hi^" not in m.text for m in sent))   # (and a hello back to
+        # each new guildmate, to them alone: 2026-12-15, so HUDs find each other whoever logged in first)
         self.assertIn("newer heard: 1.7.0 (from Tam)", "\n".join(e.C.Describe().values()))
         self.assertEqual(e.errors(), [])
 
@@ -44793,6 +44818,29 @@ class GuideGames(unittest.TestCase):
         self.assertIn("heard by your guild", rows["Bo"].sub)
         for e in party.envs.values():
             self.assertEqual(e.errors(), [])
+
+    # 2026-12-15, the user: invite someone to a party straight from MyPlace
+    def test_a_player_heard_is_invited_to_your_group_with_a(self):
+        e = Env(modules=list(self.MODULES))
+        e.lua.execute("""
+            INVITED = {}
+            C_PartyInfo = C_PartyInfo or {}
+            C_PartyInfo.InviteUnit = function(name) INVITED[#INVITED + 1] = name end
+            function IsInGuild() return true end
+        """)
+        e.mock.fire("CHAT_MSG_ADDON", "CCHUD", "1^hi^1.6.25;duel=1", "GUILD", "Zed-Forever")
+        W = self.games(e)
+        G = e.ns.GuidePages.games
+        row = self.choose(W, "Zed")
+        self.assertEqual(G.verb(row), "Invite")
+        self.assertTrue(G.Activate(row, W))
+        self.assertEqual(list(e.g.INVITED.values()), ["Zed-Forever"])         # (the name as the server wrote it)
+        e.mock.units.party1 = e.lua.table(name="Zed", health=500, healthMax=500, level=25)
+        self.assertIsNone(G.verb(row))                                         # in your group already: no invite
+        e.mock.units.party1 = None
+        e.lua.execute("function IsInGroup() return true end function UnitIsGroupLeader() return false end")
+        self.assertIsNone(G.verb(row))                                         # not your group to invite to
+        self.assertEqual(e.errors(), [])
 
     def test_with_multiplayer_off_it_says_so_and_asks_nobody(self):
         e = Env(modules=list(self.MODULES))
@@ -48080,7 +48128,7 @@ class CardDuel(unittest.TestCase):
     def press(self, e, key):
         return e.ns.DuelWindow.Pad(e.ns.DuelWindow, key)
 
-    def duel(self, names=("Remy", "Kel"), seed=7, classes=("MAGE", "WARRIOR")):
+    def duel(self, names=("Remy", "Kel"), seed=7, classes=("MAGE", "WARRIOR"), timer=True):
         party = Party(names, seed)
         for name, cls in zip(names, classes):
             party[name].mock.units.player["class"] = cls
@@ -48095,6 +48143,10 @@ class CardDuel(unittest.TestCase):
         self.press(guest, "PAD1")                                             # A: sit down
         party.run(2)
         self.assertIn("Start the match", plain(host.ns.DuelWindow.frame.hint.text))
+        if not timer:
+            self.assertIn("Turn timer: on", plain(host.ns.DuelWindow.frame.hint.text))
+            self.press(host, "PAD3")                                          # X: the host's choice, no clock
+            self.assertIn("Turn timer: off", plain(host.ns.DuelWindow.frame.hint.text))
         self.press(host, "PAD1")                                              # A: the sealed exchange, then play
         party.run(4)
         for _ in range(40):                                                   # the draft (5 cards each, brought or filled)
@@ -50585,6 +50637,26 @@ class CardDuel(unittest.TestCase):
         winner = 2 if first == "Remy" else 1
         self.assertEqual(v.ended, "f%d" % winner)
         self.assertIn("gave up", remy.ns.DuelWindow.frame.banner.text)
+        self.assertEqual(remy.errors() + kel.errors(), [])
+
+    # 2026-12-15, the user: opt out of the timer, so a match can be closed for a fight and picked up again
+    def test_with_the_timer_off_a_match_waits_while_its_window_is_closed(self):
+        party = self.duel(seed=5, timer=False)
+        remy, kel = party["Remy"], party["Kel"]
+        D = remy.ns.Duel
+        first = self.to_act(party)
+        for e in (remy, kel):
+            e.ns.DuelWindow.Close(e.ns.DuelWindow)
+        party.run(D.TURN * D.MISSED * 3)                                      # no turn runs out, none is given up
+        self.assertEqual(remy.ns.Duel.view.phase, "play")
+        self.assertEqual(self.to_act(party), first)
+        self.assertEqual(kel.ns.Duel.view.left, -1)                           # (the guest knows: no clock)
+        party[first].cmd("duel")                                              # back to it
+        W = party[first].ns.DuelWindow
+        self.assertFalse(W.frame.glass.shown)                                  # no sand glass
+        self.assertNotIn(" s", plain(W.frame.turn.text)[-3:])
+        self.take_turn(party)
+        self.assertNotEqual(self.to_act(party), first)
         self.assertEqual(remy.errors() + kel.errors(), [])
 
     def test_leaving_gives_the_match_up_and_the_window_gives_every_button_back(self):

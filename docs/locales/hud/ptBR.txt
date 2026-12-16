@@ -1832,6 +1832,8 @@ Ainda há cartas para jogar: aperte de novo
 Pegar %s
 Jogar de novo
 Começar a partida
+Tempo por turno: sim
+Tempo por turno: não
 Desistir do treino
 Desistir e sair
 Aperte de novo para desistir
@@ -2542,6 +2544,7 @@ Já matou você %d vezes.
 Encontrada pela primeira vez em %s, derrotada pela última vez em %s.
 Derrote mais %d para conhecê-la por completo.
 Derrote mais %d para saber %s.
+Derrote mais %d para o próximo marco.
 Cada %s que você derrota conta.
 aqui
 Parte %d de %d da história deles
@@ -2583,6 +2586,7 @@ Conhecidos: %d, %d deles visitados por você
 Nenhum lugar ainda. Cada zona em que você entra vem para cá, com os lugares que encontra dentro dela.
 conhecida por completo
 parte %d da história deles
+não há mais nada escrito da história deles
 aprendido: %s
 %d derrotadas: %s
 encontrado: %s e mais %d
@@ -2728,6 +2732,7 @@ Tirar
 Escolher
 Desvincular
 Vincular
+Convidar
 Nada para mostrar aqui.
 O guia de campo
 Segure %s para abrir

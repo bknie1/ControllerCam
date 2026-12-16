@@ -748,6 +748,7 @@ end
 ---------------------------------------------------------------------------
 function W.Left(v)
     if not (v and (v.phase == "play" or v.phase == "draft")) then return nil end
+    if (v.left or 0) < 0 then return 0 end                   -- (no clock at this table)
     return math.max(0, math.floor(v.left - (Now() - v.at) + 0.5))
 end
 
@@ -788,7 +789,7 @@ function W:Clock()
     local t = D.Table()
     local names = t and t.seats or {}
     local mine = D.MyTurn() or D.MyPick()
-    local practice = D.practice and not D.practiceClock
+    local practice = (D.practice and not D.practiceClock) or (v.left or 0) < 0   -- (no clock: the dummy, or the host's choice)
     local low = mine and left <= W.HURRY and not practice
     local secs = "  " .. (low and Colour(W.RED, L["%d s"]:format(left)) or L["%d s"]:format(left))
     if practice then                                      -- (against the dummy: no clock; take your time)

@@ -1832,6 +1832,8 @@ Cards left to play: press again
 Take %s
 Play again
 Start the match
+Turn timer: on
+Turn timer: off
 Give up the practice
 Give up and leave
 Press again to give up
@@ -2542,6 +2544,7 @@ It has killed you %d times.
 First met %s, last defeated %s.
 Defeat %d more to know it fully.
 Defeat %d more to learn %s.
+Defeat %d more for its next milestone.
 Every %s you defeat counts towards it.
 here
 Part %d of %d of their story
@@ -2583,6 +2586,7 @@ Known: %d, %d of them visited by you
 No place yet. Every zone you walk into goes in here, with the places you find within it.
 known fully
 part %d of their story
+no more of their story is written
 learned %s
 %d kills: %s
 found: %s and %d more
@@ -2728,6 +2732,7 @@ Drop
 Pick
 Unlink
 Link
+Invite
 Nothing to show here.
 The Field Guide
 Hold %s to open it

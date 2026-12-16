@@ -987,6 +987,8 @@ function D.Encode()
     local left = 0
     if (H.phase == "play" or H.phase == "draft") and H.deadline then
         left = math.max(0, math.floor(H.deadline - Now() + 0.5))
+    elseif H.untimed and not D.practice then
+        left = -1                                            -- (no clock at this table; an older HUD shows 0 s)
     end
     return table.concat({ "d", H.match, PHASE[H.phase], H.first or 0, H.log or "", left, H.classes[1] or "",
         H.classes[2] or "", H.c1 or "", H.k1 or "", H.c2 or "", H.s2 or "", H.salt1 or "", H.seed1 or "",
@@ -1024,7 +1026,7 @@ local function Turn()
     if f.winner then return Over(f.winner == 0 and "t" or ("w" .. f.winner)) end
     H.toAct = f.toAct
     H.turnId = (H.turnId or 0) + 1
-    if D.practice and not D.practiceClock then            -- (against the dummy: no clock; take your time)
+    if not D.Clocked() then                               -- (the dummy, or the host chose no clock: take your time)
         H.deadline = nil
         return D.Publish()
     end
@@ -1057,7 +1059,7 @@ local function Pick()
     end
     H.phase = "draft"
     H.turnId = (H.turnId or 0) + 1
-    if D.practice and not D.practiceClock then            -- (against the dummy: no clock here either)
+    if not D.Clocked() then                               -- (no clock here either)
         H.deadline = nil
         return D.Publish()
     end
@@ -1074,6 +1076,16 @@ local function Pick()
 end
 
 -- A match (the host): the sealed exchange first
+-- The turn timer at your table: on unless you, the host, switch it off in the lobby. Without it no turn runs out,
+-- so a match can wait while a player closes the window (a fight, a flight) and picks it up again; it ends only
+-- when someone gives up or leaves the table. Never a clock against the dummy.
+function D.Timed() return not (ns.db and ns.db.tinderboxTimer == false) end
+function D.SetTimed(on) if ns.db then ns.db.tinderboxTimer = on and true or false end end
+function D.Clocked()
+    if D.practice then return D.practiceClock and true or false end
+    return not (H and H.untimed)
+end
+
 function D.Start()
     local t = D.Table()
     if not (t and D.AtTable(t) and D.Hosting() and H) or #t.seats < 2 then return false end
@@ -1085,6 +1097,7 @@ function D.Start()
     H.pool = Brought(D.Bringing())
     H.brought = #H.pool
     H.c2, H.s2, H.salt1, H.seed1, H.seed2, H.missed = nil, nil, nil, nil, nil, {}
+    H.untimed = not D.Timed()                                -- (the host's choice, kept for the whole match)
     D.secret = { match = H.match, seed = T.NewSeed(), salt = T.NewSeed() }
     H.c1, H.k1 = T.Hash(D.secret.seed), T.Hash(D.secret.salt)
     D.Publish()
@@ -1778,6 +1791,10 @@ function D.Choices()
         out.x = { L["Pass"], function() return D.Send("k.") end }
     elseif D.Hosting() and #t.seats >= 2 and (not v or v.phase == "wait" or v.phase == "over") then
         out.a = { v and v.phase == "over" and L["Play again"] or L["Start the match"], function() return D.Start() end }
+    end
+    if D.Hosting() and not D.practice and (not v or v.phase == "wait" or v.phase == "over") then
+        out.x = out.x or { D.Timed() and L["Turn timer: on"] or L["Turn timer: off"],
+                           function() D.SetTimed(not D.Timed()); if D.Refresh then D.Refresh() end return true end }
     end
     local playing = v and (v.phase == "play" or v.phase == "seal" or v.phase == "draft")
     local function Leave() return D.Leave() end

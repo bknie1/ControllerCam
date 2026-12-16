@@ -64,6 +64,21 @@ end
 
 function G.MultiplayerOn() return ns.db ~= nil and ns.db.comm ~= false and ns.Comm ~= nil end
 
+-- Inviting a player to your group, as the game's own invite does: not one already in it, and only while you have
+-- no group or lead the one you have (the game says the rest in chat: offline, already in a group, and so on)
+local function Call(f, ...) if type(f) ~= "function" then return false end local ok, r = pcall(f, ...) return ok and r end
+function G.InviteCall() return (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit end
+function G.CanInvite(who)
+    if type(who) ~= "string" or not G.InviteCall() or not ns.Comm then return false end
+    if ns.Comm.Same(who, ns.Comm.Me()) or ns.Comm.InGroup(who) then return false end
+    if ns.Yes(Call(IsInGroup)) and not ns.Yes(Call(UnitIsGroupLeader, "player")) then return false end
+    return true
+end
+function G.Invite(who)
+    if not G.CanInvite(who) then return false end
+    return (pcall(G.InviteCall(), ns.Comm.wire and ns.Comm.wire[who] or who))
+end
+
 ---------------------------------------------------------------------------
 -- Your scores
 ---------------------------------------------------------------------------
@@ -489,6 +504,7 @@ S.games = {
         if row.kind == "share" then return P.Sharing() and L["Stop sharing"] or L["Share"] end
         if row.kind == "fav" then return P.Favourite(row.game.key) and L["Drop"] or L["Pick"] end
         if row.kind == "char" then return P.Linked(row.who) and L["Unlink"] or L["Link"] end
+        if row.kind == "player" and G.CanInvite(row.who) then return L["Invite"] end
         return nil
     end,
     Activate = function(row, W)
@@ -509,6 +525,7 @@ S.games = {
         if row.kind == "share" then P.SetSharing(not P.Sharing()) return true end
         if row.kind == "fav" then P.SetFavourite(row.game.key, not P.Favourite(row.game.key)) return true end
         if row.kind == "char" then P.SetLinked(row.who, not P.Linked(row.who)) return true end
+        if row.kind == "player" then return G.Invite(row.who) end
         return false
     end,
     empty = L["Nothing to show here."],

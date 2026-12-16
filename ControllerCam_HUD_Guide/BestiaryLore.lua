@@ -221,6 +221,13 @@ B.Lore("kin", "foulweald", { race = "furbolg",
     ask = { [2] = "What does Karang do with Murgut's totem?" },
 })
 
+B.Lore("kin", "deadwood", { race = "furbolg",
+    "The Deadwood hold two villages in Felwood: Deadwood Village in the south of the forest and Felpaw Village in the north. The poison that sickens Felwood has gone into them too, and they attack anyone who comes near. Donova Snowden, who studies the forest's corruption, believes they work the venom of Felwood's toxic horrors into the stuff that taints them.",
+    "Chieftain Bloodmaw leads the Deadwood from Felpaw Village, with Ragepaw among his strongest. The Timbermaw, the one furbolg tribe in Felwood that kept its mind, reward anyone who thins the Deadwood out. At Timbermaw Hold, Grazle and Nafien ask for Deadwood Headdress Feathers as proof of the deed.",
+    "The Deadwood are said to stand with the Winterfall, the furbolgs who went mad in Winterspring to the north. Bloodmaw himself throws chain lightning and lays the Curse of the Deadwood on those he fights, which halves the healing they take.",
+    ask = { [2] = "What would the Timbermaw do with a tribe's feathers?" },
+})
+
 ---------------------------------------------------------------------------
 -- Pirates of the southern seas: the Southsea, the Bloodsail
 ---------------------------------------------------------------------------
