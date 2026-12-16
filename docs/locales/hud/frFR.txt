@@ -1806,10 +1806,8 @@ gnolls
 troggs
 des trolls
 des worgs
-trolls Scalp-rouge
-ogres Gordok
-trolls Atal'ai
-furbolgs Tombe-hiver
+ogres
+furbolgs
 Vaincs %d %s
 Ou : %s auprès d'une ville gobeline
 Vaincs un élite, un rare ou un boss parmi les %s, ou %d d'entre eux

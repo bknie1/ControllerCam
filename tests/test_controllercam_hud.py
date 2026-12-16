@@ -2920,6 +2920,12 @@ class Campfire(unittest.TestCase):
         old = T(name="Songflower", icon=3, duration=3600, expirationTime=e.g.GetTime() + 1000, auraInstanceID=6)
         e.mock.units.player.auras = e.lua.table_from([old])          # an old buff from far away: no camp
         self.assertIsNone(CF.CampReason())
+        # 2026-12-16, the user: the scene and its buffs again while they waited for the zeppelin, well after camp
+        aura = T(name="Winter Veil Spirit", icon=8, duration=0, auraInstanceID=10)      # no end, no giver: a holiday's
+        e.mock.units.player.auras = e.lua.table_from([aura])
+        self.assertIsNone(CF.CampReason())
+        self.assertIn("last began: from the world, just now: Restful Shelter",
+                      "\n".join(CF.Describe().values()))
         e.lua.execute("""
             C_TooltipInfo.GetUnitBuffByAuraInstanceID = function(unit, id)
                 if id ~= 7 then return nil end
@@ -37408,6 +37414,22 @@ class Stories(unittest.TestCase):
             self.assertEqual(told().key, weaver.key)
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-16, the user: "Silverpine story in Durotar?" (a Forsaken, waiting for the zeppelin)
+    def test_a_tale_of_a_place_waits_for_its_continent_even_your_own_peoples(self):
+        e = self.env(race="Scourge", side="Horde")
+        S = e.ns.Stories
+        e.lua.execute("""C_Map.GetMapInfo = function(m) return ({
+            [12] = { name = "Kalimdor", mapType = 2 }, [13] = { name = "Eastern Kingdoms", mapType = 2 },
+            [1411] = { name = "Durotar", mapType = 3, parentMapID = 12 },
+            [1420] = { name = "Tirisfal Glades", mapType = 3, parentMapID = 13 },
+            [1421] = { name = "Silverpine Forest", mapType = 3, parentMapID = 13 } })[m] end""")
+        wall = [t for t in S.shelves.Scourge.values() if t.id == "wall"][0]
+        self.assertEqual((wall.at, S.Land(1421), S.Land(1411)), (1421, 13, 12))
+        self.assertFalse(S.Tied(wall, "race", e.lua.table(1411, "Durotar"), S.QuestZones()))      # over the sea
+        self.assertTrue(S.Tied(wall, "race", e.lua.table(1420, "Tirisfal Glades"), S.QuestZones()))  # back home
+        self.assertTrue(S.Tied(wall, "race", e.lua.table(9999, "Somewhere"), S.QuestZones()))   # (land unknown)
+        self.assertEqual(e.errors(), [])
+
     def test_a_tale_about_the_place_you_are_in_comes_sooner(self):
         e = self.env()
         S = e.ns.Stories
@@ -49391,6 +49413,21 @@ class CardDuel(unittest.TestCase):
         self.assertTrue(D.Owns("trollsweat"))
         self.assertTrue(D.Owns("bloodtusk"))
         self.assertFalse(D.Owns("worgheart"))
+        # 2026-12-16, the user: any of a people counts, never one clan (Ogre Tannin was Gordok ogres only)
+        self.assertEqual(D.Goal("ogretannin")[0], "Defeat 25 ogres")
+        lua.eval("""function(me)
+            local j = ControllerCamHUD.ns.db.journal
+            j.beasts.c = { name = "Crushridge Mage", tid = 7, class = "normal" }
+            j.beasts.d = { name = "Krol'dok Ogre Brute", tid = 7, class = "normal" }
+            j.beasts.f = { name = "Deadwood Den Watcher", tid = 7, class = "normal" }
+            j.beasts.g = { name = "Gnarlpine Ursa", tid = 7, class = "normal" }
+            local k = j.chars[me].kills
+            k.c, k.d, k.f, k.g = 12, 13, 10, 5
+        end""")(D.Who())
+        D.Collect(True)
+        self.assertTrue(D.Owns("ogretannin"))                                 # Crushridge and Krol'dok together
+        self.assertTrue(D.Owns("jujupower"))                                  # Deadwood and Gnarlpine together
+        self.assertFalse(D.Owns("bigmojo"))                                   # (16 trolls of the 25)
         self.assertEqual(e.errors(), [])
 
     def test_mercenary_bands_build_on_each_other_and_one_goes_in_a_deck(self):

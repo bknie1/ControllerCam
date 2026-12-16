@@ -1806,10 +1806,8 @@ Gnolle
 Troggs
 Trolle
 Worgs
-Trolle der Blutskalpe
-Gordok-Oger
-Atal'ai-Trolle
-Winterfell-Furbolgs
+Oger
+Furbolgs
 Besiege %d %s
 Oder: %s bei einer Goblinstadt
 Besiege eine Elite, einen Seltenen oder einen Boss unter den %s, oder %d von ihnen

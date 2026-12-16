@@ -1806,10 +1806,8 @@ gnolls
 troggs
 trolls
 worgs
-trolls Escalpo Sangrento
-ogros Gordok
-trolls Atal'ai
-furbolgs Invernágua
+ogros
+furbolgs
 Derrote %d %s
 Ou: %s com uma cidade goblin
 Derrote um elite, raro ou chefe entre os %s, ou %d deles

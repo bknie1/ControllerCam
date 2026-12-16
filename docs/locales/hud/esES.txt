@@ -1806,10 +1806,8 @@ gnolls
 troggs
 trols
 huargos
-trols Sangrapellejo
-ogros Gordok
-trols Atal'ai
-fúrbolgs Nevada
+ogros
+fúrbolgs
 Derrota a %d %s
 O bien: %s con una ciudad goblin
 Derrota a un élite, raro o jefe entre los %s, o a %d de ellos

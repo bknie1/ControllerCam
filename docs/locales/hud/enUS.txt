@@ -1806,10 +1806,8 @@ gnolls
 troggs
 trolls
 worgs
-Bloodscalp trolls
-Gordok ogres
-Atal'ai trolls
-Winterfall furbolgs
+ogres
+furbolgs
 Defeat %d %s
 Or: %s with a goblin town
 Defeat an elite, rare or boss among the %s, or %d of them

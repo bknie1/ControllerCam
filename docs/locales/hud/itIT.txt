@@ -1806,10 +1806,8 @@ gnoll
 trogg
 troll
 worg
-troll Scalpo Insanguinato
-orchi Gordok
-troll Atal'ai
-furbolg Cadutinverno
+ogre
+furbolg
 Sconfiggi %d %s
 Oppure: %s con una città goblin
 Sconfiggi un élite, un raro o un boss tra i %s, oppure %d di loro

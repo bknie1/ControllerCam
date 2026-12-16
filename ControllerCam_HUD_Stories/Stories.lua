@@ -411,9 +411,29 @@ function S.Walked(at)
     return false
 end
 
+-- The continent a map is on (its map number), as the game's map tree has it; nil when it can't say
+function S.Land(map)
+    map = tonumber(map)
+    for _ = 1, 8 do
+        local info = map and Try(C_Map and C_Map.GetMapInfo, map)
+        if type(info) ~= "table" then return nil end
+        if tonumber(info.mapType) == 2 then return map end
+        map = tonumber(info.parentMapID)
+    end
+    return nil
+end
+
+-- Is this tale one for here and now? One about a place waits until you are on that place's continent (2026-12-16,
+-- the user: a Silverpine tale while waiting for the zeppelin in Durotar), and then until you have some tie to the
+-- place: you are there, have walked it, or have work there. Your own people's tales need no tie but the land.
 function S.Tied(t, kind, where, quests)
-    if not t.at or kind == "race" then return true end
+    if not t.at then return true end
     local map, zone, sub = where[1], where[2], where[3]
+    if type(t.at) == "number" then
+        local theirs, mine = S.Land(t.at), S.Land(map)
+        if theirs and mine and theirs ~= mine then return false end
+    end
+    if kind == "race" then return true end
     if t.at == map or t.at == zone or t.at == sub then return true end
     if S.Walked(t.at) then return true end
     local name = S.MapName(t.at)

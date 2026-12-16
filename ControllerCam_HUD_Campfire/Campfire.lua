@@ -403,11 +403,15 @@ function CF.CampReason()
     for _, a in ipairs(list) do
         if AtTheFire(a) then return "the camp's own: " .. tostring(Plain(a.name) or Plain(a.spellId)) end
     end
+    -- a buff the world gave you just now, where you stopped (a tent, a shrine). One with no end is not a camp:
+    -- a holiday's or a place's aura, a costume (2026-12-16, the user: the scene and its buffs again while they
+    -- waited for the zeppelin, well after their camp)
     for _, a in ipairs(list) do
         if FromTheWorld(a) and not IsFire(a) then
             local d, ex, name = Plain(a.duration), Plain(a.expirationTime), tostring(Plain(a.name) or "?")
-            if type(d) ~= "number" or d <= 0 then return "from the world, while you stay: " .. name end
-            if type(ex) == "number" and ex - d >= now - CF.FRESH then return "from the world, just now: " .. name end
+            if type(d) == "number" and d > 0 and type(ex) == "number" and ex - d >= now - CF.FRESH then
+                return "from the world, just now: " .. name
+            end
         end
     end
     return nil
@@ -864,6 +868,8 @@ function CF.Start(asked)
     cine:Show()
     CF.shown = CF.shown + 1
     ns.Note("campfire: the scene begins (%s), %d big moments to tell", tostring(asked and "asked for" or CF.camp), #s.told)
+    CF.began = ("%s, at %s"):format(tostring(asked and "asked for" or CF.camp),     -- (kept for the report)
+        tostring(Plain(GetSubZoneText and GetSubZoneText()) or Plain(GetZoneText and GetZoneText()) or "?"))
     CF.Step()
     return true
 end
@@ -1081,7 +1087,7 @@ function CF.Describe()
     out[#out + 1] = ("on %s, shown %d, %s; last ended: %s; big moments waiting: %d"):format(
         tostring(CF.active), CF.shown, CF.scene and "playing" or ("not playing: " .. tostring(CF.why or "-")),
         tostring(CF.last or "-"), #CF.List())
-    out[#out + 1] = "camp: " .. tostring(CF.CampReason() or "none seen")
+    out[#out + 1] = "camp: " .. tostring(CF.CampReason() or "none seen") .. "; last began: " .. tostring(CF.began or "-")
     local now = GetTime()
     for _, a in ipairs(Buffs()) do                     -- every buff on you, to learn what a camp gives
         local world, fire = FromTheWorld(a), IsFire(a)

@@ -35,7 +35,7 @@ KEEP = {
     "esES": {"Social", "Blackjack", "gnolls", "troggs", "error:", "Total", "Auto", "Chat", "Shooter", "Monitor", "General", "Arena", "Fauna", "Flora",
              "tauren", "goblin", "Normal", "Honor", "Infernal",
              "Aura", "Combo %d"},
-    "frFR": {"Social", "Blackjack", "kobolds", "gnolls", "troggs", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
+    "frFR": {"Social", "Blackjack", "ogres", "furbolgs", "kobolds", "gnolls", "troggs", "Total", "mana", "Chevron", "Auto", "Chat", "Action", "Minimal", "Raid", "Modules", "Vibration",
              "Artisan", "Expert", "Rare", "Boss", "Page", "Portrait", "tauren", "troll", "gnome", "murloc", "orc", "Horde",
              "Alliance", "diversification", "Patient", "Pages", "Minimal mini", "Pause", "Poker", "Pot %d", "Infernal", "murlocs",
              "Aspect", "Aura", "Poison", "Ignore %d", "Combo %d", "poisons +%d", "+%d combo", "poison -%d",
@@ -43,7 +43,7 @@ KEEP = {
     "itIT": {"Social", "Blackjack", "Blackjack!", "Focus", "mana", "Auto", "Chat", "preset: %s", "Monitor", "Controller", "Round %d", "Offline", "Boss",
              "Arena", "Fauna", "Flora", "tauren", "troll", "goblin", "murloc", "Check", "Poker", "Imp", "Boss %d: %s",
              "Aura", "Combo %d", "+%d combo", "totem: +%d"},
-    "ptBR": {"Social", "Blackjack", "kobolds", "gnolls", "troggs", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
+    "ptBR": {"furbolgs", "Social", "Blackjack", "kobolds", "gnolls", "troggs", "Blackjack!", "1 item", "Total", "mana", "Auto", "Buffs", "Chat", "Monitor", "Offline", "Elite", "Arena", "Fauna",
              "Flora", "tauren", "troll", "goblin", "murloc", "orc", "Usual", "Farm", "Normal", "Royal flush", "Infernal", "murlocs", "Item %d",
              "Aura", "Combo %d", "totem: +%d", "trolls", "worgs"},
 }

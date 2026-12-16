@@ -530,9 +530,9 @@ end
 D.GOODS = {
     { key = "murloceye", kind = "murloc", need = 10 }, { key = "gnollpaw", kind = "gnoll", need = 10 },
     { key = "largecandle", kind = "kobold", need = 10 }, { key = "worgheart", kind = "worg", need = 15 },
-    { key = "bloodtusk", kind = "bloodscalp", need = 15 }, { key = "marbles", kind = "kobold", need = 15 },
-    { key = "jujupower", kind = "winterfall", need = 15 }, { key = "bigmojo", kind = "atalai", need = 25 },
-    { key = "ogretannin", kind = "gordok", need = 25 },
+    { key = "bloodtusk", kind = "troll", need = 15 }, { key = "marbles", kind = "kobold", need = 15 },
+    { key = "jujupower", kind = "furbolg", need = 15 }, { key = "bigmojo", kind = "troll", need = 25 },
+    { key = "ogretannin", kind = "ogre", need = 25 },   -- (2026-12-16, the user: any of the people, never one clan)
 }
 for _, good in ipairs(D.GOODS) do
     D.BAND_OF[good.key] = { key = good.kind, goods = true }
@@ -550,6 +550,8 @@ D.KIN_WORDS = {
     troll = { "troll ", "тролль", "트롤", "食人妖",
               (GetLocale and GetLocale() ~= "zhTW") and "巨魔" or nil },   -- (in zhTW 巨魔 is an ogre)
     worg = { "worg ", "ворг ", "워그", "座狼" },
+    ogre = { "ogre", "oger", "ogro", "огр", "오우거", "食人魔", (GetLocale and GetLocale() == "zhTW") and "巨魔" or nil },
+    furbolg = { "furbolg", "fúrbolg", "фурболг", "퍼볼그", "熊怪" },
 }
 -- Kinds whose names don't say what they are, hand-gathered (the game's English names: clans and places)
 D.KIN_NAMES = {
@@ -559,7 +561,9 @@ D.KIN_NAMES = {
     trogg = { "rockjaw ", "stonesplinter ", "stonevault " },
     troll = { "bloodscalp ", "skullsplitter ", "witherbark ", "vilebranch ", "frostmane ", "sandfury ", "atal'ai ",
               "smolderthorn ", "mossflayer ", "gurubashi ", "hakkari ", "darkspear " },
-    bloodscalp = { "bloodscalp " }, gordok = { "gordok " }, atalai = { "atal'ai " }, winterfall = { "winterfall " },
+    ogre = { "gordok ", "gordunni ", "dunemaul ", "crushridge ", "boulderfist ", "dustbelcher ", "firegut ",
+             "dreadmaul ", "mo'grosh ", "stonemaul ", "splinter fist ", "krol'dok ", "mok'nathal " },
+    furbolg = { "winterfall ", "timbermaw ", "thistlefur ", "foulweald ", "gnarlpine ", "blackwood ", "deadwood " },
 }
 -- Where a card comes from (docs/tinderbox/mercenaries.md, Sources): only the game's own record of you (defeats,
 -- reputation, quests, level), never another HUD game's. KILL_CARDS: defeats of a kind (told by name, as a band's
@@ -1422,8 +1426,7 @@ end
 -- A card not earned yet, as its face shows it: the goal that earns it and how far along you are ("Defeat 25
 -- beasts", "12 / 25"), and nothing of the card itself
 local BAND_WORDS = { kobold = L["kobolds"], gnoll = L["gnolls"], trogg = L["troggs"], murloc = L["murlocs"],
-    troll = L["trolls"], worg = L["worgs"], bloodscalp = L["Bloodscalp trolls"], gordok = L["Gordok ogres"],
-    atalai = L["Atal'ai trolls"], winterfall = L["Winterfall furbolgs"] }
+    troll = L["trolls"], worg = L["worgs"], ogre = L["ogres"], furbolg = L["furbolgs"] }
 local function StandingName(id)
     local name = _G and _G["FACTION_STANDING_LABEL" .. id]
     return type(name) == "string" and name ~= "" and name or ({ [5] = "Friendly", [6] = "Honored", [7] = "Revered" })[id]
