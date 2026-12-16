@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.27
+
+Tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**Tinderbox**
+- Four item cards now count a whole people instead of one clan: Ogre Tannin any 25 ogres (was Gordok only), Juju Power any 15 furbolgs (was Winterfall), Bloodscalp Tusk any 15 trolls (was Bloodscalp), Big Mojo any 25 trolls (was Atal'ai). Cards you already earned stay yours, and your past kills count.
+
+**Stories**
+- A tale about a place waits until you are on that place's continent, your own people's tales included. A Forsaken no longer hears about the Greymane Wall while waiting for the zeppelin in Durotar.
+
+**Camp scene**
+- A buff with no end and no giver (a holiday's aura, a costume) no longer counts as a camp, so the scene and its buffs don't come back while you stand idle somewhere else. The debug report now keeps what started the last scene and where.
+
 ## 1.6.26
 
 Tested outside the game only, so please report what you find. Update together with your guildmates: the fix for finding each other needs the new version on both sides.
