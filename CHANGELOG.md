@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.6.26
+
+Tested outside the game only, so please report what you find. Update together with your guildmates: the fix for finding each other needs the new version on both sides.
+
+ControllerCam: HUD
+
+**Social page**
+- Guildmates' HUDs now find each other whoever logged in first. Each HUD greets the guild once after logging in; now a HUD that hears a new guildmate's greeting answers that person alone, by whisper. Before, a guildmate who logged in before you never showed up.
+- A player's entry has **Invite** on A, the game's own group invite. It shows when they are not in your group yet and you have no group or lead the one you have.
+
+**Tinderbox**
+- The host can switch the **turn timer** off in the lobby (X) before a match. Without it no turn runs out and nobody loses for missed turns, so you can close the window for a fight and pick the match up again. It ends when someone gives up or leaves the table.
+
+**Field Guide**
+- A tribe with no lore of its own now tells its people's: Gnarlpine, Blackwood and the other furbolg tribes show the furbolgs' story, and the same goes for naga, ogre and harpy tribes.
+- The Deadwood Furbolgs of Felwood have three parts of their own: their villages, Chieftain Bloodmaw and the Timbermaw, and their ties to the Winterfall.
+- A milestone with no story left to open now says so instead of claiming you learned more.
+
 ## 1.6.25
 
 Tested outside the game only, so please report what you find.
