@@ -286,8 +286,42 @@ function ns.AuraButton(parent, size, textSize, below)
     return b
 end
 
+-- The mouse over one of our own icons: the game's tooltip for the effect it shows (ns.ShowAura keeps which).
+-- Motion only where the client has it, so a click still goes through to whatever is under the icon.
+local function AuraTip(b)
+    local tip = GameTooltip
+    if not (tip and b.tipUnit and b:IsShown()) then return end
+    tip:SetOwner(b, "ANCHOR_TOP")
+    local id, unit, done = b.tipID, b.tipUnit, false
+    if id ~= nil then
+        for _, how in ipairs({ "SetUnitAuraByAuraInstanceID",
+                               b.tipHarmful and "SetUnitDebuffByAuraInstanceID" or "SetUnitBuffByAuraInstanceID" }) do
+            if not done and tip[how] then done = pcall(tip[how], tip, unit, id) end
+        end
+    end
+    if not done then
+        local name = b.tipName
+        if type(name) ~= "string" or ns.IsSecret(name) then tip:Hide(); return end
+        tip:SetText(name)
+    end
+    tip:Show()
+end
+local function AuraTipGone(b)
+    local tip = GameTooltip
+    if tip and (not tip.IsOwned or tip:IsOwned(b)) then tip:Hide() end
+end
+function ns.AuraTips(b)
+    if b.EnableMouseMotion then b:EnableMouseMotion(true) elseif b.EnableMouse then b:EnableMouse(true) end
+    b:SetScript("OnEnter", ns.Protect(AuraTip))
+    b:SetScript("OnLeave", ns.Protect(AuraTipGone))
+    b.tips = true
+    return b
+end
+
 -- Show one effect on a button
 function ns.ShowAura(b, unit, aura)
+    b.tipUnit, b.tipID, b.tipName = unit, aura.auraInstanceID, aura.name
+    b.tipHarmful = aura.isHarmful
     b.icon:SetTexture(aura.icon)
     local n = aura.applications
     if not ns.IsSecret(n) and type(n) == "number" and n > 1 then b.count:SetText(n) else b.count:SetText("") end
@@ -334,18 +368,18 @@ local function Build(target)
     A.row:SetSize(MAX_ICONS * (ICON + GAP), ICON)
     A.row:SetPoint("TOPLEFT", target.health, "BOTTOMLEFT", 8, -26)
     for i = 1, MAX_ICONS do
-        local b = ns.AuraButton(A.row, ICON, 10, true)
+        local b = ns.AuraTips(ns.AuraButton(A.row, ICON, 10, true))
         b:SetPoint("LEFT", A.row, "LEFT", (i - 1) * (ICON + GAP), 0)
         A.icons[i] = b
     end
-    A.ccIcon = ns.AuraButton(visual, ICON + 6, 12)            -- crowd control on it, at the end of the bar
+    A.ccIcon = ns.AuraTips(ns.AuraButton(visual, ICON + 6, 12))            -- crowd control on it, at the end of the bar
     A.ccIcon:SetPoint("LEFT", target.health, "RIGHT", 8, 0)
     A.ccIcon.back:SetColorTexture(0.35, 0.6, 1, 0.95)
     A.ccIcon:Hide()
     A.bar = target.health
     A.buffIcons = {}
     for i = 1, MAX_BUFFS do
-        local b = ns.AuraButton(visual, ICON - 2, 10, true)
+        local b = ns.AuraTips(ns.AuraButton(visual, ICON - 2, 10, true))
         b.back:SetColorTexture(0.25, 0.05, 0.05, 0.95)          -- an enemy's buff: a red edge
         A.buffIcons[i] = b
     end
@@ -356,18 +390,19 @@ local function Build(target)
     -- (rows under the bar start at their top: anything more goes below, never over the bar)
     -- (a little further apart than our own icons: "60m" under each one needs the room)
     A.wMine = W.Row(A.row, { filter = W.ENEMY_DEBUFFS, max = MAX_ICONS, size = ICON, text = 10,
-                             spacing = GAP + 8, below = true, down = true })
+                             spacing = GAP + 8, below = true, down = true, tips = true })
     if A.wMine then
         A.wMine:SetPoint(A.wMine.point, A.row, "TOPLEFT", 0, 0)
         A.wBuffs = W.Row(visual, { filter = W.ENEMY_BUFFS, max = MAX_BUFFS, size = ICON - 2, text = 10,
                                    edge = { 0.25, 0.05, 0.05, 0.95 }, grow = "LEFT", spacing = GAP + 6,
-                                   below = true, typed = true, down = true })
+                                   below = true, typed = true, down = true, tips = true })
         -- a friend's debuffs worth acting on, in the same place
         A.wHelp = W.Row(visual, { filter = W.FRIEND_DEBUFFS, max = MAX_BUFFS, size = ICON, text = 10,
-                                  grow = "LEFT", spacing = GAP + 8, below = true, typed = true, down = true })
+                                  grow = "LEFT", spacing = GAP + 8, below = true, typed = true, down = true,
+                                  tips = true })
         A.PlaceRight(false)
         A.wCC = ns.AuraWidgets.Row(visual, { filter = "HARMFUL|CROWD_CONTROL", max = 1, size = ICON + 6, text = 12,
-                                            edge = { 0.35, 0.6, 1, 0.95 }, down = true })
+                                            edge = { 0.35, 0.6, 1, 0.95 }, down = true, tips = true })
         A.wCC:SetPoint(A.wCC.point, target.health, "RIGHT", 8, (ICON + 6) / 2)
     end
     A.pipRow = CreateFrame("Frame", nil, visual)

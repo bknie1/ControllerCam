@@ -5285,6 +5285,24 @@ class Effects(unittest.TestCase):
         self.assertEqual(self.shown(e), 0)
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-16, a player: "I can't hover my mouse over buffs and debuffs and get a tooltip in your UI"
+    def test_the_mouse_over_an_effect_shows_its_tooltip(self):
+        e = Env()
+        e.lua.execute("""TIPS = {}
+            GameTooltip.SetUnitAuraByAuraInstanceID = function(self, unit, id) TIPS[#TIPS + 1] = unit .. ":" .. id end
+            GameTooltip.IsOwned = function(self, f) return self.owner == f end""")
+        e.target(auras=e.lua.table(self.aura(e, auraInstanceID=41)))
+        e.mock.fire("UNIT_AURA", "target")
+        b = e.ns.Auras.icons[1]
+        self.assertTrue(b.shown)
+        b.scripts.OnEnter(b)
+        self.assertEqual(e.g.TIPS[1], "target:41")
+        self.assertEqual(e.g.GameTooltip.anchor, "ANCHOR_TOP")
+        self.assertTrue(e.g.GameTooltip.shown)
+        b.scripts.OnLeave(b)
+        self.assertFalse(e.g.GameTooltip.shown)
+        self.assertEqual(e.errors(), [])
+
     def test_secret_times_do_not_break_it(self):
         e = Env()
         e.target(auras=e.lua.table(self.aura(e, duration=e.mock.secret(), expirationTime=e.mock.secret(),
@@ -5439,6 +5457,39 @@ class GameAuraRows(unittest.TestCase):
         e.cmd("platedebuffs off")
         e.update(0.4)
         self.assertFalse(o.wDebuffs.shown)
+        self.assertEqual(e.errors(), [])
+
+    def test_the_targets_rows_answer_the_mouse_and_the_plates_do_not(self):
+        def setup(env):
+            env.mock.auraContainer = True
+            env.lua.execute(HOOK)
+        HOOK = """MOTION = {}
+            local plain = CreateFrame
+            function CreateFrame(kind, ...)
+                local f = plain(kind, ...)
+                if kind == "AuraContainer" then
+                    local add = f.AddAuraGroup
+                    f.AddAuraGroup = function(self, key, x, opts)
+                        local init = opts.initializeFrame
+                        opts.initializeFrame = function(icon)
+                            icon.EnableMouseMotion = function(i, on) MOTION[i] = on end
+                            icon.SetTooltipAnchorPoint = function(i, p) i.tipAnchor = p end
+                            init(icon)
+                        end
+                        return add(self, key, x, opts)
+                    end
+                end
+                return f
+            end"""
+        e = Env(setup=setup)
+        data = e.lua.table(name="Raptor", level=34, health=600, healthMax=800, attackable=True, reaction=2)
+        o = e.ns.Nameplates.byPlate[e.mock.addPlate("nameplate2", data)]
+        A = e.ns.Auras
+        self.assertTrue(A.wMine)
+        mine = A.wMine.groups["1"].icon
+        self.assertIs(e.g.MOTION[mine], True)                       # the target's: the game's own tooltip
+        self.assertEqual(mine.tipAnchor, "ANCHOR_TOP")
+        self.assertIs(e.g.MOTION[o.wDebuffs.groups["1"].icon], False)  # a plate's: the mouse goes to the unit
         self.assertEqual(e.errors(), [])
 
     def test_countdowns_turn_red_when_running_out(self):

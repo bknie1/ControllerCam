@@ -479,12 +479,12 @@ end
 function G.NewCure(o, size, grow, x, y)
     local W = ns.AuraWidgets
     local row = W and W.Row(o, { filter = G.CureGroups(), max = 1, size = size, text = 8, typed = true,
-                                 grow = grow, spacing = 0, bare = true })
+                                 grow = grow, spacing = 0, bare = true, tips = true })
     if row then
         row:SetPoint(row.point, o, "BOTTOMRIGHT", x, y)
         o.cureRow = row
     else
-        local b = ns.AuraButton(o, size, 8)
+        local b = ns.AuraTips(ns.AuraButton(o, size, 8))
         b:SetPoint(grow == "RIGHT" and "BOTTOMLEFT" or "BOTTOMRIGHT", o, "BOTTOMRIGHT", x, y)
         b.time:Hide()
         b.count:Hide()

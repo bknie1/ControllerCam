@@ -77,11 +77,15 @@ W.FRIEND_DEBUFFS = {
 -- Our look on one of the game's icons. The game sizes these frames itself (at first to nothing), so every
 -- piece has its own size around the frame's centre instead of filling the frame. typed: an edge in the colour
 -- of the effect's kind (magic, curse, poison, disease, enrage), drawn by the game, where it has one.
-local function Styler(size, textSize, edge, below, typed, bare)
+-- tips: the mouse over an icon shows the game's own tooltip for it (the game draws it; on the target's and
+-- the group's rows. Not on nameplates, out in the world, where they would stand between the mouse and the unit)
+-- (2026-12-16, a player: "I can't hover my mouse over buffs and debuffs and get a tooltip in your UI")
+local function Styler(size, textSize, edge, below, typed, bare, tips)
     local half = size / 2
     return function(f)
         if f.SetFlattensRenderLayers then f:SetFlattensRenderLayers(true) end
-        if f.EnableMouseMotion then f:EnableMouseMotion(false) end
+        if f.EnableMouseMotion then f:EnableMouseMotion(tips and true or false) end
+        if tips and f.SetTooltipAnchorPoint then pcall(f.SetTooltipAnchorPoint, f, "ANCHOR_TOP") end
         f:SetSize(size, size)
         local back = f:CreateTexture(nil, "BACKGROUND", nil, -8)
         back:SetPoint("CENTER", f, "CENTER", 0, 0)
@@ -260,7 +264,7 @@ function W.Row(parent, opts)
     local ok, row = pcall(CreateFrame, "AuraContainer", nil, parent, "CustomAuraContainerTemplate")
     if not ok or not row then return nil end
     local gap = opts.spacing or 5                       -- room for each icon's time beside the next one
-    row.styler = Styler(opts.size, opts.text, opts.edge, opts.below, opts.typed, opts.bare)
+    row.styler = Styler(opts.size, opts.text, opts.edge, opts.below, opts.typed, opts.bare, opts.tips)
     row.layout = { elementSpacing = gap, lineSpacing = 3, groupSpacing = gap, groupLineSpacing = 3,
                    forceNewLine = false, elementWidth = opts.size, elementHeight = opts.size }
     row.count, row.max, row.filters = 0, opts.max, {}
