@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.28
+
+Tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**Effect tooltips**
+- The mouse over a buff or debuff icon under the target bar, or the curable debuff mark on a party frame, shows the game's tooltip for it. The icons notice only the mouse moving, so clicks still go through. Nameplate icons stay out of the mouse's way.
+
 ## 1.6.27
 
 Tested outside the game only, so please report what you find.
