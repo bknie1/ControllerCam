@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.6.29
+
+Tested outside the game only, so please report what you find.
+
+ControllerCam: HUD
+
+**The Exchange with mouse and keyboard**
+- Escape steps back, as the Leave button says it does without a controller: out of the trade sheet, then the lessons, then the Market.
+- A second click on the chosen house opens its trade sheet (or plays the chosen lesson), as A does.
+- In the trade sheet the mouse wheel sets how many.
+
+**Gamepad bars**
+- Slim gamepad bars stay where Edit Mode puts them. A bar moved off the middle used to slide back toward where it hangs from once it was drawn smaller.
+
+**Stories**
+- A troll in Un'Goro Crater has a new thought about its rain, sent in by a player. It comes only while it rains there. Thoughts about a place can now wait for their weather.
+
 ## 1.6.28
 
 Tested outside the game only, so please report what you find.
