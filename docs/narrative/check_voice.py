@@ -236,6 +236,7 @@ def check_file(path):
                 n_lines += len(lines)
                 for i, text in enumerate(lines, 1):
                     where = "%s.places[%s][%d]" % (race, key, i)
+                    text = unwrap(problems, where, text, "thought")   # (a place's thought may wait for its sky)
                     check_line(problems, where, text, PLACE_LEN)
                     once(where, text)
                     tell(where, text)

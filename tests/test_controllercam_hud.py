@@ -18269,6 +18269,39 @@ class MarketExchange(SellWhenUnsure, unittest.TestCase):
         self.assertEqual(list(X.Hot("mulgore").values()), [])         # not its goods
         self.assertEqual(e.errors(), [])
 
+    # 2026-12-28, the user: "Exchange controls on mouse/keyboard need to be improved."
+    def test_a_trade_on_the_exchange_by_mouse_and_keyboard(self):
+        e = self.env()
+        e.lua.execute('UnitFactionGroup = function() return "Alliance", "Alliance" end')
+        P = MarketPanel.house(self, e)
+        e.g.ControllerCamHUD_Market()
+        P.Page(P, None, "exchange")
+        v, X = P.view, e.ns.Exchange
+        row = P.rows[3]
+        row.scripts.OnClick(row)                                      # a click chooses the house,
+        self.assertEqual(P.index, 3)
+        self.assertIsNone(P.xsheet)
+        row.scripts.OnClick(row)                                      # a second opens its trade sheet
+        self.assertEqual((P.xsheet.key, P.xsheet.how, P.xsheet.n), ("stormwind", "buy", 1))
+        v.scripts.OnMouseWheel(v, 1)                                  # the wheel: how many
+        v.scripts.OnMouseWheel(v, 1)
+        self.assertEqual(P.xsheet.n, 3)
+        v.scripts.OnMouseWheel(v, -1)
+        self.assertEqual(P.xsheet.n, 2)
+        self.assertEqual(P.index, 3)                                  # (the list stays where it was)
+        esc = e.g.ControllerCamHUD_Key_Market_ESCAPE
+        esc.scripts.OnClick(esc)                                      # Escape: the sheet closes,
+        self.assertIsNone(P.xsheet)
+        self.assertTrue(v.shown)
+        P.lessons = True
+        esc.scripts.OnClick(esc)                                      # (from the lessons: the board)
+        self.assertFalse(P.lessons)
+        self.assertTrue(v.shown)
+        esc.scripts.OnClick(esc)                                      # and from the board, the Market
+        self.assertFalse(v.shown)
+        self.assertEqual(X.Held("stormwind")[0], 0)                   # (nothing was bought)
+        self.assertEqual(e.errors(), [])
+
     def test_the_exchange_is_a_page_of_the_market_unless_switched_off(self):
         e = self.env()
         e.lua.execute('UnitFactionGroup = function() return "Alliance", "Alliance" end')
@@ -21065,6 +21098,34 @@ class SlimBars(unittest.TestCase):
         e.cmd("off")
         self.assertEqual([t.alpha for t in self.art(e)], [1, 1, 1])
         self.assertAlmostEqual(e.g.GamepadMainActionBarFrame.scale, 1.1)
+
+    # 2026-12-28, a player: re-positioning the controller hotbar in Edit Mode doesn't keep the position
+    def test_slim_bars_stand_where_edit_mode_put_them(self):
+        e = Env(db="{ skin = false }")
+        main, U = e.g.GamepadMainActionBarFrame, e.g.UIParent
+        main.SetPoint(main, "BOTTOM", U, "BOTTOM", 400, 20)          # where the game has it
+        def at():
+            p = main.points[1]
+            return (p[1], p[3], round(p[4], 2), round(p[5], 2))
+        def seen():                                                  # where it is drawn: offsets times its scale
+            p = main.points[1]
+            return (round(p[4] * main.scale, 2), round(p[5] * main.scale, 2))
+        e.cmd("bars on")
+        self.assertAlmostEqual(main.scale, 0.85)
+        self.assertEqual(seen(), (400, 20))                          # smaller, on the same spot
+        e.mock.editMode(True)
+        self.assertEqual(at(), ("BOTTOM", "BOTTOM", 400, 20))        # Edit Mode: as the game has it
+        main.SetPoint(main, "BOTTOM", U, "BOTTOM", -300, 50)         # moved there
+        e.mock.editMode(False)
+        self.assertEqual(seen(), (-300, 50))                         # and it stays where it was put
+        main.SetPoint(main, "BOTTOM", U, "BOTTOM", -300, 50)         # the game places it again (a reload, a resize)
+        self.assertEqual(seen(), (-300, 50))
+        e.cmd("barscale 70")
+        self.assertEqual(seen(), (-300, 50))
+        e.cmd("bars off")
+        self.assertEqual(at(), ("BOTTOM", "BOTTOM", -300, 50))       # the game's own numbers back
+        self.assertEqual(main.scale, 1)
+        self.assertEqual(e.errors(), [])
 
     def test_a_client_without_the_bars(self):
         e = Env(setup=lambda env: env.lua.execute("GamepadMainActionBarFrame = nil"))
@@ -37644,6 +37705,31 @@ class Stories(unittest.TestCase):
         forsaken = self.lines(f.ns.Stories.voices.Scourge.places[1444])
         self.assertGreater(len(tauren), len(forsaken))
         self.assertEqual(t.errors() + f.errors(), [])
+
+    # 2026-12-28: a line sent in by a player of a troll in Un'Goro, about its rain: only in the rain
+    def test_a_thought_of_a_place_can_wait_for_its_weather(self):
+        e = self.env(race="Troll", side="Horde")
+        S = e.ns.Stories
+        e.g.MAP = 1449
+        e.mock.zone = "Un'Goro Crater"
+        pool = S.voices.Troll.places[1449]
+        rain = [i for i, l in pool.items() if not isinstance(l, str)]
+        self.assertEqual(len(rain), 1)
+        self.assertIn("so hard it almost hurts", pool[rain[0]][1])
+        e.lua.execute("ControllerCamHUD.ns.WeatherNow = function() return SKY end")
+        seen = set()
+        for _ in range(6):                                            # a dry sky: the other two, then abroad
+            line, heard, key = S.PlaceLine()
+            self.assertIsInstance(line, str)
+            self.assertNotIn("so hard it almost hurts", line)
+            if key == "1449": seen.add(line)
+            heard()
+        self.assertEqual(len(seen), 2)
+        e.lua.execute('SKY = { kind = "rain" }')                     # rain: its turn
+        line, heard, key = S.PlaceLine()
+        self.assertEqual(key, "1449")
+        self.assertIn("so hard it almost hurts", line)
+        self.assertEqual(e.errors(), [])
 
     def test_a_place_this_game_adds_goes_by_its_name(self):
         e = self.env(race="Skyborne", side="Horde", number=96)

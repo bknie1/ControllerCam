@@ -306,21 +306,35 @@ end
 
 -- One of a set of lines that this character has not had: the line and its number, or nil when all are had.
 -- A set all had rests (S.AGAIN), then comes round again.
+-- A line of a place may be kept to its sky too ({ "...", sky = "rain" }): it waits, unseen, for that weather
+-- (2026-12-28: a player's line for a troll in Un'Goro, about its rain)
 local function Unseen(key, pool)
     local mine = S.Mine()
     local seen = mine.seen[key]
     if not seen then seen = {}; mine.seen[key] = seen end
-    local left = {}
-    for i = 1, #pool do if not seen[i] then left[#left + 1] = i end end
+    local map, sky
+    local function Fit(line)
+        if type(line) ~= "table" then return line end
+        if map == nil then map, sky = S.Where() or false, S.Sky() end
+        return S.Fits(line, map or nil, sky)
+    end
+    local left, waiting = {}, false
+    for i = 1, #pool do
+        if not seen[i] then
+            if Fit(pool[i]) then left[#left + 1] = i else waiting = true end
+        end
+    end
     if #left == 0 then
+        if waiting then return nil end                       -- (the rest wait for their weather)
         local now = time and time() or 0
         mine.done[key] = mine.done[key] or now
         if now - mine.done[key] < S.AGAIN then return nil end
         mine.seen[key], mine.done[key] = {}, nil
-        for i = 1, #pool do left[i] = i end
+        for i = 1, #pool do if Fit(pool[i]) then left[#left + 1] = i end end
+        if #left == 0 then return nil end
     end
     local i = left[math.min(#left, math.floor(Roll() * #left) + 1)]
-    return pool[i], i
+    return Fit(pool[i]), i
 end
 
 -- A thought about the place you are in, as one of your people would have it: the line, and what to call once it

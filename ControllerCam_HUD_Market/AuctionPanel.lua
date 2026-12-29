@@ -135,7 +135,8 @@ end
 -- the Broker's colours: a goblin's counter, dark green felt under brass
 local FELT, BRASS = { 0.035, 0.06, 0.04 }, { 0.86, 0.69, 0.28 }
 AP.KEYS = { "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT", "PAD1", "PAD2", "PAD3", "PAD4", "PADLSHOULDER",
-            "PADRSHOULDER", "PADRSTICK", "PADLTRIGGER", "PADRTRIGGER" }                    -- while up
+            "PADRSHOULDER", "PADRSTICK", "PADLTRIGGER", "PADRTRIGGER",
+            "ESCAPE" }   -- while up (Escape: B's step back, as its chip says with no controller; 2026-12-28)
 -- The Market's pages, in order (the triggers go from one to the next): the house's goods to buy, what to sell of
 -- your bags, your auctions and bids, and your sales (how what you posted before did)
 AP.MODES = { "buy", "sell", "mine", "book" }
@@ -1296,7 +1297,7 @@ local function BuildView()
         r:SetScript("OnClick", ns.Protect(function(self)
             if not self.at then return end
             if AP.index ~= self.at then AP:Choose(self.at)
-            elseif AP.mode == "exchange" then return              -- (the Exchange: its chips trade)
+            elseif AP.mode == "exchange" then AP:Pad("PAD1")       -- (the Exchange: as A, trade it or play it)
             elseif AP.mode == "mine" then AP:AskCancel()           -- (your auctions: it asks first)
             elseif AP.mode == "buy" then AP:Pad("PAD1")             -- (to buy: it asks first)
             elseif AP.sheet then AP:Post()                         -- (the post sheet open: it posts)
@@ -1424,7 +1425,8 @@ local function BuildView()
     end, function() AP:HideView() end, AP.SECURE)
     if view.EnableMouseWheel then view:EnableMouseWheel(true) end   -- the wheel goes down the list
     view:SetScript("OnMouseWheel", ns.Protect(function(_, delta)
-        if not (AP.sheet or AP.xsheet) then AP:Choose((AP.index or 1) - delta) end
+        if AP.xsheet then AP:Pad(delta > 0 and "PADDRIGHT" or "PADDLEFT")   -- (the trade sheet: how many)
+        elseif not AP.sheet then AP:Choose((AP.index or 1) - delta) end
     end))
     view:SetScript("OnUpdate", ns.Protect(function() AP.WatchKeys(); AP.BagsAway(); AP.SetLayer(); AP.Aim() end))
     view:SetScript("OnHide", ns.Protect(function()
@@ -3384,6 +3386,7 @@ end
 -- A controller button while the Market is up: true when it was ours
 function AP:Pad(button)
     if not (view and view:IsShown()) then return false end
+    if button == "ESCAPE" then button = "PAD2" end            -- (the keyboard's way back)
     ns.Note("market: button %s", tostring(button))
     local mode = AP.mode or "sell"
     if AP.xsheet and mode == "exchange" then                 -- the Exchange's trade sheet

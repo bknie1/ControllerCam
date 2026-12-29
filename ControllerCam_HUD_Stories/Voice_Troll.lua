@@ -412,6 +412,8 @@ S.Voice("Troll", {
         [1449] = {  -- Un'Goro Crater
             "Steam, ferns taller than huts, and lizards the size of war canoes. Raptors are family next to what hunts down here.",
             "The crystals in this crater hum, very faintly. Something set this place apart on purpose. Should anyone be walking in it?",
+            -- (2026-12-28, sent in by a player of a troll here, put in this voice's plain words)
+            { "The rain comes down harder in this jungle than it ever did back home, so hard it almost hurts. Stalking through these trees, it feels like being the one hunted.", sky = "rain" },
         },
         [1450] = {  -- Moonglade
             "Night elves and tauren sit by the same lake here and nobody reaches for a blade. What do the druids know that the rest of us don't?",

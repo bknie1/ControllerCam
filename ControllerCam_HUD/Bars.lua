@@ -63,6 +63,37 @@ local function SetScale(frame, scale)
     (frame.SetScaleBase or frame.SetScale)(frame, scale)
 end
 
+-- Where the bars stand is the game's: Edit Mode's (2026-12-28, a player: the bar moved in Edit Mode did not stay
+-- there). A frame's offsets count in its own scale, so a bar drawn smaller would slide toward the point it hangs
+-- from. The point the game last gave it is kept, and while slim it stands on that same spot, as Edit Mode itself
+-- does when it resizes one of its frames: the offsets made larger by as much as the bar was made smaller.
+local function Plain(v) return not ns.IsSecret(v) and v or nil end
+local function GamePoint(main)
+    if not (main.GetNumPoints and main.GetPoint) or Plain(main:GetNumPoints()) ~= 1 then return nil end
+    local p, rel, rp, x, y = main:GetPoint(1)
+    p, rp, x, y = Plain(p), Plain(rp), Plain(x), Plain(y)
+    if type(p) ~= "string" or type(x) ~= "number" or type(y) ~= "number" then return nil end
+    return { p, rel, rp or p, x, y }
+end
+
+-- Stand the bars on the game's spot, k times smaller than the game draws them (1: as the game has them)
+function B.Place(main, k)
+    local p = B.point
+    if not (p and main and k and k > 0) then return false end
+    if InCombatLockdown() then B.late = true; return false end   -- (once the fight is over)
+    B.late, B.placing = false, true
+    local ok = pcall(main.SetPoint, main, p[1], p[2], p[3], p[4] / k, p[5] / k)
+    B.placing = false
+    return ok
+end
+
+-- The game places the bars again (Edit Mode, a new screen size): that is the spot now
+local function GameMoved(main)
+    if B.placing then return end
+    B.point = GamePoint(main) or B.point
+    if B.active then B.Place(main, ns.db.barScale) end
+end
+
 local driver = CreateFrame("Frame")
 local since = 0
 local OnUpdate = ns.Protect(function(_, dt)
@@ -79,21 +110,35 @@ function B:Apply(run)
     -- (the gamepad bars are only there in the Gamepad UI: with mouse and keyboard they are left as the game has them)
     local want = run and db.bars and ns.IsGamepadUI() and not ns.arranging and type(main) == "table" and true or false
     if want then
+        if not self.hooked and hooksecurefunc and main.SetPoint then
+            hooksecurefunc(main, "SetPoint", ns.Protect(GameMoved))
+            self.hooked = true
+        end
         if not self.active then
+            self.point = GamePoint(main) or self.point             -- (where the game has it, before we shrink it)
             self.active = true
             self.scaleWas = main:GetScale() or 1
             driver:SetScript("OnUpdate", OnUpdate)
         end
         SetScale(main, self.scaleWas * db.barScale)
+        self.Place(main, db.barScale)
         HideArt()
     elseif self.active then
         self.active = false
         driver:SetScript("OnUpdate", nil)
         ShowArt()
-        if main then SetScale(main, self.scaleWas or 1) end
+        if main then
+            SetScale(main, self.scaleWas or 1)
+            self.Place(main, 1)                                    -- (its spot as the game gave it)
+        end
         self.scaleWas = nil
     end
 end
+
+driver:RegisterEvent("PLAYER_REGEN_ENABLED")             -- (a spot the game gave in a fight: taken after it)
+driver:SetScript("OnEvent", ns.Protect(function()
+    if B.late then B.Place(_G[B.MAIN], B.active and ns.db.barScale or 1) end
+end))
 
 ns.RegisterCheck(function(row, run, db)
     local main = _G[B.MAIN]
